@@ -3,16 +3,19 @@ extends MarginContainer
 signal hovered
 signal pressed
 
-@onready var StyleBoxLight = preload("res://src/ui/strip_container/style_box_light.tres")
-@onready var StyleBoxDark = preload("res://src/ui/strip_container/style_box_dark.tres")
-
 @onready var button :Button = $Button
 @onready var left_label :RichTextLabel = $HBoxContainer/Label1
 @onready var right_label :RichTextLabel = $HBoxContainer/Label2
 
+static var _color_tags := RegEx.create_from_string("\\[/?color[^\\]]*\\]")
+
 var item_index : int = -1
 var left_text: String = ""
 var right_text: String = ""
+
+var _is_selected := false
+var _underline_left := false
+var _underline_right := false
 
 func _ready() -> void:
 	button.mouse_entered.connect(_on_mouse_entered)
@@ -20,44 +23,46 @@ func _ready() -> void:
 
 func setup(index: int, p_left: String, p_right: String):
 	item_index = index
-	var is_even = index % 2 == 0
 	left_text = p_left
 	right_text = p_right
-	
 	_update_display()
-	
-	if is_even:
-		button.add_theme_stylebox_override("normal", StyleBoxLight)
-		button.add_theme_stylebox_override("hover", StyleBoxLight)
-	else:
-		button.add_theme_stylebox_override("normal", StyleBoxDark)
-		button.add_theme_stylebox_override("hover", StyleBoxDark)
 
-func _update_display(left: bool = false, right: bool = false, tag_open: String = "", tag_close: String = ""):
-	if left:
-		left_label.text = tag_open + left_text + tag_close
+func _update_display() -> void:
+	_set_label(left_label, left_text, _underline_left)
+	_set_label(right_label, right_text, _underline_right)
+	if _is_selected:
+		button.theme_type_variation = &"RowSelected"
 	else:
-		left_label.text = left_text
-	
-	if right:
-		right_label.text = tag_open + right_text + tag_close
-	else:
-		right_label.text = right_text
+		button.theme_type_variation = &"RowEven" if item_index % 2 == 0 else &"RowOdd"
+
+func _set_label(label: RichTextLabel, text: String, underline: bool) -> void:
+	label.theme_type_variation = &"RowTextSelected" if _is_selected else &"RowText"
+	if _is_selected:
+		# Coloured words would be hard to read on the selected row.
+		text = _color_tags.sub(text, "", true)
+	label.text = "[u]%s[/u]" % text if underline else text
+
+func set_right_text(text: String) -> void:
+	right_text = text
+	_update_display()
 
 func set_underline(left: bool, right: bool):
-	_update_display(left, right, "[u]", "[/u]")
+	_underline_left = left
+	_underline_right = right
+	_update_display()
 
 func set_selected(is_selected: bool):
-	if button.disabled:
-		self.modulate = Color(0.55, 0.55, 0.55)
-	elif is_selected:
-		self.modulate = Color(1.5, 1.5, 1.5)
-	else:
-		self.modulate = Color(1, 1, 1)
+	var show_selected := is_selected and not button.disabled
+	if show_selected == _is_selected:
+		return
+	_is_selected = show_selected
+	_update_display()
 
 func set_disabled(is_disabled: bool) -> void:
 	button.disabled = is_disabled
-	self.modulate = Color(0.55, 0.55, 0.55) if is_disabled else Color(1, 1, 1)
+	modulate = Color(0.55, 0.55, 0.55) if is_disabled else Color.WHITE
+	if is_disabled:
+		set_selected(false)
 
 func _on_mouse_entered():
 	hovered.emit()

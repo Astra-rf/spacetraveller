@@ -105,6 +105,7 @@ func _on_reset_pressed() -> void:
 	refresh_list()
 
 func _on_close_requested() -> void:
+	InputManager.stop_capture()
 	super._on_close_requested()
 	visible = false
 	is_rebinding = false

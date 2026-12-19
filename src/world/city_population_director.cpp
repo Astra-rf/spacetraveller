@@ -316,6 +316,7 @@ bool CityPopulationDirector::load_config() {
     }
 
     const Dictionary row = parsed;
+    config.enabled = static_cast<bool>(row.get("enabled", config.enabled));
     config.day_target = std::max(0, static_cast<int>(row.get("day_target", config.day_target)));
     config.night_target = std::max(0, static_cast<int>(row.get("night_target", config.night_target)));
     const Array replenish = row.get("replenish_turns", Array());
@@ -377,7 +378,7 @@ void CityPopulationDirector::queue_exploration_activation(
     const Vector2i& p_center,
     int p_z
 ) {
-    if (p_cells.empty()) return;
+    if (!config.enabled || p_cells.empty()) return;
     const bool ordinary_movement =
         has_last_activation_center
         && p_z == last_activation_z
@@ -1839,7 +1840,7 @@ void CityPopulationDirector::update(
     bool p_is_day,
     const Vector2i& p_player_position
 ) {
-    if (!ledger || !bubble) return;
+    if (!config.enabled || !ledger || !bubble) return;
     latest_calendar_turn = p_calendar_turn;
     latest_is_day = p_is_day;
     has_population_context = true;

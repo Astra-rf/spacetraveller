@@ -61,13 +61,13 @@ func _get_display_data() -> Array:
 		var has_quest_offer: bool = (typeof(quest_offer) == TYPE_STRING and not str(quest_offer).is_empty()) or (typeof(quest_offer) == TYPE_BOOL and bool(quest_offer))
 		has_quest_offer = has_quest_offer or not str(effects.get("story_quest_offer", "")).is_empty()
 		var ui_color := str(entry.get("ui_color", ""))
-		var color := Color(1, 1, 1)
+		var color := UiStyle.text
 		if ui_color == "quest_accept":
 			color = Color(0.45, 1.0, 0.45)
 		elif ui_color == "quest_decline":
 			color = Color(1.0, 0.35, 0.35)
 		elif bool(effects.get("end_conversation", false)):
-			color = Color(0.65, 0.65, 0.65)
+			color = UiStyle.muted
 		elif bool(effects.get("start_fight", false)) or int(effects.get("friendship_delta", 0)) < 0:
 			color = Color(1.0, 0.45, 0.45)
 		elif bool(effects.get("quest_accept", false)) or bool(effects.get("quest_complete", false)):

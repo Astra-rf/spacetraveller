@@ -4,8 +4,6 @@ extends MarginContainer
 @export var container: VBoxContainer
 
 const CAPACITY_ORDER := ["moving", "manipulation", "perception", "speech"]
-const COLOR_TEXT := Color(0.88, 0.9, 0.91, 1.0)
-const COLOR_MUTED := Color(0.54, 0.58, 0.62, 1.0)
 const COLOR_POSITIVE := Color(0.47, 0.78, 0.49, 1.0)
 const COLOR_ATTENTION := Color(0.85, 0.72, 0.36, 1.0)
 const COLOR_DANGER := Color(0.89, 0.43, 0.43, 1.0)
@@ -61,7 +59,8 @@ func _build_summary(status: Dictionary) -> void:
 	_add_summary_value(
 		physiology_row,
 		"Pain",
-		float(status.get("pain", 0.0)))
+		float(status.get("pain", 0.0)),
+		true)
 	if bool(status.get("downed", false)):
 		_add_summary_gap(physiology_row)
 		var downed := Label.new()
@@ -83,14 +82,13 @@ func _add_summary_gap(row: HBoxContainer) -> void:
 	row.add_child(gap)
 
 
-func _add_summary_value(row: HBoxContainer, label_text: String, value: float) -> void:
+func _add_summary_value(row: HBoxContainer, label_text: String, value: float, lower_is_better := false) -> void:
 	var label := Label.new()
 	label.text = label_text
-	label.add_theme_color_override("font_color", Color.WHITE)
 	row.add_child(label)
 	var value_label := Label.new()
 	value_label.text = "%d%%" % roundi(clampf(value, 0.0, 1.0) * 100.0)
-	value_label.add_theme_color_override("font_color", _percentage_color(value))
+	value_label.add_theme_color_override("font_color", _percentage_color(1.0 - value if lower_is_better else value))
 	row.add_child(value_label)
 
 
@@ -120,7 +118,6 @@ func _capacity_row(capacity: Dictionary) -> Control:
 	var row := HBoxContainer.new()
 	var label := Label.new()
 	label.text = str(capacity.get("label", capacity.get("id", "")))
-	label.add_theme_color_override("font_color", COLOR_TEXT)
 	row.add_child(label)
 
 	var spacer := Control.new()
@@ -174,7 +171,7 @@ func _build_injuries(parent: HBoxContainer, status: Dictionary) -> void:
 	if relevant_parts.is_empty() and body_effects.is_empty():
 		var healthy := Label.new()
 		healthy.text = "No injuries or conditions."
-		healthy.add_theme_color_override("font_color", COLOR_MUTED)
+		healthy.theme_type_variation = &"MutedLabel"
 		content.add_child(healthy)
 		return
 
@@ -250,7 +247,7 @@ func _effect_text(effect: Dictionary) -> String:
 func _section_title(text: String) -> Label:
 	var label := Label.new()
 	label.text = text
-	label.add_theme_color_override("font_color", COLOR_TEXT)
+	label.theme_type_variation = &"HeadingLabel"
 	return label
 
 
@@ -271,5 +268,5 @@ func _percentage_color(value: float) -> Color:
 func _add_empty_message(text: String) -> void:
 	var label := Label.new()
 	label.text = text
-	label.add_theme_color_override("font_color", COLOR_MUTED)
+	label.theme_type_variation = &"MutedLabel"
 	container.add_child(label)

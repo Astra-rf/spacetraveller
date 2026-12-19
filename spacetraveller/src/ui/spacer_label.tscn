@@ -11,7 +11,7 @@ Label2 = NodePath("Label2")
 
 [node name="Label1" type="Label" parent="."]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 16
 text = "This is a label"
 
@@ -21,6 +21,5 @@ size_flags_horizontal = 3
 
 [node name="Label2" type="Label" parent="."]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "Wow!"

@@ -1,8 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://dcnywgameui01"]
+[gd_scene load_steps=5 format=3 uid="uid://dcnywgameui01"]
 
 [ext_resource type="Script" uid="uid://bce4v1p8x2nyq" path="res://src/ui/new_game_ui.gd" id="1_new"]
 [ext_resource type="PackedScene" uid="uid://d4kkxelc8bkwf" path="res://src/ui/button_list_container.tscn" id="2_btns"]
-[ext_resource type="StyleBox" uid="uid://cl5k3aow0gvn" path="res://src/ui/theme/panel.tres" id="3_panel"]
 [ext_resource type="Script" uid="uid://cpl5r8s7n2m4a" path="res://src/ui/new_game/scenario_tab.gd" id="4_scenario"]
 [ext_resource type="PackedScene" uid="uid://bn3lstdeetbtn" path="res://src/ui/list_detail_button.tscn" id="5_button"]
 
@@ -35,7 +34,6 @@ theme_override_constants/separation = 10
 [node name="TabContainer" type="TabContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = ExtResource("3_panel")
 current_tab = 0
 clip_tabs = false
 tab_focus_mode = 0
@@ -94,6 +92,7 @@ theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer/TabContainer/Scenario/HBoxContainer/PanelContainer2/MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 20
 text = "Scenario"
 

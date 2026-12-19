@@ -24,14 +24,14 @@ keybind_ui = NodePath("KeybindWindow")
 credits_ui = NodePath("CreditsWindow")
 options_ui = NodePath("OptionsWindow")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.05, 0.05, 0.1, 1)
+theme_type_variation = &"Backdrop"
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -47,8 +47,9 @@ theme_override_constants/separation = 40
 
 [node name="Title" type="RichTextLabel" parent="CenterContainer/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingText"
 bbcode_enabled = true
-text = "[center][b][font_size=64]SPACE TRAVELLER[/font_size][/b][/center]"
+text = "[center][b][font_size=64]Space Traveller[/font_size][/b][/center]"
 fit_content = true
 autowrap_mode = 0
 

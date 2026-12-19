@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://da4617sbpgvwl"]
+[gd_scene load_steps=35 format=3 uid="uid://da4617sbpgvwl"]
 
 [ext_resource type="Script" uid="uid://d1fujuoah81jp" path="res://src/world/world.gd" id="1_0bwn5"]
 [ext_resource type="Script" uid="uid://b4k6lc8c5x44o" path="res://src/main.gd" id="1_14wn1"]
@@ -13,7 +13,6 @@
 [ext_resource type="Script" uid="uid://cxcnf6aoi1roj" path="res://src/ui/inventory/crafting_tab.gd" id="13_crft"]
 [ext_resource type="Script" uid="uid://cgbnoaw0jsx1q" path="res://src/ui/screen_ui.gd" id="15_2cqfq"]
 [ext_resource type="Script" uid="uid://bk3n5p1wjcwpw" path="res://src/ui/action_tab.gd" id="15_actt"]
-[ext_resource type="StyleBox" uid="uid://cl5k3aow0gvn" path="res://src/ui/theme/panel.tres" id="15_yaehf"]
 [ext_resource type="Script" uid="uid://cgugc1j1sx1tg" path="res://src/ui/menu_window.gd" id="16_menu"]
 [ext_resource type="PackedScene" uid="uid://d3c2r6p20mg1h" path="res://src/ui/spacer_label.tscn" id="17_074og"]
 [ext_resource type="Script" uid="uid://cpf70sw4uacnu" path="res://src/ui/map_ui.gd" id="17_getpj"]
@@ -37,34 +36,6 @@
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kjl2a"]
 viewport_path = NodePath("MapView")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sidebar_tab_unselected"]
-content_margin_left = 10.0
-content_margin_top = 5.0
-content_margin_right = 10.0
-content_margin_bottom = 7.0
-bg_color = Color(0.1164, 0.1164, 0.12, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sidebar_tab_selected"]
-content_margin_left = 10.0
-content_margin_top = 5.0
-content_margin_right = 10.0
-content_margin_bottom = 5.0
-bg_color = Color(0.16965726, 0.16965726, 0.171875, 1)
-border_width_bottom = 2
-border_color = Color(0.88, 0.9, 0.91, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_resource_bar_background"]
-bg_color = Color(0.078, 0.078, 0.082, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina_bar_fill"]
-bg_color = Color(0.298039, 0.811765, 0.415686, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_consciousness_bar_fill"]
-bg_color = Color(0.62, 0.64, 0.68, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_body_bar_fill"]
-bg_color = Color(0.48, 0.6, 0.5, 1)
 
 [node name="Main" type="Node2D" node_paths=PackedStringArray("_GameWorld", "Player", "Canvas")]
 script = ExtResource("1_14wn1")
@@ -142,7 +113,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = ExtResource("15_yaehf")
 current_tab = 0
 clip_tabs = false
 tab_focus_mode = 0
@@ -202,6 +172,7 @@ theme_override_constants/separation = 24
 
 [node name="ItemDetailsLabel" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 text = "ITEM DETAILS"
 
 [node name="MarginContainer" type="MarginContainer" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
@@ -220,6 +191,7 @@ theme_override_constants/separation = 18
 
 [node name="Title" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 text = "9mm Handgun"
 
 [node name="Description" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
@@ -297,6 +269,7 @@ theme_override_constants/separation = 24
 
 [node name="ItemDetailsLabel" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 text = "CRAFTING"
 
 [node name="MarginContainer" type="MarginContainer" parent="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
@@ -315,6 +288,7 @@ theme_override_constants/separation = 18
 
 [node name="Title" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 text = "Bandage"
 
 [node name="Description" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
@@ -395,6 +369,7 @@ theme_override_constants/separation = 24
 
 [node name="ItemDetailsLabel" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Clothing/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 text = "EQUIPPED ITEMS"
 
 [node name="MarginContainer" type="MarginContainer" parent="Canvas/Window/InventoryUI/TabContainer/Clothing/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
@@ -413,6 +388,7 @@ theme_override_constants/separation = 18
 
 [node name="Title" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Clothing/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 
 [node name="Description" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Clothing/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
@@ -506,6 +482,7 @@ theme_override_constants/separation = 24
 
 [node name="ItemDetailsLabel" type="Label" parent="Canvas/Window/NearbyUI/Nearby/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 text = "GROUND ITEMS"
 
 [node name="MarginContainer" type="MarginContainer" parent="Canvas/Window/NearbyUI/Nearby/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
@@ -524,6 +501,7 @@ theme_override_constants/separation = 18
 
 [node name="Title" type="Label" parent="Canvas/Window/NearbyUI/Nearby/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 
 [node name="Description" type="Label" parent="Canvas/Window/NearbyUI/Nearby/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
@@ -696,7 +674,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = ExtResource("15_yaehf")
 current_tab = 0
 clip_tabs = false
 tab_focus_mode = 0
@@ -753,8 +730,8 @@ show_percentage = false
 
 [node name="MessagePanel" type="PanelContainer" parent="Canvas/Window/ConversationUI/TabContainer/Talk/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"FramedPanel"
 size_flags_vertical = 3
-theme_override_styles/panel = ExtResource("15_yaehf")
 
 [node name="MessageMargin" type="MarginContainer" parent="Canvas/Window/ConversationUI/TabContainer/Talk/VBoxContainer/MessagePanel"]
 layout_mode = 2
@@ -819,6 +796,7 @@ theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Canvas/Window/ConversationUI/TabContainer/Actions/VBoxContainer/HBoxContainer/Details/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 20
 
 [node name="Description" type="Label" parent="Canvas/Window/ConversationUI/TabContainer/Actions/VBoxContainer/HBoxContainer/Details/VBoxContainer"]
@@ -877,6 +855,7 @@ theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Canvas/Window/ConversationUI/TabContainer/Barter/VBoxContainer/Body/YourColumn"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 13
 text = "Your Items"
 
@@ -890,6 +869,7 @@ theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Canvas/Window/ConversationUI/TabContainer/Barter/VBoxContainer/Body/TheirColumn"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 13
 text = "Their Items"
 
@@ -912,7 +892,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = ExtResource("15_yaehf")
 current_tab = 0
 clip_tabs = false
 tab_focus_mode = 0
@@ -971,6 +950,7 @@ theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Canvas/Window/QuestUI/TabContainer/Active/HBoxContainer/PanelContainer2/MarginContainer/VBoxContainer"]
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 20
 text = "Quest Name"
 
@@ -1043,14 +1023,7 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.0
 mouse_filter = 2
-theme_override_colors/font_selected_color = Color(0.88, 0.9, 0.91, 1)
-theme_override_colors/font_hovered_color = Color(0.88, 0.9, 0.91, 1)
-theme_override_colors/font_unselected_color = Color(0.54, 0.58, 0.62, 1)
 theme_override_constants/side_margin = 0
-theme_override_styles/panel = ExtResource("15_yaehf")
-theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_sidebar_tab_unselected")
-theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_sidebar_tab_unselected")
-theme_override_styles/tab_selected = SubResource("StyleBoxFlat_sidebar_tab_selected")
 current_tab = 0
 tab_focus_mode = 0
 script = ExtResource("15_2cqfq")
@@ -1083,41 +1056,34 @@ theme_override_constants/separation = 8
 
 [node name="WorldTitle" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 11
 text = "WORLD"
 
 [node name="DayLabel" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer" instance=ExtResource("17_074og")]
 layout_mode = 2
-label1_color = Color(0.54, 0.58, 0.62, 1)
 label1_font_size = 12
 label1_text = "Day:"
-label2_color = Color(0.88, 0.9, 0.91, 1)
 label2_font_size = 12
 
 [node name="TimeLabel" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer" instance=ExtResource("17_074og")]
 layout_mode = 2
-label1_color = Color(0.54, 0.58, 0.62, 1)
 label1_font_size = 12
 label1_text = "Time:"
-label2_color = Color(0.88, 0.9, 0.91, 1)
 label2_font_size = 12
 
 [node name="SunLabel" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer" instance=ExtResource("17_074og")]
 layout_mode = 2
-label1_color = Color(0.54, 0.58, 0.62, 1)
 label1_font_size = 12
 label1_text = "Sun:"
-label2_color = Color(0.88, 0.9, 0.91, 1)
 label2_font_size = 12
 
 [node name="ConditionSeparator" type="HSeparator" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer"]
-modulate = Color(0.42, 0.45, 0.48, 1)
 layout_mode = 2
 
 [node name="ConditionTitle" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 11
 text = "CONDITION"
 
@@ -1128,7 +1094,7 @@ theme_override_constants/separation = 8
 [node name="ConsciousnessLabel" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/ConsciousnessResource"]
 custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 12
 text = "Conscious:"
 vertical_alignment = 1
@@ -1140,15 +1106,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_resource_bar_background")
-theme_override_styles/fill = SubResource("StyleBoxFlat_consciousness_bar_fill")
 value = 100.0
 show_percentage = false
 
 [node name="ConsciousnessValue" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/ConsciousnessResource"]
 custom_minimum_size = Vector2(54, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
 theme_override_font_sizes/font_size = 12
 text = "--"
 horizontal_alignment = 2
@@ -1161,7 +1124,7 @@ theme_override_constants/separation = 8
 [node name="StaminaLabel" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/StaminaResource"]
 custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 12
 text = "Stamina:"
 vertical_alignment = 1
@@ -1173,22 +1136,19 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_resource_bar_background")
-theme_override_styles/fill = SubResource("StyleBoxFlat_stamina_bar_fill")
 value = 100.0
 show_percentage = false
 
 [node name="StaminaValue" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/StaminaResource"]
 custom_minimum_size = Vector2(54, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
 theme_override_font_sizes/font_size = 12
 text = "--"
 vertical_alignment = 1
 
 [node name="BodyTitle" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 10
 text = "BODY"
 
@@ -1205,16 +1165,14 @@ theme_override_constants/separation = 2
 
 [node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/HeadPart"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.72, 0.74, 1)
+theme_type_variation = &"SoftLabel"
 theme_override_font_sizes/font_size = 10
 text = "Head"
 
 [node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/HeadPart"]
-custom_minimum_size = Vector2(88, 7)
+custom_minimum_size = Vector2(88, 10)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_resource_bar_background")
-theme_override_styles/fill = SubResource("StyleBoxFlat_body_bar_fill")
 value = 100.0
 show_percentage = false
 
@@ -1225,16 +1183,14 @@ theme_override_constants/separation = 2
 
 [node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/TorsoPart"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.72, 0.74, 1)
+theme_type_variation = &"SoftLabel"
 theme_override_font_sizes/font_size = 10
 text = "Torso"
 
 [node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/TorsoPart"]
-custom_minimum_size = Vector2(88, 7)
+custom_minimum_size = Vector2(88, 10)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_resource_bar_background")
-theme_override_styles/fill = SubResource("StyleBoxFlat_body_bar_fill")
 value = 100.0
 show_percentage = false
 
@@ -1245,16 +1201,14 @@ theme_override_constants/separation = 2
 
 [node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/LeftArmPart"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.72, 0.74, 1)
+theme_type_variation = &"SoftLabel"
 theme_override_font_sizes/font_size = 10
 text = "L Arm"
 
 [node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/LeftArmPart"]
-custom_minimum_size = Vector2(88, 7)
+custom_minimum_size = Vector2(88, 10)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_resource_bar_background")
-theme_override_styles/fill = SubResource("StyleBoxFlat_body_bar_fill")
 value = 100.0
 show_percentage = false
 
@@ -1265,16 +1219,14 @@ theme_override_constants/separation = 2
 
 [node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/RightArmPart"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.72, 0.74, 1)
+theme_type_variation = &"SoftLabel"
 theme_override_font_sizes/font_size = 10
 text = "R Arm"
 
 [node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/RightArmPart"]
-custom_minimum_size = Vector2(88, 7)
+custom_minimum_size = Vector2(88, 10)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_resource_bar_background")
-theme_override_styles/fill = SubResource("StyleBoxFlat_body_bar_fill")
 value = 100.0
 show_percentage = false
 
@@ -1285,16 +1237,14 @@ theme_override_constants/separation = 2
 
 [node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/LeftLegPart"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.72, 0.74, 1)
+theme_type_variation = &"SoftLabel"
 theme_override_font_sizes/font_size = 10
 text = "L Leg"
 
 [node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/LeftLegPart"]
-custom_minimum_size = Vector2(88, 7)
+custom_minimum_size = Vector2(88, 10)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_resource_bar_background")
-theme_override_styles/fill = SubResource("StyleBoxFlat_body_bar_fill")
 value = 100.0
 show_percentage = false
 
@@ -1305,16 +1255,14 @@ theme_override_constants/separation = 2
 
 [node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/RightLegPart"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.72, 0.74, 1)
+theme_type_variation = &"SoftLabel"
 theme_override_font_sizes/font_size = 10
 text = "R Leg"
 
 [node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/RightLegPart"]
-custom_minimum_size = Vector2(88, 7)
+custom_minimum_size = Vector2(88, 10)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_resource_bar_background")
-theme_override_styles/fill = SubResource("StyleBoxFlat_body_bar_fill")
 value = 100.0
 show_percentage = false
 
@@ -1325,16 +1273,14 @@ theme_override_constants/separation = 2
 
 [node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/PainPart"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.72, 0.74, 1)
+theme_type_variation = &"SoftLabel"
 theme_override_font_sizes/font_size = 10
 text = "Pain --"
 
 [node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/PainPart"]
-custom_minimum_size = Vector2(88, 7)
+custom_minimum_size = Vector2(88, 10)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_resource_bar_background")
-theme_override_styles/fill = SubResource("StyleBoxFlat_consciousness_bar_fill")
 show_percentage = false
 
 [node name="BloodPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid"]
@@ -1344,16 +1290,14 @@ theme_override_constants/separation = 2
 
 [node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/BloodPart"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.72, 0.74, 1)
+theme_type_variation = &"SoftLabel"
 theme_override_font_sizes/font_size = 10
 text = "Blood --"
 
 [node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/BloodPart"]
-custom_minimum_size = Vector2(88, 7)
+custom_minimum_size = Vector2(88, 10)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_resource_bar_background")
-theme_override_styles/fill = SubResource("StyleBoxFlat_consciousness_bar_fill")
 value = 100.0
 show_percentage = false
 
@@ -1375,7 +1319,7 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/Header"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 13
 text = "LOOK — Here"
 
@@ -1385,18 +1329,17 @@ size_flags_horizontal = 3
 
 [node name="Coordinates" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/Header"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 11
 text = "0, 0 · Z 0"
 
 [node name="HeaderSeparator" type="HSeparator" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer"]
-modulate = Color(0.42, 0.45, 0.48, 1)
 layout_mode = 2
 
 [node name="VisibilityLabel" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer"]
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 12
 text = "Unseen area"
 autowrap_mode = 2
@@ -1407,7 +1350,7 @@ theme_override_constants/separation = 5
 
 [node name="SectionTitle" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TileSection"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 11
 text = "TILE"
 
@@ -1420,14 +1363,13 @@ columns = 2
 [node name="TerrainLabel" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TileSection/Grid"]
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 12
 text = "Terrain"
 
 [node name="TerrainValue" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TileSection/Grid"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
 theme_override_font_sizes/font_size = 12
 text = "Unknown"
 autowrap_mode = 2
@@ -1435,28 +1377,26 @@ autowrap_mode = 2
 [node name="MovementLabel" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TileSection/Grid"]
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 12
 text = "Movement"
 
 [node name="MovementValue" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TileSection/Grid"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
 theme_override_font_sizes/font_size = 12
 text = "Unknown"
 
 [node name="LightLabel" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TileSection/Grid"]
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 12
 text = "Light"
 
 [node name="LightValue" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TileSection/Grid"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
 theme_override_font_sizes/font_size = 12
 text = "Unknown"
 
@@ -1467,7 +1407,7 @@ theme_override_constants/margin_top = 6
 
 [node name="DarknessNote" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TileSection/DarknessNoteMargin"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 11
 text = "Too dark to see creatures or items."
 autowrap_mode = 2
@@ -1478,12 +1418,11 @@ layout_mode = 2
 theme_override_constants/separation = 5
 
 [node name="Separator" type="HSeparator" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/CreatureSection"]
-modulate = Color(0.42, 0.45, 0.48, 1)
 layout_mode = 2
 
 [node name="SectionTitle" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/CreatureSection"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 11
 text = "CREATURE"
 
@@ -1496,14 +1435,13 @@ columns = 2
 [node name="NameLabel" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/CreatureSection/Grid"]
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 12
 text = "Name"
 
 [node name="NameValue" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/CreatureSection/Grid"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
 theme_override_font_sizes/font_size = 12
 text = "Creature"
 autowrap_mode = 2
@@ -1511,28 +1449,26 @@ autowrap_mode = 2
 [node name="AttitudeLabel" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/CreatureSection/Grid"]
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 12
 text = "Attitude"
 
 [node name="AttitudeValue" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/CreatureSection/Grid"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
 theme_override_font_sizes/font_size = 12
 text = "Neutral"
 
 [node name="SpeedLabel" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/CreatureSection/Grid"]
 custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.54, 0.58, 0.62, 1)
+theme_type_variation = &"MutedLabel"
 theme_override_font_sizes/font_size = 12
 text = "Speed"
 
 [node name="SpeedValue" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/CreatureSection/Grid"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
 theme_override_font_sizes/font_size = 12
 text = "About as fast as you"
 autowrap_mode = 2
@@ -1543,12 +1479,11 @@ layout_mode = 2
 theme_override_constants/separation = 5
 
 [node name="Separator" type="HSeparator" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/ItemsSection"]
-modulate = Color(0.42, 0.45, 0.48, 1)
 layout_mode = 2
 
 [node name="SectionTitle" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/ItemsSection"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 11
 text = "ITEMS"
 
@@ -1562,18 +1497,16 @@ layout_mode = 2
 theme_override_constants/separation = 5
 
 [node name="Separator" type="HSeparator" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TextSection"]
-modulate = Color(0.42, 0.45, 0.48, 1)
 layout_mode = 2
 
 [node name="SectionTitle" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TextSection"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
+theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 11
 text = "TEXT"
 
 [node name="Text" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Look/VBoxContainer/TextSection"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.9, 0.91, 1)
 theme_override_font_sizes/font_size = 12
 text = "“Text”"
 autowrap_mode = 2

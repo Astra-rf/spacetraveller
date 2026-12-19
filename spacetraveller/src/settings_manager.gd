@@ -9,7 +9,26 @@ const RESOLUTIONS = [
 	Vector2i(1920, 1080)
 ]
 
+# The settings file stores the position in this list, so append new modes at the end.
+# Godot's plain fullscreen is a borderless window that covers the screen.
+const DISPLAY_MODES: Array[Dictionary] = [
+	{"name": "Windowed", "mode": DisplayServer.WINDOW_MODE_WINDOWED},
+	{"name": "Maximized", "mode": DisplayServer.WINDOW_MODE_MAXIMIZED},
+	{"name": "Borderless", "mode": DisplayServer.WINDOW_MODE_FULLSCREEN},
+	{"name": "Fullscreen", "mode": DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN},
+]
+
 var registry = {
+	"display_mode": {
+		"section": "Video",
+		"default": 0,
+		"apply": func(): _apply_video_settings(),
+		"ui": {
+			"label": "Display Mode",
+			"type": "cycle",
+			"get_options": func(): return DISPLAY_MODES.map(func(m): return m.name)
+		}
+	},
 	"resolution_index": {
 		"section": "Video",
 		"default": 2,
@@ -17,16 +36,18 @@ var registry = {
 		"ui": {
 			"label": "Resolution",
 			"type": "cycle",
-			"get_options": func(): return RESOLUTIONS.map(func(r): return str(r.x) + "x" + str(r.y))
+			"get_options": func(): return RESOLUTIONS.map(func(r): return str(r.x) + "x" + str(r.y)),
+			"is_available": func(): return is_windowed()
 		}
 	},
-	"fullscreen": {
+	"ui_style": {
 		"section": "Video",
-		"default": false,
-		"apply": func(): _apply_video_settings(),
+		"default": 0,
+		"apply": func(): UiStyle.apply(get_val("ui_style")),
 		"ui": {
-			"label": "Fullscreen",
-			"type": "toggle"
+			"label": "Colour Style",
+			"type": "cycle",
+			"get_options": func(): return UiStyle.get_style_names()
 		}
 	}
 }
@@ -88,15 +109,15 @@ func update_and_apply(key: String, value: Variant, auto_save: bool = true) -> vo
 	if auto_save:
 		save_settings()
 
+func is_windowed() -> bool:
+	return DISPLAY_MODES[get_val("display_mode")].mode == DisplayServer.WINDOW_MODE_WINDOWED
+
 func _apply_video_settings() -> void:
-	var is_fs = get_val("fullscreen")
 	var res_idx = get_val("resolution_index")
 	var res = RESOLUTIONS[res_idx]
 	
-	if is_fs:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	DisplayServer.window_set_mode(DISPLAY_MODES[get_val("display_mode")].mode)
+	if is_windowed():
 		DisplayServer.window_set_size(res)
 		var screen = DisplayServer.get_primary_screen()
 		var screen_size = DisplayServer.screen_get_size(screen)

@@ -10,5 +10,5 @@ SeperationLabel = NodePath("SeperationLabel")
 
 [node name="SeperationLabel" type="Label" parent="."]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.6975, 0.73424995, 0.75, 1)
+theme_type_variation = &"SoftLabel"
 text = "Seperation"

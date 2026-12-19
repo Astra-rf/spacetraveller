@@ -1,7 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://dpisuvofgvf2"]
+[gd_scene load_steps=2 format=3 uid="uid://dpisuvofgvf2"]
 
 [ext_resource type="Script" uid="uid://h600acdwrijy" path="res://src/ui/credits_window.gd" id="1_crd"]
-[ext_resource type="StyleBox" uid="uid://cl5k3aow0gvn" path="res://src/ui/theme/panel.tres" id="2_pnl"]
 
 [node name="CreditsWindow" type="Window"]
 title = "Credits"
@@ -17,7 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = ExtResource("2_pnl")
+theme_type_variation = &"FramedPanel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
 layout_mode = 2
@@ -41,6 +40,10 @@ AstraSpec
 [b]Urizen 1Bit Tileset[/b]
 by vurmux
 [url=https://vurmux.itch.io/urizen-onebit-tileset]https://vurmux.itch.io/urizen-onebit-tileset[/url]
+
+[b]Jersey 10 Font[/b]
+by The Soft Type Project Authors, SIL Open Font License 1.1
+[url=https://github.com/scfried/soft-type-jersey]https://github.com/scfried/soft-type-jersey[/url]
 
 [b]Engine[/b]
 Godot Engine by Godot Engine contributors

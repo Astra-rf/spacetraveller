@@ -66,6 +66,8 @@ struct AmbientJourneyData {
 };
 
 struct CityPopulationConfig {
+    // When false, no passing villagers spawn on streets or in venues.
+    bool enabled = true;
     int day_target = 4;
     int night_target = 2;
     int replenish_min = 1;

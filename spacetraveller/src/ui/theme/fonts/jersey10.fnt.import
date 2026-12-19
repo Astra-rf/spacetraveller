@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://oka2c25j6ym5"
+path="res://.godot/imported/jersey10.fnt-9cce81d6f8b0db4739cffa63bd26c2a0.fontdata"
+
+[deps]
+
+source_file="res://src/ui/theme/fonts/jersey10.fnt"
+dest_files=["res://.godot/imported/jersey10.fnt-9cce81d6f8b0db4739cffa63bd26c2a0.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=1

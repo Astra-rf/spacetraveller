@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dq1de3wlncsss" path="res://src/ui/options_window.gd" id="1_a2b3c"]
 [ext_resource type="PackedScene" uid="uid://d4kkxelc8bkwf" path="res://src/ui/button_list_container.tscn" id="2_d4e5f"]
 
-[node name="OptionsWindow" type="Window" node_paths=PackedStringArray("list_container", "reset_button")]
+[node name="OptionsWindow" type="Window" node_paths=PackedStringArray("list_container", "reset_button", "close_button")]
 title = "Options"
 initial_position = 2
 size = Vector2i(400, 300)
@@ -12,6 +12,7 @@ unfocusable = true
 script = ExtResource("1_a2b3c")
 list_container = NodePath("Panel/MarginContainer/VBoxContainer/ButtonListContainer")
 reset_button = NodePath("Panel/MarginContainer/VBoxContainer/Footer/ResetButton")
+close_button = NodePath("Panel/MarginContainer/VBoxContainer/Footer/CloseButton")
 size_preset = 2
 
 [node name="Panel" type="Panel" parent="."]
@@ -47,10 +48,12 @@ alignment = 1
 
 [node name="ResetButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/Footer"]
 layout_mode = 2
+focus_mode = 0
 text = "Reset to Defaults"
 
 [node name="CloseButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/Footer"]
 layout_mode = 2
+focus_mode = 0
 text = "Close"
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]

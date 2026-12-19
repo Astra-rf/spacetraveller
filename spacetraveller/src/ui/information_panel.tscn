@@ -1,9 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://src/ui/information_panel.gd" id="1_info"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_info"]
-bg_color = Color(0.140625, 0.140625, 0.140625, 1)
 
 [node name="InformationPanel" type="CanvasLayer"]
 layer = 100
@@ -21,7 +18,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBox_info")
+theme_type_variation = &"FramedPanel"
 
 [node name="MarginContainer" type="MarginContainer" parent="TopCenter/Banner"]
 layout_mode = 2

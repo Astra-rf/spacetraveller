@@ -20,16 +20,13 @@ var _look_mode_active := false
 
 const VITALS_TAB := 0
 const LOOK_TAB := 1
-const COLOR_TEXT := Color(0.88, 0.9, 0.91, 1.0)
-const COLOR_MUTED := Color(0.54, 0.58, 0.62, 1.0)
 const COLOR_POSITIVE := Color(0.47, 0.78, 0.49, 1.0)
 const COLOR_ATTENTION := Color(0.85, 0.72, 0.36, 1.0)
 const COLOR_DANGER := Color(0.89, 0.43, 0.43, 1.0)
-const COLOR_CONSCIOUSNESS := Color(0.62, 0.64, 0.68, 1.0)
+const COLOR_STAMINA := Color(0.298, 0.812, 0.416, 1.0)
 const COLOR_BODY_HEALTHY := Color(0.48, 0.60, 0.50, 1.0)
 const COLOR_BODY_WOUNDED := Color(0.77, 0.60, 0.35, 1.0)
 const COLOR_BODY_CRITICAL := Color(0.78, 0.36, 0.36, 1.0)
-const COLOR_BODY_LABEL := Color(0.70, 0.72, 0.74, 1.0)
 const COLOR_WARNING_ORANGE := Color(0.90, 0.55, 0.28, 1.0)
 const COLOR_CONDITION_RED := Color(0.78, 0.24, 0.24, 1.0)
 
@@ -64,6 +61,7 @@ const COLOR_CONDITION_RED := Color(0.78, 0.24, 0.24, 1.0)
 }
 
 func _ready() -> void:
+	UiStyle.changed.connect(_update_display)
 	TimeManager.turn_passed.connect(_update_display)
 	InputManager.look_mode_changed.connect(_on_look_mode_changed)
 	InputManager.ui_next_tab.connect(_on_next_tab)
@@ -301,12 +299,13 @@ func _update_stamina(status: Dictionary) -> void:
 	var maximum := int(round(float(status.get("max_stamina", 0.0))))
 	if maximum <= 0:
 		StaminaValue.text = "--"
-		StaminaValue.add_theme_color_override("font_color", COLOR_MUTED)
+		StaminaValue.add_theme_color_override("font_color", UiStyle.muted)
 		StaminaBar.hide()
 		return
 	StaminaValue.text = "%d / %d" % [current, maximum]
-	StaminaValue.add_theme_color_override("font_color", COLOR_TEXT)
+	StaminaValue.add_theme_color_override("font_color", UiStyle.text)
 	_update_resource_bar(StaminaBar, current, maximum)
+	_set_bar_fill(StaminaBar, COLOR_STAMINA)
 	StaminaBar.tooltip_text = "Stamina: %d of %d" % [current, maximum]
 
 func _update_consciousness(status: Dictionary) -> void:
@@ -319,10 +318,10 @@ func _update_consciousness(status: Dictionary) -> void:
 		ConsciousnessValue.text = "DOWNED %d%%" % roundi(percent * 100.0)
 	else:
 		ConsciousnessValue.text = "%d%%" % roundi(percent * 100.0)
-	var color := COLOR_DANGER if percent <= 0.20 else (COLOR_ATTENTION if percent < 0.35 else COLOR_TEXT)
+	var color := COLOR_DANGER if percent <= 0.20 else (COLOR_ATTENTION if percent < 0.35 else UiStyle.text)
 	ConsciousnessValue.add_theme_color_override("font_color", color)
 	_update_resource_bar(ConsciousnessBar, roundi(current), roundi(maximum))
-	_set_bar_fill(ConsciousnessBar, COLOR_CONSCIOUSNESS)
+	_set_bar_fill(ConsciousnessBar, UiStyle.soft)
 	ConsciousnessBar.tooltip_text = "Consciousness: %.1f of %.1f\nCurrent ceiling: %d%%\nAccuracy: %+.0f points\nAction speed: %d%%" % [
 		current,
 		maximum,
@@ -334,7 +333,7 @@ func _update_consciousness(status: Dictionary) -> void:
 func _update_pain(status: Dictionary) -> void:
 	var pain := clampf(float(status.get("pain", 0.0)), 0.0, 1.0)
 	PainValue.text = "Pain %d%%" % roundi(pain * 100.0)
-	var color := COLOR_BODY_LABEL
+	var color := UiStyle.soft
 	if pain > 0.80:
 		color = COLOR_DANGER
 	elif pain > 0.50:
@@ -386,7 +385,7 @@ func _update_body(status: Dictionary) -> void:
 func _update_blood(status: Dictionary) -> void:
 	var blood := clampf(float(status.get("blood", 0.0)), 0.0, 1.0)
 	BloodValue.text = "Blood %d%%" % roundi(blood * 100.0)
-	var color := COLOR_BODY_LABEL
+	var color := UiStyle.soft
 	if blood < 0.10:
 		color = COLOR_DANGER
 	elif blood < 0.25:
@@ -418,35 +417,29 @@ func _body_bar_color(integrity: float) -> Color:
 
 func _body_label_color(integrity: float) -> Color:
 	if integrity > 0.70:
-		return COLOR_BODY_LABEL
+		return UiStyle.soft
 	if integrity >= 0.40:
 		return COLOR_ATTENTION
 	return COLOR_DANGER
 
 func _pain_bar_color(pain: float) -> Color:
 	if pain <= 0.20:
-		return COLOR_CONSCIOUSNESS
+		return UiStyle.soft
 	if pain >= 0.80:
 		return COLOR_CONDITION_RED
 	var danger := (pain - 0.20) / 0.60
-	return COLOR_CONSCIOUSNESS.lerp(COLOR_CONDITION_RED, danger)
+	return UiStyle.soft.lerp(COLOR_CONDITION_RED, danger)
 
 func _blood_bar_color(blood: float) -> Color:
 	if blood >= 0.50:
-		return COLOR_CONSCIOUSNESS
+		return UiStyle.soft
 	if blood <= 0.10:
 		return COLOR_CONDITION_RED
 	var danger := (0.50 - blood) / 0.40
-	return COLOR_CONSCIOUSNESS.lerp(COLOR_CONDITION_RED, danger)
+	return UiStyle.soft.lerp(COLOR_CONDITION_RED, danger)
 
 func _set_bar_fill(bar: ProgressBar, color: Color) -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = color
-	style.corner_radius_top_left = 2
-	style.corner_radius_top_right = 2
-	style.corner_radius_bottom_left = 2
-	style.corner_radius_bottom_right = 2
-	bar.add_theme_stylebox_override("fill", style)
+	bar.add_theme_stylebox_override("fill", UiStyle.bar_fill(color))
 
 func _update_resource_bar(bar: ProgressBar, current: int, maximum: int) -> void:
 	bar.max_value = maximum
@@ -463,9 +456,9 @@ func _sun_color(sun_state: String) -> Color:
 		"Noon", "Sunrise", "Sunset":
 			return COLOR_ATTENTION
 		"Night", "Unknown":
-			return COLOR_MUTED
+			return UiStyle.muted
 		_:
-			return COLOR_TEXT
+			return UiStyle.text
 
 func _initialize_inspection() -> void:
 	if not _GameWorld:
@@ -532,7 +525,7 @@ func _render_inspection(inspection: Dictionary) -> void:
 		var properties: Array = terrain.get("properties", [])
 		var movement := str(properties[0]) if not properties.is_empty() else "Unknown"
 		MovementValue.text = movement
-		MovementValue.add_theme_color_override("font_color", COLOR_MUTED if movement == "Blocked" else COLOR_TEXT)
+		MovementValue.add_theme_color_override("font_color", UiStyle.muted if movement == "Blocked" else UiStyle.text)
 
 		var has_light := visibility == "visible"
 		LightLabel.visible = has_light
@@ -589,7 +582,7 @@ func _render_items(items: Array) -> void:
 		var row := HBoxContainer.new()
 		var name_label := Label.new()
 		name_label.text = str(item.get("name", item.get("id", "Item")))
-		name_label.add_theme_color_override("font_color", COLOR_TEXT)
+		name_label.add_theme_color_override("font_color", UiStyle.text)
 		name_label.add_theme_font_size_override("font_size", 12)
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(name_label)
@@ -597,14 +590,14 @@ func _render_items(items: Array) -> void:
 		if amount > 1:
 			var amount_label := Label.new()
 			amount_label.text = "×%d" % amount
-			amount_label.add_theme_color_override("font_color", COLOR_MUTED)
+			amount_label.add_theme_color_override("font_color", UiStyle.muted)
 			amount_label.add_theme_font_size_override("font_size", 12)
 			row.add_child(amount_label)
 		ItemsList.add_child(row)
 	if items.size() > shown:
 		var more_label := Label.new()
 		more_label.text = "…and %d more" % (items.size() - shown)
-		more_label.add_theme_color_override("font_color", COLOR_MUTED)
+		more_label.add_theme_color_override("font_color", UiStyle.muted)
 		more_label.add_theme_font_size_override("font_size", 12)
 		ItemsList.add_child(more_label)
 
@@ -613,9 +606,9 @@ func _light_color(light: String) -> Color:
 		"Bright":
 			return COLOR_ATTENTION
 		"Lit":
-			return COLOR_TEXT
+			return UiStyle.text
 		_:
-			return COLOR_MUTED
+			return UiStyle.muted
 
 func _relation_color(relation: String) -> Color:
 	match relation.to_lower():
@@ -626,7 +619,7 @@ func _relation_color(relation: String) -> Color:
 		"neutral":
 			return COLOR_ATTENTION
 		_:
-			return COLOR_TEXT
+			return UiStyle.text
 
 func _relative_position_text(cell_pos: Vector2i) -> String:
 	var offset := cell_pos - _GameWorld.get_player_position()

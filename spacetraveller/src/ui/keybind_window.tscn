@@ -1,8 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://c3v6w8r4v1n2c"]
+[gd_scene load_steps=3 format=3 uid="uid://c3v6w8r4v1n2c"]
 
 [ext_resource type="Script" uid="uid://dfhdhsjgoergg" path="res://src/ui/keybind_window.gd" id="1_kbw"]
 [ext_resource type="PackedScene" uid="uid://d4kkxelc8bkwf" path="res://src/ui/button_list_container.tscn" id="2_blc"]
-[ext_resource type="StyleBox" uid="uid://cl5k3aow0gvn" path="res://src/ui/theme/panel.tres" id="3_pnl"]
 
 [node name="KeybindWindow" type="Window" node_paths=PackedStringArray("list_container", "reset_button")]
 title = "Keybinds"
@@ -20,7 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = ExtResource("3_pnl")
+theme_type_variation = &"FramedPanel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
 layout_mode = 2

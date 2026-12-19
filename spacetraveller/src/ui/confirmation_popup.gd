@@ -98,9 +98,7 @@ func _update_selection() -> void:
 		_set_button_background(buttons[i], i == selected_index)
 
 func _set_button_background(button: Button, selected: bool) -> void:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.33, 0.33, 0.33) if selected else Color(0.08, 0.08, 0.08)
-	button.add_theme_stylebox_override("normal", style)
+	button.theme_type_variation = &"ListButtonSelected" if selected else &"ListButton"
 
 func _normalize_actions(raw_actions: Array) -> Array:
 	var normalized: Array = []

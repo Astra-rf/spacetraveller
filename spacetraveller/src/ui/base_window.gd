@@ -17,8 +17,14 @@ func _propagate_player(node: Node, p: Node2D):
 
 func _ready() -> void:
 	unfocusable = true
+	# The frame drawn behind the window is also its background.
+	transparent_bg = true
 	initial_position = Window.WINDOW_INITIAL_POSITION_CENTER_MAIN_WINDOW_SCREEN
 	get_tree().root.size_changed.connect(_update_window_size)
+	# Some scenes connect the close button themselves.
+	if not close_requested.is_connected(_on_close_requested):
+		close_requested.connect(_on_close_requested)
+	InputManager.menu_close_requested.connect(_on_cancel_pressed)
 	
 	_update_window_size()
 
@@ -39,6 +45,11 @@ func _update_window_size() -> void:
 	# Center the window after resizing
 	var pos = (screen_size - target_size) / 2
 	position = pos
+
+# Windows with a request_close method listen for their own menu id instead.
+func _on_cancel_pressed(_menu_id: String) -> void:
+	if visible and not has_method("request_close"):
+		_on_close_requested()
 
 func _on_close_requested() -> void:
 	if has_method("request_close"):

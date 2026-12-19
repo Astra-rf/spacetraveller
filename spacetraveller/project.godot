@@ -12,13 +12,14 @@ config_version=5
 
 config/name="spacetraveller"
 run/main_scene="res://src/ui/title_scene.tscn"
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/features=PackedStringArray("4.5", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.png"
 
 [autoload]
 
 App="*res://src/app.gd"
+UiStyle="*res://src/ui/theme/ui_style.gd"
 SettingsManager="*res://src/settings_manager.gd"
 InputManager="*res://src/input_manager.gd"
 TimeManager="*res://src/time_manager.gd"
@@ -41,6 +42,10 @@ window/vsync/vsync_mode=0
 [dotnet]
 
 project/assembly_name="spacetraveller"
+
+[gui]
+
+theme/custom="res://src/ui/theme/game_theme.tres"
 
 [input]
 
@@ -284,5 +289,7 @@ ascend_level={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true

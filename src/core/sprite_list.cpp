@@ -16,12 +16,17 @@ constexpr const char* LIST_PATH = "res://data/tilesets/sprites.json";
 
 using Positions = std::vector<Vector2i>;
 
+struct Sprite {
+    Positions positions;
+    bool autotile = false;
+};
+
 std::string make_key(const String& p_section, const String& p_name) {
     return std::string((p_section + String("/") + p_name).utf8().get_data());
 }
 
-std::unordered_map<std::string, Positions> load_list() {
-    std::unordered_map<std::string, Positions> list;
+std::unordered_map<std::string, Sprite> load_list() {
+    std::unordered_map<std::string, Sprite> list;
     const Variant parsed = JSON::parse_string(FileAccess::get_file_as_string(LIST_PATH));
     if (parsed.get_type() != Variant::DICTIONARY) {
         UtilityFunctions::push_error("Could not read the list of sprites: ", LIST_PATH);
@@ -34,8 +39,14 @@ std::unordered_map<std::string, Positions> load_list() {
         const Dictionary sprites = sections[section_names[i]];
         const Array names = sprites.keys();
         for (int j = 0; j < names.size(); ++j) {
-            const Array value = sprites[names[j]];
-            Positions positions;
+            Sprite sprite;
+            Variant entry = sprites[names[j]];
+            if (entry.get_type() == Variant::DICTIONARY) {
+                sprite.autotile = true;
+                entry = Dictionary(entry).get("autotile", Array());
+            }
+            const Array value = entry;
+            Positions& positions = sprite.positions;
             if (value.size() == 2 && value[0].get_type() != Variant::ARRAY) {
                 positions.push_back(Vector2i(value[0], value[1]));
             } else {
@@ -47,15 +58,15 @@ std::unordered_map<std::string, Positions> load_list() {
                 }
             }
             if (!positions.empty()) {
-                list[make_key(section_names[i], names[j])] = positions;
+                list[make_key(section_names[i], names[j])] = sprite;
             }
         }
     }
     return list;
 }
 
-const Positions* lookup(const String& p_section, const String& p_name) {
-    static const std::unordered_map<std::string, Positions> list = load_list();
+const Sprite* lookup(const String& p_section, const String& p_name) {
+    static const std::unordered_map<std::string, Sprite> list = load_list();
     const auto it = list.find(make_key(p_section, p_name));
     return it != list.end() ? &it->second : nullptr;
 }
@@ -67,14 +78,19 @@ bool has(const String& p_section, const String& p_name) {
 }
 
 std::vector<Vector2i> find_all(const String& p_section, const String& p_name) {
-    if (const Positions* positions = lookup(p_section, p_name)) return *positions;
+    if (const Sprite* sprite = lookup(p_section, p_name)) return sprite->positions;
 
     static std::unordered_set<std::string> reported;
     if (reported.insert(make_key(p_section, p_name)).second) {
         UtilityFunctions::push_warning("No sprite for '", p_name, "' under '", p_section, "' in ", LIST_PATH);
     }
-    const Positions* missing = lookup("ui", "missing");
-    return missing ? *missing : Positions{Vector2i(0, 0)};
+    const Sprite* missing = lookup("ui", "missing");
+    return missing ? missing->positions : Positions{Vector2i(0, 0)};
+}
+
+bool is_autotile(const String& p_section, const String& p_name) {
+    const Sprite* sprite = lookup(p_section, p_name);
+    return sprite && sprite->autotile;
 }
 
 Vector2i find(const String& p_section, const String& p_name) {

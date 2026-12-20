@@ -32,6 +32,16 @@ Color modulation_for_light_level(LightLevel p_level, const FastTileMap::LayerPro
     }
 }
 
+enum Side { SIDE_NORTH = 1, SIDE_EAST = 2, SIDE_SOUTH = 4, SIDE_WEST = 8 };
+
+const TileInfo* tile_info_at(const WorldBubble::CellVisuals& p_cells, int ox, int oy, int p_depth, const TileDb* p_tile_db) {
+    const auto it = p_cells.find(WorldCoords::pack_coords(ox, oy));
+    if (it == p_cells.end()) return nullptr;
+    const WorldBubble::CellVisual& cell = it->second;
+    if (p_depth == 0) return p_tile_db->get_tile_info(cell.tile_id);
+    return cell.draw_below_tile && cell.below_depth == p_depth ? p_tile_db->get_tile_info(cell.below_tile_id) : nullptr;
+}
+
 }
 
 void FastTileMap::_bind_methods() {
@@ -53,6 +63,7 @@ void FastTileMap::_bind_methods() {
     ClassDB::bind_static_method("FastTileMap", D_METHOD("get_tile_size"), &FastTileMap::get_tile_size);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("set_sprite_size", "size"), &FastTileMap::set_sprite_size);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("get_sprite_size"), &FastTileMap::get_sprite_size);
+    ClassDB::bind_static_method("FastTileMap", D_METHOD("set_autotile_enabled", "enabled"), &FastTileMap::set_autotile_enabled);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("get_sprite_region", "atlas"), &FastTileMap::get_sprite_region);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("find_sprite", "section", "name"), &FastTileMap::find_sprite);
     ClassDB::bind_method(D_METHOD("set_world_bubble_size", "size"), &FastTileMap::set_world_bubble_size);
@@ -190,7 +201,7 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
             if (visual.draw_item && show_items) {
                 // The tile goes underneath, for tilesets with see-through item sprites.
                 if (visual.tile_id != 0) {
-                    update_tile_at(ox, oy, render_focus, visual.tile_id, rs, texture_rid, tile_db, (Layer)l);
+                    update_tile_at(ox, oy, render_focus, visual.tile_id, snapshot.cells[l], rs, texture_rid, tile_db, (Layer)l);
                 } else {
                     rs->canvas_item_clear(pair.second);
                 }
@@ -204,10 +215,10 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
                     TilesheetLayout::sprite_region(Vector2i(visual.overlay_atlas_x, visual.overlay_atlas_y))
                 );
             } else if (l == LAYER_TILE && visual.draw_below_tile) {
-                draw_below_tile_at(ox, oy, render_focus, visual.below_tile_id, visual.below_depth, rs, texture_rid, tile_db);
+                draw_below_tile_at(ox, oy, render_focus, visual.below_tile_id, visual.below_depth, snapshot.cells[l], rs, texture_rid, tile_db);
                 used_below_tile = true;
             } else if (visual.tile_id != 0) {
-                update_tile_at(ox, oy, render_focus, visual.tile_id, rs, texture_rid, tile_db, (Layer)l);
+                update_tile_at(ox, oy, render_focus, visual.tile_id, snapshot.cells[l], rs, texture_rid, tile_db, (Layer)l);
             } else {
                 rs->canvas_item_clear(pair.second);
             }
@@ -261,18 +272,31 @@ void FastTileMap::draw_item_at(int ox, int oy, uint16_t item_id, RenderingServer
     );
 }
 
-void FastTileMap::draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, int depth, RenderingServer* rs, RID texture_rid, TileDb* tile_db) {
+Vector2i FastTileMap::_pick_sprite(const TileInfo* info, int ox, int oy, const Vector2i& render_focus, int depth, const WorldBubble::CellVisuals& cells, TileDb* tile_db) const {
+    if (!info || info->atlas_variants.empty()) return Vector2i();
+
+    const uint32_t variant_idx = _get_variant_index(ox + render_focus.x, oy + render_focus.y - depth, info->atlas_variants.size());
+    Vector2i atlas = info->atlas_variants[variant_idx];
+    if (autotile_enabled && info->autotile) {
+        const auto joins = [&](int x, int y) {
+            const TileInfo* other = tile_info_at(cells, x, y, depth, tile_db);
+            return other && info->joins != 0 && other->joins == info->joins;
+        };
+        if (joins(ox, oy - 1)) atlas.x += SIDE_NORTH;
+        if (joins(ox + 1, oy)) atlas.x += SIDE_EAST;
+        if (joins(ox, oy + 1)) atlas.x += SIDE_SOUTH;
+        if (joins(ox - 1, oy)) atlas.x += SIDE_WEST;
+    }
+    return atlas;
+}
+
+void FastTileMap::draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db) {
     uint64_t offset_key = WorldCoords::pack_coords(ox, oy);
     auto it_rid = tile_rids[LAYER_TILE].find(offset_key);
     if (it_rid == tile_rids[LAYER_TILE].end()) return;
 
     RID tile_rid = it_rid->second;
-    Vector2i atlas;
-    const TileInfo* info = tile_db->get_tile_info(tile_id);
-    if (info && !info->atlas_variants.empty()) {
-        uint32_t variant_idx = _get_variant_index(ox + render_focus.x, oy + render_focus.y - depth, info->atlas_variants.size());
-        atlas = info->atlas_variants[variant_idx];
-    }
+    const Vector2i atlas = _pick_sprite(tile_db->get_tile_info(tile_id), ox, oy, render_focus, depth, cells, tile_db);
 
     rs->canvas_item_clear(tile_rid);
     rs->canvas_item_add_texture_rect_region(
@@ -291,19 +315,15 @@ void FastTileMap::draw_below_tile_at(int ox, int oy, const Vector2i& render_focu
     );
 }
 
-void FastTileMap::update_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer) {
+void FastTileMap::update_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer) {
     uint64_t offset_key = WorldCoords::pack_coords(ox, oy);
     auto it_rid = tile_rids[p_layer].find(offset_key);
     if (it_rid == tile_rids[p_layer].end()) return;
 
     RID tile_rid = it_rid->second;
 
-    Vector2i atlas;
     const TileInfo* info = tile_db->get_tile_info(tile_id);
-    if (info && !info->atlas_variants.empty()) {
-        uint32_t variant_idx = _get_variant_index(ox + render_focus.x, oy + render_focus.y, info->atlas_variants.size());
-        atlas = info->atlas_variants[variant_idx];
-    }
+    const Vector2i atlas = _pick_sprite(info, ox, oy, render_focus, 0, cells, tile_db);
 
     rs->canvas_item_clear(tile_rid);
     rs->canvas_item_add_texture_rect_region(
@@ -311,6 +331,21 @@ void FastTileMap::update_tile_at(int ox, int oy, const Vector2i& render_focus, u
         Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
         texture_rid,
         TilesheetLayout::sprite_region(atlas)
+    );
+
+    if (!autotile_enabled || p_layer != LAYER_TILE || !info || info->casts_shadow) return;
+    const TileInfo* north = tile_info_at(cells, ox, oy - 1, 0, tile_db);
+    const TileInfo* west = tile_info_at(cells, ox - 1, oy, 0, tile_db);
+    const int shadow = (north && north->casts_shadow ? 1 : 0) + (west && west->casts_shadow ? 2 : 0);
+    if (shadow == 0) return;
+
+    static const std::vector<Vector2i> shadows = SpriteList::find_all("ui", "wall_shadow"); // North, west, both
+    if (shadows.size() != 3) return;
+    rs->canvas_item_add_texture_rect_region(
+        tile_rid,
+        Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
+        texture_rid,
+        TilesheetLayout::sprite_region(shadows[shadow - 1])
     );
 }
 

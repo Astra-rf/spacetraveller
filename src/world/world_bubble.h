@@ -59,8 +59,10 @@ public:
         Color overlay_color = Color(1, 1, 1, 1);
     };
 
+    using CellVisuals = std::unordered_map<uint64_t, CellVisual>;
+
     struct BubbleSnapshot {
-        std::unordered_map<uint64_t, CellVisual> cells[LAYER_MAX];
+        CellVisuals cells[LAYER_MAX];
     };
 
     struct Overlay {

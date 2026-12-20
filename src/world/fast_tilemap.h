@@ -50,6 +50,7 @@ protected:
 
     WorldBubble* bubble_source = nullptr;
 
+    inline static bool autotile_enabled = false;
     bool occlusion_enabled = false;
     bool show_items = true;
     bool show_entities = true;
@@ -59,8 +60,10 @@ protected:
     bool has_rendered = false;
 
     void draw_item_at(int ox, int oy, uint16_t item_id, RenderingServer* rs, RID texture_rid, class ItemDb* item_db, Layer p_layer = LAYER_TILE);
-    void update_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer = LAYER_TILE);
-    void draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, int depth, RenderingServer* rs, RID texture_rid, TileDb* tile_db);
+    void update_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer = LAYER_TILE);
+    void draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db);
+
+    Vector2i _pick_sprite(const TileInfo* info, int ox, int oy, const Vector2i& render_focus, int depth, const WorldBubble::CellVisuals& cells, TileDb* tile_db) const;
 
     uint32_t _get_variant_index(int x, int y, int variant_count) const {
         return Rng::variant_index(static_cast<uint32_t>(world_seed), x, y, static_cast<uint32_t>(variant_count));
@@ -93,6 +96,7 @@ public:
     // The sprite size applies to every renderer. Set it before set_tilesheet.
     static void set_sprite_size(int p_size);
     static int get_sprite_size();
+    static void set_autotile_enabled(bool p_enabled) { autotile_enabled = p_enabled; }
     static Rect2 get_sprite_region(const Vector2i& p_atlas);
     static Vector2i find_sprite(const String& p_section, const String& p_name);
     void set_world_bubble_size(int p_size);

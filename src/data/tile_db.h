@@ -12,6 +12,9 @@ namespace godot {
 struct TileInfo {
     String name;
     std::vector<Vector2i> atlas_variants;
+    bool autotile = false;
+    uint16_t joins = 0; // Tiles with the same value connect to each other
+    bool casts_shadow = false;
     bool solid;
     std::vector<uint16_t> tags;
     uint16_t smash_loot_table = 0;

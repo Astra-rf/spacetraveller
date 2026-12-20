@@ -100,6 +100,8 @@
   {
     "id": "w_wall",
     "name": "Wooden Wall",
+    "joins": "wall",
+    "casts_shadow": true,
     "solid": true,
     "tags": ["SMASHABLE", "WALL"],
     "smash_loot_table": "w_smashed"
@@ -107,6 +109,8 @@
   {
     "id": "w_door_c",
     "name": "Wooden Door",
+    "joins": "wall",
+    "casts_shadow": true,
     "solid": true,
     "tags": ["SMASHABLE", "CAN_OPEN"],
     "opens_to": "w_door_o",
@@ -115,6 +119,8 @@
   {
     "id": "w_door_o",
     "name": "Open Wooden Door",
+    "joins": "wall",
+    "casts_shadow": true,
     "solid": false,
     "tags": ["SMASHABLE", "CAN_CLOSE"],
     "closes_to": "w_door_c",
@@ -123,6 +129,8 @@
   {
     "id": "w_window_c",
     "name": "Wooden Window",
+    "joins": "wall",
+    "casts_shadow": true,
     "solid": true,
     "tags": ["TRANSPARENT", "CAN_OPEN", "CAN_CLOSE", "SMASHABLE"],
     "opens_to": "w_window_o",
@@ -132,6 +140,8 @@
   {
     "id": "w_window_o",
     "name": "Open Wooden Window",
+    "joins": "wall",
+    "casts_shadow": true,
     "solid": false,
     "tags": ["TRANSPARENT", "CAN_CLOSE", "SMASHABLE"],
     "closes_to": "w_window_c",
@@ -140,6 +150,8 @@
   {
     "id": "w_window_curtain",
     "name": "Curtain Wooden Window",
+    "joins": "wall",
+    "casts_shadow": true,
     "solid": true,
     "tags": ["CAN_OPEN", "SMASHABLE"],
     "opens_to": "w_window_c",

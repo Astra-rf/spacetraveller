@@ -88,6 +88,8 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
     }
 
     info.atlas_variants = SpriteList::find_all("tiles", p_data["id"]);
+    info.autotile = SpriteList::is_autotile("tiles", p_data["id"]);
+    info.casts_shadow = p_data.get("casts_shadow", false);
     info.solid = p_data.get("solid", false);
     info.tags = _parse_tags(p_data.get("tags", Array()));
     TagRegistry* tag_reg = TagRegistry::get_singleton();
@@ -107,6 +109,10 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
                 String(qualities[i]).strip_edges());
             if (id != 0) info.tool.qualities.push_back(id);
         }
+    }
+    String joins = String(p_data.get("joins", ""));
+    if (!joins.is_empty() && IdRegistry::get_singleton()) {
+        info.joins = IdRegistry::get_singleton()->register_string(joins);
     }
     String smash_loot_table = String(p_data.get("smash_loot_table", ""));
     if (!smash_loot_table.is_empty() && IdRegistry::get_singleton()) {

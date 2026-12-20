@@ -40,4 +40,5 @@ func apply(index: int) -> void:
 	texture = new_texture
 	zoom_scale = ceilf(NORMAL_TILE_PIXELS / size) * size / NORMAL_TILE_PIXELS
 	FastTileMap.set_sprite_size(size)
+	FastTileMap.set_autotile_enabled(tileset.get("autotile", false))
 	changed.emit()

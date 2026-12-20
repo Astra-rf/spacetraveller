@@ -85,6 +85,7 @@
   {
     "id": "table",
     "name": "Table",
+    "joins": "table",
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -92,6 +93,7 @@
   {
     "id": "bar",
     "name": "Bar",
+    "joins": "bar",
     "solid": false,
     "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -184,6 +186,7 @@
   {
     "id": "w_fence",
     "name": "Wooden Fence",
+    "joins": "fence",
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -191,6 +194,7 @@
   {
     "id": "w_gate",
     "name": "Wooden Gate",
+    "joins": "fence",
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"

@@ -1,7 +1,6 @@
 {
   "id": "giant_leech",
   "name": "Giant Leech",
-  "atlas": [116, 42],
   "speed": 0.75,
   "base_damage": 12,
   "base_stamina": 100,

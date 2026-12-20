@@ -1,7 +1,6 @@
 {
   "id": "chicken",
   "name": "Chicken",
-  "atlas": [8, 16],
   "speed": 1.2,
   "base_damage": 2,
   "base_stamina": 40,

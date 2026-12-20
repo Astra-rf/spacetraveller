@@ -1,9 +1,8 @@
-[gd_scene load_steps=35 format=3 uid="uid://da4617sbpgvwl"]
+[gd_scene load_steps=34 format=3 uid="uid://da4617sbpgvwl"]
 
 [ext_resource type="Script" uid="uid://d1fujuoah81jp" path="res://src/world/world.gd" id="1_0bwn5"]
 [ext_resource type="Script" uid="uid://b4k6lc8c5x44o" path="res://src/main.gd" id="1_14wn1"]
 [ext_resource type="Script" uid="uid://dehm1c7q22sh1" path="res://src/debug/debug_info.gd" id="1_nm0yd"]
-[ext_resource type="Texture2D" uid="uid://co3cd22r88h1k" path="res://gfx/urizen.png" id="2_hj8l7"]
 [ext_resource type="Script" uid="uid://cuftphjy14qda" path="res://src/ui/view_camera.gd" id="4_8p67s"]
 [ext_resource type="Script" uid="uid://qoo2fyavh2vo" path="res://src/player.gd" id="4_yn2v7"]
 [ext_resource type="Texture2D" uid="uid://bqd0epcndcuen" path="res://gfx/playerChunk.png" id="7_143wy"]
@@ -55,7 +54,6 @@ offset_bottom = 12.0
 texture = ExtResource("7_143wy")
 
 [node name="MapRenderer" type="FastMapRenderer" parent="MapView"]
-tilesheet = ExtResource("2_hj8l7")
 z_index = 100
 z_as_relative = false
 texture_filter = 1
@@ -65,7 +63,6 @@ script = ExtResource("4_8p67s")
 
 [node name="GameWorld" type="GameWorld" parent="." node_paths=PackedStringArray("Player", "ActivityConfirmation")]
 script = ExtResource("1_0bwn5")
-Tilesheet = ExtResource("2_hj8l7")
 Player = NodePath("../Player")
 ActivityConfirmation = NodePath("../Canvas/Window/ConfirmationPopup")
 

@@ -1,4 +1,5 @@
 #include "fast_map_renderer.h"
+#include "core/tilesheet_layout.h"
 #include <godot_cpp/classes/rendering_server.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
@@ -26,6 +27,9 @@ void FastMapRenderer::set_tilesheet(const Ref<Texture2D>& p_texture) {
     if (rs) {
         rs->canvas_item_set_default_texture_filter(get_canvas_item(), RenderingServer::CANVAS_ITEM_TEXTURE_FILTER_NEAREST);
     }
+    for (const auto& pair : cell_atlases) {
+        draw_cell(WorldCoords::unpack_coords(pair.first), pair.second);
+    }
 }
 
 Ref<Texture2D> FastMapRenderer::get_tilesheet() const {
@@ -40,9 +44,15 @@ void FastMapRenderer::clear() {
         }
     }
     cell_rids.clear();
+    cell_atlases.clear();
 }
 
 void FastMapRenderer::set_cell(const Vector2i& p_pos, const Vector2i& p_atlas) {
+    cell_atlases[WorldCoords::pack_coords(p_pos.x, p_pos.y)] = p_atlas;
+    draw_cell(p_pos, p_atlas);
+}
+
+void FastMapRenderer::draw_cell(const Vector2i& p_pos, const Vector2i& p_atlas) {
     if (!tilesheet.is_valid() || p_atlas.x < 0 || p_atlas.y < 0) {
         return;
     }
@@ -67,11 +77,6 @@ void FastMapRenderer::set_cell(const Vector2i& p_pos, const Vector2i& p_atlas) {
         rid,
         Rect2(p_pos.x * TILE_SIZE, p_pos.y * TILE_SIZE, TILE_SIZE, TILE_SIZE),
         tilesheet->get_rid(),
-        Rect2(
-            1 + p_atlas.x * (TILE_SIZE + 1),
-            1 + p_atlas.y * (TILE_SIZE + 1),
-            TILE_SIZE,
-            TILE_SIZE
-        )
+        TilesheetLayout::sprite_region(p_atlas)
     );
 }

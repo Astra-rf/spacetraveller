@@ -7,6 +7,7 @@
 #include "data/tile_group_db.h"
 #include "core/id_registry.h"
 #include "core/rng.h"
+#include "core/sprite_list.h"
 #include <unordered_set>
 #include <algorithm>
 #include <cstdint>
@@ -221,14 +222,9 @@ void StructureEditor::_create_preview_tile(const Vector2i &pos, const String &p_
         const RaceInfo* info = race_db->get_race_info(p_id);
         if (!info) return;
         atlas_coords = info->atlas;
-    } else if (entry_type == "loot_table") {
-        atlas_coords = Vector2i(71, 18);
-    } else if (entry_type == "entity_group") {
-        atlas_coords = Vector2i(72, 18);
-    } else if (entry_type == "point_of_interest") {
-        atlas_coords = Vector2i(22, 0);
-    } else if (entry_type == "tile_group") {
-        atlas_coords = Vector2i(71, 18);
+    } else if (entry_type == "loot_table" || entry_type == "entity_group" ||
+               entry_type == "point_of_interest" || entry_type == "tile_group") {
+        atlas_coords = SpriteList::find("ui", entry_type);
     } else {
         TileDb* tile_db = TileDb::get_singleton();
         if (!tile_db) return;
@@ -246,12 +242,10 @@ void StructureEditor::_create_preview_tile(const Vector2i &pos, const String &p_
         rs->free_rid(preview_tile_rids[key]);
     }
 
-    Vector2i atlas_pos(1 + atlas_coords.x * (tile_size + 1), 1 + atlas_coords.y * (tile_size + 1));
-
     RID preview_rid = rs->canvas_item_create();
     rs->canvas_item_set_parent(preview_rid, parent_rid);
     rs->canvas_item_set_z_index(preview_rid, 1);
-    rs->canvas_item_add_texture_rect_region(preview_rid, Rect2(pos.x * cell_size, pos.y * cell_size, tile_size, tile_size), texture_rid, Rect2(atlas_pos.x, atlas_pos.y, tile_size, tile_size));
+    rs->canvas_item_add_texture_rect_region(preview_rid, Rect2(pos.x * cell_size, pos.y * cell_size, tile_size, tile_size), texture_rid, FastTileMap::get_sprite_region(atlas_coords));
     rs->canvas_item_set_modulate(preview_rid, Color(1, 1, 1, 0.5));
     preview_tile_rids[key] = preview_rid;
 }

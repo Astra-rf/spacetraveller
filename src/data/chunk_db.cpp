@@ -1,5 +1,6 @@
 #include "chunk_db.h"
 #include "core/id_registry.h"
+#include "core/sprite_list.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <algorithm>
@@ -67,7 +68,7 @@ void ChunkDb::initialize_data() {
 
 ChunkInfo ChunkDb::_parse_row(const Dictionary &p_data) {
     ChunkInfo info;
-    info.atlas = variant_to_vector2i(p_data.get("atlas", Array()));
+    info.atlas = SpriteList::find("map", p_data["id"]);
     info.tags = _parse_tags(p_data.get("tags", Array()));
     info.city_spawn_weight = static_cast<int>(p_data.get("city_spawn_weight", Variant(0)));
     info.city_zone_min = CLAMP(static_cast<float>(p_data.get("city_zone_min", 0.0)), 0.0f, 1.0f);

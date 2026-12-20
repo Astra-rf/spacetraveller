@@ -1,5 +1,6 @@
 #include "race_db.h"
 #include "core/id_registry.h"
+#include "core/sprite_list.h"
 #include "core/tag_registry.h"
 #include <godot_cpp/core/class_db.hpp>
 
@@ -21,9 +22,12 @@ RaceDb::~RaceDb() {}
 RaceInfo RaceDb::_parse_row(const Dictionary &p_data) {
     RaceInfo info;
     info.name = p_data.get("name", "");
-    info.atlas = variant_to_vector2i(p_data.get("atlas", Array()));
-    info.downed_atlas_offset =
-        static_cast<int>(p_data.get("downed_atlas_offset", -1));
+    const String id = p_data["id"];
+    info.atlas = SpriteList::find("creatures", id);
+    const String downed_id = id + String("_downed");
+    if (SpriteList::has("creatures", downed_id)) {
+        info.downed_atlas = SpriteList::find("creatures", downed_id);
+    }
     info.anatomy_scale = MAX(0.01f, static_cast<float>(static_cast<double>(
         p_data.get("anatomy_scale", 1.0))));
     info.speed = static_cast<float>(static_cast<double>(p_data.get("speed", 1.0)));
@@ -78,11 +82,11 @@ RaceInfo RaceDb::_parse_row(const Dictionary &p_data) {
     }
 
     if (IdRegistry::get_singleton()) {
-        uint16_t id = IdRegistry::get_singleton()->register_string(p_data["id"]);
-        if (id >= fast_cache.size()) {
-            fast_cache.resize(id + 1);
+        uint16_t numeric_id = IdRegistry::get_singleton()->register_string(id);
+        if (numeric_id >= fast_cache.size()) {
+            fast_cache.resize(numeric_id + 1);
         }
-        fast_cache[id] = info;
+        fast_cache[numeric_id] = info;
     }
 
     return info;

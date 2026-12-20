@@ -1,5 +1,6 @@
 #include "tile_group_db.h"
 #include "core/id_registry.h"
+#include "core/sprite_list.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
@@ -55,7 +56,7 @@ TileGroupInfo TileGroupDb::_parse_row(const Dictionary &p_data) {
 }
 
 Vector2i TileGroupDb::get_atlas_coords(const String &) const {
-    return Vector2i(71, 18);
+    return SpriteList::find("ui", "tile_group");
 }
 
 const TileGroupInfo* TileGroupDb::get_tile_group(const String &p_id) const {

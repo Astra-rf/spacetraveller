@@ -5,7 +5,6 @@
     "description": "An ear of sweet corn.",
     "category": "food",
     "price": 200,
-    "atlas": [ 20, 17 ],
     "weight": 0.2,
     "tags": []
   },
@@ -15,7 +14,6 @@
     "description": "An orange root vegetable.",
     "category": "food",
     "price": 200,
-    "atlas": [ 2, 17 ],
     "weight": 0.2,
     "tags": []
   },
@@ -25,7 +23,6 @@
     "description": "Potato.",
     "category": "food",
     "price": 200,
-    "atlas": [ 16, 17 ],
     "weight": 0.2,
     "tags": []
   },
@@ -35,7 +32,6 @@
     "description": "A long and juicy cucumber.",
     "category": "food",
     "price": 200,
-    "atlas": [ 4, 18 ],
     "weight": 0.2,
     "tags": []
   },
@@ -45,7 +41,6 @@
     "description": "A deep red bell pepper.",
     "category": "food",
     "price": 200,
-    "atlas": [ 22, 18 ],
     "weight": 0.2,
     "tags": []
   },
@@ -55,7 +50,6 @@
     "description": "Has layers.",
     "category": "food",
     "price": 200,
-    "atlas": [ 21, 18 ],
     "weight": 0.2,
     "tags": []
   }

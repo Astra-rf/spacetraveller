@@ -9,14 +9,19 @@ signal inspection_focus_changed(cell_pos: Vector2i)
 var structure_editor_scene = preload("res://src/structure_editor/structure_editor.tscn")
 var structure_editor_instance = null
 
-const LOOK_INDICATOR_ATLAS := Vector2i(20, 0)
-
 var DEFAULT_ZOOM_LVL :int = 3
+# Camera zoom at which tiles have their normal size on screen.
+const NORMAL_CAMERA_ZOOM := 2.0
+var _editor_zoom_levels: Array[float] = []
 var look_focus: Vector2i = Vector2i.ZERO
 var _look_mode_active: bool = false
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
+	_editor_zoom_levels = Player.Camera.ZOOM_LVL
+	SettingsManager.play_zoom_changed.connect(_apply_play_zoom)
+	InputManager.play_zoomed.connect(_on_play_zoomed)
+	_apply_play_zoom()
 
 	ToolQualityDb.initialize_data()
 	TileDb.initialize_data()
@@ -171,13 +176,13 @@ func _on_structure_editor_toggled(active: bool):
 		_GameWorld.get_renderer().set_show_entities(true)
 		structure_editor_instance.spacing = 1
 		structure_editor_instance.start_live_world_editor(_GameWorld.get_player_position())
+		Player.Camera.set_zoom_levels(_editor_zoom_levels, DEFAULT_ZOOM_LVL)
 		Player.Camera.locked = false
 		Canvas.visible = false
 	else:
 		structure_editor_instance.queue_free()
 		structure_editor_instance = null
-		Player.Camera.zoomID = DEFAULT_ZOOM_LVL-1
-		Player.Camera._view_zoomed(1)
+		_apply_play_zoom()
 		Player.Camera._view_centered()
 		Player.Camera.locked = true
 		Canvas.visible = true
@@ -186,6 +191,20 @@ func _on_structure_editor_toggled(active: bool):
 		_GameWorld.get_renderer().set_show_entities(true)
 		_GameWorld.get_renderer().set_occlusion_enabled(not _GameWorld.is_debug_mode_enabled())
 		_GameWorld.update_world_bubble(_GameWorld.get_player_position())
+
+func _apply_play_zoom() -> void:
+	if structure_editor_instance != null:
+		return
+	var levels: Array[float] = []
+	for level in SettingsManager.PLAY_ZOOMS:
+		levels.append(level * NORMAL_CAMERA_ZOOM)
+	Player.Camera.set_zoom_levels(levels, SettingsManager.get_val("play_zoom"))
+
+func _on_play_zoomed(step: int) -> void:
+	var current: int = SettingsManager.get_val("play_zoom")
+	var level := clampi(current + step, 0, SettingsManager.PLAY_ZOOMS.size() - 1)
+	if level != current:
+		SettingsManager.update_and_apply("play_zoom", level)
 
 func _on_look_mode_changed(active: bool) -> void:
 	_look_mode_active = active
@@ -211,11 +230,12 @@ func _on_look_directional_input(direction: Vector2) -> void:
 	inspection_focus_changed.emit(look_focus)
 
 func _show_look_indicator() -> void:
+	var atlas := FastTileMap.find_sprite("ui", "look_cursor")
 	_GameWorld.add_overlay(
 		look_focus.x,
 		look_focus.y,
-		LOOK_INDICATOR_ATLAS.x,
-		LOOK_INDICATOR_ATLAS.y,
+		atlas.x,
+		atlas.y,
 		Color(1.0, 1.0, 1.0, 1.0),
 		-1.0,
 		true

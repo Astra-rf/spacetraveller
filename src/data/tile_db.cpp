@@ -1,5 +1,6 @@
 #include "tile_db.h"
 #include "core/id_registry.h"
+#include "core/sprite_list.h"
 #include "tool_quality_db.h"
 #include <algorithm>
 #include <godot_cpp/core/class_db.hpp>
@@ -86,20 +87,7 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
         rarity_from_string(String(p_data["rarity"]), info.rarity);
     }
 
-    Variant atlas_data = p_data.get("atlas", Array());
-    if (atlas_data.get_type() == Variant::ARRAY) {
-        Array arr = atlas_data;
-        if (arr.size() > 0 && arr[0].get_type() == Variant::ARRAY) {
-            // Multiple atlases for tile
-            for (int i = 0; i < arr.size(); i++) {
-                info.atlas_variants.push_back(variant_to_vector2i(arr[i]));
-            }
-        } else {
-            // Single variation
-            info.atlas_variants.push_back(variant_to_vector2i(arr));
-        }
-    }
-    
+    info.atlas_variants = SpriteList::find_all("tiles", p_data["id"]);
     info.solid = p_data.get("solid", false);
     info.tags = _parse_tags(p_data.get("tags", Array()));
     TagRegistry* tag_reg = TagRegistry::get_singleton();

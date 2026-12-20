@@ -1,7 +1,6 @@
 {
   "id": "bear",
   "name": "Bear",
-  "atlas": [15, 14],
   "speed": 0.8,
   "base_damage": 14,
   "base_stamina": 160,

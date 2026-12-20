@@ -111,8 +111,8 @@ func _show_path_indicators(refresh_visuals: bool = true) -> bool:
 	for i in range(current_path.size()):
 		var waypoint = current_path[i]
 		var is_endpoint = (i == current_path.size() - 1)
-		var atlas_x = 17 if is_endpoint else 18
-		World.add_overlay(waypoint.x, waypoint.y, atlas_x, 0, Color(1.0, 1.0, 1.0, 1.0), -1.0)
+		var atlas := FastTileMap.find_sprite("ui", "path_end" if is_endpoint else "path_step")
+		World.add_overlay(waypoint.x, waypoint.y, atlas.x, atlas.y, Color(1.0, 1.0, 1.0, 1.0), -1.0)
 		pathIndicators.append(waypoint)
 		changed = true
 	if changed and refresh_visuals:

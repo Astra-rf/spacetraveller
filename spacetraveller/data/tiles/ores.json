@@ -2,7 +2,6 @@
   {
     "id": "ore_hematite_rock",
     "name": "Hematite-Bearing Rock",
-    "atlas": [26, 30],
     "solid": true,
     "tags": ["SMASHABLE", "ORE"],
     "smash_loot_table": "hematite_ore_smashed",
@@ -11,7 +10,6 @@
   {
     "id": "ore_magnetite_rock",
     "name": "Magnetite-Bearing Rock",
-    "atlas": [27, 30],
     "solid": true,
     "tags": ["SMASHABLE", "ORE"],
     "smash_loot_table": "magnetite_ore_smashed",
@@ -20,7 +18,6 @@
   {
     "id": "ore_gold_quartz",
     "name": "Gold-Bearing Quartz",
-    "atlas": [28, 30],
     "solid": true,
     "tags": ["SMASHABLE", "ORE"],
     "smash_loot_table": "gold_ore_smashed",
@@ -29,7 +26,6 @@
   {
     "id": "ore_chalcopyrite_rock",
     "name": "Chalcopyrite-Bearing Rock",
-    "atlas": [29, 30],
     "solid": true,
     "tags": ["SMASHABLE", "ORE"],
     "smash_loot_table": "chalcopyrite_ore_smashed",
@@ -38,7 +34,6 @@
   {
     "id": "ore_bornite_rock",
     "name": "Bornite-Bearing Rock",
-    "atlas": [33, 30],
     "solid": true,
     "tags": ["SMASHABLE", "ORE"],
     "smash_loot_table": "bornite_ore_smashed",
@@ -47,7 +42,6 @@
   {
     "id": "coal_seam",
     "name": "Bituminous Coal",
-    "atlas": [30, 30],
     "solid": true,
     "tags": ["SMASHABLE", "ORE"],
     "smash_loot_table": "coal_smashed",
@@ -56,7 +50,6 @@
   {
     "id": "rock_salt",
     "name": "Rock Salt",
-    "atlas": [31, 30],
     "solid": true,
     "tags": ["SMASHABLE", "ORE"],
     "smash_loot_table": "rock_salt_smashed",
@@ -65,7 +58,6 @@
   {
     "id": "ore_diamond",
     "name": "Diamond Ore",
-    "atlas": [32, 30],
     "solid": true,
     "tags": ["SMASHABLE", "ORE"],
     "smash_loot_table": "diamond_ore_smashed",

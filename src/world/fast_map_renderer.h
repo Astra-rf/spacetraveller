@@ -18,6 +18,9 @@ private:
 
     Ref<Texture2D> tilesheet;
     std::unordered_map<uint64_t, RID> cell_rids;
+    std::unordered_map<uint64_t, Vector2i> cell_atlases;
+
+    void draw_cell(const Vector2i& p_pos, const Vector2i& p_atlas);
 
 protected:
     static void _bind_methods();

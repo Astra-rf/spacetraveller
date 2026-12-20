@@ -1,5 +1,6 @@
 #include "entity_ledger.h"
 #include "core/id_registry.h"
+#include "core/sprite_list.h"
 #include "data/item_db.h"
 #include "data/race_db.h"
 #include "data/weapon_profile_db.h"
@@ -512,8 +513,6 @@ Dictionary EntityLedger::serialize_entity(uint32_t id) const {
     data["x"] = e->x;
     data["y"] = e->y;
     data["z"] = e->z;
-    data["atlas_x"] = static_cast<int>(e->atlas_x);
-    data["atlas_y"] = static_cast<int>(e->atlas_y);
     data["next_turn_time"] = e->next_turn_time;
     data["condition_time"] = e->condition_time;
     data["condition_recovery_multiplier"] =
@@ -647,10 +646,8 @@ uint32_t EntityLedger::deserialize_entity(const Dictionary& data) {
     int x = data.get("x", 0);
     int y = data.get("y", 0);
     int z = data.get("z", 0);
-    uint16_t atlas_x = static_cast<uint16_t>(static_cast<int>(data.get("atlas_x", 0)));
-    uint16_t atlas_y = static_cast<uint16_t>(static_cast<int>(data.get("atlas_y", 0)));
 
-    entity_pool.create_entity_with_id(id, x, y, z, atlas_x, atlas_y);
+    entity_pool.create_entity_with_id(id, x, y, z, 0, 0);
     allegiance_data[id] = AllegianceData();
 
     Entity* e = entity_pool.get_entity(id);
@@ -790,6 +787,17 @@ uint32_t EntityLedger::deserialize_entity(const Dictionary& data) {
         SocialProfileData sp;
         SocialProfile::deserialize(sp, data["social_profile"]);
         social_profiles[id] = sp;
+    }
+
+    if (e) {
+        const auto profile_it = social_profiles.find(id);
+        const Vector2i atlas = id == EntityPool::PLAYER_ID || anatomy_it == anatomy_data.end()
+            ? SpriteList::find("creatures", "player")
+            : SpriteList::find_creature(
+                  anatomy_it->second.race_id,
+                  profile_it != social_profiles.end() ? profile_it->second.job : String());
+        e->atlas_x = static_cast<uint16_t>(atlas.x);
+        e->atlas_y = static_cast<uint16_t>(atlas.y);
     }
 
     if (data.has("allegiance")) {

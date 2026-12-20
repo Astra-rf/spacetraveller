@@ -1,7 +1,6 @@
 {
   "id": "sheep",
   "name": "Sheep",
-  "atlas": [14, 16],
   "speed": 0.7,
   "base_damage": 3,
   "base_stamina": 100,

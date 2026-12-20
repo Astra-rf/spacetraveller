@@ -2,7 +2,6 @@
   {
     "id": "stone_brick_wall",
     "name": "Dungeon Wall",
-    "atlas": [ [9, 2], [9, 2], [9, 2], [10, 2], [11, 2] ],
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "brick_smashed"
@@ -10,28 +9,24 @@
   {
     "id": "stone_brick_floor",
     "name": "Dungeon Floor",
-    "atlas": [ [20, 3], [21, 3] ],
     "solid": false,
     "tags": ["GROUND", "NATURAL_DARK"]
   },
   {
     "id": "iron_bars",
     "name": "Iron Bars",
-    "atlas": [ 6, 40 ],
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "iron_gate",
     "name": "Iron Gate",
-    "atlas": [ 3, 40 ],
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "coffin",
     "name": "Coffin",
-    "atlas": [ [42, 25], [42, 25], [42, 25], [43, 25] ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -39,7 +34,6 @@
   {
     "id": "sarcophagus",
     "name": "Sarcophagus",
-    "atlas": [ 44, 25 ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -47,28 +41,24 @@
   {
     "id": "skull_pike",
     "name": "Skull Pike",
-    "atlas": [ 39, 25 ],
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "dungeon_stuff",
     "name": "Dungeon Stuff",
-    "atlas": [ 38, 25 ],
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "spider_eggs",
     "name": "Spider Eggs",
-    "atlas": [ 18, 4 ],
     "solid": false,
     "tags": ["GROUND", "SMASHABLE"]
   },
   {
     "id": "stone_brick_wall_web",
     "name": "Webbed Dungeon Wall",
-    "atlas": [ [14, 2], [ 15, 2] ],
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "brick_smashed"
@@ -76,7 +66,6 @@
   {
     "id": "stone_brick_wall_web_thick",
     "name": "Webbed Dungeon Wall",
-    "atlas": [ [12, 2], [ 13, 2] ],
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "brick_smashed"
@@ -84,35 +73,30 @@
   {
     "id": "stone_brick_floor_web",
     "name": "Webbed Dungeon Floor",
-    "atlas": [ [19, 4], [20, 4] ],
     "solid": false,
     "tags": ["GROUND", "NATURAL_DARK"]
   },
   {
     "id": "stone_brick_floor_web_thick",
     "name": "Webbed Dungeon Floor",
-    "atlas": [ 21, 4 ],
     "solid": false,
     "tags": ["GROUND", "SMASHABLE", "NATURAL_DARK"]
   },
   {
     "id": "bed_frame_iron",
     "name": "Iron Bed Frame",
-    "atlas": [ 40, 23 ],
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "gravestone",
     "name": "Gravestone",
-    "atlas": [ [ 5, 39 ], [ 6, 39 ], [ 7, 39 ], [ 8, 39 ] ],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"]
   },
   {
     "id": "upturned_dirt",
     "name": "Upturned Dirt",
-    "atlas": [ 11, 39 ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "dirt_smashed"

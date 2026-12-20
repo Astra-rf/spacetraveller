@@ -5,7 +5,6 @@
     "description": "A juicy apple.",
     "category": "food",
     "price": 100,
-    "atlas": [ 3, 17 ],
     "weight": 0.2,
     "tags": []
   },
@@ -15,7 +14,6 @@
     "description": "A small handful of berries.",
     "category": "food",
     "price": 80,
-    "atlas": [ 18, 17 ],
     "weight": 0.05,
     "tags": []
   },
@@ -25,7 +23,6 @@
     "description": "A ripe red tomato.",
     "category": "food",
     "price": 200,
-    "atlas": [ 5, 18 ],
     "weight": 0.2,
     "tags": []
   },
@@ -35,7 +32,6 @@
     "description": "",
     "category": "food",
     "price": 100,
-    "atlas": [ 1, 18 ],
     "weight": 0.2,
     "tags": []
   },
@@ -45,7 +41,6 @@
     "description": "A handful of blueberries.",
     "category": "food",
     "price": 100,
-    "atlas": [ 2, 18 ],
     "weight": 0.15,
     "tags": []
   },
@@ -55,7 +50,6 @@
     "description": "A handful of grapes, useful for wine.",
     "category": "food",
     "price": 150,
-    "atlas": [ 12, 17 ],
     "weight": 0.2,
     "tags": []
   },
@@ -65,7 +59,6 @@
     "description": "A soft yellow pear.",
     "category": "food",
     "price": 100,
-    "atlas": [ 17, 17 ],
     "weight": 0.2,
     "tags": []
   },
@@ -75,7 +68,6 @@
     "description": "A large orange pumpkin.",
     "category": "food",
     "price": 400,
-    "atlas": [ 10, 17 ],
     "weight": 2.0,
     "tags": []
   }

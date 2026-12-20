@@ -2,7 +2,6 @@
   {
     "id": "palace_wall",
     "name": "Palace Wall",
-    "atlas": [ 17, 2 ],
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "brick_smashed"
@@ -10,70 +9,60 @@
   {
     "id": "palace_floor",
     "name": "Palace Floor",
-    "atlas": [ 60, 1 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "statue_head",
     "name": "Head Statue",
-    "atlas": [ 26, 24 ],
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "statue_bust",
     "name": "Bust Statue",
-    "atlas": [ 28, 24 ],
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "statue_body",
     "name": "Statue",
-    "atlas": [ 27, 24 ],
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "throne",
     "name": "Statue",
-    "atlas": [ 29, 24 ],
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "banner_church",
     "name": "Church Banner",
-    "atlas": [ 35, 23 ],
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "church_altar",
     "name": "Church Altar",
-    "atlas": [ 39, 23 ],
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "church_cross",
     "name": "Church Cross",
-    "atlas": [ 32, 25 ],
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "pillar",
     "name": "Pillar",
-    "atlas": [ 26, 3 ],
     "solid": true,
     "tags": []
   },
   {
     "id": "candelabra",
     "name": "Candelabra",
-    "atlas": [ 36, 23 ],
     "solid": true,
     "light": { "strength": 15 },
     "tags": ["TRANSPARENT", "SMASHABLE"]
@@ -81,7 +70,6 @@
   {
     "id": "brazier",
     "name": "Brazier",
-    "atlas": [ 27, 22 ],
     "solid": false,
     "light": { "strength": 13 },
     "tags": ["SMASHABLE"]
@@ -89,7 +77,6 @@
   {
     "id": "beaded_curtain_c",
     "name": "Beaded Curtain",
-    "atlas": [ 31, 5 ],
     "solid": true,
     "tags": ["CAN_OPEN"],
     "opens_to": "beaded_curtain_o"
@@ -97,7 +84,6 @@
   {
     "id": "beaded_curtain_o",
     "name": "Open Beaded Curtain",
-    "atlas": [ 32, 5 ],
     "solid": false,
     "tags": ["CAN_CLOSE"],
     "closes_to": "beaded_curtain_c"
@@ -105,28 +91,24 @@
   {
     "id": "harp",
     "name": "Harp",
-    "atlas": [ 15, 31 ],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"]
   },
   {
     "id": "globe",
     "name": "Globe",
-    "atlas": [ 30, 24 ],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"]
   },
   {
     "id": "telescope",
     "name": "Telescope",
-    "atlas": [ 31, 24 ],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"]
   },
   {
     "id": "art_canvas",
     "name": "Art Canvas",
-    "atlas": [ [ 29, 26 ], [ 30, 26 ] ],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"]
   }

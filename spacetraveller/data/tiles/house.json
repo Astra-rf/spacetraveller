@@ -2,7 +2,6 @@
   {
     "id": "chest",
     "name": "Chest",
-    "atlas": [ 26, 19 ],
     "solid": true,
     "tags": ["HIDDEN_ITEMS", "CONTAINER"],
     "spawn_loot_table": "house_chest_basic"
@@ -10,7 +9,6 @@
   {
     "id": "toilet",
     "name": "Toilet",
-    "atlas": [ 61, 13 ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "ceramic_smashed"
@@ -18,7 +16,6 @@
   {
     "id": "bed",
     "name": "Bed",
-    "atlas": [ 0, 36 ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -26,14 +23,12 @@
   {
     "id": "bedroll",
     "name": "Bedroll",
-    "atlas": [ 2, 23 ],
     "solid": false,
     "tags": []
   },
   {
     "id": "bed_double",
     "name": "Double Bed",
-    "atlas": [ 1, 36 ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_large_smashed"
@@ -41,7 +36,6 @@
   {
     "id": "bookcase",
     "name": "Bookcase",
-    "atlas": [ 2, 36 ],
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_large_smashed"
@@ -49,7 +43,6 @@
   {
     "id": "shelf_small",
     "name": "Small Shelf",
-    "atlas": [ 24, 36 ],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT", "HIDDEN_ITEMS"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -57,7 +50,6 @@
   {
     "id": "w_crate",
     "name": "Wooden Crate",
-    "atlas": [ [22, 35], [23, 35] ],
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_large_smashed"
@@ -65,7 +57,6 @@
   {
     "id": "coat_rack",
     "name": "Coat Rack",
-    "atlas": [ 24, 35 ],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -73,7 +64,6 @@
   {
     "id": "dresser",
     "name": "Dresser",
-    "atlas": [ 4, 36 ],
     "solid": false,
     "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -81,7 +71,6 @@
   {
     "id": "chair",
     "name": "Chair",
-    "atlas": [ 5, 36 ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -89,7 +78,6 @@
   {
     "id": "dining_chair",
     "name": "Dining Chair",
-    "atlas": [ 17, 36 ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -97,7 +85,6 @@
   {
     "id": "table",
     "name": "Table",
-    "atlas": [ 6, 36 ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -105,7 +92,6 @@
   {
     "id": "bar",
     "name": "Bar",
-    "atlas": [ 7, 36 ],
     "solid": false,
     "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -113,7 +99,6 @@
   {
     "id": "barrel",
     "name": "Barrel",
-    "atlas": [ 11, 36 ],
     "solid": false,
     "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -121,7 +106,6 @@
   {
     "id": "barrel_wine",
     "name": "Wine Barrel",
-    "atlas": [ 12, 36 ],
     "solid": false,
     "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -129,7 +113,6 @@
   {
     "id": "wardrobe",
     "name": "Wardrobe",
-    "atlas": [ 13, 36 ],
     "solid": true,
     "tags": ["HIDDEN_ITEMS", "CONTAINER", "SMASHABLE"],
     "spawn_loot_table": "wardrobe_basic",
@@ -138,7 +121,6 @@
   {
     "id": "pot",
     "name": "Pot",
-    "atlas": [ 26, 25 ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "ceramic_smashed"
@@ -146,7 +128,6 @@
   {
     "id": "anvil",
     "name": "Anvil",
-    "atlas": [ 28, 25 ],
     "solid": false,
     "rarity": "epic",
     "tool": { "qualities": ["forging"] },
@@ -155,7 +136,6 @@
   {
     "id": "furnace",
     "name": "Furnace",
-    "atlas": [ 30, 25 ],
     "solid": false,
     "rarity": "epic",
     "light": { "strength": 13 },
@@ -165,7 +145,6 @@
   {
     "id": "fireplace",
     "name": "Fireplace",
-    "atlas": [ 30, 25 ],
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "brick_smashed"
@@ -173,14 +152,12 @@
   {
     "id": "hanging_sign",
     "name": "Hanging Sign",
-    "atlas": [ 36, 20 ],
     "solid": false,
     "tags": []
   },
   {
     "id": "sign",
     "name": "Sign",
-    "atlas": [ 28, 20 ],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -188,7 +165,6 @@
   {
     "id": "dog_house",
     "name": "Dog House",
-    "atlas": [ 9, 24 ],
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -196,21 +172,18 @@
   {
     "id": "cooking_pot",
     "name": "Cooking Pot",
-    "atlas": [ 17, 21 ],
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "mannequin",
     "name": "Mannequin",
-    "atlas": [ 31, 20 ],
     "solid": true,
     "tags": ["TRANSPARENT"]
   },
   {
     "id": "w_fence",
     "name": "Wooden Fence",
-    "atlas": [ 8, 40 ],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -218,7 +191,6 @@
   {
     "id": "w_gate",
     "name": "Wooden Gate",
-    "atlas": [ 5, 40 ],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -226,7 +198,6 @@
   {
     "id": "palisade",
     "name": "Palisade",
-    "atlas": [ 34, 0 ],
     "solid": true,
     "tags": [ "SMASHABLE", "WALL" ],
     "smash_loot_table": "w_smashed"

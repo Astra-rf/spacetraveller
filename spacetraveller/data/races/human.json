@@ -1,8 +1,6 @@
 {
   "id": "human",
   "name": "Human",
-  "atlas": [104, 17],
-  "downed_atlas_offset": 98,
   "speed": 0.95,
   "base_damage": 10,
   "base_stamina": 100,

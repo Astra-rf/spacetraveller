@@ -18,6 +18,9 @@ func _ready():
 	call_deferred("resize_viewport")
 	MapView.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	
+	_update_tilesheet()
+	Tilesets.changed.connect(_update_tilesheet)
+	
 	visible = true
 	Player.moved_chunk.connect(_on_player_moved_chunk)
 	
@@ -27,6 +30,10 @@ func _ready():
 	Camera.limits = Rect2(0, 0, REGION_SIZE * TILE_SIZE, REGION_SIZE * TILE_SIZE)
 	_sync_player_chunk_position()
 	Camera._view_centered()
+
+func _update_tilesheet() -> void:
+	MapRenderer.tilesheet = Tilesets.texture
+	MapView.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:

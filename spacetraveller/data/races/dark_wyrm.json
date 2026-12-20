@@ -1,7 +1,6 @@
 {
   "id": "dark_wyrm",
   "name": "Dark Wyrm",
-  "atlas": [112, 42],
   "speed": 0.9,
   "base_damage": 28,
   "base_stamina": 220,

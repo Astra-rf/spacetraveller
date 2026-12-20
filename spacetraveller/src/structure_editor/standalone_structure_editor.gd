@@ -6,7 +6,6 @@ extends Node2D
 @export var Camera :ViewCamera
 
 const CUSTOM_SPACING :int = 0
-const TILESHEET := preload("res://gfx/urizen.png")
 var renderer :FastTileMap
 var editor_offset :Vector2i
 var configured_editor_area_size := Vector2i.ZERO
@@ -29,7 +28,7 @@ func _ready() -> void:
 
 	World.setup_renderer()
 	renderer = World.get_renderer()
-	renderer.tilesheet = TILESHEET
+	renderer.tilesheet = Tilesets.texture
 	renderer.set_occlusion_enabled(false)
 
 	var CHUNK_SIZE := int(GameWorld.get_chunk_size())

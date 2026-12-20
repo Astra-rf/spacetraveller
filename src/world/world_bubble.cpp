@@ -42,8 +42,7 @@ EntityVisualAtlas resolve_entity_visual_atlas(
     return EntityVisuals::resolve_atlas(
         entity.atlas_x,
         entity.atlas_y,
-        race->atlas.x,
-        race->downed_atlas_offset,
+        race->downed_atlas,
         physiology->downed);
 }
 

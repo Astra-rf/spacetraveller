@@ -2,7 +2,7 @@
 #define SPACETRAVELLER_ENTITY_VISUALS_H
 
 #include <cstdint>
-#include <limits>
+#include <godot_cpp/variant/vector2i.hpp>
 
 namespace godot {
 
@@ -16,23 +16,16 @@ namespace EntityVisuals {
 inline EntityVisualAtlas resolve_atlas(
     uint16_t standing_x,
     uint16_t standing_y,
-    int race_origin_x,
-    int downed_atlas_offset,
+    const Vector2i& downed_atlas,
     bool downed
 ) {
-    EntityVisualAtlas result{standing_x, standing_y};
-    if (!downed || downed_atlas_offset < 0) {
-        return result;
+    if (!downed || downed_atlas.x < 0 || downed_atlas.y < 0) {
+        return EntityVisualAtlas{standing_x, standing_y};
     }
-
-    const int downed_x = race_origin_x + downed_atlas_offset;
-    if (downed_x < 0 ||
-        downed_x > static_cast<int>(std::numeric_limits<uint16_t>::max())) {
-        return result;
-    }
-
-    result.x = static_cast<uint16_t>(downed_x);
-    return result;
+    return EntityVisualAtlas{
+        static_cast<uint16_t>(downed_atlas.x),
+        static_cast<uint16_t>(downed_atlas.y)
+    };
 }
 
 }

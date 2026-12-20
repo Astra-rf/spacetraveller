@@ -2,7 +2,6 @@ extends GameWorld
 
 const ACTIVITY_INFO_OWNER := "activity"
 
-@export var Tilesheet :Texture2D
 @export var Player :PlayerController
 @export var ActivityConfirmation :ConfirmationPopup
 @onready var BiomeNoise :FastNoiseLite = preload("res://noise/biome_noise.tres")
@@ -14,7 +13,8 @@ var seed_ :int = randi()
 func _ready() -> void:
 	setup_renderer()
 	biome_noise = BiomeNoise
-	get_renderer().tilesheet = Tilesheet
+	_update_tilesheet()
+	Tilesets.changed.connect(_update_tilesheet)
 	world_seed = seed_
 
 	InputManager.activity_cancel_requested.connect(_on_activity_cancel_requested)
@@ -27,6 +27,9 @@ func _ready() -> void:
 	player_activity_cancelled.connect(_on_player_activity_cancelled)
 	player_movement_mode_changed.connect(_on_player_movement_mode_changed)
 	TimeManager.turn_passed.connect(_on_time_turn_passed)
+
+func _update_tilesheet() -> void:
+	get_renderer().tilesheet = Tilesets.texture
 
 func _process(_delta: float) -> void:
 	if InputManager.current_mode == InputManager.InputMode.ACTIVITY and has_player_activity():

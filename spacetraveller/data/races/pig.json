@@ -1,7 +1,6 @@
 {
   "id": "pig",
   "name": "Pig",
-  "atlas": [2, 16],
   "speed": 0.8,
   "base_damage": 3,
   "base_stamina": 80,

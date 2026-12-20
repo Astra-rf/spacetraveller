@@ -1,4 +1,5 @@
 #include "entity_group_db.h"
+#include "core/sprite_list.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
@@ -68,7 +69,7 @@ const EntityGroupInfo* EntityGroupDb::get_entity_group(const String &p_id) const
 }
 
 Vector2i EntityGroupDb::get_atlas_coords(const String &) const {
-    return Vector2i(72, 18);
+    return SpriteList::find("ui", "entity_group");
 }
 
 const EntityGroupEntry* EntityGroupDb::pick_weighted_entry(const String &p_id, Rng::Seeded &p_rng) const {

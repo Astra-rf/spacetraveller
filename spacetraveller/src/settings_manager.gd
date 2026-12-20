@@ -1,5 +1,7 @@
 extends Node
 
+signal play_zoom_changed
+
 const RESOLUTIONS = [
 	Vector2i(800, 600),
 	Vector2i(1024, 768),
@@ -17,6 +19,10 @@ const DISPLAY_MODES: Array[Dictionary] = [
 	{"name": "Borderless", "mode": DisplayServer.WINDOW_MODE_FULLSCREEN},
 	{"name": "Fullscreen", "mode": DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN},
 ]
+
+# How large the game view is drawn, compared with its normal size. Whole numbers keep
+# the pixels even. The settings file stores the position in this list.
+const PLAY_ZOOMS: Array[float] = [0.5, 1.0, 2.0, 3.0]
 
 var registry = {
 	"display_mode": {
@@ -38,6 +44,27 @@ var registry = {
 			"type": "cycle",
 			"get_options": func(): return RESOLUTIONS.map(func(r): return str(r.x) + "x" + str(r.y)),
 			"is_available": func(): return is_windowed()
+		}
+	},
+	"play_zoom": {
+		"section": "Video",
+		"default": 1,
+		"apply": func(): play_zoom_changed.emit(),
+		"ui": {
+			"label": "Zoom",
+			"type": "cycle",
+			"get_options": func(): return PLAY_ZOOMS.map(func(z): return str(int(z * 100)) + "%")
+		}
+	},
+	"tileset": {
+		"section": "Video",
+		"default": 0,
+		"apply": func(): _apply_tileset(),
+		"ui": {
+			"label": "Tileset",
+			"type": "cycle",
+			"get_options": func(): return Tilesets.get_names(),
+			"is_available": func(): return Tilesets.list.size() > 1
 		}
 	},
 	"ui_style": {
@@ -108,6 +135,12 @@ func update_and_apply(key: String, value: Variant, auto_save: bool = true) -> vo
 	
 	if auto_save:
 		save_settings()
+
+func _apply_tileset() -> void:
+	# The chosen tileset may have been removed from the list since the last start.
+	if get_val("tileset") >= Tilesets.list.size():
+		set_setting("Video", "tileset", 0)
+	Tilesets.apply(get_val("tileset"))
 
 func is_windowed() -> bool:
 	return DISPLAY_MODES[get_val("display_mode")].mode == DisplayServer.WINDOW_MODE_WINDOWED

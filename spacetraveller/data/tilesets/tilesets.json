@@ -1,0 +1,4 @@
+[
+	{ "name": "Custom", "image": "res://gfx/custom_ground.png", "size": 24 },
+	{ "name": "Urizen", "image": "res://gfx/urizen.png", "size": 12 }
+]

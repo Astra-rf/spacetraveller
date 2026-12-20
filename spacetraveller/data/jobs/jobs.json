@@ -4,7 +4,6 @@
     "dialogues": ["blacksmith"],
     "reaction_policy": "defensive",
     "default_ai_state": "idle",
-    "atlas_offset": 1,
     "traits": [],
     "quest_kinds": ["blacksmith_gather"],
     "vendor_loot_table": "blacksmith_vendor_stock",
@@ -18,7 +17,6 @@
     "dialogues": ["scavenger"],
     "reaction_policy": "defensive",
     "default_ai_state": "wander",
-    "atlas_offset": 42,
     "traits": [],
     "quest_kinds": ["scavenger_gather"],
     "vendor_loot_table": "scavenger_vendor_stock",
@@ -33,7 +31,6 @@
     "reaction_policy": "aggressive",
     "default_ai_state": "idle",
     "faction": "bandit",
-    "atlas_offset": 46,
     "traits": []
   },
   "adventurer": {
@@ -42,7 +39,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "idle",
-    "atlas_offset": 46,
     "traits": []
   },
   "guild_master": {
@@ -51,7 +47,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "idle",
-    "atlas_offset": 46,
     "traits": [],
     "quest_kinds": [
       "adventurer_forest_kill",
@@ -65,7 +60,6 @@
     "dialogues": ["mercenary"],
     "reaction_policy": "aggressive",
     "default_ai_state": "guard",
-    "atlas_offset": 17,
     "traits": [],
     "quest_kinds": ["mercenary_bandit_extermination"]
   },
@@ -75,7 +69,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "idle",
-    "atlas_offset": 79,
     "traits": [],
     "quest_kinds": ["chief_butler_banquet"]
   },
@@ -84,7 +77,6 @@
     "dialogues": ["guard", "guard_church"],
     "reaction_policy": "aggressive",
     "default_ai_state": "idle",
-    "atlas_offset": 17,
     "traits": []
   },
   "prisoner": {
@@ -101,7 +93,6 @@
     "reaction_policy": "defensive",
     "faction": "church",
     "default_ai_state": "idle",
-    "atlas_offset": 79,
     "traits": [],
     "quest_kinds": ["priest_gather"],
     "quest_loot_tables": {
@@ -115,7 +106,6 @@
     "reaction_policy": "defensive",
     "faction": "church",
     "default_ai_state": "idle",
-    "atlas_offset": 79,
     "traits": [],
     "vendor_loot_table": "merchant_church_stock"
   },
@@ -125,7 +115,6 @@
     "reaction_policy": "defensive",
     "faction": "church",
     "default_ai_state": "idle",
-    "atlas_offset": 79,
     "traits": [],
     "vendor_loot_table": "offering_vendor_stock"
   },
@@ -135,7 +124,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "idle",
-    "atlas_offset": 4,
     "traits": [],
     "vendor_loot_table": "fruit_veg_vendor_stock"
   },
@@ -145,7 +133,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "idle",
-    "atlas_offset": 4,
     "traits": [],
     "vendor_loot_table": "fish_vendor_stock"
   },
@@ -155,7 +142,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "idle",
-    "atlas_offset": 4,
     "traits": [],
     "vendor_loot_table": "food_vendor_stock"
   },
@@ -165,7 +151,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "idle",
-    "atlas_offset": 4,
     "traits": [],
     "vendor_loot_table": "foraging_vendor_stock"
   },
@@ -175,7 +160,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "idle",
-    "atlas_offset": 4,
     "traits": [],
     "vendor_loot_table": "weapon_vendor_stock"
   },
@@ -185,7 +169,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "idle",
-    "atlas_offset": 4,
     "traits": [],
     "vendor_loot_table": "armor_vendor_stock"
   },
@@ -195,7 +178,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "idle",
-    "atlas_offset": 4,
     "traits": [],
     "vendor_loot_table": "clothing_vendor_stock"
   },
@@ -204,7 +186,6 @@
     "dialogues": ["scavenger_merchant"],
     "reaction_policy": "defensive",
     "default_ai_state": "idle",
-    "atlas_offset": 42,
     "traits": [],
     "vendor_loot_table": "scavenger_vendor_stock"
   },
@@ -214,7 +195,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "wander",
-    "atlas_offset": 0,
     "traits": [],
     "context_tags": ["villager", "customer"]
   },
@@ -224,7 +204,6 @@
     "reaction_policy": "defensive",
     "faction": "settlement",
     "default_ai_state": "wander",
-    "atlas_offset": 4,
     "traits": [],
     "context_tags": ["worker", "tavern_worker"]
   },

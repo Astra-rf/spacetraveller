@@ -1,8 +1,6 @@
 {
   "id": "imp",
   "name": "Imp",
-  "atlas": [104, 6],
-  "downed_atlas_offset": 98,
   "speed": 1.15,
   "base_damage": 8,
   "base_stamina": 90,

@@ -5,7 +5,6 @@
     "description": "A loaf of freshly baked bread.",
     "category": "food",
     "price": 200,
-    "atlas": [ 1, 20 ],
     "weight": 0.2,
     "tags": []
   },
@@ -15,7 +14,6 @@
     "description": "A link of three sausages",
     "category": "food",
     "price": 100,
-    "atlas": [ 20, 18 ],
     "weight": 0.2,
     "tags": []
   },
@@ -25,7 +23,6 @@
     "description": "Tough and long-lasting meat.",
     "category": "food",
     "price": 200,
-    "atlas": [ 19, 18 ],
     "weight": 0.2,
     "tags": []
   },
@@ -35,7 +32,6 @@
     "description": "A forest shroom.",
     "category": "food",
     "price": 100,
-    "atlas": [ 12, 18 ],
     "weight": 0.2,
     "tags": []
   },
@@ -45,7 +41,6 @@
     "description": "A wedge of cheese.",
     "category": "food",
     "price": 300,
-    "atlas": [ 7, 17 ],
     "weight": 0.2,
     "tags": []
   },
@@ -55,7 +50,6 @@
     "description": "An uncooked chicken egg.",
     "category": "food",
     "price": 200,
-    "atlas": [ 8, 17 ],
     "weight": 0.2,
     "tags": []
   },
@@ -65,7 +59,6 @@
     "description": "A freshly caught fish.",
     "category": "food",
     "price": 200,
-    "atlas": [ 11, 17 ],
     "weight": 0.2,
     "tags": []
   },
@@ -75,7 +68,6 @@
     "description": "White cow's milk.",
     "category": "food",
     "price": 200,
-    "atlas": [ 0, 20 ],
     "weight": 0.2,
     "tags": []
   },
@@ -85,7 +77,6 @@
     "description": "A stick of butter.",
     "category": "food",
     "price": 200,
-    "atlas": [ 20, 20 ],
     "weight": 0.2,
     "tags": []
   },
@@ -95,7 +86,6 @@
     "description": "A chunk of raw animal meat.",
     "category": "food",
     "price": 150,
-    "atlas": [ 1, 17 ],
     "weight": 0.3,
     "tags": []
   },
@@ -105,7 +95,6 @@
     "description": "A golden translucent honey.",
     "category": "food",
     "price": 300,
-    "atlas": [ 19, 20 ],
     "weight": 0.2,
     "tags": []
   },
@@ -115,7 +104,6 @@
     "description": "",
     "category": "food",
     "price": 300,
-    "atlas": [ 10, 21 ],
     "weight": 0.3,
     "tags": []
   },
@@ -125,7 +113,6 @@
     "description": "Clean drinking water.",
     "category": "food",
     "price": 10,
-    "atlas": [ 2, 21 ],
     "weight": 0.3,
     "tags": []
   }

@@ -97,11 +97,41 @@ class ViewProcessor:
 		
 		return false
 
-class ExplorationContext extends InputContext:
-	var move_processor = DirectionalProcessor.new()
+# Zooms the game view. Kept apart from view_zoomed, which the map screen also listens to.
+class PlayZoomProcessor:
+	var manager: Node
+
+	func _init(p_manager: Node):
+		manager = p_manager
 
 	func handle_input(event: InputEvent) -> bool:
-		if event.is_action_pressed("ui_focus_next"):
+		if event is InputEventMouseButton and event.pressed:
+			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+				manager.play_zoomed.emit(1)
+				return true
+			elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+				manager.play_zoomed.emit(-1)
+				return true
+		elif event.is_action_pressed("zoom_in"):
+			manager.play_zoomed.emit(1)
+			return true
+		elif event.is_action_pressed("zoom_out"):
+			manager.play_zoomed.emit(-1)
+			return true
+		return false
+
+class ExplorationContext extends InputContext:
+	var move_processor = DirectionalProcessor.new()
+	var zoom_processor : PlayZoomProcessor
+
+	func _init(p_manager: Node):
+		super._init(p_manager)
+		zoom_processor = PlayZoomProcessor.new(p_manager)
+
+	func handle_input(event: InputEvent) -> bool:
+		if zoom_processor.handle_input(event):
+			return true
+		elif event.is_action_pressed("ui_focus_next"):
 			if manager.is_shift_pressed:
 				manager.ui_prev_tab.emit()
 			else:
@@ -138,9 +168,16 @@ class ExplorationContext extends InputContext:
 
 class LookContext extends InputContext:
 	var move_processor = DirectionalProcessor.new()
+	var zoom_processor : PlayZoomProcessor
+
+	func _init(p_manager: Node):
+		super._init(p_manager)
+		zoom_processor = PlayZoomProcessor.new(p_manager)
 
 	func handle_input(event: InputEvent) -> bool:
-		if event.is_action_pressed("ui_cancel"):
+		if zoom_processor.handle_input(event):
+			return true
+		elif event.is_action_pressed("ui_cancel"):
 			manager.pop_mode()
 			return true
 		elif event.is_action_pressed("ui_focus_next"):

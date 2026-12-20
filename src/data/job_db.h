@@ -19,7 +19,6 @@ struct JobInfo {
     int reaction_radius = 0;
     String default_ai_state;
     String faction;
-    int atlas_offset = 0;
     std::vector<String> traits;
     std::vector<String> context_tags;
     std::vector<String> quest_kinds;
@@ -49,7 +48,6 @@ public:
     int get_reaction_radius(const String &p_id) const;
     String get_default_ai_state(const String &p_id) const;
     String get_faction(const String &p_id) const;
-    int get_atlas_offset(const String &p_id) const;
     Array get_traits(const String &p_id) const;
     Array get_context_tags(const String &p_id) const;
     Array get_quest_kinds(const String &p_id) const;

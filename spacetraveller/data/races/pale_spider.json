@@ -1,7 +1,6 @@
 {
   "id": "pale_spider",
   "name": "Pale Spider",
-  "atlas": [2, 15],
   "speed": 1.2,
   "base_damage": 6,
   "base_stamina": 60,

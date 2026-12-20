@@ -1,8 +1,6 @@
 {
   "id": "djinn",
   "name": "Djinn",
-  "atlas": [104, 18],
-  "downed_atlas_offset": 98,
   "speed": 1.0,
   "base_damage": 10,
   "base_stamina": 120,

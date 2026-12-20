@@ -2,6 +2,8 @@
 #include "cell_area.h"
 #include "data/item_db.h"
 #include "data/tile_db.h"
+#include "core/sprite_list.h"
+#include "core/tilesheet_layout.h"
 #include "core/world_coords.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/classes/rendering_server.hpp>
@@ -49,6 +51,10 @@ void FastTileMap::_bind_methods() {
     ADD_PROPERTY(PropertyInfo(Variant::INT, "world_seed"), "set_world_seed", "get_world_seed");
 
     ClassDB::bind_static_method("FastTileMap", D_METHOD("get_tile_size"), &FastTileMap::get_tile_size);
+    ClassDB::bind_static_method("FastTileMap", D_METHOD("set_sprite_size", "size"), &FastTileMap::set_sprite_size);
+    ClassDB::bind_static_method("FastTileMap", D_METHOD("get_sprite_size"), &FastTileMap::get_sprite_size);
+    ClassDB::bind_static_method("FastTileMap", D_METHOD("get_sprite_region", "atlas"), &FastTileMap::get_sprite_region);
+    ClassDB::bind_static_method("FastTileMap", D_METHOD("find_sprite", "section", "name"), &FastTileMap::find_sprite);
     ClassDB::bind_method(D_METHOD("set_world_bubble_size", "size"), &FastTileMap::set_world_bubble_size);
     ClassDB::bind_method(D_METHOD("get_world_bubble_size"), &FastTileMap::get_world_bubble_size);
     ClassDB::bind_method(D_METHOD("get_world_bubble_radius"), &FastTileMap::get_world_bubble_radius);
@@ -81,6 +87,23 @@ FastTileMap::~FastTileMap() {
 
 void FastTileMap::set_tilesheet(const Ref<Texture2D>& texture) {
     tilesheet = texture;
+    if (has_rendered) update_visuals(last_render_focus, last_view_origin);
+}
+
+void FastTileMap::set_sprite_size(int p_size) {
+    if (p_size > 0) TilesheetLayout::sprite_size = p_size;
+}
+
+int FastTileMap::get_sprite_size() {
+    return TilesheetLayout::sprite_size;
+}
+
+Rect2 FastTileMap::get_sprite_region(const Vector2i& p_atlas) {
+    return TilesheetLayout::sprite_region(p_atlas);
+}
+
+Vector2i FastTileMap::find_sprite(const String& p_section, const String& p_name) {
+    return SpriteList::find(p_section, p_name);
 }
 
 Ref<Texture2D> FastTileMap::get_tilesheet() const {
@@ -165,6 +188,12 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
             bool used_below_tile = false;
 
             if (visual.draw_item && show_items) {
+                // The tile goes underneath, for tilesets with see-through item sprites.
+                if (visual.tile_id != 0) {
+                    update_tile_at(ox, oy, render_focus, visual.tile_id, rs, texture_rid, tile_db, (Layer)l);
+                } else {
+                    rs->canvas_item_clear(pair.second);
+                }
                 draw_item_at(ox, oy, visual.item_id, rs, texture_rid, item_db, (Layer)l);
             } else if (visual.draw_overlay) {
                 rs->canvas_item_clear(pair.second);
@@ -172,12 +201,7 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
                     pair.second,
                     Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
                     texture_rid,
-                    Rect2(
-                        1 + visual.overlay_atlas_x * (TILE_SIZE + 1),
-                        1 + visual.overlay_atlas_y * (TILE_SIZE + 1),
-                        TILE_SIZE,
-                        TILE_SIZE
-                    )
+                    TilesheetLayout::sprite_region(Vector2i(visual.overlay_atlas_x, visual.overlay_atlas_y))
                 );
             } else if (l == LAYER_TILE && visual.draw_below_tile) {
                 draw_below_tile_at(ox, oy, render_focus, visual.below_tile_id, visual.below_depth, rs, texture_rid, tile_db);
@@ -193,12 +217,7 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
                     pair.second,
                     Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
                     texture_rid,
-                    Rect2(
-                        1 + visual.entity_atlas_x * (TILE_SIZE + 1),
-                        1 + visual.entity_atlas_y * (TILE_SIZE + 1),
-                        TILE_SIZE,
-                        TILE_SIZE
-                    )
+                    TilesheetLayout::sprite_region(Vector2i(visual.entity_atlas_x, visual.entity_atlas_y))
                 );
             }
 
@@ -232,16 +251,13 @@ void FastTileMap::draw_item_at(int ox, int oy, uint16_t item_id, RenderingServer
     const ItemInfo* info = item_db->get_item_info(item_id);
     if (!info) return;
 
-    Vector2i atlas_pos;
-    atlas_pos.x = 1 + info->atlas.x * (TILE_SIZE + 1);
-    atlas_pos.y = 1 + info->atlas.y * (TILE_SIZE + 1);
+    const Vector2i atlas = info->atlas;
 
-    rs->canvas_item_clear(tile_rid);
     rs->canvas_item_add_texture_rect_region(
         tile_rid,
         Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
         texture_rid,
-        Rect2(atlas_pos.x, atlas_pos.y, TILE_SIZE, TILE_SIZE)
+        TilesheetLayout::sprite_region(atlas)
     );
 }
 
@@ -251,13 +267,11 @@ void FastTileMap::draw_below_tile_at(int ox, int oy, const Vector2i& render_focu
     if (it_rid == tile_rids[LAYER_TILE].end()) return;
 
     RID tile_rid = it_rid->second;
-    Vector2i atlas_pos(1, 1);
+    Vector2i atlas;
     const TileInfo* info = tile_db->get_tile_info(tile_id);
     if (info && !info->atlas_variants.empty()) {
         uint32_t variant_idx = _get_variant_index(ox + render_focus.x, oy + render_focus.y - depth, info->atlas_variants.size());
-        Vector2i variant_coords = info->atlas_variants[variant_idx];
-        atlas_pos.x = 1 + variant_coords.x * (TILE_SIZE + 1);
-        atlas_pos.y = 1 + variant_coords.y * (TILE_SIZE + 1);
+        atlas = info->atlas_variants[variant_idx];
     }
 
     rs->canvas_item_clear(tile_rid);
@@ -265,7 +279,7 @@ void FastTileMap::draw_below_tile_at(int ox, int oy, const Vector2i& render_focu
         tile_rid,
         Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
         texture_rid,
-        Rect2(atlas_pos.x, atlas_pos.y, TILE_SIZE, TILE_SIZE)
+        TilesheetLayout::sprite_region(atlas)
     );
 
     float overlay_alpha = 0.18f + 0.08f * static_cast<float>(depth - 1);
@@ -284,13 +298,11 @@ void FastTileMap::update_tile_at(int ox, int oy, const Vector2i& render_focus, u
 
     RID tile_rid = it_rid->second;
 
-    Vector2i atlas_pos(1, 1);
+    Vector2i atlas;
     const TileInfo* info = tile_db->get_tile_info(tile_id);
     if (info && !info->atlas_variants.empty()) {
         uint32_t variant_idx = _get_variant_index(ox + render_focus.x, oy + render_focus.y, info->atlas_variants.size());
-        Vector2i variant_coords = info->atlas_variants[variant_idx];
-        atlas_pos.x = 1 + variant_coords.x * (TILE_SIZE + 1);
-        atlas_pos.y = 1 + variant_coords.y * (TILE_SIZE + 1);
+        atlas = info->atlas_variants[variant_idx];
     }
 
     rs->canvas_item_clear(tile_rid);
@@ -298,7 +310,7 @@ void FastTileMap::update_tile_at(int ox, int oy, const Vector2i& render_focus, u
         tile_rid,
         Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
         texture_rid,
-        Rect2(atlas_pos.x, atlas_pos.y, TILE_SIZE, TILE_SIZE)
+        TilesheetLayout::sprite_region(atlas)
     );
 }
 

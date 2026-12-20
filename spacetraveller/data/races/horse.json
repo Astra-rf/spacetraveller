@@ -1,7 +1,6 @@
 {
   "id": "horse",
   "name": "Horse",
-  "atlas": [0, 16],
   "speed": 2.0,
   "base_damage": 8,
   "base_stamina": 150,

@@ -5,7 +5,6 @@
     "description": "A worn scripture filled with prayers and passages.",
     "category": "book",
     "price": 10,
-    "atlas": [ 29, 16 ],
     "weight": 0.2,
     "tags": []
   }

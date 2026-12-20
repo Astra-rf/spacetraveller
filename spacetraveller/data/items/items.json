@@ -5,7 +5,6 @@
     "description": "A wooden stick.",
     "category": "material",
     "price": 10,
-    "atlas": [ 8, 23 ],
     "weight": 0.2,
     "tags": []
   },
@@ -15,7 +14,6 @@
     "description": "A wooden log cut from a tree.",
     "category": "material",
     "price": 35,
-    "atlas": [ 0, 23 ],
     "weight": 0.4,
     "tags": []
   },
@@ -25,7 +23,6 @@
     "description": "A wooden plank crafted from a log.",
     "category": "material",
     "price": 50,
-    "atlas": [ 9, 23 ],
     "weight": 0.4,
     "tags": []
   },
@@ -35,7 +32,6 @@
     "description": "Plant fibers that can be used to make clothing.",
     "category": "material",
     "price": 5,
-    "atlas": [ 13, 23 ],
     "weight": 0.05,
     "tags": []
   },
@@ -45,7 +41,6 @@
     "description": "A rock, a useful material.",
     "category": "material",
     "price": 10,
-    "atlas": [ 19, 21 ],
     "weight": 0.5,
     "tags": []
   },
@@ -55,7 +50,6 @@
     "description": "Filthy...",
     "category": "material",
     "price": 0,
-    "atlas": [ 20, 21 ],
     "weight": 0.5,
     "tags": []
   },
@@ -65,7 +59,6 @@
     "description": "A brick, useful for building.",
     "category": "material",
     "price": 40,
-    "atlas": [ 10, 23 ],
     "weight": 0.5,
     "tags": []
   },
@@ -75,7 +68,6 @@
     "description": "Careful not to cut yourself.",
     "category": "material",
     "price": 1,
-    "atlas": [ 11, 23 ],
     "weight": 0.5,
     "tags": []
   },
@@ -85,7 +77,6 @@
     "description": "A shard from a destroyed ceramic work.",
     "category": "material",
     "price": 1,
-    "atlas": [ 12, 23 ],
     "weight": 0.5,
     "tags": []
   },
@@ -95,7 +86,6 @@
     "description": "A raw iron that can be smelted into an ingot.",
     "category": "material",
     "price": 100,
-    "atlas": [ 26, 31 ],
     "weight": 0.4,
     "tags": []
   },
@@ -105,7 +95,6 @@
     "description": "A brilliant gemstone prized by craftsmen and collectors.",
     "category": "material",
     "price": 5000,
-    "atlas": [ 1, 22 ],
     "weight": 0.1,
     "tags": []
   },
@@ -115,7 +104,6 @@
     "description": "An iron ingot.",
     "category": "material",
     "price": 300,
-    "atlas": [ 5, 23 ],
     "weight": 0.4,
     "tags": []
   },
@@ -125,7 +113,6 @@
     "description": "A refined copper ingot.",
     "category": "material",
     "price": 225,
-    "atlas": [ 13, 23 ],
     "weight": 0.4,
     "tags": []
   },
@@ -135,7 +122,6 @@
     "description": "A hardened steel ingot refined from iron and coal.",
     "category": "material",
     "price": 600,
-    "atlas": [ 5, 23 ],
     "weight": 0.4,
     "tags": []
   },
@@ -145,7 +131,6 @@
     "description": "",
     "category": "material",
     "price": 1200,
-    "atlas": [ 14, 23 ],
     "weight": 0.4,
     "tags": []
   },
@@ -155,7 +140,6 @@
     "description": "A sharp stone for striking sparks.",
     "category": "material",
     "price": 35,
-    "atlas": [ 14, 31 ],
     "weight": 0.1,
     "tags": []
   },
@@ -165,7 +149,6 @@
     "description": "A small bone, hard and useful for tools or needles.",
     "category": "material",
     "price": 10,
-    "atlas": [ 0, 38 ],
     "weight": 0.3,
     "tags": []
   },
@@ -175,7 +158,6 @@
     "description": "Coiled cord. Good for binding or climbing.",
     "category": "material",
     "price": 80,
-    "atlas": [ 8, 48 ],
     "weight": 0.5,
     "tags": []
   },
@@ -185,7 +167,6 @@
     "description": "Lengths of carefully forged and joined steel chain.",
     "category": "material",
     "price": 800,
-    "atlas": [ 8, 48 ],
     "weight": 1.2,
     "tags": []
   },
@@ -195,7 +176,6 @@
     "description": "A torn piece of fabric.",
     "category": "material",
     "price": 10,
-    "atlas": [ 9, 39 ],
     "weight": 0.05,
     "tags": []
   },
@@ -205,7 +185,6 @@
     "description": "A tough scrap of hide.",
     "category": "material",
     "price": 15,
-    "atlas": [ 10, 39 ],
     "weight": 0.08,
     "tags": []
   },
@@ -215,7 +194,6 @@
     "description": "Sticky strands from dungeon spiders.",
     "category": "material",
     "price": 5,
-    "atlas": [ 4, 39 ],
     "weight": 0.05,
     "tags": []
   },
@@ -225,7 +203,6 @@
     "description": "A burning stick, able to produce lots of light.",
     "category": "consumable",
     "price": 50,
-    "atlas": [ 8, 42 ],
     "weight": 0.3,
     "light": { "strength": 11 },
     "tags":[]
@@ -236,7 +213,6 @@
     "description": "PLACEHOLDER",
     "category": "material",
     "price": 1,
-    "atlas": [ 35, 14 ],
     "weight": 0.4,
     "tags": []
   },
@@ -246,7 +222,6 @@
     "description": "PLACEHOLDER",
     "category": "material",
     "price": 20,
-    "atlas": [ 7, 42 ],
     "weight": 0.1,
     "light": { "strength": 5 },
     "tags": []
@@ -257,7 +232,6 @@
     "description": "PLACEHOLDER",
     "category": "material",
     "price": 40,
-    "atlas": [ 1, 38 ],
     "weight": 0.5,
     "tags": []
   },
@@ -267,7 +241,6 @@
     "description": "PLACEHOLDER",
     "category": "material",
     "price": 200,
-    "atlas": [ 6, 46 ],
     "weight": 0.01,
     "tags": []
   },
@@ -277,7 +250,6 @@
     "description": "PLACEHOLDER",
     "category": "material",
     "price": 2000,
-    "atlas": [ 7, 46 ],
     "weight": 0.01,
     "tags": []
   },
@@ -287,7 +259,6 @@
     "description": "PLACEHOLDER",
     "category": "material",
     "price": 20000,
-    "atlas": [ 8, 46 ],
     "weight": 0.01,
     "tags": []
   },
@@ -297,7 +268,6 @@
     "description": "PLACEHOLDER",
     "category": "material",
     "price": 200,
-    "atlas": [ 32, 7 ],
     "weight": 1.2,
     "tags": []
   },
@@ -307,7 +277,6 @@
     "description": "A ceramic plate.",
     "category": "material",
     "price": 100,
-    "atlas": [ 7, 21 ],
     "weight": 1.2,
     "tags": []
   },
@@ -317,7 +286,6 @@
     "description": "Bones of an animal.",
     "category": "material",
     "price": 10,
-    "atlas": [ 3, 38 ],
     "weight": 1.2,
     "tags": []
   },
@@ -327,7 +295,6 @@
     "description": "Parchment paper for writing.",
     "category": "material",
     "price": 5,
-    "atlas": [ 26, 14 ],
     "weight": 0.01,
     "tags": []
   },
@@ -337,7 +304,6 @@
     "description": "A small pot of dark writing ink.",
     "category": "material",
     "price": 25,
-    "atlas": [ 34, 26 ],
     "weight": 0.05,
     "tags": []
   },
@@ -347,7 +313,6 @@
     "description": "A folded map marked with roads, landmarks, and boundaries.",
     "category": "material",
     "price": 75,
-    "atlas": [ 48, 26 ],
     "weight": 0.1,
     "tags": []
   },
@@ -357,7 +322,6 @@
     "description": "A small wooden chess set for passing time or planning battles.",
     "category": "material",
     "price": 500,
-    "atlas": [ 33, 26 ],
     "weight": 0.4,
     "tags": []
   },
@@ -367,7 +331,6 @@
     "description": "A feather dipped with ink.",
     "category": "material",
     "price": 40,
-    "atlas": [ 27, 26 ],
     "weight": 0.02,
     "tags": []
   },
@@ -377,7 +340,6 @@
     "description": "A surface to mix and arrange paints.",
     "category": "material",
     "price": 400,
-    "atlas": [ 31, 26 ],
     "weight": 2.5,
     "tags": []
   },
@@ -387,7 +349,6 @@
     "description": "A fine brush for applying paint to a canvas.",
     "category": "material",
     "price": 100,
-    "atlas": [ 32, 26 ],
     "weight": 0.05,
     "tags": []
   },
@@ -397,7 +358,6 @@
     "description": "A small stringed instrument with a rounded wooden body.",
     "category": "material",
     "price": 1400,
-    "atlas": [ 16, 31 ],
     "weight": 1.2,
     "tags": []
   },
@@ -407,7 +367,6 @@
     "description": "A simple wooden flute.",
     "category": "material",
     "price": 1000,
-    "atlas": [ 17, 31 ],
     "weight": 0.3,
     "tags": []
   },
@@ -417,7 +376,6 @@
     "description": "A curved horn used for music and ceremonial calls.",
     "category": "material",
     "price": 2000,
-    "atlas": [ 18, 31 ],
     "weight": 0.8,
     "tags": []
   },
@@ -427,7 +385,6 @@
     "description": "",
     "category": "material",
     "price": 250,
-    "atlas": [ 78, 28 ],
     "weight": 0.2,
     "tags": []
   },
@@ -437,7 +394,6 @@
     "description": "A clean strip of cloth for binding wounds.",
     "category": "material",
     "price": 250,
-    "atlas": [ 4, 23 ],
     "weight": 0.2,
     "tags": []
   },
@@ -447,7 +403,6 @@
     "description": "A wool blanket and simple ground mat rolled for travel.",
     "category": "material",
     "price": 350,
-    "atlas": [ 5, 47 ],
     "weight": 1.5,
     "tags": []
   },
@@ -457,7 +412,6 @@
     "description": "A plain cup for drinking.",
     "category": "material",
     "price": 35,
-    "atlas": [ 0, 21 ],
     "weight": 0.15,
     "tags": []
   },
@@ -467,7 +421,6 @@
     "description": "A simple wooden bowl.",
     "category": "material",
     "price": 45,
-    "atlas": [ 1, 21 ],
     "weight": 0.25,
     "tags": []
   },
@@ -477,7 +430,6 @@
     "description": "A fire-striking kit.",
     "category": "tool",
     "price": 280,
-    "atlas": [ 22, 31 ],
     "weight": 0.15,
     "tags": [],
     "rarity": "rare",
@@ -489,7 +441,6 @@
     "description": "Dried herbs commonly used in medicinal purposes.",
     "category": "material",
     "price": 250,
-    "atlas": [ 15, 23 ],
     "weight": 0.1,
     "tags": []
   },
@@ -499,7 +450,6 @@
     "description": "Nails for carpentry and repairs.",
     "category": "material",
     "price": 15,
-    "atlas": [ 4, 31 ],
     "weight": 0.02,
     "tags": []
   },
@@ -509,7 +459,6 @@
     "description": "A bundle of dried grass used for fodder and bedding.",
     "category": "material",
     "price": 10,
-    "atlas": [ 3, 24 ],
     "weight": 0.1,
     "tags": []
   },
@@ -519,7 +468,6 @@
     "description": "A pair of small bone dice for games of chance.",
     "category": "material",
     "price": 60,
-    "atlas": [ 71, 18 ],
     "weight": 0.05,
     "tags": []
   },
@@ -529,7 +477,6 @@
     "description": "Made for opening simple locks.",
     "category": "tool",
     "price": 150,
-    "atlas": [ 62, 18 ],
     "weight": 0.03,
     "tags": [],
     "rarity": "rare",
@@ -541,7 +488,6 @@
     "description": "Gold-bearing rock ready for future processing.",
     "category": "material",
     "price": 400,
-    "atlas": [ 28, 31 ],
     "weight": 0.4,
     "tags": []
   },
@@ -551,7 +497,6 @@
     "description": "Chalcopyrite ore containing copper.",
     "category": "material",
     "price": 75,
-    "atlas": [ 27, 31 ],
     "weight": 0.4,
     "tags": []
   },
@@ -561,7 +506,6 @@
     "description": "A dense piece of combustible coal.",
     "category": "material",
     "price": 30,
-    "atlas": [ 29, 31 ],
     "weight": 0.2,
     "tags": []
   },
@@ -571,7 +515,6 @@
     "description": "Crystals of mineral salt broken from a halite deposit.",
     "category": "material",
     "price": 20,
-    "atlas": [ 30, 31 ],
     "weight": 0.2,
     "tags": []
   }

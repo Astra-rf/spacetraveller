@@ -90,6 +90,11 @@ public:
     int get_world_seed() const { return world_seed; }
 
     static int get_tile_size() { return TILE_SIZE; }
+    // The sprite size applies to every renderer. Set it before set_tilesheet.
+    static void set_sprite_size(int p_size);
+    static int get_sprite_size();
+    static Rect2 get_sprite_region(const Vector2i& p_atlas);
+    static Vector2i find_sprite(const String& p_section, const String& p_name);
     void set_world_bubble_size(int p_size);
     int get_world_bubble_size() const { return world_bubble_size; }
     int get_world_bubble_radius() const { return world_bubble_radius; }

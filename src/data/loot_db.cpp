@@ -1,5 +1,6 @@
 #include "loot_db.h"
 #include "core/id_registry.h"
+#include "core/sprite_list.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <algorithm>
@@ -121,7 +122,7 @@ uint16_t LootDb::get_loot_table_id(const String &p_id) const {
 }
 
 Vector2i LootDb::get_atlas_coords(const String &) const {
-    return Vector2i(71, 18);
+    return SpriteList::find("ui", "loot_table");
 }
 
 bool LootDb::roll_table(uint16_t p_table_id, Rng::Seeded &p_rng, std::vector<LootStack> &r_out) const {

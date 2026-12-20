@@ -52,14 +52,8 @@ func add_entry_button(id: String, db: Object) -> void:
 	var atlas = db.get_atlas_coords(id)
 	var new_atlas = button.texture_normal.duplicate()
 	
-	# Structure tile and spacing
-	var tile_size = FastTileMap.get_tile_size()
-	new_atlas.region = Rect2(
-		spacing + atlas.x * (tile_size + spacing), 
-		spacing + atlas.y * (tile_size + spacing), 
-		tile_size, 
-		tile_size
-	)
+	new_atlas.atlas = Tilesets.texture
+	new_atlas.region = FastTileMap.get_sprite_region(atlas)
 	
 	button.texture_normal = new_atlas
 	button.tooltip_text = id

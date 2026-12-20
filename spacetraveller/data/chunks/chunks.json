@@ -1,7 +1,6 @@
 [
   {
     "id": "forest",
-    "atlas": [ 0, 34 ],
     "tile_group": "forest_floor",
     "ambient_entity_group": "forest_animals",
     "ambient_entity_chance": 0.0001,
@@ -10,12 +9,10 @@
   },
   {
     "id": "plains",
-    "atlas": [ 16, 0 ],
     "tile_group": "grass_dirt"
   },
   {
     "id": "crypt_entrance",
-    "atlas": [ 40, 2 ],
     "tile_group": "grass_dirt",
     "wilderness_spawn_chance": 0.0005,
     "structure_type": "crypt_entrance",
@@ -43,7 +40,6 @@
   },
   {
     "id": "spider_cave_entrance",
-    "atlas": [ 34, 3 ],
     "tile_group": "grass_dirt",
     "wilderness_spawn_chance": 0.0003,
     "structure_type": "cave_entrance",
@@ -51,7 +47,6 @@
   },
   {
     "id": "goblin_cave_entrance",
-    "atlas": [ 33, 3 ],
     "tile_group": "grass_dirt",
     "wilderness_spawn_chance": 0.00025,
     "structure_type": "cave_entrance",
@@ -59,7 +54,6 @@
   },
   {
     "id": "bear_cave_entrance",
-    "atlas": [ 30, 3 ],
     "tile_group": "grass_dirt",
     "wilderness_spawn_chance": 0.00017,
     "structure_type": "cave_entrance",
@@ -67,7 +61,6 @@
   },
   {
     "id": "mine_entrance",
-    "atlas": [ 48, 1 ],
     "tile_group": "grass_dirt",
     "wilderness_spawn_chance": 0.00014,
     "structure_type": "mine_entrance",
@@ -75,7 +68,6 @@
   },
   {
     "id": "road",
-    "atlas": [ 53, 0 ],
     "tags": ["ROAD", "CITY_AMBIENT_ENTRY"],
     "feature_spawns": [
       {
@@ -100,14 +92,12 @@
   },
   {
     "id": "building",
-    "atlas": [ 58, 8 ],
     "tile_group": "grass_dirt",
     "city_spawn_weight": 40,
     "structure_type": "building"
   },
   {
     "id": "food_market",
-    "atlas": [ 32, 3 ],
     "tile_group": "grass_dirt",
     "city_spawn_weight": 5,
     "structure_type": "food_market",
@@ -158,7 +148,6 @@
   },
   {
     "id": "equipment_market",
-    "atlas": [ 33, 2 ],
     "tile_group": "grass_dirt",
     "city_spawn_weight": 3,
     "structure_type": "equipment_market",
@@ -199,7 +188,6 @@
   },
   {
     "id": "park",
-    "atlas": [ 35, 3 ],
     "tile_group": "garden",
     "city_spawn_weight": 35,
     "city_zone_min": 0.15,
@@ -210,7 +198,6 @@
   },
   {
     "id": "tavern",
-    "atlas": [ 60, 8 ],
     "tile_group": "grass_dirt",
     "structure_type": "tavern",
     "venue_visitor_capacity": 5,
@@ -223,7 +210,6 @@
   },
   {
     "id": "adventurer_guild",
-    "atlas": [ 59, 8 ],
     "tile_group": "grass_dirt",
     "structure_type": "adventurer_guild",
     "city_spawn_weight": 3,
@@ -234,7 +220,6 @@
   },
   {
     "id": "church",
-    "atlas": [ 35, 2 ],
     "tile_group": "grass_dirt",
     "city_spawn_weight": 1,
     "city_zone_min": 0.0,
@@ -245,14 +230,12 @@
   },
   {
     "id": "graveyard",
-    "atlas": [ 5, 39 ],
     "tile_group": "grass_dirt",
     "city_spawn_weight": 1,
     "structure_type": "graveyard"
   },
   {
     "id": "farm",
-    "atlas": [ 6, 34 ],
     "tile_group": "grass_dirt",
     "city_spawn_weight": 30,
     "city_zone_min": 0.7,
@@ -260,12 +243,10 @@
   },
   {
     "id": "palace",
-    "atlas": [ 32, 2 ],
     "tile_group": "grass_dirt"
   },
   {
     "id": "alley",
-    "atlas": [ 53, 1 ],
     "tile_group": "garden",
     "tags": ["ROAD", "CITY_AMBIENT_ENTRY"],
     "feature_spawns": [
@@ -279,27 +260,22 @@
   },
   {
     "id": "gate",
-    "atlas": [ 3, 40 ],
     "tile_group": "gate_floor"
   },
   {
     "id": "plaza",
-    "atlas": [ 69, 5 ],
     "tile_group": "wood_floor"
   },
   {
     "id": "wall",
-    "atlas": [ 56, 0 ],
     "tile_group": "wood_wall"
   },
   {
     "id": "dungeon",
-    "atlas": [ 72, 18 ],
     "tile_group": "stone_brick_floor"
   },
   {
     "id": "bandit_camp",
-    "atlas": [ 34, 0 ],
     "tile_group": "grass_dirt",
     "wilderness_spawn_chance": 0.0007,
     "wilderness_footprint": [ 2, 2 ],

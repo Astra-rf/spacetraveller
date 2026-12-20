@@ -1,5 +1,6 @@
 #include "item_db.h"
 #include "core/id_registry.h"
+#include "core/sprite_list.h"
 #include "item_category_db.h"
 #include "weapon_profile_db.h"
 #include "tool_quality_db.h"
@@ -366,7 +367,7 @@ ItemInfo ItemDb::_parse_row(const Dictionary &p_data) {
     ItemInfo info;
     info.name = p_data.get("name", "");
     info.description = p_data.get("description", "");
-    info.atlas = variant_to_vector2i(p_data.get("atlas", Array()));
+    info.atlas = SpriteList::find("items", p_data["id"]);
     info.weight = p_data.get("weight", 0.0f);
     info.price = int(p_data.get("price", 0));
     if (info.price < 0) info.price = 0;

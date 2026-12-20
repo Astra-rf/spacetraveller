@@ -4,6 +4,7 @@ signal map_toggled
 signal view_panned(relative: Vector2)
 signal view_zoomed(zoom: int)
 signal view_centered
+signal play_zoomed(zoom: int)
 
 signal debug_toggled(enabled: bool)
 signal directional_input(direction: Vector2)

@@ -2,28 +2,24 @@
   {
     "id": "void",
     "name": "Void",
-    "atlas": [ 16, 0 ],
     "solid": false,
     "tags": []
   },
   {
     "id": "air",
     "name": "Air",
-    "atlas": [ 21, 0 ],
     "solid": false,
     "tags": ["AIR", "TRANSPARENT"]
   },
   {
     "id": "dirt",
     "name": "Dirt",
-    "atlas": [ 9, 5 ],
     "solid": false,
     "tags": ["GROUND"]
   },
   {
     "id": "tree_oak",
     "name": "Oak Tree",
-    "atlas": [ 0, 8 ],
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -31,7 +27,6 @@
   {
     "id": "tree_birch",
     "name": "Birch Tree",
-    "atlas": [ 1, 8 ],
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -39,7 +34,6 @@
   {
     "id": "tree_willow",
     "name": "Willow Tree",
-    "atlas": [ 2, 8 ],
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -47,7 +41,6 @@
   {
     "id": "tree_pine",
     "name": "Pine Tree",
-    "atlas": [ 3, 8 ],
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -55,7 +48,6 @@
   {
     "id": "tree_poplar",
     "name": "Poplar Tree",
-    "atlas": [ 4, 8 ],
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -63,7 +55,6 @@
   {
     "id": "tree_stump",
     "name": "Tree Stump",
-    "atlas": [ 4, 10 ],
     "solid": false,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -71,7 +62,6 @@
   {
     "id": "tree_dead",
     "name": "Dead Tree",
-    "atlas": [ 5, 10 ],
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -79,21 +69,18 @@
   {
     "id": "grass",
     "name": "Grass",
-    "atlas": [[ 6, 9 ], [ 7, 9 ], [ 3, 9 ]],
     "solid": false,
     "tags": ["GROUND", "VEGETATION"]
   },
   {
     "id": "bush_stalk",
     "name": "Stalk Bush",
-    "atlas": [[ 12, 9 ], [ 13, 9 ], [ 14, 9 ]],
     "solid": false,
     "tags": ["GROUND", "VEGETATION"]
   },
   {
     "id": "bush",
     "name": "Bush",
-    "atlas": [[ 19, 9 ], [ 20, 9 ]],
     "solid": false,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "bush_smashed"
@@ -101,21 +88,18 @@
   {
     "id": "water",
     "name": "Water",
-    "atlas": [ 19, 5 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "flower",
     "name": "Flower",
-    "atlas": [[ 29, 27 ], [ 30, 27 ], [ 31, 27 ], [ 32, 27 ], [ 33, 27 ], [ 34, 27 ] ],
     "solid": false,
     "tags": ["GROUND", "VEGETATION"]
   },
   {
     "id": "w_wall",
     "name": "Wooden Wall",
-    "atlas": [ 0, 4 ],
     "solid": true,
     "tags": ["SMASHABLE", "WALL"],
     "smash_loot_table": "w_smashed"
@@ -123,7 +107,6 @@
   {
     "id": "w_door_c",
     "name": "Wooden Door",
-    "atlas": [ 4, 1 ],
     "solid": true,
     "tags": ["SMASHABLE", "CAN_OPEN"],
     "opens_to": "w_door_o",
@@ -132,7 +115,6 @@
   {
     "id": "w_door_o",
     "name": "Open Wooden Door",
-    "atlas": [ 13, 1 ],
     "solid": false,
     "tags": ["SMASHABLE", "CAN_CLOSE"],
     "closes_to": "w_door_c",
@@ -141,7 +123,6 @@
   {
     "id": "w_window_c",
     "name": "Wooden Window",
-    "atlas": [ 12, 4 ],
     "solid": true,
     "tags": ["TRANSPARENT", "CAN_OPEN", "CAN_CLOSE", "SMASHABLE"],
     "opens_to": "w_window_o",
@@ -151,7 +132,6 @@
   {
     "id": "w_window_o",
     "name": "Open Wooden Window",
-    "atlas": [ 13, 4 ],
     "solid": false,
     "tags": ["TRANSPARENT", "CAN_CLOSE", "SMASHABLE"],
     "closes_to": "w_window_c",
@@ -160,7 +140,6 @@
   {
     "id": "w_window_curtain",
     "name": "Curtain Wooden Window",
-    "atlas": [ 14, 4 ],
     "solid": true,
     "tags": ["CAN_OPEN", "SMASHABLE"],
     "opens_to": "w_window_c",
@@ -169,70 +148,60 @@
   {
     "id": "stairs_down",
     "name": "Stairs Down",
-    "atlas": [ 23, 0 ],
     "solid": false,
     "tags": ["DESCENT_LEVEL"]
   },
   {
     "id": "stairs_up",
     "name": "Stairs Up",
-    "atlas": [ 24, 0 ],
     "solid": false,
     "tags": ["ASCEND_LEVEL"]
   },
   {
     "id": "w_floor",
     "name": "Wooden Floor",
-    "atlas": [ 59, 1 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "w_roof",
     "name": "Wooden Roof",
-    "atlas": [ 31, 0 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "road_flagstone",
     "name": "Flagstone Road",
-    "atlas": [ 5, 2 ],
     "solid": false,
     "tags": ["FLOOR", "ROAD"]
   },
   {
     "id": "road_bricks",
     "name": "Brick Road",
-    "atlas": [ 0, 2 ],
     "solid": false,
     "tags": ["FLOOR", "ROAD"]
   },
   {
     "id": "alley_flagstone",
     "name": "Flagstone Alley",
-    "atlas": [ 5, 2 ],
     "solid": false,
     "tags": ["FLOOR", "ROAD"]
   },
   {
     "id": "alley_bricks",
     "name": "Brick Alley",
-    "atlas": [ 23, 3 ],
     "solid": false,
     "tags": ["FLOOR", "ROAD"]
   },
   {
     "id": "gate_floor",
     "name": "Gate Floor",
-    "atlas": [ 52, 0 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "underground_earth",
     "name": "Underground Earth",
-    "atlas": [ 8, 2 ],
     "solid": true,
     "tags": ["GROUND", "SMASHABLE"],
     "smash_loot_table": "dirt_smashed",
@@ -241,7 +210,6 @@
   {
     "id": "solid_rock",
     "name": "Solid Rock",
-    "atlas": [ 1, 2 ],
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "rock_smashed",
@@ -250,56 +218,48 @@
   {
     "id": "solid_rock_floor",
     "name": "Solid Rock Floor",
-    "atlas": [ 16, 2 ],
     "solid": false,
     "tags": ["GROUND", "FLOOR", "NATURAL_DARK"]
   },
   {
     "id": "carpet_green",
     "name": "Green Carpet",
-    "atlas": [ 3, 7 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "carpet_red",
     "name": "Red Carpet",
-    "atlas": [ 4, 7 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "carpet_blue",
     "name": "Blue Carpet",
-    "atlas": [ 5, 7 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "carpet_yellow",
     "name": "Yellow Carpet",
-    "atlas": [ 6, 7 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "carpet_purple",
     "name": "Purple Carpet",
-    "atlas": [ 7, 7 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "carpet_grey",
     "name": "Grey Carpet",
-    "atlas": [ 8, 7 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "stained_window",
     "name": "Stained Window",
-    "atlas": [ [ 9, 7 ], [ 10, 7 ], [ 11, 7 ], [ 12, 7 ] ],
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"],
     "smash_loot_table": "glass_smashed"
@@ -307,28 +267,24 @@
   {
     "id": "fountain",
     "name": "Fountain",
-    "atlas": [ 20, 40 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "gallows",
     "name": "Gallows",
-    "atlas": [ 32, 20 ],
     "solid": false,
     "tags": []
   },
   {
     "id": "bridge",
     "name": "Bridge",
-    "atlas": [ 10, 40 ],
     "solid": false,
     "tags": ["FLOOR"]
   },
   {
     "id": "campfire",
     "name": "Campfire",
-    "atlas": [ 0, 42 ],
     "solid": false,
     "light": { "strength": 13 },
     "tool": { "qualities": ["heat", "cooking", "firestarting"] },
@@ -337,7 +293,6 @@
   {
     "id": "mine_support",
     "name": "Mine Support",
-    "atlas": [26, 0],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -345,7 +300,6 @@
   {
     "id": "vehicle_wheel",
     "name": "Wheel",
-    "atlas": [36, 29],
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"

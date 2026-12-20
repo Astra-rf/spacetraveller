@@ -5,7 +5,6 @@
     "description": "The remains of a fallen human.",
     "category": "misc",
     "price": 0,
-    "atlas": [ 201, 17 ],
     "weight": 30.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -15,7 +14,6 @@
     "description": "A small dead rat.",
     "category": "misc",
     "price": 5,
-    "atlas": [ 4, 14 ],
     "weight": 0.1,
     "tags": ["ALWAYS_TOP"]
   },
@@ -25,7 +23,6 @@
     "description": "The massive carcass of a bear.",
     "category": "misc",
     "price": 300,
-    "atlas": [ 16, 14 ],
     "weight": 150.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -35,7 +32,6 @@
     "description": "The remains of a fallen imp.",
     "category": "misc",
     "price": 0,
-    "atlas": [ 201, 6 ],
     "weight": 20.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -45,7 +41,6 @@
     "description": "The remains of a fallen djinn.",
     "category": "misc",
     "price": 0,
-    "atlas": [ 201, 18 ],
     "weight": 25.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -55,7 +50,6 @@
     "description": "The remains of a fallen goblin.",
     "category": "misc",
     "price": 0,
-    "atlas": [ 201, 4 ],
     "weight": 25.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -65,7 +59,6 @@
     "description": "The pale remains of a fallen deepling.",
     "category": "misc",
     "price": 0,
-    "atlas": [ 115, 41 ],
     "weight": 22.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -75,7 +68,6 @@
     "description": "The remains of a horse.",
     "category": "misc",
     "price": 200,
-    "atlas": [ 0, 0 ],
     "weight": 100.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -85,7 +77,6 @@
     "description": "The remains of a cow.",
     "category": "misc",
     "price": 250,
-    "atlas": [ 0, 0 ],
     "weight": 120.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -95,7 +86,6 @@
     "description": "The remains of a sheep.",
     "category": "misc",
     "price": 100,
-    "atlas": [ 0, 0 ],
     "weight": 40.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -105,7 +95,6 @@
     "description": "The remains of a pig.",
     "category": "misc",
     "price": 120,
-    "atlas": [ 0, 0 ],
     "weight": 50.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -115,7 +104,6 @@
     "description": "The remains of a chicken.",
     "category": "misc",
     "price": 30,
-    "atlas": [ 0, 0 ],
     "weight": 2.0,
     "tags": ["ALWAYS_TOP"]
   },
@@ -125,7 +113,6 @@
     "description": "The curled remains of a pale spider.",
     "category": "misc",
     "price": 25,
-    "atlas": [ 13, 16 ],
     "weight": 3.0,
     "tags": ["ALWAYS_TOP"]
   }

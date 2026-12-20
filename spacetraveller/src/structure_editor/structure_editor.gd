@@ -110,9 +110,9 @@ var undo_stack : Array = []
 var redo_stack : Array = []
 const MAX_UNDOS = 100
 const MAX_STRUCTURE_CELLS = 1024 * 1024
-const LOOT_TABLE_ATLAS := Vector2i(71, 18)
-const ENTITY_GROUP_ATLAS := Vector2i(72, 18)
-const POI_ATLAS := Vector2i(22, 0)
+var LOOT_TABLE_ATLAS := FastTileMap.find_sprite("ui", "loot_table")
+var ENTITY_GROUP_ATLAS := FastTileMap.find_sprite("ui", "entity_group")
+var POI_ATLAS := FastTileMap.find_sprite("ui", "point_of_interest")
 const GROUP_TYPE_MAP := {"tile": "tile_group", "item": "loot_table", "npc": "entity_group"}
 const TYPE_BASE_MAP := {"tile_group": "tile", "loot_table": "item", "entity_group": "npc"}
 const CONTENT_TYPES := {
@@ -1501,15 +1501,11 @@ func _refresh_loot_table_markers() -> void:
 		var world_pos := _world_pos_from_local(local_pos)
 		var atlas_texture := AtlasTexture.new()
 		atlas_texture.atlas = tilesheet
-		atlas_texture.region = Rect2(
-			1 + atlas.x * (TILE_SIZE + 1),
-			1 + atlas.y * (TILE_SIZE + 1),
-			TILE_SIZE,
-			TILE_SIZE
-		)
+		atlas_texture.region = FastTileMap.get_sprite_region(atlas)
 		var marker := Sprite2D.new()
 		marker.texture = atlas_texture
 		marker.centered = false
+		marker.scale = Vector2.ONE * TILE_SIZE / FastTileMap.get_sprite_size()
 		marker.modulate = Color(1, 1, 1, 0.7)
 		marker.z_index = 20
 		marker.position = (Vector2(world_pos.x, world_pos.y) - playerOffset) * cell_size
@@ -1543,15 +1539,11 @@ func _refresh_tile_group_markers() -> void:
 		var world_pos := _world_pos_from_local(local_pos)
 		var atlas_texture := AtlasTexture.new()
 		atlas_texture.atlas = tilesheet
-		atlas_texture.region = Rect2(
-			1 + atlas.x * (TILE_SIZE + 1),
-			1 + atlas.y * (TILE_SIZE + 1),
-			TILE_SIZE,
-			TILE_SIZE
-		)
+		atlas_texture.region = FastTileMap.get_sprite_region(atlas)
 		var marker := Sprite2D.new()
 		marker.texture = atlas_texture
 		marker.centered = false
+		marker.scale = Vector2.ONE * TILE_SIZE / FastTileMap.get_sprite_size()
 		marker.modulate = Color(1, 1, 1, 0.7)
 		marker.z_index = 20
 		marker.position = (Vector2(world_pos.x, world_pos.y) - playerOffset) * cell_size
@@ -1585,15 +1577,11 @@ func _refresh_entity_group_markers() -> void:
 		var world_pos := _world_pos_from_local(local_pos)
 		var atlas_texture := AtlasTexture.new()
 		atlas_texture.atlas = tilesheet
-		atlas_texture.region = Rect2(
-			1 + atlas.x * (TILE_SIZE + 1),
-			1 + atlas.y * (TILE_SIZE + 1),
-			TILE_SIZE,
-			TILE_SIZE
-		)
+		atlas_texture.region = FastTileMap.get_sprite_region(atlas)
 		var marker := Sprite2D.new()
 		marker.texture = atlas_texture
 		marker.centered = false
+		marker.scale = Vector2.ONE * TILE_SIZE / FastTileMap.get_sprite_size()
 		marker.modulate = Color(1, 1, 1, 0.7)
 		marker.z_index = 20
 		marker.position = (Vector2(world_pos.x, world_pos.y) - playerOffset) * cell_size
@@ -1621,15 +1609,11 @@ func _refresh_poi_markers() -> void:
 		var world_pos := _world_pos_from_local(local_pos)
 		var atlas_texture := AtlasTexture.new()
 		atlas_texture.atlas = tilesheet
-		atlas_texture.region = Rect2(
-			1 + POI_ATLAS.x * (TILE_SIZE + 1),
-			1 + POI_ATLAS.y * (TILE_SIZE + 1),
-			TILE_SIZE,
-			TILE_SIZE
-		)
+		atlas_texture.region = FastTileMap.get_sprite_region(POI_ATLAS)
 		var marker := Sprite2D.new()
 		marker.texture = atlas_texture
 		marker.centered = false
+		marker.scale = Vector2.ONE * TILE_SIZE / FastTileMap.get_sprite_size()
 		marker.z_index = 21
 		marker.position = (Vector2(world_pos.x, world_pos.y) - playerOffset) * cell_size
 		add_child(marker)

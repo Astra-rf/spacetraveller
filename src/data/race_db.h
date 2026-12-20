@@ -28,7 +28,7 @@ struct NaturalArmorInfo {
 struct RaceInfo {
     String name;
     Vector2i atlas;
-    int downed_atlas_offset = -1;
+    Vector2i downed_atlas = Vector2i(-1, -1); // negative: looks the same when downed
     float anatomy_scale = 1.0f;
     float speed = 1.0f;
     float base_damage = 10.0f;

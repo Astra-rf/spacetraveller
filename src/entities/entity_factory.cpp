@@ -9,6 +9,7 @@
 #include "data/job_db.h"
 #include "data/name_db.h"
 #include "core/rng.h"
+#include "core/sprite_list.h"
 #include "components/locomotion.h"
 #include "components/ai_controller.h"
 
@@ -17,17 +18,13 @@
 
 using namespace godot;
 
-namespace {
-constexpr uint16_t PLAYER_ATLAS_X = 104;
-constexpr uint16_t PLAYER_ATLAS_Y = 29;
-}
-
 uint32_t EntityFactory::create_player(const String& race_id, const Vector2i& pos,
                                       EntityLedger& ledger, EntityTracker& tracker, WorldBubble& bubble, TurnScheduler& scheduler) {
     RaceDb* race_db = RaceDb::get_singleton();
     if (!race_db) return EntityPool::PLAYER_ID;
 
-    uint32_t id = ledger.spawn_player(pos, PLAYER_ATLAS_X, PLAYER_ATLAS_Y);
+    const Vector2i atlas = SpriteList::find("creatures", "player");
+    uint32_t id = ledger.spawn_player(pos, static_cast<uint16_t>(atlas.x), static_cast<uint16_t>(atlas.y));
 
     LocomotionData& loco = ledger.locomotion_data[id];
     Locomotion::init(loco, MovementTuning::PLAYER_BASE_SPEED);
@@ -71,10 +68,9 @@ uint32_t EntityFactory::create_npc(const String& race_id, const Vector2i& pos, i
         if (!job.is_empty()) job_info = job_db->get_job_info(job);
     }
 
-    int atlas_x = race->atlas.x + (job_info ? job_info->atlas_offset : 0);
-    if (atlas_x < 0) atlas_x = 0;
+    const Vector2i atlas = SpriteList::find_creature(race_id, job);
 
-    uint32_t id = ledger.spawn_entity(pos, bubble.get_active_z(), static_cast<uint16_t>(atlas_x), race->atlas.y, race_id);
+    uint32_t id = ledger.spawn_entity(pos, bubble.get_active_z(), static_cast<uint16_t>(atlas.x), static_cast<uint16_t>(atlas.y), race_id);
     if (id == EntityPool::INVALID_ID) return id;
 
     LocomotionData& loco = ledger.locomotion_data[id];

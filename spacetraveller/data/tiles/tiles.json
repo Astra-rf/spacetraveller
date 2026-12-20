@@ -160,12 +160,14 @@
   {
     "id": "stairs_down",
     "name": "Stairs Down",
+    "floor": "solid_rock_floor",
     "solid": false,
     "tags": ["DESCENT_LEVEL"]
   },
   {
     "id": "stairs_up",
     "name": "Stairs Up",
+    "floor": "solid_rock_floor",
     "solid": false,
     "tags": ["ASCEND_LEVEL"]
   },
@@ -214,6 +216,9 @@
   {
     "id": "underground_earth",
     "name": "Underground Earth",
+    "joins": "rock",
+    "joins_unseen": true,
+    "casts_shadow": true,
     "solid": true,
     "tags": ["GROUND", "SMASHABLE"],
     "smash_loot_table": "dirt_smashed",
@@ -222,6 +227,9 @@
   {
     "id": "solid_rock",
     "name": "Solid Rock",
+    "joins": "rock",
+    "joins_unseen": true,
+    "casts_shadow": true,
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "rock_smashed",
@@ -272,6 +280,8 @@
   {
     "id": "stained_window",
     "name": "Stained Window",
+    "casts_shadow": true,
+    "joins": "wall",
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"],
     "smash_loot_table": "glass_smashed"
@@ -285,6 +295,7 @@
   {
     "id": "gallows",
     "name": "Gallows",
+    "floor": "grass",
     "solid": false,
     "tags": []
   },
@@ -297,6 +308,7 @@
   {
     "id": "campfire",
     "name": "Campfire",
+    "floor": "dirt",
     "solid": false,
     "light": { "strength": 13 },
     "tool": { "qualities": ["heat", "cooking", "firestarting"] },
@@ -305,6 +317,7 @@
   {
     "id": "mine_support",
     "name": "Mine Support",
+    "floor": "solid_rock_floor",
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -312,6 +325,7 @@
   {
     "id": "vehicle_wheel",
     "name": "Wheel",
+    "floor": "grass",
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"

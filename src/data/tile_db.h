@@ -14,7 +14,12 @@ struct TileInfo {
     std::vector<Vector2i> atlas_variants;
     bool autotile = false;
     uint16_t joins = 0; // Tiles with the same value connect to each other
+    bool joins_unseen = false; // Also connects to tiles the player has not seen
     bool casts_shadow = false;
+    bool tall = false;
+    bool is_floor = false;
+    uint16_t floor = 0; // For see-through tiles: what to draw underneath if no other floor is around it
+    std::vector<uint16_t> faces; // Turns toward these "joins" groups. The variants are then south, west, north, east
     bool solid;
     std::vector<uint16_t> tags;
     uint16_t smash_loot_table = 0;

@@ -2,6 +2,9 @@
   {
     "id": "stone_brick_wall",
     "name": "Dungeon Wall",
+    "joins": "wall",
+    "joins_unseen": true,
+    "casts_shadow": true,
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "brick_smashed"
@@ -15,18 +18,23 @@
   {
     "id": "iron_bars",
     "name": "Iron Bars",
+    "floor": "stone_brick_floor",
+    "joins": "wall",
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "iron_gate",
     "name": "Iron Gate",
+    "floor": "stone_brick_floor",
+    "joins": "wall",
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "coffin",
     "name": "Coffin",
+    "floor": "stone_brick_floor",
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -34,6 +42,7 @@
   {
     "id": "sarcophagus",
     "name": "Sarcophagus",
+    "floor": "stone_brick_floor",
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -41,24 +50,30 @@
   {
     "id": "skull_pike",
     "name": "Skull Pike",
+    "floor": "stone_brick_floor",
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "dungeon_stuff",
     "name": "Dungeon Stuff",
+    "floor": "stone_brick_floor",
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "spider_eggs",
     "name": "Spider Eggs",
+    "floor": "stone_brick_floor",
     "solid": false,
     "tags": ["GROUND", "SMASHABLE"]
   },
   {
     "id": "stone_brick_wall_web",
     "name": "Webbed Dungeon Wall",
+    "joins": "wall",
+    "joins_unseen": true,
+    "casts_shadow": true,
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "brick_smashed"
@@ -66,6 +81,9 @@
   {
     "id": "stone_brick_wall_web_thick",
     "name": "Webbed Dungeon Wall",
+    "joins": "wall",
+    "joins_unseen": true,
+    "casts_shadow": true,
     "solid": true,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "brick_smashed"
@@ -85,12 +103,14 @@
   {
     "id": "bed_frame_iron",
     "name": "Iron Bed Frame",
+    "floor": "stone_brick_floor",
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "gravestone",
     "name": "Gravestone",
+    "floor": "grass",
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"]
   },

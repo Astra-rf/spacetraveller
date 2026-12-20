@@ -12,6 +12,7 @@
 #include "entity_lifecycle.h"
 #include "world_save_serializer.h"
 #include "core/id_registry.h"
+#include "core/sprite_list.h"
 #include "core/tag_registry.h"
 #include "core/debug_flags.h"
 #include "entities/entity_factory.h"
@@ -1535,7 +1536,8 @@ void GameWorld::on_player_movement_mode_changed(const String& mode_id, const Str
 void GameWorld::on_combat_event(uint32_t attacker_id, uint32_t defender_id, float damage, const String& result, const String& verb, const String& part) {
     if (damage > 0.0f) {
         Vector2i pos = get_entity_position(defender_id);
-        bubble.add_overlay(pos.x, pos.y, 19, 0, Color(1, 1, 1, 1), 0.1f);
+        const Vector2i atlas = SpriteList::find("ui", "hit");
+        bubble.add_overlay(pos.x, pos.y, atlas.x, atlas.y, Color(1, 1, 1, 1), 0.1f);
     }
     emit_signal("combat_event", attacker_id, defender_id, damage, result, verb, part);
 }

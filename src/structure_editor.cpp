@@ -209,6 +209,7 @@ void StructureEditor::_create_preview_tile(const Vector2i &pos, const String &p_
 
     int tile_size = FastTileMap::get_tile_size();
     Vector2i atlas_coords(-1, -1);
+    bool tall = false;
 
     if (entry_type == "item") {
         ItemDb* item_db = ItemDb::get_singleton();
@@ -231,7 +232,8 @@ void StructureEditor::_create_preview_tile(const Vector2i &pos, const String &p_
         const TileInfo* info = tile_db->get_tile_info(p_id);
         if (!info) return;
         atlas_coords = info->atlas_variants.empty() ? Vector2i(-1, -1) : info->atlas_variants[0];
-        if (info->atlas_variants.size() > 1 && tilemap) {
+        tall = info->tall;
+        if (info->atlas_variants.size() > 1 && info->faces.empty() && tilemap) {
             uint32_t idx = Rng::variant_index(static_cast<uint32_t>(tilemap->get_world_seed()), pos.x, pos.y, info->atlas_variants.size());
             atlas_coords = info->atlas_variants[idx];
         }
@@ -246,6 +248,9 @@ void StructureEditor::_create_preview_tile(const Vector2i &pos, const String &p_
     rs->canvas_item_set_parent(preview_rid, parent_rid);
     rs->canvas_item_set_z_index(preview_rid, 1);
     rs->canvas_item_add_texture_rect_region(preview_rid, Rect2(pos.x * cell_size, pos.y * cell_size, tile_size, tile_size), texture_rid, FastTileMap::get_sprite_region(atlas_coords));
+    if (tall) {
+        rs->canvas_item_add_texture_rect_region(preview_rid, Rect2(pos.x * cell_size, (pos.y - 1) * cell_size, tile_size, tile_size), texture_rid, FastTileMap::get_sprite_region(atlas_coords - Vector2i(0, 1)));
+    }
     rs->canvas_item_set_modulate(preview_rid, Color(1, 1, 1, 0.5));
     preview_tile_rids[key] = preview_rid;
 }

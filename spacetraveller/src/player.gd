@@ -168,8 +168,9 @@ func _try_set_action(action: PlayerAction):
 		action.execute(valid_cells[0])
 		currentAction = null
 	elif not valid_cells.is_empty():
+		var atlas := FastTileMap.find_sprite("ui", "target")
 		for target in valid_cells:
-			World.add_overlay(target.x, target.y, 20, 0, Color(1.0, 1.0, 1.0, 1.0), -1.0)
+			World.add_overlay(target.x, target.y, atlas.x, atlas.y, Color(1.0, 1.0, 1.0, 1.0), -1.0)
 			interactionCells.append(target)
 		World.update_world_bubble(cellPos())
 		currentAction = action

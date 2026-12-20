@@ -89,6 +89,7 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
 
     info.atlas_variants = SpriteList::find_all("tiles", p_data["id"]);
     info.autotile = SpriteList::is_autotile("tiles", p_data["id"]);
+    info.tall = SpriteList::is_tall("tiles", p_data["id"]);
     info.casts_shadow = p_data.get("casts_shadow", false);
     info.solid = p_data.get("solid", false);
     info.tags = _parse_tags(p_data.get("tags", Array()));
@@ -98,6 +99,8 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
         uint16_t transparent_tag = tag_reg->get_tag_id("TRANSPARENT");
         info.hides_items = TagRegistry::has_tag(hidden_items_tag, info.tags);
         info.transparent = TagRegistry::has_tag(transparent_tag, info.tags);
+        const auto has = [&](const char* p_tag) { return TagRegistry::has_tag(tag_reg->get_tag_id(p_tag), info.tags); };
+        info.is_floor = !info.solid && (has("FLOOR") || has("GROUND")) && !has("SMASHABLE");
     }
     info.light = parse_light_emission(p_data.get("light", Variant()));
     if (p_data.has("tool")) {
@@ -113,6 +116,15 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
     String joins = String(p_data.get("joins", ""));
     if (!joins.is_empty() && IdRegistry::get_singleton()) {
         info.joins = IdRegistry::get_singleton()->register_string(joins);
+    }
+    info.joins_unseen = p_data.get("joins_unseen", false);
+    String floor = String(p_data.get("floor", ""));
+    if (!floor.is_empty() && IdRegistry::get_singleton()) {
+        info.floor = IdRegistry::get_singleton()->register_string(floor);
+    }
+    const Array faces = p_data.get("faces", Array());
+    for (int i = 0; IdRegistry::get_singleton() && i < faces.size(); ++i) {
+        info.faces.push_back(IdRegistry::get_singleton()->register_string(faces[i]));
     }
     String smash_loot_table = String(p_data.get("smash_loot_table", ""));
     if (!smash_loot_table.is_empty() && IdRegistry::get_singleton()) {

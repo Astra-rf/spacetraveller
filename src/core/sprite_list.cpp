@@ -19,6 +19,7 @@ using Positions = std::vector<Vector2i>;
 struct Sprite {
     Positions positions;
     bool autotile = false;
+    bool tall = false;
 };
 
 std::string make_key(const String& p_section, const String& p_name) {
@@ -42,8 +43,10 @@ std::unordered_map<std::string, Sprite> load_list() {
             Sprite sprite;
             Variant entry = sprites[names[j]];
             if (entry.get_type() == Variant::DICTIONARY) {
-                sprite.autotile = true;
-                entry = Dictionary(entry).get("autotile", Array());
+                const Dictionary options = entry;
+                sprite.autotile = options.get("autotile", false);
+                sprite.tall = options.get("tall", false);
+                entry = options.get("at", Array());
             }
             const Array value = entry;
             Positions& positions = sprite.positions;
@@ -91,6 +94,11 @@ std::vector<Vector2i> find_all(const String& p_section, const String& p_name) {
 bool is_autotile(const String& p_section, const String& p_name) {
     const Sprite* sprite = lookup(p_section, p_name);
     return sprite && sprite->autotile;
+}
+
+bool is_tall(const String& p_section, const String& p_name) {
+    const Sprite* sprite = lookup(p_section, p_name);
+    return sprite && sprite->tall;
 }
 
 Vector2i find(const String& p_section, const String& p_name) {

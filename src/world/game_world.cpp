@@ -139,6 +139,7 @@ void GameWorld::_bind_methods() {
 
     ClassDB::bind_method(D_METHOD("get_entity_anatomy", "entity_id"), &GameWorld::get_entity_anatomy);
     ClassDB::bind_method(D_METHOD("get_entity_condition_status", "entity_id"), &GameWorld::get_entity_condition_status);
+    ClassDB::bind_method(D_METHOD("set_entity_tiredness", "entity_id", "points"), &GameWorld::set_entity_tiredness);
     ClassDB::bind_method(D_METHOD("get_entity_health_status", "entity_id"), &GameWorld::get_entity_health_status);
     ClassDB::bind_method(D_METHOD("get_entity_gender", "entity_id"), &GameWorld::get_entity_gender);
     ClassDB::bind_method(D_METHOD("entity_has_sapient", "entity_id"), &GameWorld::entity_has_sapient);
@@ -170,6 +171,7 @@ void GameWorld::_bind_methods() {
         &GameWorld::start_player_crafting,
         DEFVAL(Dictionary()));
     ClassDB::bind_method(D_METHOD("start_player_wait", "seconds"), &GameWorld::start_player_wait);
+    ClassDB::bind_method(D_METHOD("start_player_sleep"), &GameWorld::start_player_sleep);
     ClassDB::bind_method(D_METHOD("process_player_activity_batch"), &GameWorld::process_player_activity_batch);
     ClassDB::bind_method(D_METHOD("request_player_activity_cancel"), &GameWorld::request_player_activity_cancel);
     ClassDB::bind_method(D_METHOD("request_activity_interruption", "interruption_id", "source_entity"), &GameWorld::request_activity_interruption, DEFVAL(-1));
@@ -1017,6 +1019,16 @@ Dictionary GameWorld::get_entity_anatomy(uint32_t entity_id) const {
     return entity_ledger.get_anatomy(entity_id);
 }
 
+bool GameWorld::set_entity_tiredness(uint32_t entity_id, float points) {
+    TirednessData* tiredness = entity_ledger.try_get_tiredness(entity_id);
+    if (!tiredness) return false;
+    const TirednessStage before = Tiredness::get_stage(*tiredness);
+    Tiredness::set_points(*tiredness, points);
+    const TirednessStage after = Tiredness::get_stage(*tiredness);
+    if (after != before) on_effect_event(entity_id, "tiredness", Tiredness::stage_id(after), "");
+    return true;
+}
+
 Dictionary GameWorld::get_entity_condition_status(uint32_t entity_id) const {
     Dictionary result;
     const AnatomyData* anatomy = entity_ledger.try_get_anatomy(entity_id);
@@ -1048,6 +1060,14 @@ Dictionary GameWorld::get_entity_condition_status(uint32_t entity_id) const {
         result["current_stamina"] = stamina->current_stamina;
         result["max_stamina"] = stamina->max_stamina;
         result["stamina_recovery_time"] = Stamina::time_to_full(*stamina);
+    }
+
+    if (const TirednessData* tiredness = entity_ledger.try_get_tiredness(entity_id)) {
+        result["tiredness"] = tiredness->points;
+        result["tiredness_stage"] = Tiredness::stage_id(Tiredness::get_stage(*tiredness));
+        result["tiredness_accuracy_modifier"] = Tiredness::accuracy_modifier(*tiredness);
+        result["tiredness_speed_multiplier"] = Tiredness::speed_multiplier(*tiredness);
+        result["tiredness_craft_time_multiplier"] = Tiredness::craft_time_multiplier(*tiredness);
     }
 
     const PhysiologyData* physiology =
@@ -1093,7 +1113,9 @@ Dictionary GameWorld::get_entity_condition_status(uint32_t entity_id) const {
 
     const float anatomical_moving = Anatomy::get_moving_capacity(*anatomy);
     const float stamina_factor = stamina ? Stamina::moving_capacity_factor(*stamina) : 1.0f;
-    float moving_value = anatomical_moving * stamina_factor;
+    const TirednessData* tiredness = entity_ledger.try_get_tiredness(entity_id);
+    const float tiredness_factor = tiredness ? Tiredness::speed_multiplier(*tiredness) : 1.0f;
+    float moving_value = anatomical_moving * stamina_factor * tiredness_factor;
     if (physiology) {
         const float effective_pain =
             MAX(physiology->pain, pain_floor);
@@ -1334,6 +1356,10 @@ bool GameWorld::start_player_crafting(
 
 bool GameWorld::start_player_wait(float seconds) {
     return sim_director.start_player_wait(seconds);
+}
+
+bool GameWorld::start_player_sleep() {
+    return sim_director.start_player_sleep();
 }
 
 void GameWorld::process_player_activity_batch() {

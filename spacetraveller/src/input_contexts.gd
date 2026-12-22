@@ -140,7 +140,7 @@ class ExplorationContext extends InputContext:
 		elif event.is_action_pressed("action_smash"):
 			manager.action_smash_requested.emit()
 			return true
-		elif event.is_action_pressed("action_close"):
+		elif event.is_action_pressed("action_close", false, true):
 			manager.action_close_requested.emit()
 			return true
 		elif event.is_action_pressed("action_pickup"):
@@ -368,7 +368,7 @@ class ConfirmationContext extends InputContext:
 
 class ActivityContext extends InputContext:
 	func handle_input(event: InputEvent) -> bool:
-		if event.is_action_pressed("ui_cancel"):
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("stop_activity"):
 			manager.activity_cancel_requested.emit()
 			return true
 		return false

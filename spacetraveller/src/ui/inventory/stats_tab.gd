@@ -7,6 +7,7 @@ const CAPACITY_ORDER := ["moving", "manipulation", "perception", "speech"]
 const COLOR_POSITIVE := Color(0.47, 0.78, 0.49, 1.0)
 const COLOR_ATTENTION := Color(0.85, 0.72, 0.36, 1.0)
 const COLOR_DANGER := Color(0.89, 0.43, 0.43, 1.0)
+const TirednessStages := preload("res://src/ui/tiredness_stages.gd")
 
 
 func _ready() -> void:
@@ -73,6 +74,18 @@ func _build_summary(status: Dictionary) -> void:
 		float(status.get("pain_accuracy_modifier", 0.0)) * 100.0,
 		float(status.get("consciousness_accuracy_modifier", 0.0)) * 100.0,
 	]
+	var stage := str(status.get("tiredness_stage", ""))
+	if not stage.is_empty():
+		_add_summary_gap(physiology_row)
+		var tired_label := Label.new()
+		tired_label.text = "Tiredness"
+		physiology_row.add_child(tired_label)
+		var tired_value := Label.new()
+		tired_value.text = TirednessStages.label(stage)
+		tired_value.add_theme_color_override("font_color", TirednessStages.color(stage))
+		tired_value.mouse_filter = Control.MOUSE_FILTER_PASS
+		tired_value.tooltip_text = TirednessStages.tooltip(status)
+		physiology_row.add_child(tired_value)
 	container.add_child(physiology_row)
 
 

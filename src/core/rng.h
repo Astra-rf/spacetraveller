@@ -29,6 +29,7 @@ namespace Rng {
         ORE_PROVINCE = 16,
         ORE_FORMATION = 17,
         ORE_CELL = 18,
+        SLEEP = 19,
     };
 
     inline uint64_t mix64(uint64_t z) {

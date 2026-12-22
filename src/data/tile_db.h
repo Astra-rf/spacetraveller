@@ -29,6 +29,8 @@ struct TileInfo {
     uint16_t closes_to = 0;
     bool hides_items = false;
     bool transparent = false;
+    float sleep_recovery = 1.0f;
+    int comfort = 0;
     LightEmissionInfo light;
     ToolProviderInfo tool;
     RarityTier rarity = RarityTier::COMMON;

@@ -2,8 +2,8 @@
   {
     "id": "grass_dirt",
     "entries": [
-      { "tile": "grass", "weight": 80 },
-      { "tile": "dirt", "weight": 20 }
+      { "tile": "grass", "weight": 95 },
+      { "tile": "dirt", "weight": 5 }
     ]
   },
   {

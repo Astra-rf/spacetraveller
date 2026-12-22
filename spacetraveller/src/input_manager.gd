@@ -23,6 +23,7 @@ signal confirmation_accept
 signal confirmation_cancel
 signal menu_close_requested(id: String)
 signal activity_cancel_requested
+signal sleep_requested
 
 signal menu_toggled(id: String, is_open: bool, params: Dictionary)
 signal structure_editor_toggled(active: bool)
@@ -140,7 +141,19 @@ func _unhandled_input(event: InputEvent):
 	# Transition inputs
 	if event.is_action_pressed("open_inventory"):
 		if current_mode == InputMode.EXPLORATION or current_mode == InputMode.MENU:
-			toggle_menu("inventory")
+			open_menu_tab("inventory", "Inventory")
+			get_viewport().set_input_as_handled()
+			return
+
+	if event.is_action_pressed("open_crafting"):
+		if current_mode == InputMode.EXPLORATION or current_mode == InputMode.MENU:
+			open_menu_tab("inventory", "Crafting")
+			get_viewport().set_input_as_handled()
+			return
+
+	if event.is_action_pressed("open_health"):
+		if current_mode == InputMode.EXPLORATION or current_mode == InputMode.MENU:
+			open_menu_tab("inventory", "Health")
 			get_viewport().set_input_as_handled()
 			return
 
@@ -165,6 +178,12 @@ func _unhandled_input(event: InputEvent):
 	if event.is_action_pressed("open_wait_menu"):
 		if current_mode == InputMode.EXPLORATION or current_mode == InputMode.MENU:
 			toggle_menu("wait")
+			get_viewport().set_input_as_handled()
+			return
+
+	if event.is_action_pressed("open_sleep"):
+		if current_mode == InputMode.EXPLORATION:
+			sleep_requested.emit()
 			get_viewport().set_input_as_handled()
 			return
 
@@ -249,6 +268,12 @@ func _is_structure_mode_active(mode: InputMode) -> bool:
 	if mode == InputMode.STRUCTURE:
 		return true
 	return mode == InputMode.MENU and not _mode_stack.is_empty() and _mode_stack[-1] == InputMode.STRUCTURE
+
+func open_menu_tab(id: String, tab: String) -> void:
+	if current_mode == InputMode.MENU and active_menu_id == id:
+		menu_toggled.emit(id, true, {"tab": tab})
+	else:
+		toggle_menu(id, {"tab": tab})
 
 func toggle_menu(id: String, params: Dictionary = {}):
 	if current_mode == InputMode.MENU and active_menu_id == id and params.is_empty():

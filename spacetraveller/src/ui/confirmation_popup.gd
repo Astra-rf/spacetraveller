@@ -7,7 +7,7 @@ var selected_index: int = 0
 var mode_pushed: bool = false
 
 @export var _message_label: RichTextLabel
-@export var _button_row: HBoxContainer
+@export var _button_row: BoxContainer
 
 func _ready() -> void:
 	visible = false
@@ -23,7 +23,10 @@ func show_confirm(message: String, _actions: Array) -> void:
 	selected_index = _find_action("No")
 	_message_label.text = message
 	_rebuild_buttons()
+	_button_row.vertical = actions.size() > 2
+	reset_size()
 	visible = true
+	move_to_center()
 	grab_focus()
 	_update_selection()
 

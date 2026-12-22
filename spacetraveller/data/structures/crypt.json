@@ -311,7 +311,7 @@
                     {"tile": "wardrobe"},
                     {"tile": "w_floor"},
                     {"tile": "dresser"},
-                    {"tile": "bed_double"},
+                    {"tile": "bed"},
                     {"tile": "chest"},
                     {"tile": "chair"},
                     {"tile": "table"},

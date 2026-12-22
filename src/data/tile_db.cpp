@@ -102,6 +102,8 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
         const auto has = [&](const char* p_tag) { return TagRegistry::has_tag(tag_reg->get_tag_id(p_tag), info.tags); };
         info.is_floor = !info.solid && (has("FLOOR") || has("GROUND")) && !has("SMASHABLE");
     }
+    info.sleep_recovery = p_data.get("sleep_recovery", 1.0f);
+    info.comfort = p_data.get("comfort", 0);
     info.light = parse_light_emission(p_data.get("light", Variant()));
     if (p_data.has("tool")) {
         const Dictionary tool = p_data["tool"];

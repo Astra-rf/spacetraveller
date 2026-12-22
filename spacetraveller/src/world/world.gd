@@ -2,6 +2,7 @@ extends GameWorld
 
 const ACTIVITY_INFO_OWNER := "activity"
 const ACTIVITY_VIEW_REFRESH_TURNS := 5 * 60
+const ACTIVITY_VERBS := {"wait": "waiting", "try_sleep": "trying to fall asleep", "crafting": "crafting"}
 
 @export var Player :PlayerController
 @export var ActivityConfirmation :ConfirmationPopup
@@ -21,6 +22,7 @@ func _ready() -> void:
 	world_seed = seed_
 
 	InputManager.activity_cancel_requested.connect(_on_activity_cancel_requested)
+	InputManager.sleep_requested.connect(_on_sleep_requested)
 	player_action_resolved.connect(_on_player_action_resolved)
 	player_action_failed.connect(_on_player_action_failed)
 	player_activity_started.connect(_on_player_activity_started)
@@ -79,6 +81,11 @@ func _on_player_activity_started(activity: Dictionary) -> void:
 			EventBus.post("inventory", "You begin crafting %s." % recipe_name, activity)
 		"wait":
 			EventBus.post("wait", "You start waiting.", activity)
+		"try_sleep", "sleep":
+			if activity.has("surface"):
+				_post_lying_down(activity)
+			if _is_asleep(activity):
+				EventBus.post("sleep", "You fall asleep.", activity)
 
 func _on_player_activity_checkpoint(activity: Dictionary) -> void:
 	TimeManager.advance_time(float(activity.get("elapsed", 0.0)))
@@ -88,12 +95,14 @@ func _on_player_activity_checkpoint(activity: Dictionary) -> void:
 func _on_player_activity_interrupted(activity: Dictionary) -> void:
 	_refresh_after_activity_time(activity)
 	var interruption_id := str(activity.get("pending_interruption", ""))
-	if interruption_id == "manual_cancel" and _is_wait(activity):
+	if interruption_id == "trouble_sleeping":
+		_show_trouble_sleeping(activity)
+	elif interruption_id == "manual_cancel":
+		_show_cancel_interruption(activity)
+	elif _is_sleep(activity):
 		resolve_player_activity_interruption("stop")
 	elif interruption_id == "attacked":
 		_show_attack_interruption(activity)
-	elif interruption_id == "manual_cancel":
-		_show_cancel_interruption(activity)
 	else:
 		_show_generic_interruption(activity)
 
@@ -102,6 +111,8 @@ func _on_player_activity_completed(activity: Dictionary) -> void:
 	_refresh_after_activity_time(activity)
 	if _is_wait(activity):
 		EventBus.post("wait", "You finish waiting.", activity)
+	elif _is_asleep(activity):
+		EventBus.post("sleep", "You wake up rested." if bool(activity.get("rested", false)) else "You wake up.", activity)
 	else:
 		_post_crafting_results(activity)
 	if InputManager.debug_mode_enabled:
@@ -129,6 +140,15 @@ func _on_player_activity_cancelled(activity: Dictionary) -> void:
 	if _is_wait(activity):
 		if reason != "death":
 			EventBus.post("wait", "You stop waiting.", activity)
+	elif _is_sleep(activity):
+		if reason == "death":
+			pass
+		elif not _is_asleep(activity):
+			EventBus.post("sleep", "You get up.", activity)
+		elif reason == "attacked":
+			EventBus.post("sleep", "You are woken by an attack!", activity)
+		else:
+			EventBus.post("sleep", "You wake up.", activity)
 	elif reason == "requirements_missing":
 		EventBus.post("inventory_warning", "Crafting stopped because required components or tools are no longer available.", activity)
 	elif reason == "environment_changed":
@@ -155,6 +175,10 @@ func _activity_information_text(activity: Dictionary) -> String:
 	var activity_type := str(activity.get("type", ""))
 	if activity_type == "wait":
 		return "Waiting…"
+	if activity_type == "sleep":
+		return "Sleeping…"
+	if activity_type == "try_sleep":
+		return "Trying to sleep…"
 	if activity_type == "crafting":
 		var recipe_name := String(RecipeDb.get_recipe_name(str(activity.get("subject_id", ""))))
 		if not recipe_name.is_empty():
@@ -180,8 +204,30 @@ func _finish_activity_ui(activity: Dictionary) -> void:
 func _is_wait(activity: Dictionary) -> bool:
 	return str(activity.get("type", "")) == "wait"
 
+func _is_sleep(activity: Dictionary) -> bool:
+	return str(activity.get("type", "")) in ["try_sleep", "sleep"]
+
+func _is_asleep(activity: Dictionary) -> bool:
+	return str(activity.get("type", "")) == "sleep"
+
+func _post_lying_down(activity: Dictionary) -> void:
+	if bool(activity.get("comfortable", false)):
+		EventBus.post("sleep", "This is a comfortable place to sleep.", activity)
+	else:
+		EventBus.post("sleep", "It's a little hard to get to sleep on this %s." % str(activity.get("surface", "ground")).to_lower(), activity)
+	if bool(activity.get("too_bright", false)):
+		EventBus.post("sleep", "It's too bright to sleep easily.", activity)
+	EventBus.post("sleep", "You lie down preparing to fall asleep.", activity)
+
+func _on_sleep_requested() -> void:
+	ActivityConfirmation.show_confirm("Are you sure you want to go to sleep?", [
+		{"label": "No"},
+		{"label": "Yes", "callback": start_player_sleep},
+	])
+
 func _on_activity_cancel_requested() -> void:
-	request_player_activity_cancel()
+	if has_player_activity() and not _is_asleep(get_player_activity()):
+		request_player_activity_cancel()
 
 func _interruption_prompt(activity: Dictionary) -> String:
 	var definition = activity.get("interruption", {})
@@ -193,11 +239,22 @@ func _show_cancel_interruption(activity: Dictionary) -> void:
 	if not ActivityConfirmation:
 		resolve_player_activity_interruption("continue")
 		return
+	var verb: String = ACTIVITY_VERBS.get(str(activity.get("type", "")), "")
+	ActivityConfirmation.show_confirm(
+		"Confirm: Stop %s?" % verb if verb else _interruption_prompt(activity),
+		[
+			{"label": "No", "callback": resolve_player_activity_interruption.bind("continue")},
+			{"label": "Yes", "callback": resolve_player_activity_interruption.bind("stop")},
+		]
+	)
+
+func _show_trouble_sleeping(activity: Dictionary) -> void:
 	ActivityConfirmation.show_confirm(
 		_interruption_prompt(activity),
 		[
-			{"label": "Cancel craft", "callback": resolve_player_activity_interruption.bind("stop")},
-			{"label": "Keep crafting", "callback": resolve_player_activity_interruption.bind("continue")},
+			{"label": "Stop trying to fall asleep and get up.", "callback": resolve_player_activity_interruption.bind("stop")},
+			{"label": "Continue trying to fall asleep.", "callback": resolve_player_activity_interruption.bind("continue")},
+			{"label": "Continue trying to fall asleep and don't ask again.", "callback": resolve_player_activity_interruption.bind("ignore")},
 		]
 	)
 

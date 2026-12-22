@@ -54,6 +54,7 @@ uint32_t EntityLedger::spawn_player(const Vector2i& pos, uint16_t atlas_x, uint1
     }
     Health::init(health_data[id], blood);
     Stamina::init(stamina_data[id], 100.0f);
+    tiredness_data[id] = TirednessData();
     Equipment::init(equipment_data[id]);
     combat_state_data[id] = CombatStateData();
     Physiology::init(physiology_data[id]);
@@ -85,6 +86,7 @@ void EntityLedger::destroy_entity(uint32_t id) {
     inventory_data.erase(id);
     health_data.erase(id);
     stamina_data.erase(id);
+    tiredness_data.erase(id);
     effects_data.erase(id);
     equipment_data.erase(id);
     locomotion_data.erase(id);
@@ -477,6 +479,7 @@ void EntityLedger::deserialize(const Dictionary& data) {
     inventory_data.clear();
     health_data.clear();
     stamina_data.clear();
+    tiredness_data.clear();
     effects_data.clear();
     equipment_data.clear();
     locomotion_data.clear();
@@ -538,6 +541,11 @@ Dictionary EntityLedger::serialize_entity(uint32_t id) const {
     auto stam_it = stamina_data.find(id);
     if (stam_it != stamina_data.end()) {
         data["stamina"] = Stamina::serialize(stam_it->second);
+    }
+
+    auto tired_it = tiredness_data.find(id);
+    if (tired_it != tiredness_data.end()) {
+        data["tiredness"] = Tiredness::serialize(tired_it->second);
     }
 
     auto fx_it = effects_data.find(id);
@@ -695,6 +703,10 @@ uint32_t EntityLedger::deserialize_entity(const Dictionary& data) {
 
     if (data.has("stamina")) {
         Stamina::deserialize(stamina_data[id], data["stamina"]);
+    }
+
+    if (data.has("tiredness")) {
+        Tiredness::deserialize(tiredness_data[id], data["tiredness"]);
     }
 
     if (data.has("effects")) {

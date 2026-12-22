@@ -11,12 +11,15 @@ Dictionary Activity::interruption_definition(const String& interruption_id) {
     definition["id"] = interruption_id;
     definition["allow_ignore"] = false;
     if (interruption_id == "manual_cancel") {
-        definition["prompt"] = "Stop this activity? All progress will be lost.";
+        definition["prompt"] = "Confirm: Stop this activity?";
     } else if (interruption_id == "attacked") {
         definition["prompt"] = "You were attacked while working.";
         definition["allow_ignore"] = true;
     } else if (interruption_id == "hostile_spotted") {
         definition["prompt"] = "A hostile creature was spotted.";
+        definition["allow_ignore"] = true;
+    } else if (interruption_id == "trouble_sleeping") {
+        definition["prompt"] = "You have trouble sleeping, keep trying?";
         definition["allow_ignore"] = true;
     } else if (interruption_id == "missing_resources") {
         definition["prompt"] = "Required resources are no longer available.";

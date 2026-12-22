@@ -19,6 +19,9 @@
     "id": "bed",
     "name": "Bed",
     "floor": "w_floor",
+    "joins": "bed",
+    "sleep_recovery": 1.15,
+    "comfort": 5,
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -29,15 +32,6 @@
     "floor": "w_floor",
     "solid": false,
     "tags": []
-  },
-  {
-    "id": "bed_double",
-    "name": "Double Bed",
-    "floor": "w_floor",
-    "joins": "bed_double",
-    "solid": false,
-    "tags": ["SMASHABLE"],
-    "smash_loot_table": "wooden_furniture_large_smashed"
   },
   {
     "id": "bookcase",

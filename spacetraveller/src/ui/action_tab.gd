@@ -9,6 +9,7 @@ func _get_display_data() -> Array:
 			"action_ref": action
 		})
 	data.append({"display_name": "Wait", "description": "Let time pass.", "menu": "wait"})
+	data.append({"display_name": "Sleep", "description": "Sleep until rested.", "sleep": true})
 	return data
 
 func _on_item_activated() -> void:
@@ -16,6 +17,11 @@ func _on_item_activated() -> void:
 		return
 
 	var action_data = _items_cache[selected_index]
+	if action_data.has("sleep"):
+		InputManager.pop_mode()
+		InputManager.sleep_requested.emit.call_deferred()
+		return
+
 	if action_data.has("menu"):
 		InputManager.pop_mode()
 		InputManager.toggle_menu.call_deferred(action_data["menu"])

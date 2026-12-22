@@ -7,6 +7,7 @@
 #include "components/inventory.h"
 #include "components/health.h"
 #include "components/stamina.h"
+#include "components/tiredness.h"
 #include "components/effects.h"
 #include "components/equipment.h"
 #include "components/locomotion.h"
@@ -65,6 +66,7 @@ public:
     std::unordered_map<uint32_t, InventoryData> inventory_data;
     std::unordered_map<uint32_t, HealthData> health_data;
     std::unordered_map<uint32_t, StaminaData> stamina_data;
+    std::unordered_map<uint32_t, TirednessData> tiredness_data;
     std::unordered_map<uint32_t, EffectsData> effects_data;
     std::unordered_map<uint32_t, EquipmentData> equipment_data;
     std::unordered_map<uint32_t, LocomotionData> locomotion_data;
@@ -96,6 +98,8 @@ public:
     const HealthData* try_get_health(uint32_t id) const { return try_get_ptr(health_data, id); }
     StaminaData* try_get_stamina(uint32_t id) { return try_get_ptr(stamina_data, id); }
     const StaminaData* try_get_stamina(uint32_t id) const { return try_get_ptr(stamina_data, id); }
+    TirednessData* try_get_tiredness(uint32_t id) { return try_get_ptr(tiredness_data, id); }
+    const TirednessData* try_get_tiredness(uint32_t id) const { return try_get_ptr(tiredness_data, id); }
     EquipmentData* try_get_equipment(uint32_t id) { return try_get_ptr(equipment_data, id); }
     const EquipmentData* try_get_equipment(uint32_t id) const { return try_get_ptr(equipment_data, id); }
     LocomotionData* try_get_locomotion(uint32_t id) { return try_get_ptr(locomotion_data, id); }

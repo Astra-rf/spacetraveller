@@ -6,6 +6,7 @@ extends TabContainer
 @export var SunLabel :HBoxContainer
 @export var StaminaValue :Label
 @export var StaminaBar :ProgressBar
+@export var TirednessValue :Label
 @export var ConsciousnessValue :Label
 @export var ConsciousnessBar :ProgressBar
 @export var PainValue :Label
@@ -29,6 +30,7 @@ const COLOR_BODY_WOUNDED := Color(0.77, 0.60, 0.35, 1.0)
 const COLOR_BODY_CRITICAL := Color(0.78, 0.36, 0.36, 1.0)
 const COLOR_WARNING_ORANGE := Color(0.90, 0.55, 0.28, 1.0)
 const COLOR_CONDITION_RED := Color(0.78, 0.24, 0.24, 1.0)
+const TirednessStages := preload("res://src/ui/tiredness_stages.gd")
 
 @onready var LookTitle: Label = $Look/VBoxContainer/Header/Title
 @onready var LookCoordinates: Label = $Look/VBoxContainer/Header/Coordinates
@@ -238,6 +240,8 @@ func _on_effect_event(entity_id: int, effect_type: String, note: String, part: S
 		]
 	elif effect_type == "downed":
 		msg = "%s collapse%s." % [actor, "" if entity_id == 0 else "s"]
+	elif effect_type == "tiredness" and entity_id == 0:
+		msg = TirednessStages.message(note)
 	elif effect_type == "recovered":
 		msg = "%s regain%s enough consciousness to act." % [
 			actor,
@@ -290,6 +294,7 @@ func _update_vitals() -> void:
 	var status: Dictionary = _GameWorld.get_entity_condition_status(0)
 	_update_consciousness(status)
 	_update_stamina(status)
+	_update_tiredness(status)
 	_update_body(status)
 	_update_pain(status)
 	_update_blood(status)
@@ -307,6 +312,15 @@ func _update_stamina(status: Dictionary) -> void:
 	_update_resource_bar(StaminaBar, current, maximum)
 	_set_bar_fill(StaminaBar, COLOR_STAMINA)
 	StaminaBar.tooltip_text = "Stamina: %d of %d" % [current, maximum]
+
+func _update_tiredness(status: Dictionary) -> void:
+	var stage := str(status.get("tiredness_stage", ""))
+	TirednessValue.get_parent().visible = not stage.is_empty() and stage != "rested"
+	if not TirednessValue.get_parent().visible:
+		return
+	TirednessValue.text = TirednessStages.label(stage)
+	TirednessValue.add_theme_color_override("font_color", TirednessStages.color(stage))
+	TirednessValue.tooltip_text = TirednessStages.tooltip(status)
 
 func _update_consciousness(status: Dictionary) -> void:
 	var current := float(status.get("current_consciousness", 0.0))

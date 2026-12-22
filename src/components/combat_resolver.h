@@ -14,6 +14,7 @@ struct ClothingData;
 struct EquipmentData;
 struct HealthData;
 struct StaminaData;
+struct TirednessData;
 struct StyleInfo;
 struct CombatStateData;
 struct PhysiologyData;
@@ -46,6 +47,7 @@ struct CombatContext {
     PhysiologyData* defender_physiology = nullptr;
     const EffectsData* defender_effects = nullptr;
     float attacker_effective_pain = 0.0f;
+    const TirednessData* attacker_tiredness = nullptr;
 };
 
 struct CombatOutcome {

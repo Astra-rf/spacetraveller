@@ -6,6 +6,8 @@
 oversampling_override = 1.0
 initial_position = 1
 size = Vector2i(360, 140)
+min_size = Vector2i(360, 140)
+wrap_controls = true
 visible = false
 borderless = true
 transparent_bg = true
@@ -49,7 +51,7 @@ text = "Confirm?"
 fit_content = true
 horizontal_alignment = 1
 
-[node name="ButtonRow" type="HBoxContainer" parent="CenterContainer/MarginContainer/VBoxContainer"]
+[node name="ButtonRow" type="BoxContainer" parent="CenterContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1

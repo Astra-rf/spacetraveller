@@ -220,6 +220,7 @@ public:
 
     Dictionary get_entity_anatomy(uint32_t entity_id) const;
     Dictionary get_entity_condition_status(uint32_t entity_id) const;
+    bool set_entity_tiredness(uint32_t entity_id, float points);
     Dictionary get_entity_health_status(uint32_t entity_id) const;
     String get_entity_gender(uint32_t entity_id) const;
     bool entity_has_sapient(uint32_t entity_id) const;
@@ -249,6 +250,7 @@ public:
         const String& recipe_id,
         const Dictionary& context = Dictionary());
     bool start_player_wait(float seconds);
+    bool start_player_sleep();
     void process_player_activity_batch();
     bool request_player_activity_cancel();
     bool request_activity_interruption(const String& interruption_id, int source_entity = -1);

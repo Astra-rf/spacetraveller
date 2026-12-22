@@ -24,6 +24,7 @@
 #include "components/perception.h"
 #include "components/locomotion.h"
 #include "components/stamina.h"
+#include "components/tiredness.h"
 #include "components/effects.h"
 #include "components/equipment.h"
 #include "components/anatomy.h"
@@ -264,7 +265,8 @@ Array SimulationDirector::get_player_attack_options(uint32_t target_id) {
         attacker_physiology,
         defender_physiology,
         defender_effects,
-        entity_effective_pain(d.player_entity_id)
+        entity_effective_pain(d.player_entity_id),
+        d.ledger->try_get_tiredness(d.player_entity_id)
     };
     return CombatResolver::get_attack_options(ctx);
 }
@@ -409,7 +411,8 @@ CombatOutcome SimulationDirector::resolve_entity_attack(
         attacker_physiology,
         defender_physiology,
         defender_effects,
-        entity_effective_pain(attacker_id)
+        entity_effective_pain(attacker_id),
+        d.ledger->try_get_tiredness(attacker_id)
     };
     return CombatResolver::resolve_attack(ctx);
 }
@@ -652,10 +655,12 @@ ActivityData& SimulationDirector::create_player_activity(
     return activity;
 }
 
-void SimulationDirector::launch_player_activity(ActivityData& activity) {
+void SimulationDirector::launch_player_activity(ActivityData& activity, const Dictionary& extra) {
     d.scheduler->remove(d.player_entity_id);
     schedule_next_activity_work(activity);
-    d.sink->on_player_activity_started(Activity::to_dictionary(activity));
+    Dictionary payload = Activity::to_dictionary(activity);
+    payload.merge(extra, true);
+    d.sink->on_player_activity_started(payload);
 }
 
 bool SimulationDirector::start_player_wait(float seconds) {
@@ -667,6 +672,61 @@ bool SimulationDirector::start_player_wait(float seconds) {
     activity.return_menu = "";
     launch_player_activity(activity);
     return true;
+}
+
+bool SimulationDirector::start_player_sleep() {
+    Entity* player = prepare_player_activity_start();
+    if (!player) return false;
+
+    const SleepSpot spot = sleep_spot_at(*player);
+    const bool asleep = rolls_fall_asleep(*player, spot);
+    ActivityData& activity = create_player_activity(
+        asleep ? "sleep" : "try_sleep",
+        asleep ? TirednessTuning::MAX_SLEEP_SECONDS : TirednessTuning::TRY_SLEEP_SECONDS,
+        *player);
+    activity.return_menu = "";
+    activity.subject_id = spot.tile_id;
+
+    Dictionary lying_down;
+    lying_down["surface"] = spot.surface;
+    lying_down["comfortable"] = spot.comfort > 0;
+    lying_down["too_bright"] = spot.light_penalty > 0;
+    launch_player_activity(activity, lying_down);
+    return true;
+}
+
+SimulationDirector::SleepSpot SimulationDirector::sleep_spot_at(const Entity& player) const {
+    SleepSpot spot;
+    if (!d.bubble) return spot;
+    const uint16_t tile_id = d.bubble->query_tile_id_at_z(player.x, player.y, player.z);
+    TileDb* tiles = TileDb::get_singleton();
+    if (const TileInfo* tile = tiles ? tiles->get_tile_info(tile_id) : nullptr) {
+        spot.tile_id = IdRegistry::get_singleton()->get_string(tile_id);
+        spot.surface = tile->name;
+        spot.comfort = tile->comfort;
+    }
+    switch (d.bubble->get_light_level_at(player.x, player.y)) {
+        case LightLevel::Bright: spot.light_penalty = TirednessTuning::BRIGHT_SLEEP_PENALTY; break;
+        case LightLevel::Lit: spot.light_penalty = TirednessTuning::LIT_SLEEP_PENALTY; break;
+        default: break;
+    }
+    return spot;
+}
+
+bool SimulationDirector::rolls_fall_asleep(const Entity& player, const SleepSpot& spot) const {
+    const TirednessData* tiredness = d.ledger->try_get_tiredness(d.player_entity_id);
+    if (!tiredness) return false;
+    Rng::Seeded rng = action_rng_for(d.player_entity_id, Vector2i(player.x, player.y), Rng::SLEEP);
+    const int readiness = Tiredness::sleep_readiness(*tiredness, spot.comfort) - spot.light_penalty;
+    return readiness + rng.range(-TirednessTuning::FALL_ASLEEP_SPREAD, TirednessTuning::FALL_ASLEEP_SPREAD) > 0;
+}
+
+void SimulationDirector::fall_asleep(ActivityData& activity) {
+    activity.type = "sleep";
+    activity.total_time = TirednessTuning::MAX_SLEEP_SECONDS;
+    activity.completed_time = 0.0f;
+    schedule_next_activity_work(activity);
+    d.sink->on_player_activity_started(Activity::to_dictionary(activity));
 }
 
 bool SimulationDirector::start_player_crafting(
@@ -682,7 +742,9 @@ bool SimulationDirector::start_player_crafting(
     Entity* player = prepare_player_activity_start();
     if (!player) return false;
 
-    ActivityData& activity = create_player_activity("crafting", recipe->time_seconds, *player);
+    const TirednessData* tiredness = d.ledger->try_get_tiredness(d.player_entity_id);
+    const float craft_time = recipe->time_seconds * (tiredness ? Tiredness::craft_time_multiplier(*tiredness) : 1.0f);
+    ActivityData& activity = create_player_activity("crafting", craft_time, *player);
     activity.subject_id = recipe_id;
     if (context.has("station_pos")) {
         const Dictionary status = get_player_crafting_status(recipe_id, context);
@@ -808,6 +870,17 @@ void SimulationDirector::complete_player_activity() {
     if (!activity || !Activity::is_active(*activity)) return;
 
     Dictionary completion;
+    if (activity->type == "try_sleep") {
+        const Entity* player = d.ledger->get_entity_pool().get_entity(d.player_entity_id);
+        if (player && rolls_fall_asleep(*player, sleep_spot_at(*player))) {
+            fall_asleep(*activity);
+        } else {
+            activity->completed_time = 0.0f;
+            schedule_next_activity_work(*activity);
+            request_activity_interruption("trouble_sleeping");
+        }
+        return;
+    }
     if (activity->type == "crafting") {
         if (!crafting_station_matches(*activity)) {
             cancel_player_activity("environment_changed");
@@ -820,6 +893,8 @@ void SimulationDirector::complete_player_activity() {
         }
     }
 
+    if (activity->type == "sleep") completion["rested"] = is_rested_sleep(*activity);
+
     const float elapsed = MAX(0.0f, activity->simulation_time - activity->last_refresh_time);
     Dictionary payload = Activity::to_dictionary(*activity, elapsed);
     payload.merge(completion, true);
@@ -829,6 +904,12 @@ void SimulationDirector::complete_player_activity() {
     }
     d.ledger->activity_data.erase(d.player_entity_id);
     d.sink->on_player_activity_completed(payload);
+}
+
+bool SimulationDirector::is_rested_sleep(const ActivityData& activity) const {
+    if (activity.type != "sleep") return false;
+    const TirednessData* tiredness = d.ledger->try_get_tiredness(d.player_entity_id);
+    return !tiredness || tiredness->points <= 0.0f;
 }
 
 void SimulationDirector::process_player_activity_batch() {
@@ -871,7 +952,7 @@ void SimulationDirector::process_player_activity_batch() {
             }
             activity = d.ledger->try_get_activity(d.player_entity_id);
             activity->completed_time = MIN(activity->total_time, activity->completed_time + work);
-            if (activity->completed_time >= activity->total_time) {
+            if (activity->completed_time >= activity->total_time || is_rested_sleep(*activity)) {
                 processing_activity_batch = false;
                 complete_player_activity();
                 return;
@@ -1007,6 +1088,9 @@ float SimulationDirector::entity_moving_capacity(uint32_t entity_id) const {
             entity_effective_pain(entity_id));
         capacity *= CombatMath::consciousness_movement_multiplier(
             Physiology::get_consciousness_percent(*physiology));
+    }
+    if (const TirednessData* tiredness = d.ledger->try_get_tiredness(entity_id)) {
+        capacity *= Tiredness::speed_multiplier(*tiredness);
     }
     return CLAMP(capacity, 0.0f, 1.0f);
 }
@@ -1257,6 +1341,24 @@ void SimulationDirector::advance_entity_time(
     float physiology_recovery_multiplier
 ) {
     if (dt <= 0.0f) return;
+
+    if (TirednessData* tiredness = d.ledger->try_get_tiredness(entity_id)) {
+        const TirednessStage before = Tiredness::get_stage(*tiredness);
+        const ActivityData* activity = d.ledger->try_get_activity(entity_id);
+        const bool asleep = activity && activity->type == "sleep";
+        if (asleep) {
+            const TileDb* tiles = TileDb::get_singleton();
+            const TileInfo* bed = tiles && !activity->subject_id.is_empty() ?
+                tiles->get_tile_info(activity->subject_id) : nullptr;
+            Tiredness::recover(*tiredness, dt, activity->completed_time, bed ? bed->sleep_recovery : 1.0f);
+        } else {
+            Tiredness::advance(*tiredness, dt);
+        }
+        const TirednessStage after = Tiredness::get_stage(*tiredness);
+        if (after != before && !asleep) {
+            d.sink->on_effect_event(entity_id, "tiredness", Tiredness::stage_id(after), "");
+        }
+    }
 
     EffectsData* fx = d.ledger->try_get_effects(entity_id);
     const float bleed =

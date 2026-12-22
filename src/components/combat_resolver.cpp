@@ -8,6 +8,7 @@
 #include "health.h"
 #include "physiology.h"
 #include "stamina.h"
+#include "tiredness.h"
 #include "data/ability_db.h"
 #include "data/body_part_db.h"
 #include "data/item_db.h"
@@ -72,6 +73,9 @@ float candidate_accuracy(
     if (ctx.attacker_stamina) {
         accuracy += Stamina::combat_accuracy_modifier(*ctx.attacker_stamina);
     }
+    if (ctx.attacker_tiredness) {
+        accuracy += Tiredness::accuracy_modifier(*ctx.attacker_tiredness);
+    }
     if (candidate.armed) {
         accuracy += Equipment::handling_accuracy_modifier(
             candidate.handling_ratio);
@@ -116,6 +120,9 @@ float candidate_speed(
     float speed = candidate.speed;
     if (ctx.attacker_stamina) {
         speed *= Stamina::combat_speed_multiplier(*ctx.attacker_stamina);
+    }
+    if (ctx.attacker_tiredness) {
+        speed *= Tiredness::speed_multiplier(*ctx.attacker_tiredness);
     }
     if (candidate.armed) {
         speed *= Equipment::handling_speed_multiplier(

@@ -19,6 +19,8 @@ const BINDABLE_ACTIONS = {
 		{"id": "ascend_level", "name": "Ascend Level"},
 		{"id": "descent_level", "name": "Descend Level"},
 		{"id": "open_inventory", "name": "Open Inventory"},
+		{"id": "open_crafting", "name": "Crafting"},
+		{"id": "open_health", "name": "Health"},
 		{"id": "wield_item", "name": "Wield Item"},
 		{"id": "open_quests", "name": "Open Quests"},
 		{"id": "open_map", "name": "Open Map"},
@@ -28,6 +30,8 @@ const BINDABLE_ACTIONS = {
 		{"id": "open_movement_modes", "name": "Movement Modes"},
 		{"id": "toggle_run", "name": "Toggle Run"},
 		{"id": "open_wait_menu", "name": "Wait"},
+		{"id": "open_sleep", "name": "Sleep"},
+		{"id": "stop_activity", "name": "Stop Activity"},
 		{"id": "open_structure_mode", "name": "Structure Mode"}
 	],
 	"Structure Editor": [

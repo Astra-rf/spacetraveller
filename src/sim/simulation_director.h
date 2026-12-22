@@ -64,6 +64,7 @@ public:
         const String& recipe_id,
         const Dictionary& context = Dictionary());
     bool start_player_wait(float seconds);
+    bool start_player_sleep();
     void process_player_activity_batch();
     bool request_activity_interruption(const String& interruption_id, uint32_t source_entity = UINT32_MAX);
     bool resolve_player_activity_interruption(const String& resolution);
@@ -158,12 +159,22 @@ private:
     static uint64_t entity_rng_salt(const Entity* entity, uint32_t entity_id);
     Entity* prepare_player_activity_start();
     ActivityData& create_player_activity(const String& type, float total_time, const Entity& player);
-    void launch_player_activity(ActivityData& activity);
+    void launch_player_activity(ActivityData& activity, const Dictionary& extra = Dictionary());
     void schedule_next_activity_work(ActivityData& activity);
     void emit_activity_checkpoint(ActivityData& activity);
     void emit_activity_interrupted(ActivityData& activity);
     void cancel_player_activity(const String& reason, bool restore_menu = true);
     void complete_player_activity();
+    bool is_rested_sleep(const ActivityData& activity) const;
+    struct SleepSpot {
+        String tile_id;
+        String surface;
+        int comfort = 0;
+        int light_penalty = 0;
+    };
+    SleepSpot sleep_spot_at(const Entity& player) const;
+    bool rolls_fall_asleep(const Entity& player, const SleepSpot& spot) const;
+    void fall_asleep(ActivityData& activity);
     Dictionary crafting_context_from_activity(const ActivityData& activity) const;
     bool crafting_station_matches(const ActivityData& activity) const;
     bool validate_crafting_requirements(

@@ -96,9 +96,8 @@
 
     "chest": [0, 8],
     "toilet": [1, 8],
-    "bed": {"at": [[8, 31]], "tall": true},
+    "bed": {"at": [[0, 33]], "autotile": true, "tall": true},
     "bedroll": [3, 8],
-    "bed_double": {"at": [[0, 33]], "autotile": true, "tall": true},
     "bed_frame_iron": [5, 8],
     "bookcase": {"at": [[9, 31], [10, 31], [11, 31]], "tall": true},
     "shelf_small": [7, 8],

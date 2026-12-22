@@ -1087,7 +1087,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="ScreenUI" type="TabContainer" parent="Canvas/ScreenUI/RightPanel" node_paths=PackedStringArray("_GameWorld", "DayLabel", "TimeLabel", "SunLabel", "StaminaValue", "StaminaBar", "ConsciousnessValue", "ConsciousnessBar", "PainValue", "PainBar", "BloodValue", "BloodBar", "BodyGrid", "LookController")]
+[node name="ScreenUI" type="TabContainer" parent="Canvas/ScreenUI/RightPanel" node_paths=PackedStringArray("_GameWorld", "DayLabel", "TimeLabel", "SunLabel", "StaminaValue", "StaminaBar", "TirednessValue", "ConsciousnessValue", "ConsciousnessBar", "PainValue", "PainBar", "BloodValue", "BloodBar", "BodyGrid", "LookController")]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.0
@@ -1102,6 +1102,7 @@ TimeLabel = NodePath("Vitals/VBoxContainer/TimeLabel")
 SunLabel = NodePath("Vitals/VBoxContainer/SunLabel")
 StaminaValue = NodePath("Vitals/VBoxContainer/StaminaResource/StaminaValue")
 StaminaBar = NodePath("Vitals/VBoxContainer/StaminaResource/StaminaBar")
+TirednessValue = NodePath("Vitals/VBoxContainer/TirednessResource/TirednessValue")
 ConsciousnessValue = NodePath("Vitals/VBoxContainer/ConsciousnessResource/ConsciousnessValue")
 ConsciousnessBar = NodePath("Vitals/VBoxContainer/ConsciousnessResource/ConsciousnessBar")
 PainValue = NodePath("Vitals/VBoxContainer/BodyGrid/PainPart/Label")
@@ -1211,6 +1212,26 @@ show_percentage = false
 [node name="StaminaValue" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/StaminaResource"]
 custom_minimum_size = Vector2(54, 0)
 layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "--"
+vertical_alignment = 1
+
+[node name="TirednessResource" type="HBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TirednessLabel" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/TirednessResource"]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 12
+text = "Tiredness:"
+vertical_alignment = 1
+
+[node name="TirednessValue" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/TirednessResource"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
 theme_override_font_sizes/font_size = 12
 text = "--"
 vertical_alignment = 1

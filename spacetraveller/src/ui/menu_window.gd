@@ -34,6 +34,9 @@ func _on_prev_tab() -> void:
 
 func _on_menu_toggled(id: String, is_open: bool, params: Dictionary) -> void:
 	if id == menu_id:
+		if visible and is_open and params.has("tab") and tabs and tabs.get_tab_title(tabs.current_tab).to_lower() == str(params.tab).to_lower():
+			InputManager.pop_mode.call_deferred()
+			return
 		if visible and not is_open:
 			_notify_menu_closed()
 			menu_params.clear()

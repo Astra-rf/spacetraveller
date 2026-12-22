@@ -87,10 +87,11 @@ func apply_loaded_data() -> void:
 		
 	if loaded_save_data.has("world") and _GameWorld:
 		_GameWorld.load_save_data(loaded_save_data["world"])
+		_GameWorld.set_calendar_turn(TimeManager.total_turns)
 		# Entity 0 (player) position, anatomy, clothing, health, equipment
 		# are all restored inside _GameWorld.load_save_data()
 		_GameWorld.update_world_bubble(_GameWorld.get_player_position())
-		_GameWorld.update_city_population(TimeManager.total_turns, TimeManager.is_daytime())
+		_GameWorld.update_townsfolk(TimeManager.total_turns, TimeManager.is_daytime())
 		if _GameWorld.has_player_activity():
 			_GameWorld.call_deferred("restore_player_activity")
 

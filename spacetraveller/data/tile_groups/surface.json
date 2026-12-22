@@ -10,7 +10,7 @@
     "id": "forest_floor",
     "entries": [
       { "tile": "grass", "weight": 960 },
-      { "tile": "dirt", "weight": 280 },
+      { "tile": "dirt", "weight": 126 },
       { "tile": "bush_stalk", "weight": 200 },
       { "tile": "tree_oak", "weight": 120 },
       { "tile": "tree_birch", "weight": 60 },

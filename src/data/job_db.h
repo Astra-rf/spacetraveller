@@ -5,10 +5,30 @@
 #include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string.hpp>
+#include <godot_cpp/variant/vector2i.hpp>
 #include <vector>
 #include "database.h"
 
 namespace godot {
+
+struct ScheduleWindow {
+    static constexpr int AWAY_RADIUS = 72;
+
+    int start_second = 0;
+    int end_second = 0;
+    std::vector<String> tags;
+    bool away = false;
+    float chance = 1.0f;
+    int jitter_seconds = 0;
+    int radius = AWAY_RADIUS;
+
+    bool contains(int p_second_of_day) const {
+        if (start_second == end_second) return true;
+        return start_second < end_second
+            ? p_second_of_day >= start_second && p_second_of_day < end_second
+            : p_second_of_day >= start_second || p_second_of_day < end_second;
+    }
+};
 
 struct JobInfo {
     String id;
@@ -24,6 +44,9 @@ struct JobInfo {
     std::vector<String> quest_kinds;
     uint16_t vendor_loot_table = 0;
     Dictionary quest_loot_tables;
+    std::vector<ScheduleWindow> schedule;
+
+    int schedule_window_at(int64_t p_calendar_turn, const Vector2i& p_home) const;
 };
 
 class JobDb : public Object, public DataBase<JobInfo, JobDb> {

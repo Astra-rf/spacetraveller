@@ -468,7 +468,8 @@ static bool apply_structure_spawn_rule(
     EntityLedger& p_ledger,
     EntityTracker& p_tracker,
     TurnScheduler& p_scheduler,
-    const PointOfInterestScope& p_scope
+    const PointOfInterestScope& p_scope,
+    std::vector<uint32_t>& r_scoped
 ) {
     if (p_rule.entity.is_empty()) return false;
 
@@ -487,6 +488,7 @@ static bool apply_structure_spawn_rule(
             ai->has_routine_scope = p_scope.is_valid();
             ai->routine_structure_id = p_scope.structure_id;
             ai->routine_scope_origin = p_scope.origin;
+            if (ai->has_routine_scope) r_scoped.push_back(cell->entity_id);
         }
     }
 
@@ -504,7 +506,8 @@ static bool apply_structure_spawn_group_rule(
     EntityLedger& p_ledger,
     EntityTracker& p_tracker,
     TurnScheduler& p_scheduler,
-    const PointOfInterestScope& p_scope
+    const PointOfInterestScope& p_scope,
+    std::vector<uint32_t>& r_scoped
 ) {
     if (p_rule.entity_group.is_empty()) return false;
 
@@ -561,13 +564,14 @@ static bool apply_structure_spawn_group_rule(
             ai->has_routine_scope = p_scope.is_valid();
             ai->routine_structure_id = p_scope.structure_id;
             ai->routine_scope_origin = p_scope.origin;
+            if (ai->has_routine_scope) r_scoped.push_back(cell->entity_id);
         }
     }
 
     return true;
 }
 
-void WorldSpawner::spawn_for_active_cells(
+std::vector<uint32_t> WorldSpawner::spawn_for_active_cells(
     uint32_t p_world_seed,
     float p_spawn_turn_time,
     const std::vector<uint64_t>& p_active_cells,
@@ -579,6 +583,7 @@ void WorldSpawner::spawn_for_active_cells(
     TurnScheduler& p_scheduler,
     WorldSpawnState& p_spawn_state
 ) {
+    std::vector<uint32_t> scoped;
     for (uint64_t packed : p_active_cells) {
         if (p_spawn_state.has_attempted(packed)) continue;
 
@@ -614,12 +619,12 @@ void WorldSpawner::spawn_for_active_cells(
                                 break;
                             case RuleType::SPAWN_ENTITY:
                                 if (!spawned_from_rule) {
-                                    spawned_from_rule = apply_structure_spawn_rule(p_world_seed, p_spawn_turn_time, dungeon_structure.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope);
+                                    spawned_from_rule = apply_structure_spawn_rule(p_world_seed, p_spawn_turn_time, dungeon_structure.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope, scoped);
                                 }
                                 break;
                             case RuleType::SPAWN_ENTITY_GROUP:
                                 if (!spawned_from_rule) {
-                                    spawned_from_rule = apply_structure_spawn_group_rule(p_world_seed, p_spawn_turn_time, dungeon_structure.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope);
+                                    spawned_from_rule = apply_structure_spawn_group_rule(p_world_seed, p_spawn_turn_time, dungeon_structure.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope, scoped);
                                 }
                                 break;
                             case RuleType::SET_METADATA:
@@ -690,12 +695,12 @@ void WorldSpawner::spawn_for_active_cells(
                                 break;
                             case RuleType::SPAWN_ENTITY:
                                 if (!spawned_from_rule) {
-                                    spawned_from_rule = apply_structure_spawn_rule(p_world_seed, p_spawn_turn_time, city_structure.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope);
+                                    spawned_from_rule = apply_structure_spawn_rule(p_world_seed, p_spawn_turn_time, city_structure.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope, scoped);
                                 }
                                 break;
                             case RuleType::SPAWN_ENTITY_GROUP:
                                 if (!spawned_from_rule) {
-                                    spawned_from_rule = apply_structure_spawn_group_rule(p_world_seed, p_spawn_turn_time, city_structure.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope);
+                                    spawned_from_rule = apply_structure_spawn_group_rule(p_world_seed, p_spawn_turn_time, city_structure.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope, scoped);
                                 }
                                 break;
                             case RuleType::SET_METADATA:
@@ -745,12 +750,12 @@ void WorldSpawner::spawn_for_active_cells(
                                 break;
                             case RuleType::SPAWN_ENTITY:
                                 if (!spawned_from_rule) {
-                                    spawned_from_rule = apply_structure_spawn_rule(p_world_seed, p_spawn_turn_time, surface_feature.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope);
+                                    spawned_from_rule = apply_structure_spawn_rule(p_world_seed, p_spawn_turn_time, surface_feature.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope, scoped);
                                 }
                                 break;
                             case RuleType::SPAWN_ENTITY_GROUP:
                                 if (!spawned_from_rule) {
-                                    spawned_from_rule = apply_structure_spawn_group_rule(p_world_seed, p_spawn_turn_time, surface_feature.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope);
+                                    spawned_from_rule = apply_structure_spawn_group_rule(p_world_seed, p_spawn_turn_time, surface_feature.structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope, scoped);
                                 }
                                 break;
                             case RuleType::SET_METADATA:
@@ -817,12 +822,12 @@ void WorldSpawner::spawn_for_active_cells(
                             break;
                         case RuleType::SPAWN_ENTITY:
                             if (!spawned_from_rule) {
-                                spawned_from_rule = apply_structure_spawn_rule(p_world_seed, p_spawn_turn_time, structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope);
+                                spawned_from_rule = apply_structure_spawn_rule(p_world_seed, p_spawn_turn_time, structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope, scoped);
                             }
                             break;
                         case RuleType::SPAWN_ENTITY_GROUP:
                             if (!spawned_from_rule) {
-                                spawned_from_rule = apply_structure_spawn_group_rule(p_world_seed, p_spawn_turn_time, structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope);
+                                spawned_from_rule = apply_structure_spawn_group_rule(p_world_seed, p_spawn_turn_time, structure_id, rule, pos, p_bubble, p_entity_archive, p_ledger, p_tracker, p_scheduler, scope, scoped);
                             }
                             break;
                         case RuleType::SET_METADATA:
@@ -863,6 +868,7 @@ void WorldSpawner::spawn_for_active_cells(
             }
         }
     }
+    return scoped;
 }
 
 }

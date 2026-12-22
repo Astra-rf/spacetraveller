@@ -30,6 +30,7 @@ class TileDb;
 class WorldBubble {
 public:
     using TileSource = std::function<uint16_t(int world_x, int world_y, int world_z)>;
+    using EntityMarkSource = std::function<Color(uint32_t entity_id)>;
 
     enum Layer {
         LAYER_TILE = 0,
@@ -54,6 +55,7 @@ public:
         uint16_t entity_sprite_id = 0;
         uint16_t entity_atlas_x = 0;
         uint16_t entity_atlas_y = 0;
+        Color entity_mark = Color(0, 0, 0, 0);
         bool draw_overlay = false;
         uint16_t overlay_atlas_x = 0;
         uint16_t overlay_atlas_y = 0;
@@ -102,6 +104,7 @@ private:
     int active_z = 0;
     uint64_t traversal_revision = 1;
     TileSource tile_source = nullptr;
+    EntityMarkSource entity_mark_source = nullptr;
 
     uint64_t make_cell_key(int world_x, int world_y) const;
     uint64_t make_cell_key_at_z(int world_x, int world_y, int world_z) const;
@@ -138,6 +141,7 @@ public:
     WorldBubble() = default;
 
     void set_tile_source(TileSource p_source) { tile_source = p_source; }
+    void set_entity_mark_source(EntityMarkSource p_source) { entity_mark_source = p_source; }
     void set_active_radius(int p_radius) { active_radius = p_radius; }
     int get_active_radius() const { return active_radius; }
     void set_player_vision_radius(int p_radius) { vision_radius = p_radius; }

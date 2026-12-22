@@ -132,7 +132,7 @@
     "joins": "wall",
     "casts_shadow": true,
     "solid": true,
-    "tags": ["TRANSPARENT", "CAN_OPEN", "CAN_CLOSE", "SMASHABLE"],
+    "tags": ["WINDOW", "TRANSPARENT", "CAN_OPEN", "CAN_CLOSE", "SMASHABLE"],
     "opens_to": "w_window_o",
     "closes_to": "w_window_curtain",
     "smash_loot_table": "glass_smashed"
@@ -143,7 +143,7 @@
     "joins": "wall",
     "casts_shadow": true,
     "solid": false,
-    "tags": ["TRANSPARENT", "CAN_CLOSE", "SMASHABLE"],
+    "tags": ["WINDOW", "TRANSPARENT", "CAN_CLOSE", "SMASHABLE"],
     "closes_to": "w_window_c",
     "smash_loot_table": "glass_smashed"
   },
@@ -153,7 +153,7 @@
     "joins": "wall",
     "casts_shadow": true,
     "solid": true,
-    "tags": ["CAN_OPEN", "SMASHABLE"],
+    "tags": ["WINDOW", "CAN_OPEN", "SMASHABLE"],
     "opens_to": "w_window_c",
     "smash_loot_table": "glass_smashed"
   },

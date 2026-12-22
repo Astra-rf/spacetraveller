@@ -79,6 +79,13 @@
     "default_ai_state": "idle",
     "traits": []
   },
+  "watchman": {
+    "display_name": "Watchman",
+    "dialogues": ["guard"],
+    "reaction_policy": "aggressive",
+    "default_ai_state": "wander",
+    "traits": []
+  },
   "prisoner": {
     "display_name": "Prisoner",
     "dialogues": ["prisoner"],
@@ -125,6 +132,8 @@
     "faction": "settlement",
     "default_ai_state": "idle",
     "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "fruit_veg_vendor_stock"
   },
   "merchant_fish": {
@@ -134,6 +143,8 @@
     "faction": "settlement",
     "default_ai_state": "idle",
     "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "fish_vendor_stock"
   },
   "merchant_food": {
@@ -143,6 +154,8 @@
     "faction": "settlement",
     "default_ai_state": "idle",
     "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "food_vendor_stock"
   },
   "merchant_foraging": {
@@ -152,6 +165,8 @@
     "faction": "settlement",
     "default_ai_state": "idle",
     "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "foraging_vendor_stock"
   },
   "merchant_weapons": {
@@ -161,6 +176,8 @@
     "faction": "settlement",
     "default_ai_state": "idle",
     "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "weapon_vendor_stock"
   },
   "merchant_armor": {
@@ -170,6 +187,8 @@
     "faction": "settlement",
     "default_ai_state": "idle",
     "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "armor_vendor_stock"
   },
   "merchant_clothing": {
@@ -179,6 +198,8 @@
     "faction": "settlement",
     "default_ai_state": "idle",
     "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "clothing_vendor_stock"
   },
   "merchant_scavenger": {
@@ -198,6 +219,40 @@
     "traits": [],
     "context_tags": ["villager", "customer"]
   },
+  "resident": {
+    "display_name": "Villager",
+    "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "wander",
+    "traits": [],
+    "context_tags": ["resident", "villager", "customer"],
+    "schedule": [
+      {"hours": [22, 7], "tags": ["sleep"], "jitter_minutes": 45},
+      {"hours": [0, 24], "tags": ["home"]}
+    ]
+  },
+  "traveller": {
+    "display_name": "Traveller",
+    "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "wander",
+    "traits": [],
+    "context_tags": ["traveller"]
+  },
+  "visitor": {
+    "display_name": "Visitor",
+    "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "wander",
+    "traits": [],
+    "context_tags": ["visitor", "villager", "customer"],
+    "schedule": [
+      {"hours": [0, 24], "tags": ["tavern", "shopping", "park"], "away": true, "radius": 11}
+    ]
+  },
   "tavern_worker": {
     "display_name": "Tavern Worker",
     "dialogues": ["tavern_worker"],
@@ -205,7 +260,8 @@
     "faction": "settlement",
     "default_ai_state": "wander",
     "traits": [],
-    "context_tags": ["worker", "tavern_worker"]
+    "context_tags": ["worker", "tavern_worker"],
+    "schedule": [{"hours": [9, 1], "tags": ["work"]}, {"hours": [1, 9], "tags": ["sleep"]}]
   },
   "monster": {
     "display_name": "Monster",

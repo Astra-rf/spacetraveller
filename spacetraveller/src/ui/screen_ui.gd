@@ -189,6 +189,9 @@ func _on_interact_event(entity_id: int, target_id: int) -> void:
 		return
 	if not _GameWorld or not _GameWorld.can_interact_with_entity(target_id):
 		return
+	if _GameWorld.is_entity_asleep(target_id):
+		EventBus.post("info", "%s is asleep." % _npc_real_name(target_id))
+		return
 	if not DialogueService.has_dialogue_for(_GameWorld, target_id):
 		return
 	InputManager.toggle_menu("conversation", {"target": target_id})

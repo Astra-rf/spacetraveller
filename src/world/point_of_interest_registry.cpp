@@ -9,6 +9,7 @@
 #include "world_generator.h"
 
 #include <algorithm>
+#include <cmath>
 
 using namespace godot;
 
@@ -229,6 +230,7 @@ std::vector<Vector3i> PointOfInterestRegistry::find_compatible(
     const PointOfInterestScope& p_scope,
     int p_z,
     const Array& p_roles,
+    const std::vector<String>& p_tags,
     const Vector3i& p_last_position,
     bool p_has_last_position
 ) const {
@@ -237,6 +239,7 @@ std::vector<Vector3i> PointOfInterestRegistry::find_compatible(
     for (const auto& pair : points) {
         const PointOfInterestInfo& info = pair.second;
         if (info.position.z != p_z || !(info.scope == p_scope)
+            || !tags_overlap(info.tags, p_tags)
             || !is_available_to_roles(pair.first, info, p_roles)) {
             continue;
         }
@@ -297,6 +300,20 @@ std::vector<Vector3i> PointOfInterestRegistry::find_compatible_in_chunk(
         }
     }
     return preferred;
+}
+
+std::unordered_map<uint64_t, Vector3i> PointOfInterestRegistry::find_structure_spots(
+    const String& p_structure_id
+) const {
+    std::unordered_map<uint64_t, Vector3i> spots;
+    for (const auto& pair : points) {
+        const PointOfInterestScope& scope = pair.second.scope;
+        if (scope.structure_id != p_structure_id) continue;
+        spots.try_emplace(
+            WorldCoords::pack_coords_3d(scope.origin.x, scope.origin.y, scope.origin.z),
+            pair.second.position);
+    }
+    return spots;
 }
 
 std::vector<Vector3i> PointOfInterestRegistry::find_in_chunk(
@@ -431,15 +448,10 @@ void PointOfInterestRegistry::rebuild_reservations(EntityLedger& p_ledger) {
         const SocialProfileData* profile = p_ledger.try_get_social_profile(id);
         const Vector3i target = ai->routine_target;
         const PointOfInterestInfo* point = get(target);
-        const PointOfInterestScope scope{ai->routine_structure_id, ai->routine_scope_origin};
-        const bool target_matches_routine = point
-            && (ai->has_routine_scope
-                ? point->scope == scope
-                : p_ledger.is_ambient(id));
         if (!entity
             || !profile
+            || !point
             || target.z != entity->z
-            || !target_matches_routine
             || !roles_overlap(point->allowed_roles, profile->context_tags)
             || !try_reserve(target, id)) {
             release_for_entity(id);

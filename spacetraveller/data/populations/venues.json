@@ -1,0 +1,35 @@
+{
+  "entity_group": "visitors",
+  "spawn_turns": [20, 90],
+  "venues": [
+    {
+      "chunk": "tavern",
+      "visits": [2, 4],
+      "crowds": [
+        {"hours": [12, 14], "count": 5},
+        {"hours": [14, 17], "count": 7},
+        {"hours": [17, 24], "count": 10}
+      ]
+    },
+    {
+      "chunk": "food_market",
+      "visits": [1, 3],
+      "crowds": [{"hours": [8, 18], "count": 6}]
+    },
+    {
+      "chunk": "equipment_market",
+      "visits": [1, 3],
+      "crowds": [{"hours": [8, 18], "count": 5}]
+    },
+    {
+      "chunk": "park",
+      "visits": [1, 3],
+      "crowds": [{"hours": [8, 19], "count": 4}]
+    },
+    {
+      "structure": "merchant_carriage",
+      "visits": [1, 2],
+      "crowds": [{"hours": [7, 19], "count": 2}]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "groups": [
+    {
+      "entity_group": "travellers",
+      "day_target": 8,
+      "night_target": 2,
+      "spawn_turns": [8, 48]
+    },
+    {
+      "entity_group": "watchmen",
+      "day_target": 2,
+      "night_target": 2,
+      "spawn_turns": [30, 240]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ class WorldSpawnState;
 
 class WorldSpawner {
 public:
-    static void spawn_for_active_cells(
+    static std::vector<uint32_t> spawn_for_active_cells(
         uint32_t p_world_seed,
         float p_spawn_turn_time,
         const std::vector<uint64_t>& p_active_cells,

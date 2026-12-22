@@ -1,6 +1,7 @@
 #include "job_db.h"
 #include "core/id_registry.h"
 #include <godot_cpp/core/class_db.hpp>
+#include <cmath>
 
 namespace godot {
 
@@ -22,6 +23,58 @@ static Array to_array(const std::vector<String> &p_values) {
         arr.push_back(value);
     }
     return arr;
+}
+
+static std::vector<ScheduleWindow> parse_schedule(const Variant &p_var) {
+    std::vector<ScheduleWindow> result;
+    if (p_var.get_type() != Variant::ARRAY) return result;
+    Array rows = p_var;
+    for (int i = 0; i < rows.size(); i++) {
+        if (rows[i].get_type() != Variant::DICTIONARY) continue;
+        Dictionary row = rows[i];
+        Array hours = row.get("hours", Array());
+        if (hours.size() != 2) continue;
+        ScheduleWindow window;
+        window.start_second = static_cast<int>(std::round(double(hours[0]) * 3600.0)) % 86400;
+        window.end_second = static_cast<int>(std::round(double(hours[1]) * 3600.0)) % 86400;
+        window.tags = parse_string_list(row.get("tags", Array()));
+        window.away = bool(row.get("away", false));
+        window.chance = CLAMP(float(row.get("chance", 1.0)), 0.0f, 1.0f);
+        window.jitter_seconds = MAX(0, int(row.get("jitter_minutes", 0)) * 60);
+        window.radius = MAX(0, int(row.get("radius", ScheduleWindow::AWAY_RADIUS)));
+        if (!window.tags.empty()) {
+            result.push_back(window);
+        }
+    }
+    return result;
+}
+
+static uint64_t mix(uint64_t p_value) {
+    p_value += 0x9E3779B97F4A7C15ULL;
+    p_value = (p_value ^ (p_value >> 30)) * 0xBF58476D1CE4E5B9ULL;
+    p_value = (p_value ^ (p_value >> 27)) * 0x94D049BB133111EBULL;
+    return p_value ^ (p_value >> 31);
+}
+
+int JobInfo::schedule_window_at(int64_t p_calendar_turn, const Vector2i& p_home) const {
+    constexpr int64_t SECONDS_PER_DAY = 86400;
+    const int64_t day = p_calendar_turn >= 0
+        ? p_calendar_turn / SECONDS_PER_DAY
+        : (p_calendar_turn - SECONDS_PER_DAY + 1) / SECONDS_PER_DAY;
+    const int second_of_day = static_cast<int>(p_calendar_turn - day * SECONDS_PER_DAY);
+    const uint64_t seed = (static_cast<uint64_t>(static_cast<uint32_t>(p_home.x)) << 32)
+        | static_cast<uint32_t>(p_home.y);
+    for (int i = 0; i < static_cast<int>(schedule.size()); i++) {
+        const ScheduleWindow& window = schedule[i];
+        const uint64_t roll = mix(seed ^ mix(static_cast<uint64_t>(day) * 64 + i));
+        if (window.chance < 1.0f && (roll % 10000) / 10000.0f >= window.chance) continue;
+        const int shift = window.jitter_seconds > 0
+            ? static_cast<int>((roll >> 20) % (2 * window.jitter_seconds + 1)) - window.jitter_seconds
+            : 0;
+        const int shifted = static_cast<int>(((second_of_day - shift) % SECONDS_PER_DAY + SECONDS_PER_DAY) % SECONDS_PER_DAY);
+        if (window.contains(shifted)) return i;
+    }
+    return -1;
 }
 
 void JobDb::_bind_methods() {
@@ -65,6 +118,7 @@ JobInfo JobDb::_parse_row(const Dictionary &p_data) {
         info.vendor_loot_table = IdRegistry::get_singleton()->register_string(vendor_loot_table);
     }
     info.quest_loot_tables = p_data.get("quest_loot_tables", Dictionary());
+    info.schedule = parse_schedule(p_data.get("schedule", Array()));
     return info;
 }
 

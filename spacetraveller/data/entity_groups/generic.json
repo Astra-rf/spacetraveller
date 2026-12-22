@@ -50,12 +50,33 @@
     ]
   },
   {
-    "id": "city_ambient_population",
+    "id": "travellers",
     "entries": [
       {
         "entity": "human",
         "weight": 1,
-        "job": "villager"
+        "job": "traveller"
+      }
+    ]
+  },
+  {
+    "id": "visitors",
+    "entries": [
+      {
+        "entity": "human",
+        "weight": 1,
+        "job": "visitor"
+      }
+    ]
+  },
+  {
+    "id": "watchmen",
+    "entries": [
+      {
+        "entity": "human",
+        "weight": 1,
+        "job": "watchman",
+        "dialogue_id": "guard"
       }
     ]
   },
@@ -63,6 +84,13 @@
     "id": "bear_cave_entities",
     "entries": [
       { "entity": "bear", "weight": 1, "job": "animal" }
+    ]
+  },
+  {
+    "id": "house_resident_extra",
+    "entries": [
+      { "none": true, "weight": 1 },
+      { "entity": "human", "weight": 1, "job": "resident" }
     ]
   }
 ]

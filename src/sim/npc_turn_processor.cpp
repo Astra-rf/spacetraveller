@@ -11,13 +11,14 @@
 #include "core/tag_registry.h"
 #include "core/world_coords.h"
 #include "data/faction_db.h"
+#include "data/job_db.h"
 #include "data/tile_db.h"
 #include "entities/entity_tracker.h"
 #include "path/path_request.h"
 #include "path/path_result.h"
 #include "world/traversal_rules.h"
 #include "world/point_of_interest_registry.h"
-#include "world/city_population_director.h"
+#include "world/traveller_director.h"
 
 #include <godot_cpp/variant/utility_functions.hpp>
 
@@ -124,6 +125,18 @@ bool reaction_condition_allows_target(
     return attack_policy_allows_target(target_id, ai, ledger);
 }
 
+constexpr int COARSE_TURNS = 10;
+
+const JobInfo* scheduled_job(const AIData& ai, const SocialProfileData* profile, bool traveller) {
+    if ((!ai.has_routine_scope && !traveller) || !profile || !JobDb::get_singleton()) return nullptr;
+    if (ai.state != ai.home_state
+        || (ai.home_state != AIState::WANDER && ai.home_state != AIState::IDLE)) {
+        return nullptr;
+    }
+    const JobInfo* job = JobDb::get_singleton()->get_job_info(profile->job);
+    return job && !job->schedule.empty() ? job : nullptr;
+}
+
 bool should_scan(AIData& ai) {
     if (ai.state == AIState::COMBAT || ai.state == AIState::FLEE) return true;
     if (ai.reaction_policy == ReactionPolicy::PASSIVE) return false;
@@ -131,7 +144,11 @@ bool should_scan(AIData& ai) {
         --ai.calm_scan_countdown;
         return false;
     }
-    ai.calm_scan_countdown = UtilityFunctions::randi_range(1, 3);
+    const bool hunter = ai.reaction_policy == ReactionPolicy::AGGRESSIVE
+        || ai.reaction_policy == ReactionPolicy::PREDATORY;
+    ai.calm_scan_countdown = hunter
+        ? UtilityFunctions::randi_range(1, 3)
+        : UtilityFunctions::randi_range(2, 5);
     return true;
 }
 
@@ -261,7 +278,51 @@ void NpcTurnProcessor::run_turn(
         return;
     }
 
+    auto wake = [&]() {
+        ai->asleep = false;
+        loco->movement_mode = MovementMode::WALK;
+    };
+    if (ai->asleep
+        && !(ai->state == ai->home_state
+            && (!ai->routine_has_target || ai->routine_phase == RoutinePhase::DWELLING))) {
+        wake();
+    }
+
+    const SocialProfileData* social_profile = director.d.ledger->try_get_social_profile(entity_id);
+    if (director.processing_activity_batch
+        && ai->state == ai->home_state
+        && (ai->state == AIState::WANDER || ai->state == AIState::IDLE)
+        && !director.d.ledger->is_ambient(entity_id)
+        && !director.d.bubble->is_cell_visible(entity->x, entity->y)) {
+        const JobInfo* job = scheduled_job(*ai, social_profile, false);
+        const int window = job ? director.schedule_window(*job, *ai, base_time) : -1;
+        const bool paused = window >= 0
+            && !ai->routine_has_target
+            && ai->routine_retry_turns > 0;
+        const bool needs_routine = job
+            ? window >= 0 && !paused
+            : ai->has_routine_scope && ai->home_state == AIState::WANDER;
+        const bool dwelling = ai->routine_has_target
+            && ai->routine_phase == RoutinePhase::DWELLING
+            && ai->routine_dwell_remaining > COARSE_TURNS;
+        const bool idle = !ai->routine_has_target
+            && !needs_routine
+            && (paused
+                || ai->state == AIState::WANDER
+                || Vector2i(entity->x, entity->y) == ai->home_position);
+        if (window == ai->schedule_window && (dwelling || idle)) {
+            if (dwelling) ai->routine_dwell_remaining -= COARSE_TURNS;
+            ai->wait_turns = std::max(0, ai->wait_turns - COARSE_TURNS);
+            ai->routine_retry_turns = std::max(0, ai->routine_retry_turns - COARSE_TURNS);
+            const float actor_speed = loco->speed > 0.0f ? loco->speed : 1.0f;
+            director.finish_entity_action(
+                entity_id, COARSE_TURNS * ActionCost::WAIT / actor_speed, base_time);
+            return;
+        }
+    }
+
     auto cancel_routine = [&](bool p_retry) {
+        if (ai->asleep) wake();
         if (director.d.poi_registry) {
             director.d.poi_registry->release_for_entity(entity_id);
         }
@@ -287,7 +348,7 @@ void NpcTurnProcessor::run_turn(
     };
 
     bool target_visible = false;
-    if (should_scan(*ai)) {
+    if (!ai->asleep && should_scan(*ai)) {
         int radius = std::max(1, ai->reaction_radius);
         const AnatomyData* anatomy = director.d.ledger->try_get_anatomy(entity_id);
         if (anatomy) {
@@ -408,7 +469,7 @@ void NpcTurnProcessor::run_turn(
         target_visible = false;
     }
 
-    if (ai->state != AIState::WANDER && ai->routine_has_target) {
+    if (ai->state != AIState::WANDER && ai->state != AIState::IDLE && ai->routine_has_target) {
         cancel_routine(false);
     }
 
@@ -454,6 +515,7 @@ void NpcTurnProcessor::run_turn(
             "",
             can_open_doors
         );
+        traversal.set_prefer_roads(ai->state == AIState::WANDER || ai->state == AIState::IDLE);
         PathRequest request;
         request.start = from;
         request.goal = to;
@@ -463,354 +525,64 @@ void NpcTurnProcessor::run_turn(
     };
 
     bool has_routine_goal = false;
-    bool has_ambient_goal = false;
-    bool ambient_goal_is_road = false;
-    bool venue_transit_goal = false;
     Vector2i routine_goal(entity->x, entity->y);
-    const SocialProfileData* social_profile = director.d.ledger->try_get_social_profile(entity_id);
-    AmbientJourneyData* ambient = director.d.city_population
-        ? director.d.city_population->get_journey(entity_id)
-        : nullptr;
+    Traveller* traveller = director.d.travellers ? director.d.travellers->get(entity_id) : nullptr;
 
-    if (ambient && ai->state != AIState::WANDER
-        && ambient->phase != AmbientJourneyPhase::FOLLOWING_ROUTE) {
-        director.d.city_population->cancel_detour(entity_id);
+    const JobInfo* job = scheduled_job(*ai, social_profile, traveller != nullptr);
+    const bool scheduled = job != nullptr;
+    const int schedule_index = scheduled ? director.schedule_window(*job, *ai, base_time) : -1;
+    const ScheduleWindow* schedule_window =
+        schedule_index >= 0 ? &job->schedule[schedule_index] : nullptr;
+    if (schedule_index != ai->schedule_window) {
+        ai->schedule_window = schedule_index;
+        ai->routine_has_last_position = false;
+        if (ai->routine_has_target) cancel_routine(false);
+        else if (ai->asleep) wake();
     }
 
-    if (ambient && ai->state == AIState::WANDER) {
-        const Vector3i current(entity->x, entity->y, entity->z);
-        auto wait_and_finish = [&]() {
-            const float actor_speed = loco->speed > 0.0f ? loco->speed : 1.0f;
-            director.finish_entity_action(
-                entity_id, ActionCost::WAIT / actor_speed, base_time);
-        };
-
-        if (ambient->venue_key != NO_AMBIENT_VENUE
-            && !director.d.city_population->is_venue_assignment_valid(entity_id)) {
-            if (!director.d.city_population->retry_or_abandon_venue(entity_id)) {
-                director.d.city_population->despawn_ambient(entity_id);
-                return;
-            }
-            wait_and_finish();
-            return;
-        }
-
-        if (ambient->phase == AmbientJourneyPhase::APPROACHING_VENUE) {
-            while (ambient->route_index
-                    < static_cast<int>(ambient->route.size())
-                && current == ambient->route[ambient->route_index]) {
-                ++ambient->route_index;
-            }
-            if (ambient->route_index
-                < static_cast<int>(ambient->route.size())) {
-                const Vector3i& step = ambient->route[ambient->route_index];
-                has_ambient_goal = true;
-                has_routine_goal = true;
-                routine_goal = Vector2i(step.x, step.y);
-                ambient_goal_is_road = true;
-            } else {
-                if (!ambient->venue_entrance_reached
-                    && current == ambient->venue_entrance) {
-                    ambient->venue_entrance_reached = true;
-                    ai->path_retry_countdown = 0;
-                    ai->routine_failed_attempts = 0;
-                    Locomotion::clear_path(*loco);
-                }
-                if (!ambient->venue_entrance_reached) {
-                    has_routine_goal = true;
-                    venue_transit_goal = true;
-                    routine_goal = Vector2i(
-                        ambient->venue_entrance.x,
-                        ambient->venue_entrance.y);
-                } else if (current == ambient->venue_entry_activity) {
-                    if (!director.d.city_population->begin_venue_activity(
-                            entity_id)) {
-                        if (!director.d.city_population->retry_or_abandon_venue(
-                                entity_id)) {
-                            director.d.city_population->despawn_ambient(entity_id);
-                            return;
-                        }
-                    }
-                    wait_and_finish();
-                    return;
-                } else {
-                    has_routine_goal = true;
-                    venue_transit_goal = true;
-                    routine_goal = Vector2i(
-                        ambient->venue_entry_activity.x,
-                        ambient->venue_entry_activity.y);
-                }
-            }
-        }
-
-        if (ambient->phase == AmbientJourneyPhase::LEAVING_VENUE) {
-            if (!ambient->venue_entrance_reached
-                && current == ambient->venue_entrance) {
-                ambient->venue_entrance_reached = true;
-                ai->path_retry_countdown = 0;
-                ai->routine_failed_attempts = 0;
-                Locomotion::clear_path(*loco);
-            }
-            if (!ambient->venue_entrance_reached) {
-                has_routine_goal = true;
-                venue_transit_goal = true;
-                routine_goal = Vector2i(
-                    ambient->venue_entrance.x,
-                    ambient->venue_entrance.y);
-            } else if (current == ambient->venue_road_access) {
-                if (!director.d.city_population->finish_venue_departure(
-                        entity_id)) {
-                    director.d.city_population->despawn_ambient(entity_id);
-                    return;
-                }
-            } else {
-                    has_routine_goal = true;
-                venue_transit_goal = true;
-                routine_goal = Vector2i(
-                    ambient->venue_road_access.x,
-                    ambient->venue_road_access.y);
-            }
-        }
-
-        if (ambient->phase == AmbientJourneyPhase::DWELLING) {
-            if (ambient->dwell_remaining > 0) --ambient->dwell_remaining;
-            if (ambient->dwell_remaining <= 0) {
-                if (director.d.poi_registry) {
-                    director.d.poi_registry->release_for_entity(entity_id);
-                }
-                ambient->phase = AmbientJourneyPhase::RETURNING_TO_ROAD;
-                ambient->return_final_index =
-                    static_cast<int>(ambient->detour_final_path.size()) - 2;
-                ambient->blocked_turns = 0;
-                Locomotion::clear_path(*loco);
-                if (ambient->return_final_index < 0) {
-                    ambient->phase = AmbientJourneyPhase::FOLLOWING_ROUTE;
-                    director.d.city_population->reroute(entity_id);
-                }
-            }
-            const float actor_speed = loco->speed > 0.0f ? loco->speed : 1.0f;
-            director.finish_entity_action(entity_id, ActionCost::WAIT / actor_speed, base_time);
-            return;
-        }
-
-        if (ambient->phase == AmbientJourneyPhase::RETURNING_TO_ROAD) {
-            while (ambient->return_final_index >= 0
-                && current == ambient->detour_final_path[ambient->return_final_index]) {
-                --ambient->return_final_index;
-            }
-            if (ambient->return_final_index < 0) {
-                ambient->phase = AmbientJourneyPhase::FOLLOWING_ROUTE;
-                if (!director.d.city_population->reroute(entity_id)) {
-                    director.d.city_population->cancel_detour(entity_id);
-                }
-            } else {
-                has_ambient_goal = true;
-                has_routine_goal = true;
-                const Vector3i& step =
-                    ambient->detour_final_path[ambient->return_final_index];
-                routine_goal = Vector2i(step.x, step.y);
-                ambient_goal_is_road =
-                    director.d.city_population->is_road_position(step);
-            }
-        }
-
-        if (ambient->phase == AmbientJourneyPhase::FOLLOWING_ROUTE) {
-            while (ambient->route_index < static_cast<int>(ambient->route.size())
-                && current == ambient->route[ambient->route_index]) {
-                ++ambient->route_index;
-            }
-
-            if (ambient->route_index >= static_cast<int>(ambient->route.size())) {
-                if (!director.d.city_population->continue_route(entity_id)) {
-                    director.d.city_population->despawn_ambient(entity_id);
-                    return;
-                }
-            }
-
-            if (ambient->wants_detour
-                && !ambient->detour_attempted
-                && director.d.poi_registry
-                && social_profile) {
-                std::vector<Vector3i> detours =
-                    director.d.poi_registry->find_compatible_near(
-                        current,
-                        director.d.city_population->get_detour_radius(),
-                        social_profile->context_tags,
-                        director.d.city_population->get_detour_tags()
-                    );
-                detours.erase(
-                    std::remove_if(
-                        detours.begin(),
-                        detours.end(),
-                        [&](const Vector3i& candidate) {
-                            if (!can_enter_terrain(Vector2i(candidate.x, candidate.y))) return true;
-                            const uint32_t occupant = occupant_at(
-                                Vector2i(candidate.x, candidate.y), candidate.z, director.d.tracker);
-                            return occupant != EntityPool::INVALID_ID && occupant != entity_id;
-                        }
-                    ),
-                    detours.end()
-                );
-
-                while (!detours.empty()
-                    && ambient->phase == AmbientJourneyPhase::FOLLOWING_ROUTE) {
-                    Vector3i selected;
-                    if (!director.d.poi_registry->try_reserve_weighted(
-                            detours,
-                            entity_id,
-                            UtilityFunctions::randf(),
-                            selected)) {
-                        break;
-                    }
-                    detours.erase(
-                        std::remove(
-                            detours.begin(), detours.end(), selected),
-                        detours.end());
-                    std::vector<Vector3i> road_route;
-                    Vector3i approach;
-                    if (!director.d.city_population->find_detour_approach(
-                            current, selected, road_route, approach)) {
-                        director.d.poi_registry->release_for_entity(entity_id);
-                        continue;
-                    }
-                    std::vector<Vector3i> final_path;
-                    final_path.push_back(approach);
-                    if (approach != selected) {
-                        const PathResult final_result = find_path(
-                            Vector2i(approach.x, approach.y),
-                            Vector2i(selected.x, selected.y),
-                            0
-                        );
-                        if (!final_result.found
-                            || final_result.waypoints.empty()
-                            || final_result.waypoints.size() > 2) {
-                            director.d.poi_registry->release_for_entity(entity_id);
-                            continue;
-                        }
-                        for (const Vector2i& waypoint : final_result.waypoints) {
-                            final_path.push_back(Vector3i(
-                                waypoint.x, waypoint.y, entity->z));
-                        }
-                    }
-                    ambient->detour_target = selected;
-                    ambient->detour_attempted = true;
-                    ambient->detour_road_route = std::move(road_route);
-                    ambient->detour_road_index = 1;
-                    ambient->detour_final_path = std::move(final_path);
-                    ambient->detour_final_index = 1;
-                    ambient->return_final_index = -1;
-                    ambient->phase = AmbientJourneyPhase::TRAVELLING_TO_DETOUR;
-                    ambient->blocked_turns = 0;
-                    Locomotion::clear_path(*loco);
-                }
-            }
-        }
-
-        if (ambient->phase == AmbientJourneyPhase::TRAVELLING_TO_DETOUR) {
-            const PointOfInterestInfo* point = director.d.poi_registry
-                ? director.d.poi_registry->get(ambient->detour_target)
-                : nullptr;
-            if (!point
-                || (!director.d.poi_registry->is_reserved_by(ambient->detour_target, entity_id)
-                    && !director.d.poi_registry->try_reserve(ambient->detour_target, entity_id))) {
-                director.d.city_population->cancel_detour(entity_id);
-            }
-            while (ambient->phase == AmbientJourneyPhase::TRAVELLING_TO_DETOUR
-                && ambient->detour_road_index
-                    < static_cast<int>(ambient->detour_road_route.size())
-                && current == ambient->detour_road_route[ambient->detour_road_index]) {
-                ++ambient->detour_road_index;
-            }
-            while (ambient->phase == AmbientJourneyPhase::TRAVELLING_TO_DETOUR
-                && ambient->detour_road_index
-                    >= static_cast<int>(ambient->detour_road_route.size())
-                && ambient->detour_final_index
-                    < static_cast<int>(ambient->detour_final_path.size())
-                && current == ambient->detour_final_path[ambient->detour_final_index]) {
-                ++ambient->detour_final_index;
-            }
-            if (ambient->phase == AmbientJourneyPhase::TRAVELLING_TO_DETOUR
-                && current == ambient->detour_target
-                && ambient->detour_final_index
-                    >= static_cast<int>(ambient->detour_final_path.size())) {
-                ambient->phase = AmbientJourneyPhase::DWELLING;
-                ambient->dwell_remaining = UtilityFunctions::randi_range(
-                    point->dwell_min, point->dwell_max);
-                ambient->blocked_turns = 0;
-                Locomotion::clear_path(*loco);
-                const float actor_speed = loco->speed > 0.0f ? loco->speed : 1.0f;
-                director.finish_entity_action(
-                    entity_id, ActionCost::WAIT / actor_speed, base_time);
-                return;
-            }
-            if (ambient->phase == AmbientJourneyPhase::TRAVELLING_TO_DETOUR) {
-                has_ambient_goal = true;
-                has_routine_goal = true;
-                Vector3i step;
-                if (ambient->detour_road_index
-                    < static_cast<int>(ambient->detour_road_route.size())) {
-                    step = ambient->detour_road_route[ambient->detour_road_index];
-                } else if (ambient->detour_final_index
-                    < static_cast<int>(ambient->detour_final_path.size())) {
-                    step = ambient->detour_final_path[ambient->detour_final_index];
-                } else {
-                    step = ambient->detour_target;
-                }
-                routine_goal = Vector2i(step.x, step.y);
-                ambient_goal_is_road =
-                    director.d.city_population->is_road_position(step);
-            }
-        } else if (ambient->phase == AmbientJourneyPhase::FOLLOWING_ROUTE
-            && ambient->route_index < static_cast<int>(ambient->route.size())) {
-            const Vector3i& waypoint = ambient->route[ambient->route_index];
-            if (chebyshev_distance(
-                    Vector2i(current.x, current.y),
-                    Vector2i(waypoint.x, waypoint.y)) > 1
-                && !director.d.city_population->reroute(entity_id)) {
-                ambient->blocked_turns = 3;
-            }
-            has_ambient_goal = true;
+    if (traveller && ai->state == AIState::WANDER && !(schedule_window && schedule_window->away)) {
+        traveller->leaving = true;
+    }
+    if (traveller && traveller->leaving && ai->state == AIState::WANDER) {
+        if (ai->routine_has_target) cancel_routine(false);
+        const Vector3i position(entity->x, entity->y, entity->z);
+        if (director.d.travellers->try_depart(entity_id, position)) return;
+        const Entity* player = pool.get_entity(director.d.player_entity_id);
+        if (traveller->has_exit
+            || (player && director.d.travellers->find_exit(entity_id, position, Vector2i(player->x, player->y)))) {
             has_routine_goal = true;
-            const Vector3i& next = ambient->route[ambient->route_index];
-            routine_goal = Vector2i(next.x, next.y);
-            ambient_goal_is_road = true;
+            routine_goal = Vector2i(traveller->exit.x, traveller->exit.y);
         }
     }
 
-    const bool venue_routine = ambient
-        && ambient->venue_key != NO_AMBIENT_VENUE
-        && ambient->phase == AmbientJourneyPhase::VENUE_ACTIVITY;
-    const bool structure_routine = !ambient
-        && ai->has_routine_scope
-        && ai->home_state == AIState::WANDER
-        && ai->state == AIState::WANDER;
+    const bool routine_npc = traveller ? !traveller->leaving : ai->has_routine_scope;
+    const bool structure_routine = routine_npc
+        && (scheduled
+            ? schedule_window != nullptr
+            : ai->home_state == AIState::WANDER && ai->state == AIState::WANDER);
     const bool routine_enabled = director.d.poi_registry
-        && (venue_routine || structure_routine)
+        && structure_routine
         && social_profile
         && !social_profile->context_tags.is_empty();
 
     if (!routine_enabled) {
         if (ai->routine_has_target) cancel_routine(false);
+        if (scheduled && !traveller && ai->state == ai->home_state) {
+            const float actor_speed = loco->speed > 0.0f ? loco->speed : 1.0f;
+            director.finish_entity_action(entity_id, ActionCost::WAIT / actor_speed, base_time);
+            return;
+        }
     } else {
         const PointOfInterestScope scope{
             ai->routine_structure_id,
             ai->routine_scope_origin
         };
-        const Vector3i venue_chunk = venue_routine
-            ? WorldCoords::unpack_coords_3d(ambient->venue_key)
-            : Vector3i();
 
         if (ai->routine_has_target) {
             const PointOfInterestInfo* target_point =
                 director.d.poi_registry->get(ai->routine_target);
             const bool target_allowed = target_point
-                && (venue_routine
-                    ? WorldCoords::chunk_coord(ai->routine_target.x)
-                            == venue_chunk.x
-                        && WorldCoords::chunk_coord(ai->routine_target.y)
-                            == venue_chunk.y
-                        && ai->routine_target.z == venue_chunk.z
-                    : target_point->scope == scope);
+                && (target_point->scope == scope || (schedule_window && schedule_window->away));
             if (!target_allowed
                 || (!director.d.poi_registry->is_reserved_by(ai->routine_target, entity_id)
                     && !director.d.poi_registry->try_reserve(ai->routine_target, entity_id))) {
@@ -830,6 +602,10 @@ void NpcTurnProcessor::run_turn(
                 );
                 ai->routine_failed_attempts = 0;
                 Locomotion::clear_path(*loco);
+                if (AIController::is_sleep_spot(target_point->tags)) {
+                    ai->asleep = true;
+                    loco->movement_mode = MovementMode::PRONE;
+                }
             }
         }
 
@@ -841,6 +617,7 @@ void NpcTurnProcessor::run_turn(
                 ai->routine_last_position = ai->routine_target;
                 ai->routine_has_last_position = true;
                 cancel_routine(false);
+                if (traveller) director.d.travellers->finish_visit(entity_id);
             }
             const float actor_speed = loco->speed > 0.0f ? loco->speed : 1.0f;
             director.finish_entity_action(entity_id, ActionCost::WAIT / actor_speed, base_time);
@@ -848,53 +625,44 @@ void NpcTurnProcessor::run_turn(
         }
 
         if (!ai->routine_has_target) {
-            if (venue_routine
-                && director.d.city_population->get_calendar_turn()
-                    >= ambient->venue_leave_at_turn) {
-                if (!director.d.city_population->begin_venue_departure(entity_id)
-                    && !director.d.city_population->retry_or_abandon_venue(
-                        entity_id)) {
-                    director.d.city_population->despawn_ambient(entity_id);
-                    return;
-                }
-                const float actor_speed =
-                    loco->speed > 0.0f ? loco->speed : 1.0f;
-                director.finish_entity_action(
-                    entity_id, ActionCost::WAIT / actor_speed, base_time);
-                return;
-            }
+            const float actor_speed = loco->speed > 0.0f ? loco->speed : 1.0f;
             if (ai->routine_retry_turns > 0) {
                 --ai->routine_retry_turns;
-                const float actor_speed = loco->speed > 0.0f ? loco->speed : 1.0f;
                 director.finish_entity_action(entity_id, ActionCost::WAIT / actor_speed, base_time);
                 return;
             }
 
-            std::vector<Vector3i> candidates = venue_routine
-                ? director.d.poi_registry->find_compatible_in_chunk(
-                    venue_chunk,
-                    social_profile->context_tags,
-                    ai->routine_last_position,
-                    ai->routine_has_last_position)
-                : director.d.poi_registry->find_compatible(
-                    scope,
-                    entity->z,
-                    social_profile->context_tags,
-                    ai->routine_last_position,
-                    ai->routine_has_last_position);
-            candidates.erase(
-                std::remove_if(
-                    candidates.begin(),
-                    candidates.end(),
-                    [&](const Vector3i& candidate) {
-                        if (!can_enter_terrain(Vector2i(candidate.x, candidate.y))) return true;
-                        const uint32_t occupant = occupant_at(
-                            Vector2i(candidate.x, candidate.y), candidate.z, director.d.tracker);
-                        return occupant != EntityPool::INVALID_ID && occupant != entity_id;
-                    }
-                ),
-                candidates.end()
-            );
+            auto usable_spots = [&](const ScheduleWindow* window) {
+                std::vector<Vector3i> spots = window
+                    ? director.find_schedule_spots(*entity, *ai, social_profile->context_tags, *window)
+                    : director.d.poi_registry->find_compatible(
+                        scope,
+                        entity->z,
+                        social_profile->context_tags,
+                        std::vector<String>(),
+                        ai->routine_last_position,
+                        ai->routine_has_last_position);
+                spots.erase(
+                    std::remove_if(
+                        spots.begin(),
+                        spots.end(),
+                        [&](const Vector3i& spot) {
+                            if (!can_enter_terrain(Vector2i(spot.x, spot.y))) return true;
+                            const uint32_t occupant = occupant_at(
+                                Vector2i(spot.x, spot.y), spot.z, director.d.tracker);
+                            return occupant != EntityPool::INVALID_ID && occupant != entity_id;
+                        }
+                    ),
+                    spots.end()
+                );
+                if (window && AIController::is_sleep_spot(window->tags)) {
+                    AIController::keep_own_bed(*ai, spots);
+                }
+                return spots;
+            };
+
+            const bool errand = schedule_window && schedule_window->away;
+            std::vector<Vector3i> candidates = usable_spots(schedule_window);
 
             Vector3i selected;
             if (director.d.poi_registry->try_reserve_weighted(
@@ -902,6 +670,10 @@ void NpcTurnProcessor::run_turn(
                     entity_id,
                     UtilityFunctions::randf(),
                     selected)) {
+                if (const PointOfInterestInfo* point = director.d.poi_registry->get(selected)) {
+                    AIController::claim_bed(*ai, selected, point->tags);
+                }
+                if (ai->asleep) wake();
                 ai->routine_target = selected;
                 ai->routine_has_target = true;
                 ai->routine_phase = RoutinePhase::TRAVELLING;
@@ -909,11 +681,17 @@ void NpcTurnProcessor::run_turn(
                 ai->blocked_move_count = 0;
                 ai->path_retry_countdown = 0;
                 Locomotion::clear_path(*loco);
-            }
-
-            if (!ai->routine_has_target) {
-                ai->routine_retry_turns = UtilityFunctions::randi_range(2, 4);
-                const float actor_speed = loco->speed > 0.0f ? loco->speed : 1.0f;
+            } else {
+                if (traveller) traveller->leaving = true;
+                const bool sleep_window = schedule_window && AIController::is_sleep_spot(schedule_window->tags);
+                if (sleep_window) {
+                    ai->asleep = true;
+                    loco->movement_mode = MovementMode::PRONE;
+                    Locomotion::clear_path(*loco);
+                }
+                ai->routine_retry_turns = errand || sleep_window
+                    ? UtilityFunctions::randi_range(30, 60)
+                    : UtilityFunctions::randi_range(2, 4);
                 director.finish_entity_action(entity_id, ActionCost::WAIT / actor_speed, base_time);
                 return;
             }
@@ -924,6 +702,17 @@ void NpcTurnProcessor::run_turn(
             routine_goal = Vector2i(ai->routine_target.x, ai->routine_target.y);
         }
     }
+
+    auto abandon_route = [&]() {
+        if (traveller && traveller->leaving) {
+            traveller->has_exit = false;
+            if (!director.d.travellers->hidden(Vector3i(entity->x, entity->y, entity->z))) return false;
+            director.d.travellers->despawn(entity_id);
+            return true;
+        }
+        cancel_routine(true);
+        return false;
+    };
 
     AIContext context{
         *entity,
@@ -938,36 +727,16 @@ void NpcTurnProcessor::run_turn(
         find_path
     };
     const int retry_countdown_before_tick = ai->path_retry_countdown;
-    Intent intent;
-    if (has_ambient_goal && Vector2i(entity->x, entity->y) != routine_goal) {
-        intent.type = IntentType::MOVE;
-        intent.target = routine_goal;
-    } else {
-        intent = AIController::tick(*ai, *loco, context);
-    }
+    Intent intent = AIController::tick(*ai, *loco, context);
 
     if (has_routine_goal
-        && !has_ambient_goal
         && intent.type == IntentType::NONE
         && Vector2i(entity->x, entity->y) != routine_goal
         && retry_countdown_before_tick == 0
-        && ai->path_retry_countdown > 0) {
-        ++ai->routine_failed_attempts;
-        if (ai->routine_failed_attempts >= 2) {
-            if (venue_transit_goal && ambient) {
-                ai->routine_failed_attempts = 0;
-                ai->path_retry_countdown = 0;
-                Locomotion::clear_path(*loco);
-                if (!director.d.city_population->retry_or_abandon_venue(
-                        entity_id)) {
-                    director.d.city_population->despawn_ambient(entity_id);
-                    return;
-                }
-            } else {
-                cancel_routine(true);
-            }
-            has_routine_goal = false;
-        }
+        && ai->path_retry_countdown > 0
+        && ++ai->routine_failed_attempts >= 2) {
+        if (abandon_route()) return;
+        has_routine_goal = false;
     }
 
     const float actor_speed = loco->speed > 0.0f ? loco->speed : 1.0f;
@@ -985,103 +754,25 @@ void NpcTurnProcessor::run_turn(
             loco->path_index + 1 == static_cast<int>(loco->path.size()) &&
             loco->path[loco->path_index] == intent.target;
 
-        bool road_reserved = true;
-        if (has_ambient_goal && ambient_goal_is_road) {
-            road_reserved = director.d.city_population->try_reserve_road_cell(
-                Vector3i(intent.target.x, intent.target.y, entity->z),
-                entity_id
-            );
-        }
-        const uint32_t occupant = occupant_at(intent.target, entity->z, director.d.tracker);
-        const bool desired_available = road_reserved
-            && occupant == EntityPool::INVALID_ID
+        const bool desired_available =
+            occupant_at(intent.target, entity->z, director.d.tracker) == EntityPool::INVALID_ID
             && legal_step(self_pos, intent.target, can_enter_terrain);
-        const bool transient_blocker =
-            !road_reserved || occupant != EntityPool::INVALID_ID;
         bool detour = false;
-        bool ambient_alternate = false;
         if (!desired_available) {
             ++ai->blocked_move_count;
-            if (has_ambient_goal && ambient) {
-                director.d.city_population->release_road_reservation(entity_id);
-                ++ambient->blocked_turns;
-                Vector3i alternative;
-                const bool can_attempt_road_alternate =
-                    (ambient->phase == AmbientJourneyPhase::FOLLOWING_ROUTE
-                        || ambient->phase
-                            == AmbientJourneyPhase::APPROACHING_VENUE)
-                    && ambient_goal_is_road;
-                if (can_attempt_road_alternate
-                    && director.d.city_population->find_alternate_road_step(
-                        entity_id,
-                        Vector3i(entity->x, entity->y, entity->z),
-                        ambient->route.empty()
-                            ? Vector3i(routine_goal.x, routine_goal.y, entity->z)
-                            : ambient->route.back(),
-                        alternative)
-                    && director.d.city_population->try_reserve_road_cell(
-                        alternative, entity_id)) {
-                    intent.target = Vector2i(alternative.x, alternative.y);
-                    ambient_alternate = true;
-                    detour = true;
-                } else if (ambient->venue_key != NO_AMBIENT_VENUE
-                    && transient_blocker) {
-                    intent.type = IntentType::NONE;
-                    if (ambient->blocked_turns >= 3) {
-                        ambient->blocked_turns = 0;
-                        ai->blocked_move_count = 0;
-                    }
-                } else {
-                    intent.type = IntentType::NONE;
-                    if (ambient->blocked_turns >= 3) {
-                        if (ambient->venue_key != NO_AMBIENT_VENUE) {
-                            if (!director.d.city_population->retry_or_abandon_venue(
-                                    entity_id)) {
-                                director.d.city_population->despawn_ambient(entity_id);
-                                return;
-                            }
-                        } else if (ambient->phase == AmbientJourneyPhase::FOLLOWING_ROUTE) {
-                            director.d.city_population->reroute_around_congestion(entity_id);
-                        } else {
-                            director.d.city_population->cancel_detour(entity_id);
-                            if (director.d.city_population->is_road_position(
-                                    Vector3i(entity->x, entity->y, entity->z))) {
-                                director.d.city_population->reroute(entity_id);
-                            }
-                        }
-                        ambient->blocked_turns = 0;
-                        ai->blocked_move_count = 0;
-                    }
-                }
-            } else if (has_routine_goal) {
+            if (has_routine_goal) {
                 Vector2i alternative;
                 if (choose_local_alternative(
-                        entity_id, *entity, *ai, *loco,
-                        has_routine_goal ? routine_goal : target_pos,
+                        entity_id, *entity, *ai, *loco, routine_goal,
                         can_enter_terrain, director.d.tracker, alternative)) {
                     intent.target = alternative;
                     detour = true;
                     Locomotion::clear_path(*loco);
                 } else {
                     intent.type = IntentType::NONE;
-                    ++ai->routine_failed_attempts;
-                    if (ai->routine_failed_attempts >= 2) {
-                        if (venue_transit_goal && ambient) {
-                            ai->routine_failed_attempts = 0;
-                            ai->path_retry_countdown = 0;
-                            ai->blocked_move_count = 0;
-                            Locomotion::clear_path(*loco);
-                            if (!transient_blocker
-                                && !director.d.city_population
-                                    ->retry_or_abandon_venue(entity_id)) {
-                                director.d.city_population->despawn_ambient(
-                                    entity_id);
-                                return;
-                            }
-                        } else {
-                            cancel_routine(true);
-                            has_routine_goal = false;
-                        }
+                    if (++ai->routine_failed_attempts >= 2) {
+                        if (abandon_route()) return;
+                        has_routine_goal = false;
                     }
                 }
             }
@@ -1101,28 +792,8 @@ void NpcTurnProcessor::run_turn(
                 if (move_result.success && move_result.cost > 0.0f) {
                     ai->blocked_move_count = 0;
                     ai->path_retry_countdown = 0;
-                    if (has_ambient_goal && ambient) {
-                        ambient->blocked_turns = 0;
-                    }
                     if (!detour) ai->routine_failed_attempts = 0;
                     cost = director.movement_action_cost(entity_id, move_result.cost, *loco);
-                    if (ambient_alternate && ambient) {
-                        director.d.city_population->reroute_from(
-                            entity_id,
-                            Vector3i(entity->x, entity->y, entity->z)
-                        );
-                    }
-                    if (ambient
-                        && ambient->phase == AmbientJourneyPhase::FOLLOWING_ROUTE
-                        && !ambient->route.empty()
-                        && Vector3i(entity->x, entity->y, entity->z)
-                            == ambient->route.back()) {
-                        if (!director.d.city_population->continue_route(entity_id)) {
-                            director.d.city_population->release_road_reservation(entity_id);
-                            director.d.city_population->despawn_ambient(entity_id);
-                            return;
-                        }
-                    }
                     if (completing_wander_path && !detour) {
                         ai->wait_turns = UtilityFunctions::randi_range(3, 6);
                         Locomotion::clear_path(*loco);
@@ -1135,13 +806,8 @@ void NpcTurnProcessor::run_turn(
         }
     }
 
-    if (has_routine_goal && !has_ambient_goal && ai->blocked_move_count >= 2) {
-        cancel_routine(true);
-    }
+    if (has_routine_goal && ai->blocked_move_count >= 2 && abandon_route()) return;
 
-    if (director.d.city_population) {
-        director.d.city_population->release_road_reservation(entity_id);
-    }
     if (cost <= 0.0f) cost = ActionCost::WAIT / actor_speed;
     float stamina_recovery_multiplier = 1.0f;
     if (intent.type == IntentType::ATTACK) {

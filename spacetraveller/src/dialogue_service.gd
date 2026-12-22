@@ -224,6 +224,11 @@ func _dict_constraints_pass(c: Dictionary, ctx: Dictionary) -> bool:
 		return false
 	if c.has("not_poi_tags") and _has_any_tag(poi_tags, c["not_poi_tags"]):
 		return false
+	var schedule_tags: Array = ctx.get("schedule_tags", [])
+	if c.has("schedule_tag") and not schedule_tags.has(str(c["schedule_tag"])):
+		return false
+	if c.has("not_schedule_tag") and schedule_tags.has(str(c["not_schedule_tag"])):
+		return false
 	if c.has("min_friendship") and int(ctx.get("friendship", 0)) < int(c["min_friendship"]):
 		return false
 	if c.has("max_friendship") and int(ctx.get("friendship", 0)) > int(c["max_friendship"]):
@@ -303,6 +308,7 @@ func _build_context(world, target_id: int) -> Dictionary:
 		"traits": profile.get("traits", []),
 		"context_tags": profile.get("context_tags", []),
 		"poi_tags": world.get_entity_active_poi_tags(target_id) if world and world.has_method("get_entity_active_poi_tags") else [],
+		"schedule_tags": world.get_entity_schedule_tags(target_id) if world else [],
 		"friendship": int(world.get_entity_friendship(target_id)) if world else 0,
 		"romance": int(world.get_entity_romance(target_id)) if world else 0,
 		"player_stamina": float(stamina.get("current_stamina", 0.0)),

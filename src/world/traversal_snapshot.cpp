@@ -3,6 +3,8 @@
 #include "entities/entity_ledger.h"
 #include "world/traversal_rules.h"
 #include "core/world_coords.h"
+#include "core/tag_registry.h"
+#include "data/tile_db.h"
 
 using namespace godot;
 
@@ -39,18 +41,30 @@ bool TraversalSnapshot::compute_walkable(int x, int y) const {
         : TraversalRules::can_profile_enter("walker", tile_id);
 }
 
+void TraversalSnapshot::set_prefer_roads(bool p_prefer_roads) {
+    TagRegistry* tags = TagRegistry::get_singleton();
+    road_tag = p_prefer_roads && tags ? tags->get_tag_id("ROAD") : 0;
+    cost_cache.clear();
+}
+
+uint8_t TraversalSnapshot::compute_cost(int x, int y) const {
+    if (!compute_walkable(x, y)) return 0;
+    if (road_tag == 0) return 1;
+    TileDb* tile_db = TileDb::get_singleton();
+    const bool road = tile_db && tile_db->has_tag(bubble->query_tile_id(x, y), road_tag);
+    return road ? ROAD_COST : OFF_ROAD_COST;
+}
+
 bool TraversalSnapshot::is_walkable(int x, int y) const {
     if (x == start.x && y == start.y) return true;
-
-    const uint64_t key = WorldCoords::pack_coords(x, y);
-    auto it = walkable_cache.find(key);
-    if (it != walkable_cache.end()) return it->second;
-
-    const bool walkable = compute_walkable(x, y);
-    walkable_cache[key] = walkable;
-    return walkable;
+    return movement_cost(x, y) > 0;
 }
 
 int TraversalSnapshot::movement_cost(int x, int y) const {
-    return is_walkable(x, y) ? 1 : 0;
+    const uint64_t key = WorldCoords::pack_coords(x, y);
+    auto it = cost_cache.find(key);
+    if (it != cost_cache.end()) return it->second;
+    const uint8_t cost = compute_cost(x, y);
+    cost_cache[key] = cost;
+    return cost;
 }

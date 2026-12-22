@@ -288,15 +288,26 @@ func _show_generic_interruption(activity: Dictionary) -> void:
 	)
 
 func _on_time_turn_passed() -> void:
-	update_city_population(TimeManager.total_turns, TimeManager.is_daytime())
+	set_screen_tiles(_screen_tiles())
+	update_townsfolk(TimeManager.total_turns, TimeManager.is_daytime())
+
+# The tiles on screen, as offsets from the player.
+func _screen_tiles() -> Rect2i:
+	var renderer := get_renderer()
+	var area: Rect2 = renderer.get_global_transform_with_canvas().affine_inverse() * get_viewport().get_visible_rect()
+	var cell := float(renderer.get_cell_size())
+	var from := (area.position / cell).floor()
+	var to := (area.end / cell).ceil()
+	return Rect2i(Vector2i(from), Vector2i(to - from))
 
 func generate_world(playerPos: Vector2i, location: Dictionary = {}) -> void:
 	var regionChunks = init_region(Vector2i.ZERO)
 	var resolvedPlayerPos: Vector2i = _resolve_start_position(playerPos, location, regionChunks)
 	spawn_player(resolvedPlayerPos.x, resolvedPlayerPos.y, "human")
+	set_calendar_turn(TimeManager.total_turns)
 	init_world_bubble(resolvedPlayerPos, true)
 	update_world_bubble(resolvedPlayerPos)
-	update_city_population(TimeManager.total_turns, TimeManager.is_daytime())
+	update_townsfolk(TimeManager.total_turns, TimeManager.is_daytime())
 	generated.emit(regionChunks)
 
 func _resolve_start_position(fallback: Vector2i, location: Dictionary, regionChunks: Dictionary) -> Vector2i:

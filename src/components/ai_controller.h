@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <functional>
 #include <limits>
+#include <vector>
 #include "action_resolver.h"
 
 namespace godot {
@@ -53,6 +54,10 @@ struct AIData {
     int routine_dwell_remaining = 0;
     int routine_retry_turns = 0;
     int routine_failed_attempts = 0;
+    int schedule_window = -1;
+    bool asleep = false;
+    bool has_own_bed = false;
+    Vector3i own_bed;
 };
 
 struct AIContext {
@@ -71,6 +76,9 @@ struct AIContext {
 namespace AIController {
     Intent tick(AIData& ai, LocomotionData& loco, const AIContext& ctx);
     void reset_routine(AIData& ai, bool clear_history, int retry_turns = 0);
+    bool is_sleep_spot(const std::vector<String>& tags);
+    void keep_own_bed(const AIData& ai, std::vector<Vector3i>& r_candidates);
+    void claim_bed(AIData& ai, const Vector3i& spot, const std::vector<String>& tags);
     AIState state_from_string(const String& value);
     String state_to_string(AIState value);
     bool is_valid_state_name(const String& value);

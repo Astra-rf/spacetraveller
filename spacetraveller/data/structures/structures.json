@@ -56,11 +56,11 @@
                             "villager"
                         ],
                         "dwell_turns": [
-                            15.0,
-                            200.0
+                            300.0,
+                            1200.0
                         ],
                         "initial_visitor_spawn": true,
-                        "positions": [ [ 11, 16 ], [ 13, 11 ], [ 16, 10 ], [ 6, 10 ], [ 7, 11 ], [ 9, 15 ] ],
+                        "positions": [ [ 14, 9 ], [ 6, 10 ], [ 16, 10 ], [ 4, 11 ], [ 7, 11 ], [ 13, 11 ], [ 15, 12 ], [ 5, 13 ], [ 6, 13 ], [ 9, 15 ], [ 10, 15 ], [ 8, 16 ], [ 11, 16 ], [ 11, 17 ], [ 9, 18 ], [ 10, 18 ] ],
                         "tags": [
                             "tavern",
                             "seating",
@@ -74,11 +74,11 @@
                             "villager"
                         ],
                         "dwell_turns": [
-                            50.0,
-                            100.0
+                            120.0,
+                            600.0
                         ],
                         "initial_visitor_spawn": true,
-                        "positions": [ [ 12, 7 ], [ 15, 7 ], [ 17, 7 ] ],
+                        "positions": [ [ 12, 7 ], [ 13, 7 ], [ 14, 7 ], [ 15, 7 ], [ 16, 7 ], [ 17, 7 ], [ 18, 7 ] ],
                         "tags": [
                             "tavern",
                             "drink",
@@ -100,6 +100,14 @@
                         "tags": [
                             "work"
                         ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [ "tavern_worker" ],
+                        "dwell_turns": [ 43200.0, 43200.0 ],
+                        "positions": [ [ 3, 3 ] ],
+                        "tags": [ "sleep" ],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },

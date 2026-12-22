@@ -26,10 +26,12 @@ struct Intent;
 struct ActionResult;
 enum class ActionFailure;
 struct RaceInfo;
+struct JobInfo;
+struct ScheduleWindow;
 class TileDb;
 class EntityTracker;
 class PointOfInterestRegistry;
-class CityPopulationDirector;
+class TravellerDirector;
 
 struct SimulationDirectorDeps {
     EntityLedger* ledger = nullptr;
@@ -40,7 +42,7 @@ struct SimulationDirectorDeps {
     ISimulationEventSink* sink = nullptr;
     IGameEventListener* event_listener = nullptr;
     PointOfInterestRegistry* poi_registry = nullptr;
-    CityPopulationDirector* city_population = nullptr;
+    TravellerDirector* travellers = nullptr;
     uint32_t player_entity_id = PLAYER_ENTITY_ID;
     const int* world_seed = nullptr;
 };
@@ -57,6 +59,13 @@ public:
     float submit_player_change_z(int delta);
     bool submit_pickup(uint32_t entity_id, const Vector2i& pos, const String& item_id, int amount);
     void process_game_turn(float current_time);
+    void set_calendar_turn(int64_t calendar_turn, float sim_time);
+    int schedule_window(const JobInfo& job, const AIData& ai, float sim_time) const;
+    std::vector<Vector3i> find_schedule_spots(
+        const Entity& entity,
+        const AIData& ai,
+        const Array& roles,
+        const ScheduleWindow& window) const;
     Dictionary get_player_crafting_status(
         const String& recipe_id,
         const Dictionary& context = Dictionary()) const;
@@ -186,6 +195,8 @@ private:
         Dictionary& completion);
     bool finish_short_player_action();
     bool processing_activity_batch = false;
+    int64_t calendar_anchor_turn = 0;
+    float calendar_anchor_time = 0.0f;
 
     SimulationDirectorDeps d;
 };

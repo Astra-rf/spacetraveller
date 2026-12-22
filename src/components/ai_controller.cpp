@@ -206,7 +206,7 @@ Intent AIController::tick(AIData& ai, LocomotionData& loco, const AIContext& ctx
     }
 
     if (ai.state == AIState::IDLE || ai.state == AIState::GUARD) {
-        return move_toward(ai, loco, ctx, ai.home_position, 0);
+        return move_toward(ai, loco, ctx, ctx.has_routine_goal ? ctx.routine_goal : ai.home_position, 0);
     }
 
     if (ai.wait_turns > 0) {
@@ -233,6 +233,23 @@ Intent AIController::tick(AIData& ai, LocomotionData& loco, const AIContext& ctx
         }
     }
     return move_toward(ai, loco, ctx, wander_goal, 0);
+}
+
+bool AIController::is_sleep_spot(const std::vector<String>& tags) {
+    return std::find(tags.begin(), tags.end(), String("sleep")) != tags.end();
+}
+
+void AIController::keep_own_bed(const AIData& ai, std::vector<Vector3i>& r_candidates) {
+    if (!ai.has_own_bed) return;
+    const bool available = std::find(r_candidates.begin(), r_candidates.end(), ai.own_bed) != r_candidates.end();
+    r_candidates.clear();
+    if (available) r_candidates.push_back(ai.own_bed);
+}
+
+void AIController::claim_bed(AIData& ai, const Vector3i& spot, const std::vector<String>& tags) {
+    if (ai.has_own_bed || !is_sleep_spot(tags)) return;
+    ai.has_own_bed = true;
+    ai.own_bed = spot;
 }
 
 void AIController::reset_routine(
@@ -302,6 +319,13 @@ Dictionary AIController::serialize(const AIData& data) {
     d["routine_dwell_remaining"] = data.routine_dwell_remaining;
     d["routine_retry_turns"] = data.routine_retry_turns;
     d["routine_failed_attempts"] = data.routine_failed_attempts;
+    d["schedule_window"] = data.schedule_window;
+    d["asleep"] = data.asleep;
+    if (data.has_own_bed) {
+        d["own_bed_x"] = data.own_bed.x;
+        d["own_bed_y"] = data.own_bed.y;
+        d["own_bed_z"] = data.own_bed.z;
+    }
     return d;
 }
 
@@ -370,6 +394,14 @@ void AIController::deserialize(AIData& data, const Dictionary& dict) {
     data.routine_dwell_remaining = std::max(0, static_cast<int>(dict.get("routine_dwell_remaining", 0)));
     data.routine_retry_turns = std::max(0, static_cast<int>(dict.get("routine_retry_turns", 0)));
     data.routine_failed_attempts = std::max(0, static_cast<int>(dict.get("routine_failed_attempts", 0)));
+    data.schedule_window = static_cast<int>(dict.get("schedule_window", -1));
+    data.asleep = static_cast<bool>(dict.get("asleep", false));
+    data.has_own_bed = dict.has("own_bed_x");
+    data.own_bed = Vector3i(
+        static_cast<int>(dict.get("own_bed_x", 0)),
+        static_cast<int>(dict.get("own_bed_y", 0)),
+        static_cast<int>(dict.get("own_bed_z", 0))
+    );
     data.calm_scan_countdown = 0;
     data.blocked_move_count = 0;
     data.path_retry_countdown = 0;

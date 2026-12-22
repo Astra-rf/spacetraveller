@@ -1039,6 +1039,15 @@ WorldBubble::BubbleSnapshot WorldBubble::build_snapshot(
 
     static const bool LAYER_HAS_ITEMS[LAYER_MAX] = { true, false };
     TileDb* tile_db = TileDb::get_singleton();
+    const auto set_entity_visual = [this](CellVisual& r_visual, uint32_t p_entity_id) {
+        r_visual.entity_sprite_id = 1;
+        if (entity_mark_source) r_visual.entity_mark = entity_mark_source(p_entity_id);
+        const Entity* entity = entity_pool_source ? entity_pool_source->get_entity(p_entity_id) : nullptr;
+        if (!entity) return;
+        const EntityVisualAtlas atlas = resolve_entity_visual_atlas(p_entity_id, *entity, entity_ledger_source);
+        r_visual.entity_atlas_x = atlas.x;
+        r_visual.entity_atlas_y = atlas.y;
+    };
 
     for (int l = 0; l < LAYER_MAX; l++) {
         for (uint64_t offset_key : offset_keys) {
@@ -1107,19 +1116,7 @@ WorldBubble::BubbleSnapshot WorldBubble::build_snapshot(
 
                     auto ent_it = entity_positions.find(cell_key);
                     if (ent_it != entity_positions.end()) {
-                        visual.entity_sprite_id = 1;
-                        if (entity_pool_source) {
-                            const Entity* entity = entity_pool_source->get_entity(ent_it->second.entity_id);
-                            if (entity) {
-                                const EntityVisualAtlas atlas =
-                                    resolve_entity_visual_atlas(
-                                        ent_it->second.entity_id,
-                                        *entity,
-                                        entity_ledger_source);
-                                visual.entity_atlas_x = atlas.x;
-                                visual.entity_atlas_y = atlas.y;
-                            }
-                        }
+                        set_entity_visual(visual, ent_it->second.entity_id);
                     }
 
                     snapshot.cells[l][offset_key] = visual;
@@ -1129,19 +1126,7 @@ WorldBubble::BubbleSnapshot WorldBubble::build_snapshot(
 
             auto ent_it = entity_positions.find(cell_key);
             if (draw_dynamic && ent_it != entity_positions.end()) {
-                visual.entity_sprite_id = 1;
-                if (entity_pool_source) {
-                    const Entity* entity = entity_pool_source->get_entity(ent_it->second.entity_id);
-                    if (entity) {
-                        const EntityVisualAtlas atlas =
-                            resolve_entity_visual_atlas(
-                                ent_it->second.entity_id,
-                                *entity,
-                                entity_ledger_source);
-                        visual.entity_atlas_x = atlas.x;
-                        visual.entity_atlas_y = atlas.y;
-                    }
-                }
+                set_entity_visual(visual, ent_it->second.entity_id);
             }
 
             if ((draw_dynamic || force_overlay_visible) && overlay) {

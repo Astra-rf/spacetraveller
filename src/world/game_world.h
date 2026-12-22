@@ -19,7 +19,7 @@
 #include "quest_tracker.h"
 #include "world_spawn_state.h"
 #include "point_of_interest_registry.h"
-#include "city_population_director.h"
+#include "traveller_director.h"
 #include "entity_archive.h"
 #include "path/a_star_grid.h"
 #include "trade_system.h"
@@ -61,7 +61,7 @@ private:
     std::unique_ptr<QuestTracker> quest_tracker;
     WorldSpawnState spawn_state;
     PointOfInterestRegistry poi_registry;
-    CityPopulationDirector city_population;
+    TravellerDirector travellers;
     EntityArchive entity_archive;
     EntityLedger entity_ledger;
     EntityTracker entity_tracker;
@@ -220,7 +220,6 @@ public:
 
     Dictionary get_entity_anatomy(uint32_t entity_id) const;
     Dictionary get_entity_condition_status(uint32_t entity_id) const;
-    bool set_entity_tiredness(uint32_t entity_id, float points);
     Dictionary get_entity_health_status(uint32_t entity_id) const;
     String get_entity_gender(uint32_t entity_id) const;
     bool entity_has_sapient(uint32_t entity_id) const;
@@ -265,7 +264,10 @@ public:
     bool submit_player_remove_clothing(const String& item_id);
 
     void process_game_turn(float current_time);
-    void update_city_population(int64_t calendar_turn, bool is_day);
+    void update_townsfolk(int64_t calendar_turn, bool is_day);
+    void set_screen_tiles(const Rect2i& offsets);
+    void set_calendar_turn(int64_t calendar_turn);
+    Array get_entity_schedule_tags(uint32_t entity_id) const;
     bool promote_ambient_entity(uint32_t entity_id);
 
     void on_entity_moved(uint32_t entity_id, const Vector2i& new_pos, const Vector2i& new_chunk) override;
@@ -293,6 +295,7 @@ public:
     Dictionary get_player_effects() const;
     Dictionary get_entity_social_profile(uint32_t entity_id) const;
     Array get_entity_active_poi_tags(uint32_t entity_id) const;
+    bool is_entity_asleep(uint32_t entity_id) const;
 
     void add_overlay(int x, int y, int atlas_x, int atlas_y, const Color& color, float lifetime, bool always_visible);
     void remove_overlay(int x, int y);
@@ -306,6 +309,8 @@ public:
 
 private:
     Array find_path_with_flags(const Vector2i& start, const Vector2i& goal, uint32_t flags);
+    void place_by_schedule(uint32_t entity_id);
+    Color debug_npc_mark(uint32_t entity_id);
 };
 
 }

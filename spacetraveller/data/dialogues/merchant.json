@@ -9,9 +9,19 @@
         {
           "text": "What are you selling today?",
           "next": "post_trade",
+          "constraints": { "schedule_tag": "work" },
           "effects": { "open_tab": "Barter" }
+        },
+        {
+          "text": "What are you selling today?",
+          "next": "closed",
+          "constraints": { "not_schedule_tag": "work" }
         }
       ]
+    },
+    "closed": {
+      "npc": "We're closed. Come back in the morning.",
+      "options": []
     },
     "post_trade": {
       "npc": "Find anything that piqued your interest?",
@@ -20,7 +30,13 @@
         {
           "text": "Let me see your stock again.",
           "next": "post_trade",
+          "constraints": { "schedule_tag": "work" },
           "effects": { "open_tab": "Barter" }
+        },
+        {
+          "text": "Let me see your stock again.",
+          "next": "closed",
+          "constraints": { "not_schedule_tag": "work" }
         }
       ]
     }

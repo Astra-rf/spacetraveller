@@ -41,6 +41,105 @@
                     {"tile": "fireplace"},
                     {"tile": "pot"},
                     {"tile": "alley_flagstone"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "resident",
+                        "positions": [
+                            [
+                                5,
+                                4
+                            ]
+                        ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity_group": "house_resident_extra",
+                        "positions": [
+                            [
+                                7,
+                                4
+                            ],
+                            [
+                                5,
+                                8
+                            ]
+                        ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "resident"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [
+                            [
+                                4,
+                                3
+                            ],
+                            [
+                                8,
+                                3
+                            ],
+                            [
+                                6,
+                                7
+                            ]
+                        ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "resident"
+                        ],
+                        "dwell_turns": [
+                            300,
+                            900
+                        ],
+                        "positions": [
+                            [
+                                13,
+                                3
+                            ],
+                            [
+                                6,
+                                15
+                            ],
+                            [
+                                7,
+                                15
+                            ],
+                            [
+                                4,
+                                16
+                            ],
+                            [
+                                6,
+                                20
+                            ],
+                            [
+                                18,
+                                16
+                            ],
+                            [
+                                11,
+                                7
+                            ]
+                        ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
                 ]
             },
             "1": {
@@ -99,7 +198,105 @@
                     {"tile": "barrel"},
                     {"tile": "alley_flagstone"}
                 ],
-                "rules": []
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "resident",
+                        "positions": [
+                            [
+                                4,
+                                5
+                            ]
+                        ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity_group": "house_resident_extra",
+                        "positions": [
+                            [
+                                6,
+                                5
+                            ],
+                            [
+                                4,
+                                11
+                            ]
+                        ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "resident"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [
+                            [
+                                5,
+                                3
+                            ],
+                            [
+                                6,
+                                3
+                            ],
+                            [
+                                4,
+                                9
+                            ]
+                        ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "resident"
+                        ],
+                        "dwell_turns": [
+                            300,
+                            900
+                        ],
+                        "positions": [
+                            [
+                                17,
+                                4
+                            ],
+                            [
+                                17,
+                                7
+                            ],
+                            [
+                                16,
+                                11
+                            ],
+                            [
+                                13,
+                                15
+                            ],
+                            [
+                                11,
+                                16
+                            ],
+                            [
+                                14,
+                                16
+                            ],
+                            [
+                                12,
+                                18
+                            ]
+                        ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
             },
             "1": {
                 "blueprint": "(50x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 10x0, 14x1, 10x0, 14x1, 10x0, 14x1, 10x0, 14x1, 10x0, 14x1, 10x0, 14x1, 50x0)",
@@ -147,7 +344,97 @@
                     {"tile": "barrel_wine"},
                     {"tile": "alley_flagstone"}
                 ],
-                "rules": []
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "resident",
+                        "positions": [
+                            [
+                                6,
+                                7
+                            ]
+                        ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity_group": "house_resident_extra",
+                        "positions": [
+                            [
+                                7,
+                                7
+                            ]
+                        ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "resident"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [
+                            [
+                                7,
+                                5
+                            ],
+                            [
+                                8,
+                                5
+                            ]
+                        ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "resident"
+                        ],
+                        "dwell_turns": [
+                            300,
+                            900
+                        ],
+                        "positions": [
+                            [
+                                13,
+                                6
+                            ],
+                            [
+                                15,
+                                11
+                            ],
+                            [
+                                18,
+                                12
+                            ],
+                            [
+                                13,
+                                13
+                            ],
+                            [
+                                6,
+                                16
+                            ],
+                            [
+                                4,
+                                18
+                            ],
+                            [
+                                7,
+                                19
+                            ]
+                        ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
             },
             "1": {
                 "blueprint": "(98x0, 15x1, 9x0, 15x1, 9x0, 15x1, 9x0, 15x1, 9x0, 15x1, 9x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 50x0)",
@@ -193,7 +480,105 @@
                     {"tile": "chest"},
                     {"tile": "alley_flagstone"}
                 ],
-                "rules": []
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "resident",
+                        "positions": [
+                            [
+                                12,
+                                6
+                            ]
+                        ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity_group": "house_resident_extra",
+                        "positions": [
+                            [
+                                11,
+                                6
+                            ],
+                            [
+                                18,
+                                9
+                            ]
+                        ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "resident"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [
+                            [
+                                14,
+                                5
+                            ],
+                            [
+                                15,
+                                5
+                            ],
+                            [
+                                19,
+                                8
+                            ]
+                        ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "resident"
+                        ],
+                        "dwell_turns": [
+                            300,
+                            900
+                        ],
+                        "positions": [
+                            [
+                                4,
+                                10
+                            ],
+                            [
+                                12,
+                                13
+                            ],
+                            [
+                                4,
+                                15
+                            ],
+                            [
+                                11,
+                                15
+                            ],
+                            [
+                                7,
+                                19
+                            ],
+                            [
+                                16,
+                                19
+                            ],
+                            [
+                                18,
+                                12
+                            ]
+                        ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
             },
             "1": {
                 "blueprint": "(104x0, 2x1, 2x2, 5x1, 15x0, 1x1, 1x3, 1x4, 3x5, 1x6, 1x5, 1x1, 15x0, 1x2, 1x3, 6x5, 1x1, 15x0, 1x1, 7x5, 3x1, 1x2, 2x1, 4x0, 7x1, 1x7, 2x1, 4x5, 1x1, 1x4, 1x5, 2x8, 1x1, 4x0, 1x1, 4x9, 1x5, 1x1, 2x5, 1x1, 1x10, 3x5, 1x1, 2x5, 2x8, 1x1, 4x0, 1x2, 5x5, 1x1, 1x11, 1x12, 1x1, 1x10, 3x5, 1x1, 4x5, 1x2, 4x0, 1x1, 5x5, 6x1, 1x7, 2x1, 4x5, 1x2, 4x0, 1x1, 1x11, 3x9, 1x5, 1x1, 7x5, 1x1, 1x5, 2x6, 1x5, 1x1, 4x0, 1x1, 8x5, 1x13, 4x5, 1x1, 1x7, 2x1, 1x7, 1x1, 4x0, 1x1, 7x5, 1x14, 1x13, 6x5, 1x1, 1x11, 1x5, 1x1, 4x0, 1x2, 8x5, 1x13, 6x5, 1x1, 2x5, 1x1, 4x0, 1x1, 2x9, 1x11, 1x9, 1x5, 1x1, 8x5, 1x15, 1x1, 1x5, 1x12, 1x1, 4x0, 12x1, 3x5, 5x1, 8x0, 1x1, 1x15, 2x5, 1x1, 6x5, 1x10, 1x1, 11x0, 1x1, 3x5, 1x7, 6x5, 1x10, 1x1, 11x0, 1x1, 1x16, 1x5, 1x11, 1x1, 6x5, 1x10, 1x1, 11x0, 2x1, 1x2, 3x1, 1x7, 1x1, 2x2, 3x1, 53x0)",

@@ -63,6 +63,7 @@ public:
         const PointOfInterestScope& p_scope,
         int p_z,
         const Array& p_roles,
+        const std::vector<String>& p_tags,
         const Vector3i& p_last_position,
         bool p_has_last_position
     ) const;
@@ -79,6 +80,8 @@ public:
         bool p_has_last_position
     ) const;
     std::vector<Vector3i> find_in_chunk(const Vector3i& p_chunk) const;
+    // One spot of each loaded instance of the structure, keyed by the instance's origin.
+    std::unordered_map<uint64_t, Vector3i> find_structure_spots(const String& p_structure_id) const;
     bool is_reserved(const Vector3i& p_position) const;
     bool try_reserve_weighted(
         std::vector<Vector3i> p_candidates,

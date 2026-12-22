@@ -14,7 +14,8 @@
 #include "core/faction.h"
 #include "world/entity_lifecycle.h"
 #include "world/point_of_interest_registry.h"
-#include "world/city_population_director.h"
+#include "data/job_db.h"
+#include "world/traveller_director.h"
 #include "entities/entity_tracker.h"
 #include "world/traversal_rules.h"
 #include "components/action_planner.h"
@@ -40,6 +41,7 @@
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/variant/vector3i.hpp>
 #include <chrono>
+#include <algorithm>
 #include <cmath>
 #include <vector>
 #include <unordered_map>
@@ -52,6 +54,44 @@ constexpr std::chrono::microseconds ACTIVITY_BATCH_TIME_BUDGET{30000};
 
 void SimulationDirector::configure(const SimulationDirectorDeps& deps) {
     d = deps;
+}
+
+void SimulationDirector::set_calendar_turn(int64_t calendar_turn, float sim_time) {
+    calendar_anchor_turn = calendar_turn;
+    calendar_anchor_time = sim_time;
+}
+
+int SimulationDirector::schedule_window(const JobInfo& job, const AIData& ai, float sim_time) const {
+    const int64_t turn = calendar_anchor_turn + static_cast<int64_t>(std::floor(sim_time - calendar_anchor_time));
+    return job.schedule_window_at(turn, ai.home_position);
+}
+
+std::vector<Vector3i> SimulationDirector::find_schedule_spots(
+    const Entity& entity,
+    const AIData& ai,
+    const Array& roles,
+    const ScheduleWindow& window
+) const {
+    if (!d.poi_registry) return {};
+    if (window.away) {
+        std::vector<Vector3i> spots = d.poi_registry->find_compatible_near(
+            Vector3i(ai.home_position.x, ai.home_position.y, entity.z),
+            window.radius,
+            roles,
+            window.tags);
+        if (ai.routine_has_last_position && spots.size() > 1) {
+            spots.erase(std::remove(spots.begin(), spots.end(), ai.routine_last_position), spots.end());
+        }
+        return spots;
+    }
+    const PointOfInterestScope scope{ai.routine_structure_id, ai.routine_scope_origin};
+    return d.poi_registry->find_compatible(
+        scope,
+        entity.z,
+        roles,
+        window.tags,
+        ai.routine_last_position,
+        ai.routine_has_last_position);
 }
 
 const RaceInfo* SimulationDirector::get_race_info(uint32_t entity_id) const {
@@ -438,9 +478,7 @@ void SimulationDirector::handle_entity_death(uint32_t entity_id, const String& c
         }
         d.event_listener->on_game_event(e);
     }
-    if (d.city_population) {
-        d.city_population->release_for_entity(entity_id);
-    }
+    if (d.travellers) d.travellers->release(entity_id);
     uint32_t seed = d.world_seed ? static_cast<uint32_t>(*d.world_seed) : 0;
     EntityLifecycle::despawn_entity(
         entity_id,
@@ -1869,6 +1907,7 @@ void SimulationDirector::notify_attack(uint32_t attacker_id, uint32_t defender_i
         Entity* observer = d.ledger->get_entity_pool().get_entity(observer_id);
         if (!ai || !observer || observer->z != attacker->z) continue;
         const bool is_defender = observer_id == defender_id;
+        if (!is_defender && ai->asleep) continue;
         if (!is_defender && get_entity_relation(observer_id, defender_id) != "friendly") continue;
         const int distance = std::max(abs(observer->x - attacker->x), abs(observer->y - attacker->y));
         int reaction_radius = ai->reaction_radius;
@@ -1908,9 +1947,9 @@ float SimulationDirector::resolve_attack(
     const String& attack_id,
     int body_part_index
 ) {
-    if (d.city_population) {
-        if (attacker_id == d.player_entity_id) d.city_population->promote(defender_id);
-        if (defender_id == d.player_entity_id) d.city_population->promote(attacker_id);
+    if (d.travellers) {
+        if (attacker_id == d.player_entity_id) d.travellers->promote(defender_id);
+        if (defender_id == d.player_entity_id) d.travellers->promote(attacker_id);
     }
     if (!d.ledger->is_alive(defender_id)) {
         return 1.0f;

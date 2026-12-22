@@ -17,6 +17,9 @@
 #include "core/debug_flags.h"
 #include "entities/entity_factory.h"
 #include "world/traversal_rules.h"
+#include "data/job_db.h"
+#include "components/locomotion.h"
+#include "components/social_profile.h"
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/variant/vector3i.hpp>
 #include <godot_cpp/classes/json.hpp>
@@ -69,7 +72,10 @@ void GameWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("update_world_bubble_at_z", "playerPos", "z", "process_streaming"), &GameWorld::update_world_bubble_at_z, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("update_world_view", "render_focus", "vision_origin", "process_streaming"), &GameWorld::update_world_view, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("update_world_view_at_z", "render_focus", "vision_origin", "z", "process_streaming"), &GameWorld::update_world_view_at_z, DEFVAL(false));
-    ClassDB::bind_method(D_METHOD("update_city_population", "calendar_turn", "is_day"), &GameWorld::update_city_population);
+    ClassDB::bind_method(D_METHOD("update_townsfolk", "calendar_turn", "is_day"), &GameWorld::update_townsfolk);
+    ClassDB::bind_method(D_METHOD("set_screen_tiles", "offsets"), &GameWorld::set_screen_tiles);
+    ClassDB::bind_method(D_METHOD("set_calendar_turn", "calendar_turn"), &GameWorld::set_calendar_turn);
+    ClassDB::bind_method(D_METHOD("get_entity_schedule_tags", "entity_id"), &GameWorld::get_entity_schedule_tags);
     ClassDB::bind_method(D_METHOD("init_region", "regionPos"), &GameWorld::init_region);
 
     ClassDB::bind_method(D_METHOD("place_tile", "x", "y", "tile_id", "layer"), &GameWorld::place_tile, DEFVAL(LAYER_TILE));
@@ -139,7 +145,6 @@ void GameWorld::_bind_methods() {
 
     ClassDB::bind_method(D_METHOD("get_entity_anatomy", "entity_id"), &GameWorld::get_entity_anatomy);
     ClassDB::bind_method(D_METHOD("get_entity_condition_status", "entity_id"), &GameWorld::get_entity_condition_status);
-    ClassDB::bind_method(D_METHOD("set_entity_tiredness", "entity_id", "points"), &GameWorld::set_entity_tiredness);
     ClassDB::bind_method(D_METHOD("get_entity_health_status", "entity_id"), &GameWorld::get_entity_health_status);
     ClassDB::bind_method(D_METHOD("get_entity_gender", "entity_id"), &GameWorld::get_entity_gender);
     ClassDB::bind_method(D_METHOD("entity_has_sapient", "entity_id"), &GameWorld::entity_has_sapient);
@@ -195,6 +200,7 @@ void GameWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_player_effects"), &GameWorld::get_player_effects);
     ClassDB::bind_method(D_METHOD("get_entity_social_profile", "entity_id"), &GameWorld::get_entity_social_profile);
     ClassDB::bind_method(D_METHOD("get_entity_active_poi_tags", "entity_id"), &GameWorld::get_entity_active_poi_tags);
+    ClassDB::bind_method(D_METHOD("is_entity_asleep", "entity_id"), &GameWorld::is_entity_asleep);
 
     ClassDB::bind_method(D_METHOD("add_overlay", "x", "y", "atlas_x", "atlas_y", "color", "lifetime", "always_visible"), &GameWorld::add_overlay, DEFVAL(-1.0f), DEFVAL(false));
     ClassDB::bind_method(D_METHOD("remove_overlay", "x", "y"), &GameWorld::remove_overlay);
@@ -325,17 +331,18 @@ GameWorld::GameWorld() {
     deps.sink = static_cast<ISimulationEventSink*>(this);
     deps.event_listener = quest_tracker.get();
     deps.poi_registry = &poi_registry;
-    deps.city_population = &city_population;
+    deps.travellers = &travellers;
     deps.player_entity_id = player_entity_id;
     deps.world_seed = &world_seed;
     sim_director.configure(deps);
-    city_population.configure(
-        generator.get(),
+    travellers.configure(
         &bubble,
         &entity_ledger,
         &entity_tracker,
         &turn_scheduler,
         &poi_registry,
+        pathfinder.get(),
+        generator.get(),
         &world_seed
     );
 }
@@ -358,6 +365,9 @@ void GameWorld::setup_renderer() {
 
     bubble.set_tile_source([this](int x, int y, int z) {
         return generator->get_tile(x, y, z, world_seed);
+    });
+    bubble.set_entity_mark_source([this](uint32_t entity_id) {
+        return debug_npc_mark(entity_id);
     });
     renderer->set_bubble(&bubble);
     renderer->set_occlusion_enabled(!DebugFlags::is_debug_mode_enabled());
@@ -403,7 +413,7 @@ int GameWorld::get_world_seed() const {
 }
 
 void GameWorld::init_world_bubble(const Vector2i& player_pos, bool is_square) {
-    city_population.clear();
+    travellers.clear();
     poi_registry.clear();
     bubble.clear_all_caches();
     bubble.clear_active_area();
@@ -1019,16 +1029,6 @@ Dictionary GameWorld::get_entity_anatomy(uint32_t entity_id) const {
     return entity_ledger.get_anatomy(entity_id);
 }
 
-bool GameWorld::set_entity_tiredness(uint32_t entity_id, float points) {
-    TirednessData* tiredness = entity_ledger.try_get_tiredness(entity_id);
-    if (!tiredness) return false;
-    const TirednessStage before = Tiredness::get_stage(*tiredness);
-    Tiredness::set_points(*tiredness, points);
-    const TirednessStage after = Tiredness::get_stage(*tiredness);
-    if (after != before) on_effect_event(entity_id, "tiredness", Tiredness::stage_id(after), "");
-    return true;
-}
-
 Dictionary GameWorld::get_entity_condition_status(uint32_t entity_id) const {
     Dictionary result;
     const AnatomyData* anatomy = entity_ledger.try_get_anatomy(entity_id);
@@ -1617,14 +1617,125 @@ void GameWorld::on_interact_event(uint32_t entity_id, uint32_t target_id) {
     emit_signal("interact_event", entity_id, target_id);
 }
 
-void GameWorld::update_city_population(int64_t calendar_turn, bool is_day) {
+void GameWorld::set_calendar_turn(int64_t calendar_turn) {
+    const Entity* player = entity_ledger.get_entity_pool().get_entity(player_entity_id);
+    if (player) sim_director.set_calendar_turn(calendar_turn, player->next_turn_time);
+}
+
+void GameWorld::update_townsfolk(int64_t calendar_turn, bool is_day) {
+    set_calendar_turn(calendar_turn);
     const Entity* player = entity_ledger.get_entity_pool().get_entity(player_entity_id);
     if (!player || player->z != 0) return;
-    city_population.update(calendar_turn, is_day, Vector2i(player->x, player->y));
+    travellers.update(calendar_turn, is_day, Vector2i(player->x, player->y));
+}
+
+void GameWorld::set_screen_tiles(const Rect2i& offsets) {
+    travellers.set_screen(offsets);
+}
+
+Array GameWorld::get_entity_schedule_tags(uint32_t entity_id) const {
+    Array result;
+    const AIData* ai = entity_ledger.try_get_ai(entity_id);
+    const SocialProfileData* profile = entity_ledger.try_get_social_profile(entity_id);
+    const JobInfo* job = profile && JobDb::get_singleton() ? JobDb::get_singleton()->get_job_info(profile->job) : nullptr;
+    if (!ai || !job || ai->schedule_window < 0 || ai->schedule_window >= static_cast<int>(job->schedule.size())) {
+        return result;
+    }
+    for (const String& tag : job->schedule[ai->schedule_window].tags) {
+        result.push_back(tag);
+    }
+    return result;
+}
+
+void GameWorld::place_by_schedule(uint32_t entity_id) {
+    Entity* entity = entity_ledger.get_entity_pool().get_entity(entity_id);
+    AIData* ai = entity_ledger.try_get_ai(entity_id);
+    LocomotionData* loco = entity_ledger.try_get_locomotion(entity_id);
+    const SocialProfileData* profile = entity_ledger.try_get_social_profile(entity_id);
+    if (!entity || !ai || !loco || !profile || !ai->has_routine_scope
+        || ai->state != ai->home_state
+        || (ai->home_state != AIState::WANDER && ai->home_state != AIState::IDLE)) {
+        return;
+    }
+    const JobInfo* job = JobDb::get_singleton() ? JobDb::get_singleton()->get_job_info(profile->job) : nullptr;
+    if (!job || job->schedule.empty()) return;
+    const int window = sim_director.schedule_window(*job, *ai, entity->next_turn_time);
+    if (window < 0 || window == ai->schedule_window) return;
+
+    poi_registry.release_for_entity(entity_id);
+    AIController::reset_routine(*ai, true);
+    ai->schedule_window = window;
+    ai->asleep = false;
+    loco->movement_mode = MovementMode::WALK;
+    Locomotion::clear_path(*loco);
+
+    std::vector<Vector3i> spots = sim_director.find_schedule_spots(
+        *entity, *ai, profile->context_tags, job->schedule[window]);
+    spots.erase(std::remove_if(spots.begin(), spots.end(), [&](const Vector3i& spot) {
+        const uint32_t occupant = entity_tracker.get_at(spot);
+        return (occupant != INVALID_ENTITY_ID && occupant != entity_id)
+            || entity_archive.has_frozen_entity(WorldCoords::pack_coords_3d(spot.x, spot.y, spot.z))
+            || !TraversalRules::can_enter(entity_id, bubble.query_tile_id(spot.x, spot.y), entity_ledger);
+    }), spots.end());
+    if (AIController::is_sleep_spot(job->schedule[window].tags)) {
+        AIController::keep_own_bed(*ai, spots);
+    }
+    Vector3i spot;
+    if (!poi_registry.try_reserve_weighted(std::move(spots), entity_id, UtilityFunctions::randf(), spot)) return;
+
+    const Vector3i old_pos(entity->x, entity->y, entity->z);
+    if (spot != old_pos) {
+        bubble.remove_entity(old_pos.x, old_pos.y);
+        if (!entity_tracker.move(entity_id, old_pos, spot)) {
+            bubble.set_entity(old_pos.x, old_pos.y, entity_id);
+            poi_registry.release_for_entity(entity_id);
+            return;
+        }
+        entity->x = spot.x;
+        entity->y = spot.y;
+        if (!bubble.set_entity(spot.x, spot.y, entity_id)) {
+            entity->x = old_pos.x;
+            entity->y = old_pos.y;
+            entity_tracker.move(entity_id, spot, old_pos);
+            bubble.set_entity(old_pos.x, old_pos.y, entity_id);
+            poi_registry.release_for_entity(entity_id);
+            return;
+        }
+    }
+
+    const PointOfInterestInfo* point = poi_registry.get(spot);
+    if (point) AIController::claim_bed(*ai, spot, point->tags);
+    ai->routine_target = spot;
+    ai->routine_has_target = true;
+    ai->routine_phase = RoutinePhase::DWELLING;
+    ai->routine_dwell_remaining = point ? UtilityFunctions::randi_range(point->dwell_min, point->dwell_max) : 1;
+    if (point && AIController::is_sleep_spot(point->tags)) {
+        ai->asleep = true;
+        loco->movement_mode = MovementMode::PRONE;
+    }
 }
 
 bool GameWorld::promote_ambient_entity(uint32_t entity_id) {
-    return city_population.promote(entity_id);
+    return travellers.promote(entity_id);
+}
+
+Color GameWorld::debug_npc_mark(uint32_t entity_id) {
+    if (!DebugFlags::is_debug_mode_enabled() || entity_id == player_entity_id) return Color(0, 0, 0, 0);
+    static const Color RESIDENT(0.2f, 0.85f, 0.3f, 0.6f);
+    static const Color VISITOR(0.25f, 0.5f, 1.0f, 0.6f);
+    static const Color PASSER(0.75f, 0.35f, 1.0f, 0.6f);
+    static const Color WORKER(1.0f, 0.8f, 0.15f, 0.6f);
+    static const Color GUARD(0.95f, 0.2f, 0.2f, 0.6f);
+    static const Color OTHER(0.6f, 0.6f, 0.6f, 0.6f);
+
+    const SocialProfileData* profile = entity_ledger.try_get_social_profile(entity_id);
+    if (!profile) return OTHER;
+    const String& job = profile->job;
+    if (job == "guard" || job == "watchman") return GUARD;
+    if (const Traveller* traveller = travellers.get(entity_id)) return traveller->passing ? PASSER : VISITOR;
+    if (job == "resident" || job == "villager") return RESIDENT;
+    if (job.begins_with("merchant_") || job == "tavern_worker") return WORKER;
+    return OTHER;
 }
 
 Dictionary GameWorld::get_entity_health(uint32_t entity_id) const {
@@ -1655,6 +1766,11 @@ Dictionary GameWorld::get_entity_social_profile(uint32_t entity_id) const {
     return entity_ledger.get_social_profile(entity_id);
 }
 
+bool GameWorld::is_entity_asleep(uint32_t entity_id) const {
+    const AIData* ai = entity_ledger.try_get_ai(entity_id);
+    return ai && ai->asleep;
+}
+
 Array GameWorld::get_entity_active_poi_tags(uint32_t entity_id) const {
     Array result;
     const Entity* entity = entity_ledger.get_entity_pool().get_entity(entity_id);
@@ -1668,13 +1784,6 @@ Array GameWorld::get_entity_active_poi_tags(uint32_t entity_id) const {
         && ai->routine_phase == RoutinePhase::DWELLING
         && ai->routine_target == position) {
         point = poi_registry.get(ai->routine_target);
-    } else {
-        const AmbientJourneyData* journey = city_population.get_journey(entity_id);
-        if (journey
-            && journey->phase == AmbientJourneyPhase::DWELLING
-            && journey->detour_target == position) {
-            point = poi_registry.get(journey->detour_target);
-        }
     }
 
     if (!point) return result;
@@ -1710,18 +1819,14 @@ void GameWorld::sync_entity_streaming(const Vector2i& player_pos) {
         if (id == player_entity_id) continue;
         const bool outside_active_area = !active_area.contains_offset(
             entity->x - player_pos.x, entity->y - player_pos.y);
-        const bool retained_ambient = entity_ledger.is_ambient(id)
-            && city_population.should_retain_ambient(
-                id,
-                Vector3i(entity->x, entity->y, entity->z), player_pos);
-        if (outside_active_area && !retained_ambient) {
+        if (outside_active_area) {
             to_remove.push_back(id);
         }
     }
 
     for (uint32_t id : to_remove) {
         if (entity_ledger.is_ambient(id)) {
-            city_population.despawn_ambient(id);
+            travellers.despawn(id);
         } else {
             EntityLifecycle::freeze_entity(
                 id,
@@ -1740,15 +1845,18 @@ void GameWorld::sync_entity_streaming(const Vector2i& player_pos) {
     const Entity* player_e = entity_ledger.get_entity_pool().get_entity(player_entity_id);
     if (player_e) player_time = player_e->next_turn_time;
 
+    std::vector<uint32_t> thawed;
     for (uint64_t key : thaw_keys) {
-        EntityLifecycle::thaw_entity(key, entity_archive, entity_ledger, entity_tracker, bubble, turn_scheduler, player_time);
+        const uint32_t id = EntityLifecycle::thaw_entity(
+            key, entity_archive, entity_ledger, entity_tracker, bubble, turn_scheduler, player_time);
+        if (id != INVALID_ENTITY_ID) thawed.push_back(id);
     }
 
     bubble.consume_newly_seen_cells();
     std::vector<uint64_t> newly_active_cells = bubble.consume_newly_active_cells();
     poi_registry.prune_to_area(active_area);
     poi_registry.register_for_active_cells(newly_active_cells, *generator, world_seed);
-    WorldSpawner::spawn_for_active_cells(
+    const std::vector<uint32_t> spawned = WorldSpawner::spawn_for_active_cells(
         static_cast<uint32_t>(world_seed),
         player_time,
         newly_active_cells,
@@ -1761,11 +1869,12 @@ void GameWorld::sync_entity_streaming(const Vector2i& player_pos) {
         spawn_state
     );
     poi_registry.rebuild_reservations(entity_ledger);
-    city_population.queue_exploration_activation(
-        std::move(newly_active_cells),
-        player_pos,
-        bubble.get_active_z()
-    );
+    for (uint32_t id : thawed) {
+        place_by_schedule(id);
+    }
+    for (uint32_t id : spawned) {
+        place_by_schedule(id);
+    }
 }
 
 // --- Save / Load ---
@@ -1783,7 +1892,7 @@ Dictionary GameWorld::get_save_data() const {
 }
 
 void GameWorld::load_save_data(const Dictionary &p_data) {
-    city_population.clear();
+    travellers.clear();
     poi_registry.clear();
     WorldSaveSerializer::load_save_data(
         p_data,

@@ -229,7 +229,9 @@ func _unhandled_input(event: InputEvent):
 
 	if event.is_action_pressed("ui_cancel"):
 		if current_mode == InputMode.EXPLORATION:
-			toggle_menu("esc")
+			var player: PlayerController = get_node_or_null("/root/Main/Player")
+			if player == null or not player.cancel_targeting():
+				toggle_menu("esc")
 			get_viewport().set_input_as_handled()
 			return
 

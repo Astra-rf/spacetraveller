@@ -20,9 +20,11 @@ class TraversalSnapshot {
     String traversal_profile;
     bool allow_openable_tiles = false;
     Vector2i start;
-    mutable std::unordered_map<uint64_t, bool> walkable_cache;
+    uint16_t road_tag = 0;
+    mutable std::unordered_map<uint64_t, uint8_t> cost_cache;
 
     bool compute_walkable(int x, int y) const;
+    uint8_t compute_cost(int x, int y) const;
 
 public:
     TraversalSnapshot() = default;
@@ -35,8 +37,14 @@ public:
         bool p_allow_openable_tiles = false
     );
 
+    static constexpr int ROAD_COST = 4;
+    static constexpr int OFF_ROAD_COST = 6;
+    static constexpr int ROAD_HEURISTIC_COST = 5;
+
+    void set_prefer_roads(bool p_prefer_roads);
     bool is_walkable(int x, int y) const;
     int movement_cost(int x, int y) const;
+    int heuristic_cost() const { return road_tag != 0 ? ROAD_HEURISTIC_COST : 1; }
 };
 
 }

@@ -154,6 +154,12 @@ func _clear_targeting(refresh_visuals: bool = true) -> bool:
 	InformationPanel.hide_info(TARGETING_INFO_OWNER)
 	return _clear_interaction_cells(refresh_visuals)
 
+func cancel_targeting() -> bool:
+	if currentAction == null:
+		return false
+	_clear_targeting()
+	return true
+
 func _try_set_action(action: PlayerAction):
 	_clear_targeting()
 	_clear_path()

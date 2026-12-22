@@ -66,10 +66,10 @@
                             "customer"
                         ],
                         "dwell_turns": [
-                            15.0,
-                            30.0
+                            60,
+                            240
                         ],
-                        "positions": [ [ 2, 3 ] ],
+                        "positions": [ [ 2, 3 ], [ 3, 3 ] ],
                         "tags": [
                             "shopping"
                         ],

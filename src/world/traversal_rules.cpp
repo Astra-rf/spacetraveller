@@ -63,13 +63,16 @@ static const TileInfo* get_tile(uint16_t tile_id) {
     return tile_db ? tile_db->get_tile_info(tile_id) : nullptr;
 }
 
+// Routes go through doors, never windows.
 static bool is_openable_tile(uint16_t tile_id, const TileInfo* tile) {
     TileDb* tile_db = TileDb::get_singleton();
     TagRegistry* tag_reg = TagRegistry::get_singleton();
     if (!tile_db || !tag_reg || !tile || tile->opens_to == 0) return false;
 
     const uint16_t can_open = tag_reg->get_tag_id("CAN_OPEN");
-    return can_open != 0 && tile_db->has_tag(tile_id, can_open);
+    const uint16_t window = tag_reg->get_tag_id("WINDOW");
+    return can_open != 0 && tile_db->has_tag(tile_id, can_open)
+        && (window == 0 || !tile_db->has_tag(tile_id, window));
 }
 
 }

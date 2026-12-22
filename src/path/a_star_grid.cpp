@@ -45,13 +45,14 @@ PathResult AStarGridPathfinder::find_path(const PathRequest& request, const Trav
 
     const bool allow_diagonal = request.allow_diagonal();
 
-    auto heuristic = [allow_diagonal, goal_radius](const Vector2i& a, const Vector2i& b) {
+    const int unit_cost = traversal.heuristic_cost();
+    auto heuristic = [allow_diagonal, goal_radius, unit_cost](const Vector2i& a, const Vector2i& b) {
         const int dx = std::max(0, std::abs(a.x - b.x) - goal_radius);
         const int dy = std::max(0, std::abs(a.y - b.y) - goal_radius);
-        if (!allow_diagonal) return 10 * (dx + dy);
+        if (!allow_diagonal) return unit_cost * 10 * (dx + dy);
         const int diagonal = std::min(dx, dy);
         const int straight = std::max(dx, dy) - diagonal;
-        return 14 * diagonal + 10 * straight;
+        return unit_cost * (14 * diagonal + 10 * straight);
     };
 
     std::priority_queue<AStarNode, std::vector<AStarNode>, std::greater<AStarNode>> open;

@@ -227,6 +227,13 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
             }
 
             if (l == LAYER_TILE && visual.entity_sprite_id != 0 && show_entities) {
+                if (visual.entity_mark.a > 0.0f) {
+                    rs->canvas_item_add_rect(
+                        pair.second,
+                        Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
+                        visual.entity_mark
+                    );
+                }
                 rs->canvas_item_add_texture_rect_region(
                     pair.second,
                     Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),

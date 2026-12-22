@@ -140,8 +140,26 @@ struct Candidate {
     int distance = 0;
 };
 
+constexpr int SIGHT_RADIUS_IN_LOW_LIGHT = 3;
+constexpr int SIGHT_RADIUS_IN_DARKNESS = 1;
+
+int sight_radius_toward(int radius, const WorldBubble& bubble, const Entity& target) {
+    const LightStrength light = bubble.get_natural_light_strength(target.x, target.y, target.z);
+    if (bubble.sky_limits_sight(target.z, light)) radius = std::min(radius, bubble.get_sky_sight_range());
+    switch (light_level_from_strength(light)) {
+        case LightLevel::Bright:
+        case LightLevel::Lit:
+            return radius;
+        case LightLevel::Low:
+            return std::min(radius, SIGHT_RADIUS_IN_LOW_LIGHT);
+        default:
+            return std::min(radius, SIGHT_RADIUS_IN_DARKNESS);
+    }
+}
+
 bool can_see(const Entity& self, const Entity& target, int radius, WorldBubble& bubble, TileDb& tile_db) {
     if (target.z != self.z) return false;
+    if (target.z >= 0) radius = sight_radius_toward(radius, bubble, target);
     if (chebyshev_distance(Vector2i(self.x, self.y), Vector2i(target.x, target.y)) > radius) return false;
     return Perception::has_line_of_sight(self.x, self.y, target.x, target.y, bubble, tile_db);
 }

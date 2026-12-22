@@ -432,6 +432,8 @@ bool CityPopulationDirector::is_gameplay_visible(
         std::abs(p_position.x - p_player_position.x),
         std::abs(p_position.y - p_player_position.y));
     if (distance > bubble->get_player_vision_radius()) return false;
+    const LightStrength light = bubble->get_natural_light_strength(p_position.x, p_position.y, p_position.z);
+    if (bubble->sky_limits_sight(p_position.z, light) && distance > bubble->get_sky_sight_range()) return false;
     TileDb* tile_db = TileDb::get_singleton();
     if (!tile_db || !Perception::has_line_of_sight(
             p_player_position.x,
@@ -442,7 +444,8 @@ bool CityPopulationDirector::is_gameplay_visible(
             *tile_db)) {
         return false;
     }
-    return light_reveals_dynamics(
+    return bubble->reveals_dynamics_at(
+        p_player_position, p_position.x, p_position.y,
         bubble->get_light_level_at(p_position.x, p_position.y));
 }
 

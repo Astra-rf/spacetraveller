@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://da4617sbpgvwl"]
+[gd_scene load_steps=36 format=3 uid="uid://da4617sbpgvwl"]
 
 [ext_resource type="Script" uid="uid://d1fujuoah81jp" path="res://src/world/world.gd" id="1_0bwn5"]
 [ext_resource type="Script" uid="uid://b4k6lc8c5x44o" path="res://src/main.gd" id="1_14wn1"]
@@ -33,6 +33,7 @@
 [ext_resource type="Script" uid="uid://bv7vbmqigt2rg" path="res://src/ui/conversation/npc_action_tab.gd" id="30_npcact"]
 [ext_resource type="Script" uid="uid://cfypq421mkjo3" path="res://src/ui/movement_mode_tab.gd" id="31_move"]
 [ext_resource type="Script" path="res://src/debug/debug_menu_tab.gd" id="32_debug"]
+[ext_resource type="Script" path="res://src/ui/wait_tab.gd" id="33_wait"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kjl2a"]
 viewport_path = NodePath("MapView")
@@ -612,6 +613,41 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="StripContainer" parent="Canvas/Window/DebugUI/Debug/VBoxContainer/MarginContainer/ItemList" instance=ExtResource("10_4c57u")]
+layout_mode = 2
+
+[node name="WaitUI" type="Window" parent="Canvas/Window" node_paths=PackedStringArray("single_tab")]
+oversampling_override = 1.0
+title = "Wait"
+initial_position = 1
+size = Vector2i(400, 300)
+visible = false
+unfocusable = true
+script = ExtResource("16_menu")
+menu_id = "wait"
+single_tab = NodePath("Wait")
+size_preset = 3
+
+[node name="Wait" type="MarginContainer" parent="Canvas/Window/WaitUI" node_paths=PackedStringArray("stripContainer")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("33_wait")
+stripContainer = NodePath("VBoxContainer/MarginContainer/ItemList/StripContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Canvas/Window/WaitUI/Wait"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Canvas/Window/WaitUI/Wait/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemList" type="MarginContainer" parent="Canvas/Window/WaitUI/Wait/VBoxContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StripContainer" parent="Canvas/Window/WaitUI/Wait/VBoxContainer/MarginContainer/ItemList" instance=ExtResource("10_4c57u")]
 layout_mode = 2
 
 [node name="MapUI" type="Window" parent="Canvas/Window"]

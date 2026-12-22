@@ -1,6 +1,7 @@
 extends Node
 
 signal turn_passed
+signal sky_light_changed(strength: int, sight_range: int)
 
 enum Season { SPRING, SUMMER, AUTUMN, WINTER }
 
@@ -22,8 +23,23 @@ const DAY_VARIANCE = 0.166 # ±4 hours (4/24)
 const BASE_INTENSITY = 0.8
 const INTENSITY_VARIANCE = 0.2
 
-var total_turns: int = 28800 # Start at 08:00
+const NIGHT_SKY_LIGHT = 1
+const DAY_SKY_LIGHT = 15
+const NIGHT_SIGHT_RANGE = 4
+const DAY_SIGHT_RANGE = 60
+const TWILIGHT_TURNS = TURNS_PER_HOUR
+
+var total_turns: int = 28800: # Start at 08:00
+	set(value):
+		total_turns = value
+		_update_environment()
 var solar_input: float = 0.0
+var sky_light: int = DAY_SKY_LIGHT
+var sky_sight_range: int = DAY_SIGHT_RANGE
+var daylight_override: float = -1.0:
+	set(value):
+		daylight_override = value
+		_update_environment()
 var _fractional_turns: float = 0.0
 
 func advance_time(seconds: float) -> void:
@@ -36,15 +52,19 @@ func advance_time(seconds: float) -> void:
 	_fractional_turns -= float(whole_turns)
 	advance_turn(whole_turns)
 
-func advance_turn(count: int = 1) -> void:
-	total_turns += count
+func _ready() -> void:
 	_update_environment()
+
+func advance_turn(count: int = 1) -> void:
+	var was_day := is_daytime()
+	total_turns += count
+	if is_daytime() != was_day:
+		EventBus.post("time", "The sun rises." if is_daytime() else "The sun sets.")
 	turn_passed.emit()
 
 func reset() -> void:
 	total_turns = 28800
 	_fractional_turns = 0.0
-	_update_environment()
 
 func get_fractional_turns() -> float:
 	return _fractional_turns
@@ -78,6 +98,19 @@ func _update_environment() -> void:
 		solar_input = sin(sun_angle) * ctx.max_intensity
 	else:
 		solar_input = 0.0
+
+	var daylight: float = daylight_override if daylight_override >= 0.0 else _daylight_at(ctx)
+	var strength := NIGHT_SKY_LIGHT + roundi((DAY_SKY_LIGHT - NIGHT_SKY_LIGHT) * daylight * daylight)
+	var sight_range := roundi(NIGHT_SIGHT_RANGE * pow(float(DAY_SIGHT_RANGE) / NIGHT_SIGHT_RANGE, daylight))
+	if strength != sky_light or sight_range != sky_sight_range:
+		sky_light = strength
+		sky_sight_range = sight_range
+		sky_light_changed.emit(strength, sight_range)
+
+func _daylight_at(ctx: Dictionary) -> float:
+	var day_turn: float = ctx.day_fraction * TURNS_PER_DAY
+	var from_horizon := minf(day_turn - ctx.sunrise * TURNS_PER_DAY, ctx.sunset * TURNS_PER_DAY - day_turn)
+	return clampf(from_horizon / TWILIGHT_TURNS + 0.5, 0.0, 1.0)
 
 # --- CORE ---
 
@@ -137,6 +170,10 @@ func format_time(turns: int) -> String:
 	var minute = (total_seconds / SECONDS_PER_MINUTE) % MINUTES_PER_HOUR
 	var second = total_seconds % SECONDS_PER_MINUTE
 	return "%02d:%02d:%02d" % [hour, minute, second]
+
+func format_duration(turns: int) -> String:
+	var minutes := turns / TURNS_PER_MINUTE
+	return "%dh %dm" % [minutes / MINUTES_PER_HOUR, minutes % MINUTES_PER_HOUR]
 
 func format_date(turns: int) -> String:
 	var total_days = turns / TURNS_PER_DAY

@@ -99,7 +99,6 @@ Dictionary Activity::serialize(const ActivityData& data) {
     out["start_z"] = data.start_position.z;
     out["simulation_time"] = data.simulation_time;
     out["last_refresh_time"] = data.last_refresh_time;
-    out["next_refresh_time"] = data.next_refresh_time;
     out["scheduled_work"] = data.scheduled_work;
     if (data.has_crafting_station) {
         out.erase("crafting_station_position");
@@ -143,7 +142,6 @@ void Activity::deserialize(ActivityData& data, const Dictionary& value) {
     }
     data.simulation_time = static_cast<float>(static_cast<double>(value.get("simulation_time", 0.0)));
     data.last_refresh_time = static_cast<float>(static_cast<double>(value.get("last_refresh_time", data.simulation_time)));
-    data.next_refresh_time = static_cast<float>(static_cast<double>(value.get("next_refresh_time", data.last_refresh_time + 30.0f)));
     data.scheduled_work = static_cast<float>(static_cast<double>(value.get("scheduled_work", 0.0)));
 
     Array ignored = value.get("ignored_interruptions", Array());

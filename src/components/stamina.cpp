@@ -27,6 +27,12 @@ float Stamina::get_percent(const StaminaData& data) {
     return data.current_stamina / data.max_stamina;
 }
 
+float Stamina::time_to_full(const StaminaData& data, float multiplier) {
+    const float per_time = CombatMath::stamina_recovery(data.max_stamina, 1.0f, multiplier);
+    if (per_time <= 0.0f) return 0.0f;
+    return std::max(0.0f, data.max_stamina - data.current_stamina) / per_time;
+}
+
 void Stamina::recover_for_time(StaminaData& data, float elapsed, float multiplier) {
     if (elapsed <= 0.0f || multiplier <= 0.0f) return;
     regen(data, CombatMath::stamina_recovery(

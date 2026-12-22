@@ -853,10 +853,15 @@ void WorldBubble::update_lighting(
             return tile_allows_sky(above_tile_id, above_info);
         },
         emitters,
+        sky_light_strength,
         current_light_samples
     );
 
-    static constexpr LightStrength PLAYER_MINIMUM_VISIBILITY = LIGHT_STRENGTH_LIT;
+    natural_light_origin = Vector3i(p_origin.x, p_origin.y, active_z);
+    natural_light_at_origin = LightMap::get_sample(
+        current_light_samples, make_cell_key_at_z(p_origin.x, p_origin.y, active_z)).cell;
+
+    static constexpr LightStrength PLAYER_MINIMUM_VISIBILITY = LIGHT_STRENGTH_LOW;
     for (int oy = -player_minimum_light_radius; oy <= player_minimum_light_radius; oy++) {
         for (int ox = -player_minimum_light_radius; ox <= player_minimum_light_radius; ox++) {
             if (!player_minimum_light_contains_offset(ox, oy, player_minimum_light_radius)) {
@@ -884,6 +889,23 @@ LightLevel WorldBubble::get_current_light_level(uint64_t p_cell_key) const {
 
 LightLevel WorldBubble::get_light_level_at(int x, int y) const {
     return get_current_light_level(make_cell_key(x, y));
+}
+
+LightStrength WorldBubble::get_natural_light_strength(int x, int y, int z) const {
+    if (Vector3i(x, y, z) == natural_light_origin) {
+        return natural_light_at_origin;
+    }
+    auto it = current_light_samples.find(make_cell_key_at_z(x, y, z));
+    return it != current_light_samples.end() ? it->second.cell : sky_light_strength;
+}
+
+bool WorldBubble::reveals_dynamics_at(const Vector2i& p_viewer, int x, int y, LightLevel p_level) const {
+    return light_reveals_dynamics(p_level)
+        || player_minimum_light_contains_offset(x - p_viewer.x, y - p_viewer.y, player_minimum_light_radius);
+}
+
+LightLevel WorldBubble::get_natural_light_level(int x, int y, int z) const {
+    return light_level_from_strength(get_natural_light_strength(x, y, z));
 }
 
 LightStrength WorldBubble::get_apparent_light_strength(const Vector2i& p_view_origin, int p_world_x, int p_world_y, int p_world_z) {
@@ -914,10 +936,17 @@ void WorldBubble::update_visibility(
         update_lighting(player_pos, offset_keys, occlusion_enabled);
     }
 
+    const int sight_range_sq = sky_sight_range * sky_sight_range + sky_sight_range;
     auto remember_visible_cell = [&](int x, int y, int z) {
         const uint64_t cell_key = make_cell_key_at_z(x, y, z);
-        const LightLevel light_level = get_apparent_light_level(player_pos, x, y, z);
+        const LightStrength light = get_apparent_light_strength(player_pos, x, y, z);
+        const LightLevel light_level = light_level_from_strength(light);
         if (!light_is_perceptible(light_level)) {
+            return;
+        }
+        const int dx = x - player_pos.x;
+        const int dy = y - player_pos.y;
+        if (occlusion_enabled && sky_limits_sight(z, light) && dx * dx + dy * dy > sight_range_sq) {
             return;
         }
 
@@ -1045,7 +1074,7 @@ WorldBubble::BubbleSnapshot WorldBubble::build_snapshot(
             }
 
             visual.tile_id = resolve_tile_id(l, cell_key, cx, cy, active_z);
-            bool draw_dynamic = !occlusion_enabled || (!visual.occluded && light_reveals_dynamics(visual.light_level));
+            bool draw_dynamic = !occlusion_enabled || (!visual.occluded && reveals_dynamics_at(view_origin, cx, cy, visual.light_level));
             bool can_draw_below_air = l == LAYER_TILE
                 && tile_is_air(visual.tile_id)
                 && (!occlusion_enabled || ((!visual.occluded && light_reveals_detail(visual.light_level)) || visual.seen));

@@ -1,6 +1,7 @@
 extends GameWorld
 
 const ACTIVITY_INFO_OWNER := "activity"
+const ACTIVITY_VIEW_REFRESH_TURNS := 5 * 60
 
 @export var Player :PlayerController
 @export var ActivityConfirmation :ConfirmationPopup
@@ -9,6 +10,8 @@ const ACTIVITY_INFO_OWNER := "activity"
 signal generated(regionChunks)
 
 var seed_ :int = randi()
+var _activity_view_turn := 0
+var _activity_started_msec := 0
 
 func _ready() -> void:
 	setup_renderer()
@@ -27,6 +30,8 @@ func _ready() -> void:
 	player_activity_cancelled.connect(_on_player_activity_cancelled)
 	player_movement_mode_changed.connect(_on_player_movement_mode_changed)
 	TimeManager.turn_passed.connect(_on_time_turn_passed)
+	TimeManager.sky_light_changed.connect(set_sky_light)
+	set_sky_light(TimeManager.sky_light, TimeManager.sky_sight_range)
 
 func _update_tilesheet() -> void:
 	get_renderer().tilesheet = Tilesets.texture
@@ -62,19 +67,30 @@ func _on_player_movement_mode_changed(mode_id: String, reason: String) -> void:
 	EventBus.post("movement", message, {"mode": mode_id, "reason": reason})
 
 func _on_player_activity_started(activity: Dictionary) -> void:
+	_activity_view_turn = TimeManager.total_turns
+	_activity_started_msec = Time.get_ticks_msec()
 	_enter_activity_mode()
 	InformationPanel.show_info(_activity_information_text(activity), ACTIVITY_INFO_OWNER)
-	if str(activity.get("type", "")) == "crafting" and not bool(activity.get("restored", false)):
-		var recipe_name := String(RecipeDb.get_recipe_name(str(activity.get("subject_id", ""))))
-		EventBus.post("inventory", "You begin crafting %s." % recipe_name, activity)
+	if bool(activity.get("restored", false)):
+		return
+	match str(activity.get("type", "")):
+		"crafting":
+			var recipe_name := String(RecipeDb.get_recipe_name(str(activity.get("subject_id", ""))))
+			EventBus.post("inventory", "You begin crafting %s." % recipe_name, activity)
+		"wait":
+			EventBus.post("wait", "You start waiting.", activity)
 
 func _on_player_activity_checkpoint(activity: Dictionary) -> void:
-	_refresh_after_activity_time(activity)
+	TimeManager.advance_time(float(activity.get("elapsed", 0.0)))
+	if TimeManager.total_turns - _activity_view_turn >= ACTIVITY_VIEW_REFRESH_TURNS:
+		_refresh_activity_view()
 
 func _on_player_activity_interrupted(activity: Dictionary) -> void:
 	_refresh_after_activity_time(activity)
 	var interruption_id := str(activity.get("pending_interruption", ""))
-	if interruption_id == "attacked":
+	if interruption_id == "manual_cancel" and _is_wait(activity):
+		resolve_player_activity_interruption("stop")
+	elif interruption_id == "attacked":
 		_show_attack_interruption(activity)
 	elif interruption_id == "manual_cancel":
 		_show_cancel_interruption(activity)
@@ -84,6 +100,18 @@ func _on_player_activity_interrupted(activity: Dictionary) -> void:
 func _on_player_activity_completed(activity: Dictionary) -> void:
 	InformationPanel.hide_info(ACTIVITY_INFO_OWNER)
 	_refresh_after_activity_time(activity)
+	if _is_wait(activity):
+		EventBus.post("wait", "You finish waiting.", activity)
+	else:
+		_post_crafting_results(activity)
+	if InputManager.debug_mode_enabled:
+		EventBus.post("debug", "[debug] %s of game time took %.1f s." % [
+			TimeManager.format_duration(int(activity.get("total_time", 0.0))),
+			(Time.get_ticks_msec() - _activity_started_msec) / 1000.0,
+		])
+	_finish_activity_ui(activity)
+
+func _post_crafting_results(activity: Dictionary) -> void:
 	var recipe_id := str(activity.get("subject_id", ""))
 	var labels: Array[String] = []
 	for result in activity.get("results", []):
@@ -93,13 +121,15 @@ func _on_player_activity_completed(activity: Dictionary) -> void:
 		var label := item_name if not item_name.is_empty() else item_id
 		labels.append(label if amount <= 1 else "%s x%d" % [label, amount])
 	EventBus.post("inventory", "You craft %s." % ", ".join(labels), {"recipe_id": recipe_id})
-	_finish_activity_ui(activity)
 
 func _on_player_activity_cancelled(activity: Dictionary) -> void:
 	InformationPanel.hide_info(ACTIVITY_INFO_OWNER)
 	_refresh_after_activity_time(activity)
 	var reason := str(activity.get("reason", ""))
-	if reason == "requirements_missing":
+	if _is_wait(activity):
+		if reason != "death":
+			EventBus.post("wait", "You stop waiting.", activity)
+	elif reason == "requirements_missing":
 		EventBus.post("inventory_warning", "Crafting stopped because required components or tools are no longer available.", activity)
 	elif reason == "environment_changed":
 		EventBus.post("inventory_warning", "Crafting stopped because the selected station changed or disappeared.", activity)
@@ -109,6 +139,10 @@ func _on_player_activity_cancelled(activity: Dictionary) -> void:
 
 func _refresh_after_activity_time(activity: Dictionary) -> void:
 	TimeManager.advance_time(float(activity.get("elapsed", 0.0)))
+	_refresh_activity_view()
+
+func _refresh_activity_view() -> void:
+	_activity_view_turn = TimeManager.total_turns
 	update_world_bubble(get_player_position())
 
 func _enter_activity_mode() -> void:
@@ -119,6 +153,8 @@ func _enter_activity_mode() -> void:
 
 func _activity_information_text(activity: Dictionary) -> String:
 	var activity_type := str(activity.get("type", ""))
+	if activity_type == "wait":
+		return "Waiting…"
 	if activity_type == "crafting":
 		var recipe_name := String(RecipeDb.get_recipe_name(str(activity.get("subject_id", ""))))
 		if not recipe_name.is_empty():
@@ -132,16 +168,17 @@ func _activity_information_text(activity: Dictionary) -> String:
 func _finish_activity_ui(activity: Dictionary) -> void:
 	if InputManager.current_mode == InputManager.InputMode.ACTIVITY:
 		InputManager.pop_mode()
-	if bool(activity.get("restore_menu", true)):
+	var return_menu := str(activity.get("return_menu", ""))
+	if bool(activity.get("restore_menu", true)) and not return_menu.is_empty():
 		var params := {"tab": str(activity.get("return_tab", "crafting"))}
 		if bool(activity.get("has_crafting_station", false)) and str(activity.get("reason", "")) != "environment_changed":
 			var station_position: Vector3i = activity["crafting_station_position"]
 			params["station_pos"] = Vector2i(station_position.x, station_position.y)
 			params["station_id"] = str(activity["crafting_station_tile_id"])
-		InputManager.toggle_menu(
-			str(activity.get("return_menu", "inventory")),
-			params
-		)
+		InputManager.toggle_menu(return_menu, params)
+
+func _is_wait(activity: Dictionary) -> bool:
+	return str(activity.get("type", "")) == "wait"
 
 func _on_activity_cancel_requested() -> void:
 	request_player_activity_cancel()
@@ -171,7 +208,7 @@ func _show_attack_interruption(activity: Dictionary) -> void:
 	ActivityConfirmation.show_confirm(
 		_interruption_prompt(activity),
 		[
-			{"label": "Stop crafting", "callback": resolve_player_activity_interruption.bind("stop")},
+			{"label": "Stop waiting" if _is_wait(activity) else "Stop crafting", "callback": resolve_player_activity_interruption.bind("stop")},
 			{"label": "Continue", "callback": resolve_player_activity_interruption.bind("continue")},
 			{"label": "Continue and ignore attacks", "callback": resolve_player_activity_interruption.bind("ignore")},
 		]

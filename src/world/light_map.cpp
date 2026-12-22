@@ -187,6 +187,7 @@ void LightMap::compute_natural_light(
     const TileResolver& p_resolve_tile,
     const SkyResolver& p_is_sky_exposed,
     const std::vector<LightEmitter>& p_emitters,
+    LightStrength p_sky_strength,
     std::unordered_map<uint64_t, LightSample>& r_samples
 ) {
     r_samples.clear();
@@ -231,7 +232,7 @@ void LightMap::compute_natural_light(
 
     std::vector<LightSample> local_samples(cells.size());
 
-    if (p_z >= 0) {
+    if (p_z >= 0 && p_sky_strength > LIGHT_STRENGTH_BLANK) {
         std::vector<size_t> aperture_sources;
         std::queue<size_t> queue;
 
@@ -240,7 +241,7 @@ void LightMap::compute_natural_light(
             if (!cell.passes_light || !cell.sky_exposed || cell.aperture) {
                 continue;
             }
-            local_samples[i].cell = LIGHT_STRENGTH_DAYLIGHT;
+            local_samples[i].cell = p_sky_strength;
             queue.push(i);
         }
 

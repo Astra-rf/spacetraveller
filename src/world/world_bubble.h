@@ -6,6 +6,7 @@
 #include <godot_cpp/variant/rect2i.hpp>
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
+#include <godot_cpp/variant/vector3i.hpp>
 #include <godot_cpp/variant/color.hpp>
 #include <cstdint>
 #include <functional>
@@ -94,6 +95,10 @@ private:
     int active_radius = 32;
     int vision_radius = 32;
     int player_minimum_light_radius = 2;
+    LightStrength sky_light_strength = LIGHT_STRENGTH_DAYLIGHT;
+    int sky_sight_range = 60;
+    Vector3i natural_light_origin;
+    LightStrength natural_light_at_origin = LIGHT_STRENGTH_DAYLIGHT;
     int active_z = 0;
     uint64_t traversal_revision = 1;
     TileSource tile_source = nullptr;
@@ -139,6 +144,11 @@ public:
     int get_player_vision_radius() const { return vision_radius; }
     void set_player_minimum_light_radius(int p_radius) { player_minimum_light_radius = p_radius < 0 ? 0 : p_radius; }
     int get_player_minimum_light_radius() const { return player_minimum_light_radius; }
+    void set_sky_light_strength(LightStrength p_strength) { sky_light_strength = p_strength; }
+    LightStrength get_sky_light_strength() const { return sky_light_strength; }
+    void set_sky_sight_range(int p_range) { sky_sight_range = p_range; }
+    int get_sky_sight_range() const { return sky_sight_range; }
+    bool sky_limits_sight(int z, LightStrength p_light) const { return z >= 0 && p_light <= sky_light_strength; }
     void set_world_bubble_radius(int p_radius) {
         set_active_radius(p_radius);
         set_player_vision_radius(p_radius);
@@ -235,6 +245,9 @@ public:
     );
     LightLevel get_current_light_level(uint64_t p_cell_key) const;
     LightLevel get_light_level_at(int x, int y) const;
+    LightStrength get_natural_light_strength(int x, int y, int z) const;
+    LightLevel get_natural_light_level(int x, int y, int z) const;
+    bool reveals_dynamics_at(const Vector2i& p_viewer, int x, int y, LightLevel p_level) const;
 
     void update_visibility(
         const Vector2i& player_pos,

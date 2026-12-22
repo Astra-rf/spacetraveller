@@ -19,14 +19,14 @@ const FastTileMap::LayerProperties FastTileMap::LAYER_PROPS[LAYER_MAX] = {
 
 namespace {
 
-Color modulation_for_light_level(LightLevel p_level, const FastTileMap::LayerProperties& p_props) {
+Color modulation_for_light_level(LightLevel p_level) {
     switch (p_level) {
         case LightLevel::Bright:
             return Color(1.0f, 1.0f, 1.0f, 1.0f);
         case LightLevel::Lit:
             return Color(0.72f, 0.74f, 0.78f, 1.0f);
         case LightLevel::Low:
-            return p_props.seen_modulation;
+            return Color(0.54f, 0.56f, 0.68f, 1.0f);
         case LightLevel::Blank:
         default:
             return Color(0.0f, 0.0f, 0.0f, 1.0f);
@@ -241,11 +241,11 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
                 if (occlusion_enabled && visual.occluded) {
                     rs->canvas_item_set_modulate(pair.second, props.seen_modulation);
                 } else {
-                    rs->canvas_item_set_modulate(pair.second, modulation_for_light_level(visual.light_level, props));
+                    rs->canvas_item_set_modulate(pair.second, modulation_for_light_level(visual.light_level));
                 }
             } else if (occlusion_enabled) {
                 if (!visual.occluded) {
-                    rs->canvas_item_set_modulate(pair.second, modulation_for_light_level(visual.light_level, props));
+                    rs->canvas_item_set_modulate(pair.second, modulation_for_light_level(visual.light_level));
                 } else {
                     rs->canvas_item_set_modulate(pair.second, visual.seen ? props.seen_modulation : props.hidden_modulation);
                 }

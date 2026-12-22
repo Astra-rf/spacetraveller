@@ -28,7 +28,6 @@ struct ActivityData {
     // Scheduler bookkeeping is persisted so an activity can continue exactly.
     float simulation_time = 0.0f;
     float last_refresh_time = 0.0f;
-    float next_refresh_time = 30.0f;
     float scheduled_work = 0.0f;
 };
 

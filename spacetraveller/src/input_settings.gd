@@ -27,6 +27,7 @@ const BINDABLE_ACTIONS = {
 		{"id": "zoom_out", "name": "Zoom Out"},
 		{"id": "open_movement_modes", "name": "Movement Modes"},
 		{"id": "toggle_run", "name": "Toggle Run"},
+		{"id": "open_wait_menu", "name": "Wait"},
 		{"id": "open_structure_mode", "name": "Structure Mode"}
 	],
 	"Structure Editor": [

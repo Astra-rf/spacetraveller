@@ -162,6 +162,12 @@ func _unhandled_input(event: InputEvent):
 			get_viewport().set_input_as_handled()
 			return
 
+	if event.is_action_pressed("open_wait_menu"):
+		if current_mode == InputMode.EXPLORATION or current_mode == InputMode.MENU:
+			toggle_menu("wait")
+			get_viewport().set_input_as_handled()
+			return
+
 	if event.is_action_pressed("open_debug_menu"):
 		if debug_mode_enabled and (current_mode == InputMode.EXPLORATION or current_mode == InputMode.MENU):
 			toggle_menu("debug")

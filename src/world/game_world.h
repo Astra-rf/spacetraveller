@@ -127,6 +127,7 @@ public:
     int get_active_z() const;
     void set_player_minimum_light_radius(int radius);
     int get_player_minimum_light_radius() const;
+    void set_sky_light(int strength, int sight_range);
     void invalidate_tile_cache(int world_x, int world_y, BubbleLayer p_layer = LAYER_TILE);
     void invalidate_region_cache(const Rect2i& p_rect, BubbleLayer p_layer = LAYER_TILE);
     Dictionary get_tile_metadata(const Vector2i& pos) const;
@@ -247,6 +248,7 @@ public:
     bool start_player_crafting(
         const String& recipe_id,
         const Dictionary& context = Dictionary());
+    bool start_player_wait(float seconds);
     void process_player_activity_batch();
     bool request_player_activity_cancel();
     bool request_activity_interruption(const String& interruption_id, int source_entity = -1);

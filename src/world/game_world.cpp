@@ -20,6 +20,7 @@
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/variant/vector3i.hpp>
 #include <godot_cpp/classes/json.hpp>
+#include <algorithm>
 #include <utility>
 #include <vector>
 
@@ -88,6 +89,7 @@ void GameWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_active_z"), &GameWorld::get_active_z);
     ClassDB::bind_method(D_METHOD("set_player_minimum_light_radius", "radius"), &GameWorld::set_player_minimum_light_radius);
     ClassDB::bind_method(D_METHOD("get_player_minimum_light_radius"), &GameWorld::get_player_minimum_light_radius);
+    ClassDB::bind_method(D_METHOD("set_sky_light", "strength", "sight_range"), &GameWorld::set_sky_light);
     ClassDB::bind_method(D_METHOD("invalidate_tile_cache", "world_x", "world_y", "layer"), &GameWorld::invalidate_tile_cache, DEFVAL(LAYER_TILE));
     ClassDB::bind_method(D_METHOD("invalidate_region_cache", "rect", "layer"), &GameWorld::invalidate_region_cache, DEFVAL(LAYER_TILE));
     ClassDB::bind_method(D_METHOD("get_tile_metadata", "pos"), &GameWorld::get_tile_metadata);
@@ -167,6 +169,7 @@ void GameWorld::_bind_methods() {
         D_METHOD("start_player_crafting", "recipe_id", "context"),
         &GameWorld::start_player_crafting,
         DEFVAL(Dictionary()));
+    ClassDB::bind_method(D_METHOD("start_player_wait", "seconds"), &GameWorld::start_player_wait);
     ClassDB::bind_method(D_METHOD("process_player_activity_batch"), &GameWorld::process_player_activity_batch);
     ClassDB::bind_method(D_METHOD("request_player_activity_cancel"), &GameWorld::request_player_activity_cancel);
     ClassDB::bind_method(D_METHOD("request_activity_interruption", "interruption_id", "source_entity"), &GameWorld::request_activity_interruption, DEFVAL(-1));
@@ -533,6 +536,11 @@ int GameWorld::get_player_minimum_light_radius() const {
     return bubble.get_player_minimum_light_radius();
 }
 
+void GameWorld::set_sky_light(int strength, int sight_range) {
+    bubble.set_sky_light_strength(static_cast<LightStrength>(std::clamp(strength, 0, static_cast<int>(LIGHT_STRENGTH_DAYLIGHT))));
+    bubble.set_sky_sight_range(std::max(sight_range, 1));
+}
+
 void GameWorld::invalidate_tile_cache(int world_x, int world_y, BubbleLayer p_layer) {
     bubble.invalidate_tile_cache(world_x, world_y, (WorldBubble::Layer)p_layer);
 }
@@ -721,12 +729,12 @@ Dictionary GameWorld::inspect_cell(const Vector2i& pos) const {
     if (light_reveals_detail(light_level)) {
         result["metadata"] = bubble.get_tile_metadata(pos);
     }
-    if (!light_reveals_dynamics(light_level)) return result;
+    const Vector2i player_pos = get_player_position();
+    if (!bubble.reveals_dynamics_at(player_pos, pos.x, pos.y, light_level)) return result;
 
     ItemDb* item_db = ItemDb::get_singleton();
     Array items = bubble.get_items_at(pos);
     Array item_views;
-    const Vector2i player_pos = get_player_position();
     const bool adjacent_to_player = MAX(Math::abs(pos.x - player_pos.x), Math::abs(pos.y - player_pos.y)) <= 1;
     if (!tile || !tile->hides_items || adjacent_to_player) {
         for (int i = 0; i < items.size(); i++) {
@@ -1039,6 +1047,7 @@ Dictionary GameWorld::get_entity_condition_status(uint32_t entity_id) const {
     if (stamina) {
         result["current_stamina"] = stamina->current_stamina;
         result["max_stamina"] = stamina->max_stamina;
+        result["stamina_recovery_time"] = Stamina::time_to_full(*stamina);
     }
 
     const PhysiologyData* physiology =
@@ -1321,6 +1330,10 @@ bool GameWorld::start_player_crafting(
     const Dictionary& context
 ) {
     return sim_director.start_player_crafting(recipe_id, context);
+}
+
+bool GameWorld::start_player_wait(float seconds) {
+    return sim_director.start_player_wait(seconds);
 }
 
 void GameWorld::process_player_activity_batch() {

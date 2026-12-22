@@ -29,6 +29,7 @@ public:
         const TileResolver& p_resolve_tile,
         const SkyResolver& p_is_sky_exposed,
         const std::vector<LightEmitter>& p_emitters,
+        LightStrength p_sky_strength,
         std::unordered_map<uint64_t, LightSample>& r_samples
     );
 

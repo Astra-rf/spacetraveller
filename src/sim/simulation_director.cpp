@@ -38,6 +38,7 @@
 
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/variant/vector3i.hpp>
+#include <chrono>
 #include <cmath>
 #include <vector>
 #include <unordered_map>
@@ -45,7 +46,7 @@
 using namespace godot;
 
 namespace {
-constexpr int ACTIVITY_EVENT_SAFETY_BUDGET = 512;
+constexpr std::chrono::microseconds ACTIVITY_BATCH_TIME_BUDGET{30000};
 }
 
 void SimulationDirector::configure(const SimulationDirectorDeps& deps) {
@@ -619,37 +620,70 @@ void SimulationDirector::schedule_next_activity_work(ActivityData& activity) {
     d.scheduler->push(d.player_entity_id, player->next_turn_time);
 }
 
-bool SimulationDirector::start_player_crafting(
-    const String& recipe_id,
-    const Dictionary& context
-) {
-    if (!d.ledger || !d.scheduler || !d.sink || has_player_activity() ||
-        !validate_crafting_requirements(recipe_id, context)) {
-        return false;
+Entity* SimulationDirector::prepare_player_activity_start() {
+    if (!d.ledger || !d.scheduler || !d.sink || has_player_activity()) {
+        return nullptr;
     }
     const PhysiologyData* physiology =
         d.ledger->try_get_physiology(d.player_entity_id);
     if (physiology && physiology->downed) {
         d.sink->on_player_action_failed("downed");
-        return false;
+        return nullptr;
     }
     Entity* player = d.ledger->get_entity_pool().get_entity(d.player_entity_id);
-    RecipeDb* recipes = RecipeDb::get_singleton();
-    const RecipeInfo* recipe = recipes ? recipes->get_info(recipe_id) : nullptr;
-    if (!player || !recipe ||
-        !settle_entity_time(d.player_entity_id, player->next_turn_time)) {
-        return false;
+    if (!player || !settle_entity_time(d.player_entity_id, player->next_turn_time)) {
+        return nullptr;
     }
+    return player;
+}
 
+ActivityData& SimulationDirector::create_player_activity(
+    const String& type,
+    float total_time,
+    const Entity& player
+) {
     ActivityData& activity = d.ledger->ensure_activity(d.player_entity_id);
     activity = ActivityData();
-    activity.type = "crafting";
-    activity.subject_id = recipe_id;
-    activity.total_time = recipe->time_seconds;
-    activity.start_position = Vector3i(player->x, player->y, player->z);
-    activity.simulation_time = player->next_turn_time;
+    activity.type = type;
+    activity.total_time = total_time;
+    activity.start_position = Vector3i(player.x, player.y, player.z);
+    activity.simulation_time = player.next_turn_time;
     activity.last_refresh_time = activity.simulation_time;
-    activity.next_refresh_time = activity.simulation_time + MIN(30.0f, activity.total_time);
+    return activity;
+}
+
+void SimulationDirector::launch_player_activity(ActivityData& activity) {
+    d.scheduler->remove(d.player_entity_id);
+    schedule_next_activity_work(activity);
+    d.sink->on_player_activity_started(Activity::to_dictionary(activity));
+}
+
+bool SimulationDirector::start_player_wait(float seconds) {
+    if (seconds <= 0.0f) return false;
+    Entity* player = prepare_player_activity_start();
+    if (!player) return false;
+
+    ActivityData& activity = create_player_activity("wait", seconds, *player);
+    activity.return_menu = "";
+    launch_player_activity(activity);
+    return true;
+}
+
+bool SimulationDirector::start_player_crafting(
+    const String& recipe_id,
+    const Dictionary& context
+) {
+    if (!d.ledger || !validate_crafting_requirements(recipe_id, context)) {
+        return false;
+    }
+    RecipeDb* recipes = RecipeDb::get_singleton();
+    const RecipeInfo* recipe = recipes ? recipes->get_info(recipe_id) : nullptr;
+    if (!recipe) return false;
+    Entity* player = prepare_player_activity_start();
+    if (!player) return false;
+
+    ActivityData& activity = create_player_activity("crafting", recipe->time_seconds, *player);
+    activity.subject_id = recipe_id;
     if (context.has("station_pos")) {
         const Dictionary status = get_player_crafting_status(recipe_id, context);
         activity.has_crafting_station = true;
@@ -659,19 +693,13 @@ bool SimulationDirector::start_player_crafting(
         activity.crafting_station_tile_id = status["station_id"];
     }
 
-    d.scheduler->remove(d.player_entity_id);
-    schedule_next_activity_work(activity);
-    d.sink->on_player_activity_started(Activity::to_dictionary(activity));
+    launch_player_activity(activity);
     return true;
 }
 
 void SimulationDirector::emit_activity_checkpoint(ActivityData& activity) {
     const float elapsed = MAX(0.0f, activity.simulation_time - activity.last_refresh_time);
     activity.last_refresh_time = activity.simulation_time;
-    activity.next_refresh_time = MIN(
-        activity.simulation_time + 30.0f,
-        activity.simulation_time + MAX(0.0f, activity.total_time - activity.completed_time)
-    );
     d.sink->on_player_activity_checkpoint(Activity::to_dictionary(activity, elapsed));
 }
 
@@ -780,16 +808,16 @@ void SimulationDirector::complete_player_activity() {
     if (!activity || !Activity::is_active(*activity)) return;
 
     Dictionary completion;
-    if (activity->type == "crafting" && !crafting_station_matches(*activity)) {
-        cancel_player_activity("environment_changed");
-        return;
-    }
-    const Dictionary context = crafting_context_from_activity(*activity);
-    bool success = activity->type == "crafting" && complete_crafting(
-        activity->subject_id, context, completion);
-    if (!success) {
-        cancel_player_activity("requirements_missing");
-        return;
+    if (activity->type == "crafting") {
+        if (!crafting_station_matches(*activity)) {
+            cancel_player_activity("environment_changed");
+            return;
+        }
+        const Dictionary context = crafting_context_from_activity(*activity);
+        if (!complete_crafting(activity->subject_id, context, completion)) {
+            cancel_player_activity("requirements_missing");
+            return;
+        }
     }
 
     const float elapsed = MAX(0.0f, activity->simulation_time - activity->last_refresh_time);
@@ -810,8 +838,8 @@ void SimulationDirector::process_player_activity_batch() {
     if (!tile_db) return;
 
     processing_activity_batch = true;
-    int processed = 0;
-    while (processed < ACTIVITY_EVENT_SAFETY_BUDGET && Activity::is_running(*activity)) {
+    const auto deadline = std::chrono::steady_clock::now() + ACTIVITY_BATCH_TIME_BUDGET;
+    while (Activity::is_running(*activity)) {
         const float event_time = d.scheduler->peek_time();
         if (!std::isfinite(event_time)) {
             processing_activity_batch = false;
@@ -821,7 +849,6 @@ void SimulationDirector::process_player_activity_batch() {
         activity->simulation_time = event_time;
         const uint32_t entity_id = d.scheduler->pop();
         if (entity_id == EntityPool::INVALID_ID) break;
-        ++processed;
 
         if (!settle_entity_time(entity_id, event_time)) {
             if (entity_id == d.player_entity_id) {
@@ -869,14 +896,10 @@ void SimulationDirector::process_player_activity_batch() {
             emit_activity_interrupted(*activity);
             return;
         }
-        if (activity->simulation_time >= activity->next_refresh_time &&
-            d.scheduler->peek_time() > activity->next_refresh_time) {
-            processing_activity_batch = false;
-            emit_activity_checkpoint(*activity);
-            return;
-        }
+        if (std::chrono::steady_clock::now() >= deadline) break;
     }
     processing_activity_batch = false;
+    emit_activity_checkpoint(*activity);
 }
 
 bool SimulationDirector::resolve_player_activity_interruption(const String& resolution) {

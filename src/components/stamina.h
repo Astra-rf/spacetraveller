@@ -25,6 +25,7 @@ namespace Stamina {
     void regen(StaminaData& data, float amount);
     bool can_afford(const StaminaData& data, float cost);
     float get_percent(const StaminaData& data);
+    float time_to_full(const StaminaData& data, float multiplier = 1.0f);
     void recover_for_time(StaminaData& data, float elapsed, float multiplier = 1.0f);
     float combat_accuracy_modifier(const StaminaData& data);
     float combat_speed_multiplier(const StaminaData& data);

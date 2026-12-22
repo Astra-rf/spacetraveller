@@ -63,6 +63,7 @@ public:
     bool start_player_crafting(
         const String& recipe_id,
         const Dictionary& context = Dictionary());
+    bool start_player_wait(float seconds);
     void process_player_activity_batch();
     bool request_activity_interruption(const String& interruption_id, uint32_t source_entity = UINT32_MAX);
     bool resolve_player_activity_interruption(const String& resolution);
@@ -155,6 +156,9 @@ private:
     Rng::Seeded combat_rng_for(uint32_t attacker_id, uint32_t defender_id) const;
     const RaceInfo* get_race_info(uint32_t entity_id) const;
     static uint64_t entity_rng_salt(const Entity* entity, uint32_t entity_id);
+    Entity* prepare_player_activity_start();
+    ActivityData& create_player_activity(const String& type, float total_time, const Entity& player);
+    void launch_player_activity(ActivityData& activity);
     void schedule_next_activity_work(ActivityData& activity);
     void emit_activity_checkpoint(ActivityData& activity);
     void emit_activity_interrupted(ActivityData& activity);

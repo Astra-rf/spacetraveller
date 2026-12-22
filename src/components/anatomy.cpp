@@ -6,6 +6,7 @@
 #include "core/string_hasher.h"
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <algorithm>
+#include <optional>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -78,22 +79,33 @@ float descendant_digit_integrity(
     return count > 0 ? sum / static_cast<float>(count) : 1.0f;
 }
 
+struct PainTags {
+    uint16_t core, vital, limb, grasp, stance, sense, speech, eat;
+};
+
+PainTags resolve_pain_tags(const TagRegistry& tags) {
+    return {
+        tags.get_tag_id("CORE"), tags.get_tag_id("VITAL"),
+        tags.get_tag_id("LIMB"), tags.get_tag_id("GRASP"),
+        tags.get_tag_id("STANCE"), tags.get_tag_id("SENSE"),
+        tags.get_tag_id("SPEECH"), tags.get_tag_id("EAT"),
+    };
+}
+
 float part_pain_significance(
     const BodyPart& part,
     BodyPartDb* db,
-    TagRegistry* tags
+    const PainTags& tags
 ) {
-    if (!db || !tags) return 0.10f;
     const BodyPartInfo* info = db->get_body_part_info(part.type_id);
     if (!info) return 0.10f;
-    auto has = [&](const char* tag_name) {
-        const uint16_t tag = tags->get_tag_id(tag_name);
+    auto has = [&](uint16_t tag) {
         return tag != 0 && TagRegistry::has_tag(tag, info->tags);
     };
-    if (has("CORE") || has("VITAL")) return 1.0f;
-    if (has("LIMB")) return 0.65f;
-    if (has("GRASP") || has("STANCE")) return 0.35f;
-    if (has("SENSE") || has("SPEECH") || has("EAT")) return 0.20f;
+    if (has(tags.core) || has(tags.vital)) return 1.0f;
+    if (has(tags.limb)) return 0.65f;
+    if (has(tags.grasp) || has(tags.stance)) return 0.35f;
+    if (has(tags.sense) || has(tags.speech) || has(tags.eat)) return 0.20f;
     return 0.10f;
 }
 
@@ -302,16 +314,18 @@ float Anatomy::get_wound_pain_floor(
         return CombatMath::combined_pain_floor({}, total_bleed);
     }
 
+    std::optional<PainTags> pain_tags;
     std::vector<float> sources;
-    sources.reserve(data.parts.size());
     for (const BodyPart& part : data.parts) {
         const float missing = 1.0f - clamped_integrity(part);
+        if (CombatMath::wound_pain_source(missing, 1.0f, 1.0f) <= 0.0f) continue;
+        if (!pain_tags) pain_tags = resolve_pain_tags(*tags);
         const float multiplier =
             db->get_body_part_pain_multiplier(part.type_id);
         sources.push_back(CombatMath::wound_pain_source(
             missing,
             multiplier,
-            part_pain_significance(part, db, tags)));
+            part_pain_significance(part, db, *pain_tags)));
     }
     return CombatMath::combined_pain_floor(sources, total_bleed);
 }

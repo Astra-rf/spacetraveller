@@ -1,7 +1,7 @@
 extends Window
 class_name BaseWindow
 
-enum SizePreset { LARGE, TALL, SMALL }
+enum SizePreset { LARGE, TALL, SMALL, COMPACT }
 
 @export var size_preset: SizePreset = SizePreset.LARGE
 var Player: Node2D:
@@ -39,6 +39,8 @@ func _update_window_size() -> void:
 			target_size = Vector2i(screen_size.x * 0.4, screen_size.y * 0.8)
 		SizePreset.SMALL:
 			target_size = Vector2i(screen_size.x * 0.4, screen_size.y * 0.4)
+		SizePreset.COMPACT:
+			target_size = Vector2i(screen_size.x * 0.25, screen_size.y * 0.3)
 			
 	size = target_size
 	

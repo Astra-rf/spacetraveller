@@ -35,6 +35,10 @@ const BINDABLE_ACTIONS = {
 		{"id": "structure_toggle_items", "name": "Toggle Items / Loot Tables"},
 		{"id": "structure_toggle_npcs", "name": "Toggle NPCs / Entity Groups"},
 		{"id": "delete", "name": "Delete Selected"}
+	],
+	"Debug": [
+		{"id": "debug_mode", "name": "Debug Mode"},
+		{"id": "open_debug_menu", "name": "Debug Menu"}
 	]
 }
 

@@ -120,6 +120,8 @@ func _unhandled_input(event: InputEvent):
 	# Global inputs
 	if event.is_action_pressed("debug_mode"):
 		debug_mode_enabled = not debug_mode_enabled
+		if not debug_mode_enabled and active_menu_id == "debug":
+			pop_mode()
 		debug_toggled.emit(debug_mode_enabled)
 		get_viewport().set_input_as_handled()
 		return
@@ -157,6 +159,12 @@ func _unhandled_input(event: InputEvent):
 	if event.is_action_pressed("open_movement_modes"):
 		if current_mode == InputMode.EXPLORATION or current_mode == InputMode.MENU:
 			toggle_menu("movement_modes")
+			get_viewport().set_input_as_handled()
+			return
+
+	if event.is_action_pressed("open_debug_menu"):
+		if debug_mode_enabled and (current_mode == InputMode.EXPLORATION or current_mode == InputMode.MENU):
+			toggle_menu("debug")
 			get_viewport().set_input_as_handled()
 			return
 

@@ -55,6 +55,20 @@ func set_fractional_turns(value: float) -> void:
 func is_daytime() -> bool:
 	return bool(_get_environment_context().get("is_day", false))
 
+func get_sunrise_fraction() -> float:
+	return _get_environment_context().sunrise
+
+func get_sunset_fraction() -> float:
+	return _get_environment_context().sunset
+
+func turns_until_day_fraction(fraction: float) -> int:
+	var target := int(ceil(fraction * TURNS_PER_DAY)) % TURNS_PER_DAY
+	var turns := posmod(target - total_turns % TURNS_PER_DAY, TURNS_PER_DAY)
+	return turns if turns > 0 else TURNS_PER_DAY
+
+func days_until_next_season() -> int:
+	return DAYS_PER_SEASON - (total_turns / TURNS_PER_DAY) % DAYS_PER_SEASON
+
 func _update_environment() -> void:
 	var ctx = _get_environment_context()
 	
@@ -112,14 +126,20 @@ func get_sun_state() -> String:
 # --- UTILITIES ---
 
 func get_time_string() -> String:
-	var total_seconds = total_turns / TURNS_PER_SECOND
+	return format_time(total_turns)
+
+func get_date_string() -> String:
+	return format_date(total_turns)
+
+func format_time(turns: int) -> String:
+	var total_seconds = turns / TURNS_PER_SECOND
 	var hour = (total_seconds / (SECONDS_PER_MINUTE * MINUTES_PER_HOUR)) % HOURS_PER_DAY
 	var minute = (total_seconds / SECONDS_PER_MINUTE) % MINUTES_PER_HOUR
 	var second = total_seconds % SECONDS_PER_MINUTE
 	return "%02d:%02d:%02d" % [hour, minute, second]
 
-func get_date_string() -> String:
-	var total_days = total_turns / TURNS_PER_DAY
+func format_date(turns: int) -> String:
+	var total_days = turns / TURNS_PER_DAY
 	var season_idx = (total_days / DAYS_PER_SEASON) % 4
 	var day_in_season = (total_days % DAYS_PER_SEASON) + 1
 	var season_name = Season.keys()[season_idx].capitalize()

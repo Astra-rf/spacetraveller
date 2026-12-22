@@ -18,6 +18,7 @@ const CATEGORY_COLORS = {
 	"inventory": "ffffff",
 	"inventory_warning": "ffb347",
 	"movement": "ffffff",
+	"debug": "f0c040",
 }
 const DEFAULT_COLOR = "cccccc"
 

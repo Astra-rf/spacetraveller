@@ -4,6 +4,7 @@ signal map_toggled
 signal map_view_toggled
 signal map_names_toggled
 signal view_panned(relative: Vector2)
+signal map_stepped(step: Vector2)
 signal view_zoomed(zoom: int)
 signal view_centered
 signal play_zoomed(zoom: int)

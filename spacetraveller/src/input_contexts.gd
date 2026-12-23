@@ -221,7 +221,7 @@ class MapContext extends InputContext:
 	func process(delta: float) -> void:
 		var step = move_processor.get_step_vector(delta, manager.is_shift_pressed)
 		if step != Vector2.INF and step != Vector2.ZERO:
-			manager.view_panned.emit(-step * FastTileMap.get_tile_size())
+			manager.map_stepped.emit(step)
 
 class StructureContext extends InputContext:
 	var move_processor = DirectionalProcessor.new()

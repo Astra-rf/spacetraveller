@@ -4,6 +4,7 @@
 #include <godot_cpp/variant/vector2i.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string.hpp>
+#include <array>
 #include <unordered_map>
 #include <vector>
 #include <cstdint>
@@ -24,6 +25,7 @@ struct BiomeTile {
 struct GroundPatch {
     uint16_t id;
     double level; // patch noise above this grows the patch
+    double size;
 };
 
 struct BiomeInfo {
@@ -44,16 +46,23 @@ struct BiomeLayer {
 
 struct Region {
     std::vector<uint32_t> chunks;
-    // The wild land's chunk id under rivers, oxbows and bridges; 0 elsewhere.
+    // The wild land's chunk id under rivers, oxbows, bridges, country paths and farmland; 0 elsewhere.
     std::vector<uint16_t> land;
 };
 
-// The water of one chunk: rivers, sea, lake and wetland pools (overmap::ChannelTile codes), the
-// ground for any dry tiles inside a sea or lake chunk, and what grows in a wetland's water.
+// The water of one chunk: rivers, sea, lake and wetland pools (overmap::ChannelTile codes), and
+// what grows in a wetland's water.
 struct ChunkWater {
     std::vector<uint8_t> tiles;
-    uint16_t land = 0;
     uint16_t plant = 0;
+};
+
+// A country path across one chunk: its centre line in chunk tiles (the first strand) and each
+// tile's distance to the nearest strand.
+struct RoutePath {
+    overmap::Type kind = overmap::Type::NONE;
+    std::vector<std::array<double, 2>> line;
+    std::vector<float> distance;
 };
 
 // How a field is sown: crop rows running one way across the whole field, every period-th row bare.
@@ -62,6 +71,15 @@ struct FieldRows {
     uint16_t gap = 0;
     int period = 0;
     bool along_x = false;
+};
+
+// The chunks around a tile, out to two away, that shape its shores, field edges and biome edges.
+constexpr int BLUR_CHUNKS = 25;
+
+// The land whose ground a tile shows, and the one whose plants may grow there.
+struct LandMix {
+    const BiomeInfo* ground = nullptr;
+    const BiomeInfo* plants = nullptr;
 };
 
 struct DungeonStructureContext {
@@ -113,10 +131,13 @@ private:
     const ChunkWater* last_water = nullptr;
     uint8_t last_crossing_roads = 0;
     bool last_bridge = false;
-    FieldRows last_rows;
+    bool last_farmland = false;
     bool last_hedgerow = false;
-    int8_t last_hedge_slots[25] = {};
-    std::vector<FieldRows> last_hedge_sides;
+    int8_t last_side_of[BLUR_CHUNKS] = {};
+    std::vector<FieldRows> last_sides;
+    int8_t last_land_of[BLUR_CHUNKS] = {};
+    std::vector<const BiomeInfo*> last_lands;
+    const RoutePath* last_route = nullptr;
 
     // Water drawn tile by tile, one entry per chunk, empty where dry.
     std::unordered_map<uint64_t, ChunkWater> water_cache;
@@ -128,9 +149,11 @@ private:
     // Each field chunk's field, named by the field's lowest chunk key.
     std::unordered_map<uint64_t, uint64_t> field_of_chunk;
     uint16_t id_hedge = 0;
-    uint16_t id_tree_oak = 0;
     uint16_t id_tilled_soil = 0;
     uint16_t id_furrow = 0;
+
+    // Country paths, one entry per path chunk.
+    std::unordered_map<uint64_t, RoutePath> route_cache;
 
     // Data-Driven Registry IDs
     uint16_t id_void = 0;
@@ -231,9 +254,19 @@ private:
     uint16_t chunk_of(overmap::Type p_type) const { return overmap_chunk_ids[static_cast<int>(p_type)]; }
     uint64_t field_label(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id);
     FieldRows field_rows(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id);
-    void setup_hedgerow(int p_chunk_x, int p_chunk_y);
+    void setup_farmland(int p_chunk_x, int p_chunk_y);
     uint16_t crop_tile(const FieldRows& p_rows, int p_x, int p_y);
-    uint16_t hedgerow_tile(int p_x, int p_y, int p_local_x, int p_local_y);
+    uint16_t farm_tile(int p_x, int p_y, int p_local_x, int p_local_y);
+    uint16_t hedge_bank_tile(int p_x, int p_y);
+    uint16_t get_ground_id(int p_chunk_x, int p_chunk_y);
+    void setup_lands(int p_chunk_x, int p_chunk_y);
+    LandMix land_at(int p_x, int p_y) const;
+    uint16_t land_tile(int p_x, int p_y);
+    uint16_t clear_ground_tile(int p_x, int p_y);
+    overmap::Type route_kind(uint16_t p_chunk_id) const;
+    double route_crossing(int p_chunk_x, int p_chunk_y, int p_side);
+    const RoutePath& route_path(int p_chunk_x, int p_chunk_y);
+    uint16_t route_tile(int p_x, int p_y, int p_local_x, int p_local_y);
     int get_dungeon_reach_chunks();
     const std::vector<DungeonEntranceRef>& get_dungeon_entrances_near(int x, int y);
     void set_biome_chunk_data(int p_chunk_x, int p_chunk_y, int p_z, uint32_t p_data);
@@ -314,6 +347,8 @@ public:
     uint16_t get_biome_id_for_chunk(int p_chunk_x, int p_chunk_y, int p_z, int p_world_seed);
     uint16_t get_biome_id_for_cell(int x, int y, int z, int world_seed);
     uint16_t get_chunk_id_for_cell(int x, int y);
+    // City roads and alleys, not the country roads between cities.
+    bool is_city_street(int x, int y);
     uint8_t get_chunk_rotation_for_cell(int x, int y);
     String get_structure_id_for_chunk(uint16_t p_chunk_id) const;
     String get_structure_id_for_cell(int x, int y, int world_seed);
@@ -327,7 +362,8 @@ public:
     Array get_ore_candidates_for_chunk(int chunk_x, int chunk_y, int world_seed);
 
     uint16_t pick_weighted_tile(const BiomeInfo& info, uint32_t hash);
-    uint16_t pick_ground_tile(const BiomeInfo& info, int x, int y);
+    uint16_t ground_tile(const BiomeInfo& info, int x, int y) const;
+    bool is_ground(const BiomeInfo& p_land, uint16_t p_tile) const;
     
     uint32_t get_hash(int x, int y, uint32_t seed) const {
         return static_cast<uint32_t>(Rng::hash_pos(seed, Vector2i(x, y), Rng::BIOME) >> 32);

@@ -17,6 +17,7 @@
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <queue>
 #include <unordered_set>
 
@@ -42,6 +43,53 @@ double patch_level(double p_share) {
     }();
     const double at = std::clamp(1 - p_share, 0.0, 1.0) * static_cast<double>(sorted.size() - 1);
     return sorted[static_cast<size_t>(at)];
+}
+
+constexpr int BLUR_REACH = 2, BLUR_SIDE = BLUR_REACH * 2 + 1;
+
+// How hard each chunk around pulls on a spot in the middle one, row by row, fading smoothly with
+// distance. The spot is measured in chunks from the middle chunk's corner.
+std::array<double, BLUR_CHUNKS> chunk_pulls(double p_u, double p_v) {
+    static constexpr double RADIUS = 1.6;
+    std::array<double, BLUR_CHUNKS> pulls{};
+    for (int i = 0; i < BLUR_CHUNKS; i++) {
+        const double ex = i % BLUR_SIDE - BLUR_REACH + 0.5 - p_u, ey = i / BLUR_SIDE - BLUR_REACH + 0.5 - p_v;
+        const double k = std::max(0.0, 1 - (ex * ex + ey * ey) / (RADIUS * RADIUS));
+        pulls[i] = k * k;
+    }
+    return pulls;
+}
+
+// The side that pulls hardest on a spot, the runner-up, and how far ahead the first is: 0 even, 1 alone.
+struct SidePull {
+    int side = -1;
+    int next = -1;
+    double lead = 1;
+};
+
+// p_side_of names the side of each chunk around, -1 for none.
+SidePull side_pull(const int8_t (&p_side_of)[BLUR_CHUNKS], double p_tile_x, double p_tile_y) {
+    const int T = WorldCoords::CHUNK_SIZE;
+    const auto pulls = chunk_pulls((p_tile_x + 0.5) / T, (p_tile_y + 0.5) / T);
+    double weight[BLUR_CHUNKS] = {};
+    for (int i = 0; i < BLUR_CHUNKS; i++) {
+        if (p_side_of[i] >= 0) weight[p_side_of[i]] += pulls[i];
+    }
+    SidePull result;
+    double first = 0, second = 0;
+    for (int i = 0; i < BLUR_CHUNKS; i++) {
+        if (weight[i] > first) {
+            second = first;
+            result.next = result.side;
+            first = weight[i];
+            result.side = i;
+        } else if (weight[i] > second) {
+            second = weight[i];
+            result.next = i;
+        }
+    }
+    if (first > 0) result.lead = (first - second) / (first + second);
+    return result;
 }
 
 }
@@ -268,36 +316,19 @@ const ChunkWater* WorldGenerator::get_water(int p_chunk_x, int p_chunk_y, uint16
 // with noise, puts each tile in the sea, its shallows or on land. Built-up chunks side with the
 // chunk being drawn, so water runs right up to a town and never cuts into it.
 void WorldGenerator::add_shore(int p_chunk_x, int p_chunk_y, bool p_wet, ChunkWater& r_water) {
-    static constexpr int REACH = 2, SIDE = REACH * 2 + 1;
-    static constexpr double RADIUS = 1.6, COARSE = 0.12, COARSE_SCALE = 12, FINE = 0.05, FINE_SCALE = 4, DEEP = 0.64;
+    static constexpr double COARSE = 0.12, COARSE_SCALE = 12, FINE = 0.05, FINE_SCALE = 4, DEEP = 0.64;
     const int T = WorldCoords::CHUNK_SIZE;
-    float wet[SIDE][SIDE];
+    bool wet[BLUR_CHUNKS];
     bool mixed = false;
-    std::unordered_map<uint16_t, int> votes;
-    for (int dy = -REACH; dy <= REACH; dy++) {
-        for (int dx = -REACH; dx <= REACH; dx++) {
-            const int nx = p_chunk_x + dx, ny = p_chunk_y + dy;
-            const uint16_t id = static_cast<uint16_t>(get_surface_chunk_data(nx, ny) & WorldCoords::ID_MASK);
-            const bool open = chunk_has(id, tag_open_ground);
-            const bool water = open ? chunk_has(id, tag_still_water) : p_wet;
-            wet[dy + REACH][dx + REACH] = water ? 1.0f : 0.0f;
-            mixed |= water != p_wet;
-            if (open && !water) {
-                const uint16_t land = get_surface_land_id(nx, ny);
-                votes[land ? land : id] += REACH + 1 - std::max(std::abs(dx), std::abs(dy));
-            }
-        }
+    for (int i = 0; i < BLUR_CHUNKS; i++) {
+        const int nx = p_chunk_x + i % BLUR_SIDE - BLUR_REACH, ny = p_chunk_y + i / BLUR_SIDE - BLUR_REACH;
+        const uint16_t id = static_cast<uint16_t>(get_surface_chunk_data(nx, ny) & WorldCoords::ID_MASK);
+        wet[i] = chunk_has(id, tag_open_ground) ? chunk_has(id, tag_still_water) : p_wet;
+        mixed |= wet[i] != p_wet;
     }
     if (!mixed) {
         if (p_wet) r_water.tiles.assign(T * T, overmap::CHANNEL_DEEP);
         return;
-    }
-    int best = 0;
-    for (const auto& [land, count] : votes) {
-        if (count > best) {
-            best = count;
-            r_water.land = land;
-        }
     }
     if (r_water.tiles.empty()) r_water.tiles.assign(T * T, overmap::CHANNEL_NONE);
 
@@ -305,17 +336,11 @@ void WorldGenerator::add_shore(int p_chunk_x, int p_chunk_y, bool p_wet, ChunkWa
     bool any = false;
     for (int ty = 0; ty < T; ty++) {
         for (int tx = 0; tx < T; tx++) {
-            const double u = (tx + 0.5) / T, v = (ty + 0.5) / T;
+            const auto pulls = chunk_pulls((tx + 0.5) / T, (ty + 0.5) / T);
             double sum = 0, weight = 0;
-            for (int dy = -REACH; dy <= REACH; dy++) {
-                for (int dx = -REACH; dx <= REACH; dx++) {
-                    const double ex = dx + 0.5 - u, ey = dy + 0.5 - v;
-                    double k = 1 - (ex * ex + ey * ey) / (RADIUS * RADIUS);
-                    if (k <= 0) continue;
-                    k *= k;
-                    sum += k * wet[dy + REACH][dx + REACH];
-                    weight += k;
-                }
+            for (int i = 0; i < BLUR_CHUNKS; i++) {
+                if (wet[i]) sum += pulls[i];
+                weight += pulls[i];
             }
             const double wx = static_cast<double>(p_chunk_x) * T + tx, wy = static_cast<double>(p_chunk_y) * T + ty;
             const double field = sum / weight + COARSE * overmap::simplex2(seed, wx / COARSE_SCALE, wy / COARSE_SCALE, 163) +
@@ -470,28 +495,26 @@ FieldRows WorldGenerator::field_rows(int p_chunk_x, int p_chunk_y, uint16_t p_ch
     return rows;
 }
 
-// The chunks around a hedgerow, each one side of it: a field, or everything off the farmland.
-void WorldGenerator::setup_hedgerow(int p_chunk_x, int p_chunk_y) {
+// The chunks around a field or hedgerow, sorted into sides: each field is one, everything off the
+// farmland another. Hedgerows take no side.
+void WorldGenerator::setup_farmland(int p_chunk_x, int p_chunk_y) {
     static constexpr uint64_t OFF_FARM = UINT64_MAX;
     std::vector<uint64_t> labels;
-    last_hedge_sides.clear();
-    for (int dy = -2; dy <= 2; dy++) {
-        for (int dx = -2; dx <= 2; dx++) {
-            const int nx = p_chunk_x + dx, ny = p_chunk_y + dy;
-            const uint16_t id = static_cast<uint16_t>(get_surface_chunk_data(nx, ny) & WorldCoords::ID_MASK);
-            int8_t& slot = last_hedge_slots[(dy + 2) * 5 + dx + 2];
-            if (id == chunk_of(overmap::Type::HEDGEROW)) {
-                slot = -1;
-                continue;
-            }
-            const bool crop = chunk_has(id, tag_crop);
-            const uint64_t label = crop ? field_label(nx, ny, id) : OFF_FARM;
-            const auto known = std::find(labels.begin(), labels.end(), label);
-            slot = static_cast<int8_t>(known - labels.begin());
-            if (known != labels.end()) continue;
-            labels.push_back(label);
-            last_hedge_sides.push_back(crop ? field_rows(nx, ny, id) : FieldRows{});
+    last_sides.clear();
+    for (int i = 0; i < BLUR_CHUNKS; i++) {
+        const int nx = p_chunk_x + i % BLUR_SIDE - BLUR_REACH, ny = p_chunk_y + i / BLUR_SIDE - BLUR_REACH;
+        const uint16_t id = static_cast<uint16_t>(get_surface_chunk_data(nx, ny) & WorldCoords::ID_MASK);
+        if (id == chunk_of(overmap::Type::HEDGEROW)) {
+            last_side_of[i] = -1;
+            continue;
         }
+        const bool crop = chunk_has(id, tag_crop);
+        const uint64_t label = crop ? field_label(nx, ny, id) : OFF_FARM;
+        const auto known = std::find(labels.begin(), labels.end(), label);
+        last_side_of[i] = static_cast<int8_t>(known - labels.begin());
+        if (known != labels.end()) continue;
+        labels.push_back(label);
+        last_sides.push_back(crop ? field_rows(nx, ny, id) : FieldRows{});
     }
 }
 
@@ -501,47 +524,225 @@ uint16_t WorldGenerator::crop_tile(const FieldRows& p_rows, int p_x, int p_y) {
     return pick_weighted_tile(*p_rows.crop, get_hash(p_x, p_y, static_cast<uint32_t>(world_seed)));
 }
 
-// The fields around share out the hedgerow by a smooth blur, as the shore does with land and sea.
-// Where two sides come out about even runs the hedge, with a grass margin along it and a gap now
-// and then; beyond the margin each field's rows carry on up to it.
-uint16_t WorldGenerator::hedgerow_tile(int p_x, int p_y, int p_local_x, int p_local_y) {
-    static constexpr double RADIUS = 1.6, HEDGE = 0.05, MARGIN = 0.16, WOBBLE = 0.03, WOBBLE_SCALE = 10;
-    static constexpr double GAP = 0.72, GAP_SCALE = 7, TREES = 0.06;
-    const int T = WorldCoords::CHUNK_SIZE;
-    const double u = (p_local_x + 0.5) / T, v = (p_local_y + 0.5) / T;
-    double weight[25] = {};
-    for (int dy = -2; dy <= 2; dy++) {
-        for (int dx = -2; dx <= 2; dx++) {
-            const int side = last_hedge_slots[(dy + 2) * 5 + dx + 2];
-            if (side < 0) continue;
-            const double ex = dx + 0.5 - u, ey = dy + 0.5 - v;
-            const double k = 1 - (ex * ex + ey * ey) / (RADIUS * RADIUS);
-            if (k > 0) weight[side] += k * k;
-        }
-    }
-    int top = -1;
-    double first = 0, second = 0;
-    for (int i = 0; i < static_cast<int>(last_hedge_sides.size()); i++) {
-        if (weight[i] > first) {
-            second = first;
-            first = weight[i];
-            top = i;
-        } else if (weight[i] > second) {
-            second = weight[i];
-        }
-    }
-    if (top < 0) return pick_ground_tile(*last_biome_ptr, p_x, p_y);
+// Each tile goes to the side that pulls hardest. Where two sides come out about even there is open
+// ground, with the crops thinning out towards it, and in a hedgerow chunk a hedge along the very
+// line between them, broken by a gap now and then.
+uint16_t WorldGenerator::farm_tile(int p_x, int p_y, int p_local_x, int p_local_y) {
+    static constexpr double MARGIN = 0.17, WOBBLE = 0.07, WOBBLE_SCALE = 10, THINNING = 0.12;
+    static constexpr double GAP = 0.62, GAP_SCALE = 7;
+    if (last_sides.size() == 1 && last_sides[0].crop) return crop_tile(last_sides[0], p_x, p_y);
 
     const uint32_t seed = static_cast<uint32_t>(world_seed);
-    if (second > 0) {
-        const double balance = (first - second) / (first + second) + WOBBLE * overmap::simplex2(seed, p_x / WOBBLE_SCALE, p_y / WOBBLE_SCALE, 168);
-        if (balance < HEDGE && overmap::simplex2(seed, p_x / GAP_SCALE, p_y / GAP_SCALE, 169) < GAP) {
-            return overmap::unit(seed, p_x, p_y, 168) < TREES ? id_tree_oak : id_hedge;
-        }
-        if (balance < MARGIN) return pick_ground_tile(*last_biome_ptr, p_x, p_y);
+    const SidePull pull = side_pull(last_side_of, p_local_x, p_local_y);
+    if (last_hedgerow && overmap::simplex2(seed, p_x / GAP_SCALE, p_y / GAP_SCALE, 169) < GAP) {
+        const bool on_line = side_pull(last_side_of, p_local_x + 1, p_local_y).side != pull.side ||
+            side_pull(last_side_of, p_local_x, p_local_y + 1).side != pull.side ||
+            side_pull(last_side_of, p_local_x + 1, p_local_y + 1).side != pull.side;
+        if (on_line) return id_hedge;
     }
-    const FieldRows& rows = last_hedge_sides[top];
-    return rows.crop ? crop_tile(rows, p_x, p_y) : pick_ground_tile(*last_biome_ptr, p_x, p_y);
+    const double margin = MARGIN + WOBBLE * overmap::simplex2(seed, p_x / WOBBLE_SCALE, p_y / WOBBLE_SCALE, 168);
+    if (pull.lead < margin) return last_hedgerow ? hedge_bank_tile(p_x, p_y) : clear_ground_tile(p_x, p_y);
+    if (pull.side < 0 || !last_sides[pull.side].crop) return land_tile(p_x, p_y);
+    const double thin = overmap::unit(seed, p_x, p_y, 169);
+    if (pull.lead < margin + THINNING * thin * thin) return clear_ground_tile(p_x, p_y);
+    return crop_tile(last_sides[pull.side], p_x, p_y);
+}
+
+// Ferns, bushes and the odd oak at the foot of a hedge; the hedgerow group's first tile stands for
+// bare ground.
+uint16_t WorldGenerator::hedge_bank_tile(int p_x, int p_y) {
+    const BiomeInfo& bank = biome_rules[chunk_of(overmap::Type::HEDGEROW)];
+    const uint16_t tile = pick_weighted_tile(bank, get_hash(p_x, p_y, static_cast<uint32_t>(world_seed)));
+    return tile == bank.ground_tiles[0].id ? ground_tile(*land_at(p_x, p_y).ground, p_x, p_y) : tile;
+}
+
+overmap::Type WorldGenerator::route_kind(uint16_t p_chunk_id) const {
+    for (overmap::Type type : {overmap::Type::TRAIL, overmap::Type::DIRT_ROAD, overmap::Type::STONE_ROAD}) {
+        if (p_chunk_id == chunk_of(type)) return type;
+    }
+    return overmap::Type::NONE;
+}
+
+// Where a path crosses one side of its chunk: the middle, or near it when the next chunk is a
+// country path too. Both chunks work it out from the same edge, so the path lines up.
+double WorldGenerator::route_crossing(int p_chunk_x, int p_chunk_y, int p_side) {
+    static constexpr int SWAY = 3;
+    static const int SIDES[4][2] = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+    const double mid = WorldCoords::CHUNK_SIZE / 2.0;
+    const int nx = p_chunk_x + SIDES[p_side][0], ny = p_chunk_y + SIDES[p_side][1];
+    const uint16_t next = static_cast<uint16_t>(get_surface_chunk_data(nx, ny) & WorldCoords::ID_MASK);
+    if (route_kind(next) == overmap::Type::NONE) return mid;
+    const int ex = std::max(p_chunk_x, nx), ey = std::max(p_chunk_y, ny);
+    const double roll = overmap::unit(static_cast<uint32_t>(world_seed), ex, ey, 190 + p_side % 2);
+    return mid + std::floor(roll * (2 * SWAY + 1)) - SWAY;
+}
+
+// The path runs from each joined side towards the others on smooth curves that bend a little
+// with noise. Two sides make one curve through the chunk; one, three or four meet near the middle.
+const RoutePath& WorldGenerator::route_path(int p_chunk_x, int p_chunk_y) {
+    static constexpr size_t ROUTES_KEPT = 4096;
+    static constexpr int STEPS = 24;
+    static constexpr double PULL = 8, HUB_SWAY = 2.5, BEND_SCALE = 9;
+    static const int SIDES[4][2] = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+    using Point = std::array<double, 2>;
+
+    const uint64_t key = WorldCoords::pack_coords(p_chunk_x, p_chunk_y);
+    auto it = route_cache.find(key);
+    if (it != route_cache.end()) return it->second;
+    if (route_cache.size() >= ROUTES_KEPT) {
+        route_cache.clear();
+        last_chunk_valid = false;
+    }
+    RoutePath& path = route_cache[key];
+    path.kind = route_kind(static_cast<uint16_t>(get_surface_chunk_data(p_chunk_x, p_chunk_y) & WorldCoords::ID_MASK));
+    if (path.kind == overmap::Type::NONE) return path;
+
+    const int T = WorldCoords::CHUNK_SIZE;
+    Point ends[4], inward[4];
+    int joined = 0;
+    for (int side = 0; side < 4; side++) {
+        const uint16_t next = static_cast<uint16_t>(get_surface_chunk_data(p_chunk_x + SIDES[side][0], p_chunk_y + SIDES[side][1]) & WorldCoords::ID_MASK);
+        if (!chunk_has(next, tag_route)) continue;
+        const double c = route_crossing(p_chunk_x, p_chunk_y, side);
+        ends[joined] = {side == 1 ? T : side == 3 ? 0.0 : c, side == 0 ? 0.0 : side == 2 ? T : c};
+        inward[joined] = {-static_cast<double>(SIDES[side][0]), -static_cast<double>(SIDES[side][1])};
+        joined++;
+    }
+    if (joined == 0) return path;
+
+    const uint32_t seed = static_cast<uint32_t>(world_seed);
+    const double bend = path.kind == overmap::Type::TRAIL ? 1.6 : path.kind == overmap::Type::DIRT_ROAD ? 1.0 : 0.6;
+    std::vector<std::vector<Point>> strands;
+    auto curve = [&](const Point& a, const Point& a_in, const Point& b, const Point& b_in) {
+        const Point a1 = {a[0] + a_in[0] * PULL, a[1] + a_in[1] * PULL};
+        const Point b1 = {b[0] + b_in[0] * PULL, b[1] + b_in[1] * PULL};
+        std::vector<Point>& strand = strands.emplace_back();
+        for (int k = 0; k <= STEPS; k++) {
+            const double t = static_cast<double>(k) / STEPS, u = 1 - t;
+            const double w0 = u * u * u, w1 = 3 * u * u * t, w2 = 3 * u * t * t, w3 = t * t * t;
+            const double x = w0 * a[0] + w1 * a1[0] + w2 * b1[0] + w3 * b[0];
+            const double y = w0 * a[1] + w1 * a1[1] + w2 * b1[1] + w3 * b[1];
+            const double wx = static_cast<double>(p_chunk_x) * T + x, wy = static_cast<double>(p_chunk_y) * T + y;
+            const double sway = bend * std::sin(Math_PI * t);
+            strand.push_back({x + sway * overmap::simplex2(seed, wx / BEND_SCALE, wy / BEND_SCALE, 194),
+                y + sway * overmap::simplex2(seed, wx / BEND_SCALE, wy / BEND_SCALE, 195)});
+        }
+    };
+    if (joined == 2) {
+        curve(ends[0], inward[0], ends[1], inward[1]);
+    } else {
+        const Point hub = {T / 2.0 + HUB_SWAY * (2 * overmap::unit(seed, p_chunk_x, p_chunk_y, 192) - 1),
+            T / 2.0 + HUB_SWAY * (2 * overmap::unit(seed, p_chunk_x, p_chunk_y, 193) - 1)};
+        for (int i = 0; i < joined; i++) curve(ends[i], inward[i], hub, {0, 0});
+    }
+
+    path.distance.assign(T * T, std::numeric_limits<float>::max());
+    for (int ty = 0; ty < T; ty++) {
+        for (int tx = 0; tx < T; tx++) {
+            const double px = tx + 0.5, py = ty + 0.5;
+            double best = std::numeric_limits<double>::max();
+            for (const std::vector<Point>& strand : strands) {
+                for (size_t k = 1; k < strand.size(); k++) {
+                    const double ax = strand[k - 1][0], ay = strand[k - 1][1];
+                    const double dx = strand[k][0] - ax, dy = strand[k][1] - ay;
+                    const double len = dx * dx + dy * dy;
+                    const double s = len > 0 ? std::clamp(((px - ax) * dx + (py - ay) * dy) / len, 0.0, 1.0) : 0.0;
+                    const double ex = ax + s * dx - px, ey = ay + s * dy - py;
+                    best = std::min(best, ex * ex + ey * ey);
+                }
+            }
+            path.distance[ty * T + tx] = static_cast<float>(std::sqrt(best));
+        }
+    }
+    path.line = std::move(strands[0]);
+    return path;
+}
+
+// A trail is one narrow line of dirt that fades out here and there; a dirt road is two wheel
+// ruts with the ground left between them; a stone road is a band of flagstones with a few missing. Nothing solid grows right beside any of them.
+uint16_t WorldGenerator::route_tile(int p_x, int p_y, int p_local_x, int p_local_y) {
+    static constexpr double TRAIL_WIDTH = 0.8, TRAIL_GAPS = 0.55, TRAIL_CLEAR = 1.5;
+    static constexpr double RUT_INNER = 0.9, RUT_OUTER = 2.0, RUT_BREAKS = 0.7, DIRT_CLEAR = 3;
+    static constexpr double STONE_WIDTH = 2.2, STONE_MISSING = 0.05, STONE_CLEAR = 3.5;
+    static constexpr double ROUGH = 0.35, ROUGH_SCALE = 3, GAP_SCALE = 8;
+    const double d = last_route->distance[p_local_y * WorldCoords::CHUNK_SIZE + p_local_x];
+    const uint32_t seed = static_cast<uint32_t>(world_seed);
+    const double wx = p_x, wy = p_y;
+    const double rough = ROUGH * overmap::simplex2(seed, wx / ROUGH_SCALE, wy / ROUGH_SCALE, 196);
+    const double gaps = overmap::simplex2(seed, wx / GAP_SCALE, wy / GAP_SCALE, 197);
+
+    double clear = TRAIL_CLEAR;
+    switch (last_route->kind) {
+        case overmap::Type::TRAIL:
+            if (d < TRAIL_WIDTH + rough && gaps < TRAIL_GAPS) return id_dirt;
+            break;
+        case overmap::Type::DIRT_ROAD:
+            if (d >= RUT_INNER && d < RUT_OUTER && gaps < RUT_BREAKS) return id_dirt;
+            clear = DIRT_CLEAR;
+            break;
+        default:
+            if (d < STONE_WIDTH + rough) return overmap::unit(seed, p_x, p_y, 199) < STONE_MISSING ? id_dirt : id_road_flagstone;
+            clear = STONE_CLEAR;
+            break;
+    }
+    return d < clear && last_biome_ptr ? clear_ground_tile(p_x, p_y) : 0;
+}
+
+// Which ground a chunk shows: the wild land under it, rough grass under fields without any, or its own.
+uint16_t WorldGenerator::get_ground_id(int p_chunk_x, int p_chunk_y) {
+    const uint16_t land_id = get_surface_land_id(p_chunk_x, p_chunk_y);
+    if (land_id) return land_id;
+    const uint16_t id = static_cast<uint16_t>(get_surface_chunk_data(p_chunk_x, p_chunk_y) & WorldCoords::ID_MASK);
+    return chunk_has(id, tag_crop) ? chunk_of(overmap::Type::HEDGEROW) : id;
+}
+
+// The kinds of land around a chunk. Water and built-up chunks have none and never blend.
+void WorldGenerator::setup_lands(int p_chunk_x, int p_chunk_y) {
+    last_lands.clear();
+    for (int i = 0; i < BLUR_CHUNKS; i++) {
+        const uint16_t id = get_ground_id(p_chunk_x + i % BLUR_SIDE - BLUR_REACH, p_chunk_y + i / BLUR_SIDE - BLUR_REACH);
+        const auto rule = biome_rules.find(id);
+        last_land_of[i] = -1;
+        if (rule == biome_rules.end() || !chunk_has(id, tag_open_ground) || chunk_has(id, tag_water)) continue;
+        const auto known = std::find(last_lands.begin(), last_lands.end(), &rule->second);
+        last_land_of[i] = static_cast<int8_t>(known - last_lands.begin());
+        if (known == last_lands.end()) last_lands.push_back(&rule->second);
+    }
+    const bool built_up = last_land_of[BLUR_CHUNKS / 2] < 0 && !chunk_has(last_chunk_id, tag_still_water);
+    if (built_up) last_lands.clear();
+}
+
+// Two lands meet along a wandering line. The ground changes right at it, while what grows on
+// either side strays across, less and less with distance.
+LandMix WorldGenerator::land_at(int p_x, int p_y) const {
+    static constexpr double FADE = 0.29, SWAY = 4, SWAY_SCALE = 16, ROUGH = 1.5, ROUGH_SCALE = 5;
+    if (last_lands.empty()) return {last_biome_ptr, last_biome_ptr};
+    if (last_lands.size() == 1) return {last_lands[0], last_lands[0]};
+    const uint32_t seed = static_cast<uint32_t>(world_seed);
+    auto sway = [&](int p_channel) {
+        return SWAY * overmap::simplex2(seed, p_x / SWAY_SCALE, p_y / SWAY_SCALE, p_channel) +
+            ROUGH * overmap::simplex2(seed, p_x / ROUGH_SCALE, p_y / ROUGH_SCALE, p_channel + 1);
+    };
+    const int T = WorldCoords::CHUNK_SIZE;
+    const SidePull pull = side_pull(last_land_of,
+        p_x - WorldCoords::chunk_coord(p_x) * T + sway(200), p_y - WorldCoords::chunk_coord(p_y) * T + sway(202));
+    if (pull.side < 0) return {last_biome_ptr, last_biome_ptr};
+    const BiomeInfo* land = last_lands[pull.side];
+    const bool stray = pull.next >= 0 && overmap::unit(seed, p_x, p_y, 198) < 0.5 * (1 - pull.lead / FADE);
+    return {land, stray ? last_lands[pull.next] : land};
+}
+
+uint16_t WorldGenerator::land_tile(int p_x, int p_y) {
+    const LandMix mix = land_at(p_x, p_y);
+    const uint16_t tile = pick_weighted_tile(*mix.plants, get_hash(p_x, p_y, static_cast<uint32_t>(world_seed)));
+    return is_ground(*mix.plants, tile) ? ground_tile(*mix.ground, p_x, p_y) : tile;
+}
+
+// The land with nothing solid growing on it.
+uint16_t WorldGenerator::clear_ground_tile(int p_x, int p_y) {
+    const uint16_t tile = land_tile(p_x, p_y);
+    const TileInfo* info = TileDb::get_singleton()->get_tile_info(tile);
+    return info && info->solid ? ground_tile(*land_at(p_x, p_y).ground, p_x, p_y) : tile;
 }
 
 overmap::OvermapGenerator& WorldGenerator::overmap() {
@@ -1105,7 +1306,6 @@ void WorldGenerator::setup_biome_rules() {
     id_reeds = id_reg->register_string("reeds");
     id_mangrove = id_reg->register_string("mangrove");
     id_hedge = id_reg->register_string("hedge");
-    id_tree_oak = id_reg->register_string("tree_oak");
     id_tilled_soil = id_reg->register_string("tilled_soil");
     id_furrow = id_reg->register_string("furrow");
     id_plains = id_reg->register_string("plains");
@@ -1171,7 +1371,7 @@ void WorldGenerator::setup_biome_rules() {
         if (info.ground_tiles.empty() || info.total_weight <= 0) return;
         for (const TileGroupEntryInfo& entry : tile_group->entries) {
             if (entry.patch && entry.weight > 0 && entry.tile_id != info.ground_tiles[0].id) {
-                info.patches.push_back({entry.tile_id, patch_level(static_cast<double>(entry.weight) / ground_weight)});
+                info.patches.push_back({entry.tile_id, patch_level(static_cast<double>(entry.weight) / ground_weight), entry.patch_size});
             }
         }
         if (name == String("alley")) {
@@ -1472,19 +1672,19 @@ void WorldGenerator::apply_auto_tiling(Region& r_region) {
 
 // Ground is the group's first tile or one of its patches; each patch grows where its own noise
 // is high enough to cover its share of the ground, in clumps several tiles across.
-uint16_t WorldGenerator::pick_ground_tile(const BiomeInfo& info, int x, int y) {
-    const uint16_t tile = pick_weighted_tile(info, get_hash(x, y, static_cast<uint32_t>(world_seed)));
-    if (info.patches.empty()) return tile;
-    const uint16_t base = info.ground_tiles[0].id;
-    bool ground = tile == base;
-    for (const GroundPatch& patch : info.patches) ground |= tile == patch.id;
-    if (!ground) return tile;
+uint16_t WorldGenerator::ground_tile(const BiomeInfo& info, int x, int y) const {
     for (size_t i = 0; i < info.patches.size(); i++) {
-        if (patch_noise(static_cast<uint32_t>(world_seed), x, y, PATCH_SALT + static_cast<int>(i) * 2) > info.patches[i].level) {
-            return info.patches[i].id;
+        const GroundPatch& patch = info.patches[i];
+        if (patch_noise(static_cast<uint32_t>(world_seed), x / patch.size, y / patch.size, PATCH_SALT + static_cast<int>(i) * 2) > patch.level) {
+            return patch.id;
         }
     }
-    return base;
+    return info.ground_tiles[0].id;
+}
+
+bool WorldGenerator::is_ground(const BiomeInfo& p_land, uint16_t p_tile) const {
+    return p_tile == p_land.ground_tiles[0].id ||
+        std::any_of(p_land.patches.begin(), p_land.patches.end(), [&](const GroundPatch& patch) { return patch.id == p_tile; });
 }
 
 uint16_t WorldGenerator::pick_weighted_tile(const BiomeInfo& info, uint32_t hash) {
@@ -1734,6 +1934,10 @@ uint16_t WorldGenerator::get_biome_id_for_cell(int x, int y, int z, int world_se
         WorldCoords::chunk_coord(x), WorldCoords::chunk_coord(y), z, world_seed);
 }
 
+bool WorldGenerator::is_city_street(int x, int y) {
+    return chunk_has(get_chunk_id_for_cell(x, y), tag_road);
+}
+
 uint16_t WorldGenerator::get_chunk_id_for_cell(int x, int y) {
     const uint32_t packed = get_surface_chunk_data(WorldCoords::chunk_coord(x), WorldCoords::chunk_coord(y));
     return static_cast<uint16_t>(packed & WorldCoords::ID_MASK);
@@ -1797,16 +2001,17 @@ uint16_t WorldGenerator::get_base_surface_tile(int x, int y, int world_seed) {
         last_chunk_neighbors = static_cast<uint8_t>((packed >> WorldCoords::NEIGHBOR_SHIFT) & WorldCoords::NEIGHBOR_MASK);
         last_chunk_key = chunk_key;
 
-        const uint16_t land_id = get_surface_land_id(cx, cy);
-        auto it_rule = biome_rules.find(land_id ? land_id : last_chunk_id);
+        auto it_rule = biome_rules.find(get_ground_id(cx, cy));
         last_biome_ptr = (it_rule != biome_rules.end()) ? &it_rule->second : nullptr;
+        setup_lands(cx, cy);
         last_water = get_water(cx, cy, last_chunk_id);
         last_bridge = last_chunk_id == chunk_of(overmap::Type::BRIDGE);
         const bool crossing = last_bridge || last_chunk_id == chunk_of(overmap::Type::FORD);
         last_crossing_roads = last_water && crossing ? road_neighbours(cx, cy) : 0;
-        last_rows = chunk_has(last_chunk_id, tag_crop) ? field_rows(cx, cy, last_chunk_id) : FieldRows{};
-        last_hedgerow = last_biome_ptr && last_chunk_id == chunk_of(overmap::Type::HEDGEROW);
-        if (last_hedgerow) setup_hedgerow(cx, cy);
+        last_hedgerow = last_chunk_id == chunk_of(overmap::Type::HEDGEROW);
+        last_farmland = last_biome_ptr && (last_hedgerow || chunk_has(last_chunk_id, tag_crop));
+        if (last_farmland) setup_farmland(cx, cy);
+        last_route = route_kind(last_chunk_id) != overmap::Type::NONE ? &route_path(cx, cy) : nullptr;
         last_chunk_valid = true;
     }
 
@@ -1874,20 +2079,24 @@ uint16_t WorldGenerator::get_base_surface_tile(int x, int y, int world_seed) {
         const uint8_t water = last_water->tiles[ly * WorldCoords::CHUNK_SIZE + lx];
         if (water == WET_PLANT) return last_water->plant;
         if (water == SHORE_LAND) {
-            const auto land = biome_rules.find(last_water->land);
-            if (land != biome_rules.end()) return pick_ground_tile(land->second, x, y);
+            if (!last_lands.empty()) return land_tile(x, y);
         } else if (water != overmap::CHANNEL_NONE) {
             return channel_tile(water, x, y, lx, ly);
         }
     }
 
-    if (last_rows.crop) return crop_tile(last_rows, x, y);
-    if (last_hedgerow) {
+    if (last_route && !last_route->distance.empty()) {
         int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
         int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
-        return hedgerow_tile(x, y, lx, ly);
+        const uint16_t tile = route_tile(x, y, lx, ly);
+        if (tile) return tile;
     }
-    if (last_biome_ptr) return pick_ground_tile(*last_biome_ptr, x, y);
+    if (last_farmland) {
+        int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
+        int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
+        return farm_tile(x, y, lx, ly);
+    }
+    if (last_biome_ptr) return land_tile(x, y);
 
     return id_void;
 }
@@ -1942,6 +2151,7 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
     static const String ROADSIDE_PLACEMENT = "roadside";
     static const String ALLEY_INLINE_PLACEMENT = "alley_inline";
     static const String FIXED_AREAS_PLACEMENT = "fixed_areas";
+    static const String ON_ROUTE_PLACEMENT = "on_route";
 
     r_instance = SurfaceFeatureInstance();
     setup_biome_rules();
@@ -1956,22 +2166,12 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
     const uint16_t road_tag_id = tag_reg ? tag_reg->get_tag_id("ROAD") : 0;
     if (!chunk_db) return false;
 
-    const BiomeLayer* feature_layer = get_biome_layer(z);
-    if (!feature_layer) return false;
-
     const int current_cx = WorldCoords::chunk_coord(x);
     const int current_cy = WorldCoords::chunk_coord(y);
 
     auto get_chunk_data = [&](int p_chunk_x, int p_chunk_y, uint32_t& r_packed, uint16_t& r_chunk_id, uint8_t& r_neighbor_mask) -> bool {
-        const uint64_t chunk_key = WorldCoords::pack_coords(p_chunk_x, p_chunk_y);
-        auto chunk_it = feature_layer->overrides.find(chunk_key);
-        if (chunk_it != feature_layer->overrides.end()) {
-            r_packed = chunk_it->second;
-        } else if (feature_layer->default_chunk_data != 0) {
-            r_packed = feature_layer->default_chunk_data;
-        } else {
-            return false;
-        }
+        r_packed = get_biome_chunk_data(p_chunk_x, p_chunk_y, z, world_seed);
+        if (r_packed == 0) return false;
         r_chunk_id = static_cast<uint16_t>(r_packed & WorldCoords::ID_MASK);
         r_neighbor_mask = static_cast<uint8_t>((r_packed >> WorldCoords::NEIGHBOR_SHIFT) & WorldCoords::NEIGHBOR_MASK);
         return true;
@@ -2275,6 +2475,9 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
         if (p_placement == FIXED_AREAS_PLACEMENT) {
             return !p_spawn.areas.empty();
         }
+        if (p_placement == ON_ROUTE_PLACEMENT) {
+            return !route_path(p_chunk_x, p_chunk_y).line.empty();
+        }
         return false;
     };
 
@@ -2384,6 +2587,20 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
 
             anchor_x += rotated_area_origin.x;
             anchor_y += rotated_area_origin.y;
+            candidate.require_source_chunk = true;
+        } else if (spawn_info->placement == ON_ROUTE_PLACEMENT) {
+            const std::vector<std::array<double, 2>>& line = route_path(p_chunk_x, p_chunk_y).line;
+            const int count = static_cast<int>(line.size());
+            const int k = rng.range(count / 3, count * 2 / 3);
+            const double dx = line[k + 1][0] - line[k - 1][0], dy = line[k + 1][1] - line[k - 1][1];
+            const bool flipped = rng.range(0, 1) == 1;
+            candidate.rotation = std::abs(dx) >= std::abs(dy)
+                ? (flipped ? WorldCoords::ROT_NORTH : WorldCoords::ROT_SOUTH)
+                : (flipped ? WorldCoords::ROT_WEST : WorldCoords::ROT_EAST);
+            candidate.placed_size = get_rotated_surface_feature_size(candidate.source_size, candidate.rotation);
+            if (candidate.placed_size.x > WorldCoords::CHUNK_SIZE || candidate.placed_size.y > WorldCoords::CHUNK_SIZE) return candidate;
+            anchor_x += std::clamp(static_cast<int>(std::lround(line[k][0] - candidate.placed_size.x / 2.0)), 0, WorldCoords::CHUNK_SIZE - candidate.placed_size.x);
+            anchor_y += std::clamp(static_cast<int>(std::lround(line[k][1] - candidate.placed_size.y / 2.0)), 0, WorldCoords::CHUNK_SIZE - candidate.placed_size.y);
             candidate.require_source_chunk = true;
         } else {
             const bool north_south = (neighbor_mask & WorldCoords::NEIGH_NORTH) || (neighbor_mask & WorldCoords::NEIGH_SOUTH);
@@ -3266,6 +3483,7 @@ void WorldGenerator::invalidate_cache() {
     city_structure_by_chunk.clear();
     last_chunk_valid = false;
     water_cache.clear();
+    route_cache.clear();
     field_of_chunk.clear();
     sewer_chunk_cache.clear();
     sewer_feature_cache.clear();

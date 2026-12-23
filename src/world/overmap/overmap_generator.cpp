@@ -30,9 +30,11 @@ double beach_width(uint32_t seed, double x, double y, double slope) {
         BEACH::rough * simplex2(seed, x / 6, y / 6, 142) - slope / BEACH::max_slope;
 }
 
-// River and oxbow chunks, and bridges over them, draw their banks from the wild land around them.
+// Rivers, bridges, country paths and farmland are drawn over the wild land they lie on.
 bool keeps_land(Type p_type) {
-    return (p_type >= Type::RIVER && p_type <= Type::OXBOW_LAKE) || p_type == Type::BRIDGE;
+    return (p_type >= Type::RIVER && p_type <= Type::OXBOW_LAKE) || p_type == Type::BRIDGE ||
+        p_type == Type::STONE_ROAD || p_type == Type::DIRT_ROAD || p_type == Type::TRAIL ||
+        (p_type >= Type::WHEAT_FIELD && p_type <= Type::HEDGEROW);
 }
 
 Type river_type(uint8_t p_feature, float p_width) {

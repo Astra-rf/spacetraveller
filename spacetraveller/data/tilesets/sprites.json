@@ -123,7 +123,7 @@
     "crop_barley": [[10, 0], [11, 0]],
     "tilled_soil": [[12, 0], [13, 0], [14, 0]],
     "furrow": [[15, 0], [16, 0]],
-    "hedge": [[17, 0], [18, 0]],
+    "hedge": {"at": [[0, 22]], "autotile": true},
     "crop_grow": [[0, 7], [1, 7]],
     "crop_cabbage": [2, 7],
     "crop_dead": [3, 7],

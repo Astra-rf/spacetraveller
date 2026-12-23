@@ -46,6 +46,7 @@ func _ready():
 	InputManager.map_view_toggled.connect(_on_map_view_toggled)
 	InputManager.map_names_toggled.connect(_on_map_names_toggled)
 	InputManager.view_panned.connect(_on_view_panned)
+	InputManager.map_stepped.connect(_on_map_stepped)
 	InputManager.debug_toggled.connect(_on_debug_toggled)
 	World.map_revealed.connect(_on_map_revealed)
 
@@ -78,7 +79,16 @@ func _process(_delta: float) -> void:
 			MapView.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func _on_view_panned(_relative: Vector2) -> void:
-	_follow_view = not Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE)
+	_follow_view = false
+
+# Arrow keys move the chunk map by whole chunks at any zoom. A chunk is too small to step by on
+# the world map, so there they move a fixed distance on screen.
+func _on_map_stepped(step: Vector2) -> void:
+	_follow_view = true
+	if _world_view:
+		Camera._view_panned(-step * FastTileMap.get_tile_size())
+	else:
+		Camera._update_camera_pos(((Camera.position / TILE_SIZE).floor() + step + Vector2(0.5, 0.5)) * TILE_SIZE)
 
 func _update_hover() -> void:
 	var chunk := _screen_pos_to_chunk(Vector2(MapView.size) * 0.5 if _follow_view else get_local_mouse_position())

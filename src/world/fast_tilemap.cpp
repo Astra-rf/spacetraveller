@@ -305,10 +305,14 @@ Vector2i FastTileMap::_pick_sprite(const TileInfo* info, int ox, int oy, const V
             if (!other) return info->joins_unseen;
             return info->joins != 0 && other->joins == info->joins;
         };
-        if (joins(ox, oy - 1)) atlas.x += SIDE_NORTH;
-        if (joins(ox + 1, oy)) atlas.x += SIDE_EAST;
-        if (joins(ox, oy + 1)) atlas.x += SIDE_SOUTH;
-        if (joins(ox - 1, oy)) atlas.x += SIDE_WEST;
+        static constexpr int ALL_SIDES = SIDE_NORTH + SIDE_EAST + SIDE_SOUTH + SIDE_WEST;
+        int sides = 0;
+        if (joins(ox, oy - 1)) sides += SIDE_NORTH;
+        if (joins(ox + 1, oy)) sides += SIDE_EAST;
+        if (joins(ox, oy + 1)) sides += SIDE_SOUTH;
+        if (joins(ox - 1, oy)) sides += SIDE_WEST;
+        if (sides == ALL_SIDES) atlas = info->atlas_variants[0]; // solid mass reads best without variety
+        atlas.x += sides;
     }
     return atlas;
 }

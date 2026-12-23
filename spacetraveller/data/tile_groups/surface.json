@@ -71,8 +71,7 @@
     "id": "dry_grassland_floor",
     "entries": [
       { "tile": "dry_grass", "weight": 850 },
-      { "tile": "grass", "weight": 40, "patch": true },
-      { "tile": "dirt", "weight": 30, "patch": true },
+      { "tile": "dirt", "weight": 110, "patch": true, "patch_size": 2 },
       { "tile": "tall_grass", "weight": 70 },
       { "tile": "dry_shrub", "weight": 10 },
       { "tile": "thorn_bush", "weight": 8 }
@@ -229,8 +228,7 @@
     "entries": [
       { "tile": "crop_wheat", "weight": 960 },
       { "tile": "crop_dead", "weight": 12 },
-      { "tile": "tall_grass", "weight": 10 },
-      { "tile": "flower", "weight": 6 }
+      { "tile": "tall_grass", "weight": 10 }
     ]
   },
   {
@@ -238,26 +236,25 @@
     "entries": [
       { "tile": "crop_barley", "weight": 960 },
       { "tile": "crop_dead", "weight": 12 },
-      { "tile": "tall_grass", "weight": 10 },
-      { "tile": "flower", "weight": 6 }
+      { "tile": "tall_grass", "weight": 10 }
     ]
   },
   {
     "id": "ploughed_field_floor",
     "entries": [
       { "tile": "tilled_soil", "weight": 985 },
-      { "tile": "gravel", "weight": 8 },
       { "tile": "tall_grass", "weight": 4 }
     ]
   },
   {
     "id": "hedgerow_floor",
     "entries": [
-      { "tile": "grass", "weight": 600 },
-      { "tile": "tall_grass", "weight": 260 },
-      { "tile": "dirt", "weight": 40, "patch": true },
-      { "tile": "flower", "weight": 30 },
-      { "tile": "bush", "weight": 12 }
+      { "tile": "grass", "weight": 686 },
+      { "tile": "bush_stalk", "weight": 113 },
+      { "tile": "fern", "weight": 88 },
+      { "tile": "bush", "weight": 63 },
+      { "tile": "tree_oak", "weight": 40 },
+      { "tile": "tree_stump", "weight": 6 }
     ]
   },
   {

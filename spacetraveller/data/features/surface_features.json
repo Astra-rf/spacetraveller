@@ -8,6 +8,15 @@
     ]
   },
   {
+    "id": "country_road_carriages",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "horse_carriage", "weight": 30 },
+      { "structure": "merchant_carriage", "weight": 10 },
+      { "structure": "horse_carriage_prison", "weight": 1 }
+    ]
+  },
+  {
     "id": "roadside_merchant_carriages",
     "type": "structure_stamp",
     "entries": [

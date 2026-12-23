@@ -160,7 +160,7 @@ std::vector<Vector3i> TravellerDirector::edge_roads(const Vector2i& p_center) co
     std::vector<Vector3i> roads;
     TileDb* tile_db = TileDb::get_singleton();
     TagRegistry* tags = TagRegistry::get_singleton();
-    if (!bubble || !tracker || !tile_db || !tags) return roads;
+    if (!bubble || !tracker || !generator || !tile_db || !tags) return roads;
     const uint16_t road_tag = tags->get_tag_id("ROAD");
     if (road_tag == 0) return roads;
 
@@ -170,6 +170,7 @@ std::vector<Vector3i> TravellerDirector::edge_roads(const Vector2i& p_center) co
         const uint16_t tile_id = bubble->query_tile_id_at_z(x, y, z);
         const TileInfo* tile = tile_db->get_tile_info(tile_id);
         if (!tile || tile->solid || !tile_db->has_tag(tile_id, road_tag)) return;
+        if (!generator->is_city_street(x, y)) return;
         if (!hidden(Vector3i(x, y, z))) return;
         if (tracker->get_at(Vector3i(x, y, z)) != EntityPool::INVALID_ID) return;
         roads.push_back(Vector3i(x, y, z));
@@ -333,7 +334,7 @@ void TravellerDirector::update_venues(int64_t p_calendar_turn, const Vector2i& p
     for (int i = 0; i < static_cast<int>(venues.size()); i++) {
         if (venues[i].structure.is_empty()) continue;
         for (const auto& [origin, spot] : poi_registry->find_structure_spots(venues[i].structure)) {
-            tend(i, origin, spot);
+            if (generator->is_city_street(spot.x, spot.y)) tend(i, origin, spot);
         }
     }
     for (auto it = loaded_venues.begin(); it != loaded_venues.end();) {

@@ -177,7 +177,7 @@
     "id": "ford",
     "map_color": "#d9c58c",
     "tile_group": "grass_dirt",
-    "tags": ["OPEN_GROUND", "WATER"]
+    "tags": ["OPEN_GROUND", "WATER", "ROUTE"]
   },
   {
     "id": "estuary",
@@ -219,13 +219,29 @@
     "id": "stone_road",
     "map_color": "#d8d4cb",
     "tile_group": "grass_dirt",
-    "tags": ["OPEN_GROUND", "ROUTE"]
+    "tags": ["OPEN_GROUND", "ROUTE"],
+    "feature_spawns": [
+      {
+        "pool": "country_road_carriages",
+        "chance": 0.01,
+        "candidates": 1,
+        "placement": "on_route"
+      }
+    ]
   },
   {
     "id": "dirt_road",
     "map_color": "#8f7048",
     "tile_group": "grass_dirt",
-    "tags": ["OPEN_GROUND", "ROUTE"]
+    "tags": ["OPEN_GROUND", "ROUTE"],
+    "feature_spawns": [
+      {
+        "pool": "country_road_carriages",
+        "chance": 0.01,
+        "candidates": 1,
+        "placement": "on_route"
+      }
+    ]
   },
   {
     "id": "trail",

@@ -20,6 +20,7 @@
   {
     "id": "tree_oak",
     "name": "Oak Tree",
+    "floor": "grass",
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -27,6 +28,7 @@
   {
     "id": "tree_birch",
     "name": "Birch Tree",
+    "floor": "grass",
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -34,6 +36,7 @@
   {
     "id": "tree_willow",
     "name": "Willow Tree",
+    "floor": "grass",
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -41,6 +44,7 @@
   {
     "id": "tree_pine",
     "name": "Pine Tree",
+    "floor": "grass",
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -48,6 +52,7 @@
   {
     "id": "tree_poplar",
     "name": "Poplar Tree",
+    "floor": "grass",
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -77,12 +82,14 @@
   {
     "id": "bush_stalk",
     "name": "Stalk Bush",
+    "floor": "grass",
     "solid": false,
     "tags": ["GROUND", "VEGETATION"]
   },
   {
     "id": "bush",
     "name": "Bush",
+    "floor": "grass",
     "solid": false,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "bush_smashed"
@@ -96,6 +103,7 @@
   {
     "id": "flower",
     "name": "Flower",
+    "floor": "grass",
     "solid": false,
     "tags": ["GROUND", "VEGETATION"]
   },
@@ -331,6 +339,7 @@
   {
     "id": "hedge",
     "name": "Hedge",
+    "joins": "hedge",
     "floor": "grass",
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],

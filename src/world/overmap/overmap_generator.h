@@ -24,8 +24,8 @@ class OvermapGenerator {
 public:
     explicit OvermapGenerator(uint32_t p_seed);
 
-    // Row-major chunk types of one region; r_land, when given, gets the wild land under river and oxbow
-    // chunks and bridges over them, and NONE everywhere else.
+    // Row-major chunk types of one region; r_land, when given, gets the wild land under rivers, oxbows,
+    // bridges, country paths and farmland, and NONE everywhere else.
     std::vector<Type> generate_region(int p_region_x, int p_region_y, std::vector<Type>* r_land = nullptr);
     void carve_channels(int p_chunk_x, int p_chunk_y, std::vector<uint8_t>& r_tiles) const { rivers.carve(p_chunk_x, p_chunk_y, r_tiles); }
     // The city nearest the middle of the world, where the player starts.

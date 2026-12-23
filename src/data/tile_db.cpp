@@ -100,7 +100,7 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
         info.hides_items = TagRegistry::has_tag(hidden_items_tag, info.tags);
         info.transparent = TagRegistry::has_tag(transparent_tag, info.tags);
         const auto has = [&](const char* p_tag) { return TagRegistry::has_tag(tag_reg->get_tag_id(p_tag), info.tags); };
-        info.is_floor = !info.solid && (has("FLOOR") || has("GROUND")) && !has("SMASHABLE");
+        info.is_floor = !p_data.has("floor") && !info.solid && (has("FLOOR") || has("GROUND")) && !has("SMASHABLE");
     }
     info.sleep_recovery = p_data.get("sleep_recovery", 1.0f);
     info.comfort = p_data.get("comfort", 0);

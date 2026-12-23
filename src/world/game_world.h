@@ -108,7 +108,11 @@ public:
     void update_world_bubble_at_z(const Vector2i& playerPos, int z, bool process_streaming = true);
     void update_world_view(const Vector2i& render_focus, const Vector2i& vision_origin, bool process_streaming = false);
     void update_world_view_at_z(const Vector2i& render_focus, const Vector2i& vision_origin, int z, bool process_streaming = false);
-    Dictionary init_region(const Vector2i& regionPos);
+    Dictionary get_region_chunk_ids(const Vector2i& regionPos);
+    Vector2i get_start_chunk();
+    PackedInt32Array get_region_chunks(const Vector2i& regionPos);
+    Array get_built_regions() const;
+    Dictionary get_world_map();
 
     void place_tile(int x, int y, const String& tile_id, BubbleLayer p_layer = LAYER_TILE);
     String get_tile_at(int x, int y, BubbleLayer p_layer = LAYER_TILE) const;

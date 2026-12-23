@@ -31,10 +31,17 @@ struct WorldCoords {
         NEIGH_WEST = 1 << 3
     };
 
+    static inline int floor_div(int value, int size) {
+        const int quotient = value / size;
+        return value % size < 0 ? quotient - 1 : quotient;
+    }
+
     static inline int chunk_coord(int value) {
-        const int quotient = value / CHUNK_SIZE;
-        const int remainder = value % CHUNK_SIZE;
-        return remainder < 0 ? quotient - 1 : quotient;
+        return floor_div(value, CHUNK_SIZE);
+    }
+
+    static inline Vector2i region_of_chunk(int chunk_x, int chunk_y) {
+        return Vector2i(floor_div(chunk_x, REGION_SIZE), floor_div(chunk_y, REGION_SIZE));
     }
 
     static inline uint64_t pack_coords(int x, int y) {

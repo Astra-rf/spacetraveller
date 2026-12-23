@@ -1,6 +1,5 @@
 #include "chunk_db.h"
 #include "core/id_registry.h"
-#include "core/sprite_list.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <algorithm>
@@ -12,7 +11,6 @@ template<> ChunkDb* DataBase<ChunkInfo, ChunkDb>::singleton = nullptr;
 void ChunkDb::_bind_methods() {
     ClassDB::bind_static_method("ChunkDb", D_METHOD("get_singleton"), &ChunkDb::get_singleton);
     ClassDB::bind_method(D_METHOD("initialize_data"), &ChunkDb::initialize_data);
-    ClassDB::bind_method(D_METHOD("get_atlas_coords", "id"), &ChunkDb::get_atlas_coords);
     ClassDB::bind_method(D_METHOD("has_tag", "id", "tag"), &ChunkDb::has_tag_gd);
     ClassDB::bind_method(D_METHOD("is_city_structure_type", "structure_type"), &ChunkDb::is_city_structure_type);
     ClassDB::bind_method(D_METHOD("get_ids"), &ChunkDb::get_ids);
@@ -27,7 +25,6 @@ ChunkDb::~ChunkDb() {
 void ChunkDb::initialize_data() {
     fast_cache.clear();
     city_spawn_chunks.clear();
-    wilderness_spawn_chunks.clear();
     city_spawn_total_weight = 0;
     DataBase::initialize_data("res://data/chunks");
 
@@ -44,31 +41,16 @@ void ChunkDb::initialize_data() {
             });
             city_spawn_total_weight += info.city_spawn_weight;
         }
-
-        if (info.wilderness_spawn_chance > 0.0f) {
-            wilderness_spawn_chunks.push_back({
-                id,
-                static_cast<int>(info.wilderness_spawn_chance * 1000000.0f),
-                0.0f,
-                1.0f,
-                0,
-                -1,
-                info.wilderness_footprint
-            });
-        }
     }
 
     std::sort(city_spawn_chunks.begin(), city_spawn_chunks.end(), [](const CityChunkSpawnInfo& a, const CityChunkSpawnInfo& b) {
-        return a.id < b.id;
-    });
-    std::sort(wilderness_spawn_chunks.begin(), wilderness_spawn_chunks.end(), [](const CityChunkSpawnInfo& a, const CityChunkSpawnInfo& b) {
         return a.id < b.id;
     });
 }
 
 ChunkInfo ChunkDb::_parse_row(const Dictionary &p_data) {
     ChunkInfo info;
-    info.atlas = SpriteList::find("map", p_data["id"]);
+    info.map_color = Color::html(String(p_data.get("map_color", "#000000")));
     info.tags = _parse_tags(p_data.get("tags", Array()));
     info.city_spawn_weight = static_cast<int>(p_data.get("city_spawn_weight", Variant(0)));
     info.city_zone_min = CLAMP(static_cast<float>(p_data.get("city_zone_min", 0.0)), 0.0f, 1.0f);
@@ -80,17 +62,6 @@ ChunkInfo ChunkDb::_parse_row(const Dictionary &p_data) {
 
     info.city_min_count = std::max(0, static_cast<int>(p_data.get("city_min_count", 0)));
     info.city_max_count = static_cast<int>(p_data.get("city_max_count", -1));
-    
-    info.wilderness_spawn_chance = static_cast<float>(static_cast<double>(p_data.get("wilderness_spawn_chance", 0.0)));
-    if (info.wilderness_spawn_chance < 0.0f) info.wilderness_spawn_chance = 0.0f;
-    if (info.wilderness_spawn_chance > 1.0f) info.wilderness_spawn_chance = 1.0f;
-    info.wilderness_footprint = variant_to_vector2i(
-        p_data.get("wilderness_footprint", Array()),
-        Vector2i(1, 1)
-    );
-    if (info.wilderness_footprint.x <= 0 || info.wilderness_footprint.y <= 0) {
-        info.wilderness_footprint = Vector2i(1, 1);
-    }
     
     info.structure_type = String(p_data.get("structure_type", ""));
     info.dungeon_type = String(p_data.get("dungeon_type", ""));
@@ -189,12 +160,6 @@ bool ChunkDb::has_tag(uint16_t p_id, uint16_t p_tag_id) const {
     const ChunkInfo* info = get_chunk_info(p_id);
     if (!info) return false;
     return TagRegistry::has_tag(p_tag_id, info->tags);
-}
-
-Vector2i ChunkDb::get_atlas_coords(const String &p_id) const {
-    const ChunkInfo* info = get_chunk_info(p_id);
-    if (info) return info->atlas;
-    return Vector2i(-1, -1);
 }
 
 bool ChunkDb::is_city_structure_type(const String &p_structure_type) const {

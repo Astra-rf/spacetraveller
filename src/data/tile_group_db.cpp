@@ -41,6 +41,7 @@ TileGroupInfo TileGroupDb::_parse_row(const Dictionary &p_data) {
             TileGroupEntryInfo entry;
             entry.tile_id = id_reg->register_string(tile);
             entry.weight = static_cast<int>(entry_data.get("weight", Variant(1)));
+            entry.patch = entry_data.get("patch", false);
             if (entry.weight <= 0) continue;
 
             info.total_weight += entry.weight;

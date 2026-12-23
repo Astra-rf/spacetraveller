@@ -41,6 +41,11 @@ const BINDABLE_ACTIONS = {
 		{"id": "structure_toggle_npcs", "name": "Toggle NPCs / Entity Groups"},
 		{"id": "delete", "name": "Delete Selected"}
 	],
+	"Map": [
+		{"id": "center_player", "name": "Centre on You"},
+		{"id": "map_world_view", "name": "World Map"},
+		{"id": "map_names", "name": "Settlements and Roads"}
+	],
 	"Debug": [
 		{"id": "debug_mode", "name": "Debug Mode"},
 		{"id": "open_debug_menu", "name": "Debug Menu"}

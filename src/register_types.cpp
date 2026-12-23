@@ -22,7 +22,6 @@
 #include "data/quest_db.h"
 #include "data/job_db.h"
 #include "data/faction_db.h"
-#include "data/spawn_db.h"
 #include "data/entity_group_db.h"
 #include "data/loot_db.h"
 #include "data/ore_db.h"
@@ -66,7 +65,6 @@ void initialize_game_world_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(QuestDb);
 	GDREGISTER_CLASS(JobDb);
 	GDREGISTER_CLASS(FactionDb);
-	GDREGISTER_CLASS(SpawnDb);
 	GDREGISTER_CLASS(EntityGroupDb);
 	GDREGISTER_CLASS(LootDb);
 	GDREGISTER_CLASS(OreDb);
@@ -129,9 +127,6 @@ void initialize_game_world_module(ModuleInitializationLevel p_level) {
 
 	FactionDb::create_singleton();
 	Engine::get_singleton()->register_singleton("FactionDb", FactionDb::get_singleton());
-
-	SpawnDb::create_singleton();
-	Engine::get_singleton()->register_singleton("SpawnDb", SpawnDb::get_singleton());
 
 	EntityGroupDb::create_singleton();
 	Engine::get_singleton()->register_singleton("EntityGroupDb", EntityGroupDb::get_singleton());
@@ -216,9 +211,6 @@ void uninitialize_game_world_module(ModuleInitializationLevel p_level) {
 
 	Engine::get_singleton()->unregister_singleton("FactionDb");
 	FactionDb::delete_singleton();
-
-	Engine::get_singleton()->unregister_singleton("SpawnDb");
-	SpawnDb::delete_singleton();
 
 	Engine::get_singleton()->unregister_singleton("EntityGroupDb");
 	EntityGroupDb::delete_singleton();

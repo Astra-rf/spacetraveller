@@ -4,7 +4,6 @@
 #include <godot_cpp/variant/vector2i.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string.hpp>
-#include <godot_cpp/classes/fast_noise_lite.hpp>
 #include <unordered_map>
 #include <vector>
 #include <cstdint>
@@ -13,7 +12,7 @@
 #include "core/rng.h"
 #include "world/dungeon_generator.h"
 #include "world/sewer_generator.h"
-#include "world/sewer_generator.h"
+#include "world/overmap/overmap_generator.h"
 
 namespace godot {
 
@@ -22,8 +21,15 @@ struct BiomeTile {
     int weight;
 };
 
+struct GroundPatch {
+    uint16_t id;
+    double level; // patch noise above this grows the patch
+};
+
 struct BiomeInfo {
     std::vector<BiomeTile> ground_tiles;
+    // Grounds that grow in clumps over the main ground (the first tile) instead of single tiles.
+    std::vector<GroundPatch> patches;
     int total_weight = 0;
     std::unordered_map<uint16_t, uint16_t> fixed_overrides;
     bool auto_tiled = false;
@@ -34,6 +40,28 @@ struct BiomeLayer {
     int z = 0;
     uint32_t default_chunk_data = 0;
     std::unordered_map<uint64_t, uint32_t> overrides;
+};
+
+struct Region {
+    std::vector<uint32_t> chunks;
+    // The wild land's chunk id under rivers, oxbows and bridges; 0 elsewhere.
+    std::vector<uint16_t> land;
+};
+
+// The water of one chunk: rivers, sea, lake and wetland pools (overmap::ChannelTile codes), the
+// ground for any dry tiles inside a sea or lake chunk, and what grows in a wetland's water.
+struct ChunkWater {
+    std::vector<uint8_t> tiles;
+    uint16_t land = 0;
+    uint16_t plant = 0;
+};
+
+// How a field is sown: crop rows running one way across the whole field, every period-th row bare.
+struct FieldRows {
+    const BiomeInfo* crop = nullptr;
+    uint16_t gap = 0;
+    int period = 0;
+    bool along_x = false;
 };
 
 struct DungeonStructureContext {
@@ -64,6 +92,13 @@ class WorldGenerator {
 private:
     std::unique_ptr<class OreGenerator> ore_generator;
     std::unique_ptr<class SewerGenerator> sewer_generator;
+    std::unique_ptr<overmap::OvermapGenerator> overmap_generator;
+    uint16_t overmap_chunk_ids[static_cast<int>(overmap::Type::COUNT)] = {};
+    int world_seed = 0;
+    std::unordered_map<uint64_t, Region> regions;
+    uint64_t last_region_key = 0;
+    const Region* last_region = nullptr;
+    int dungeon_reach_chunks = -1;
     std::unordered_map<int, BiomeLayer> biome_layers;
     std::unordered_map<uint16_t, BiomeInfo> biome_rules;
     BiomeInfo alley_gap_tiles;
@@ -75,6 +110,27 @@ private:
     uint8_t last_chunk_neighbors = 0;
     const BiomeInfo* last_biome_ptr = nullptr;
     bool last_chunk_valid = false;
+    const ChunkWater* last_water = nullptr;
+    uint8_t last_crossing_roads = 0;
+    bool last_bridge = false;
+    FieldRows last_rows;
+    bool last_hedgerow = false;
+    int8_t last_hedge_slots[25] = {};
+    std::vector<FieldRows> last_hedge_sides;
+
+    // Water drawn tile by tile, one entry per chunk, empty where dry.
+    std::unordered_map<uint64_t, ChunkWater> water_cache;
+    uint16_t channel_tile_ids[overmap::CHANNEL_STONE + 1] = {};
+    uint16_t id_bridge = 0;
+    uint16_t id_reeds = 0;
+    uint16_t id_mangrove = 0;
+
+    // Each field chunk's field, named by the field's lowest chunk key.
+    std::unordered_map<uint64_t, uint64_t> field_of_chunk;
+    uint16_t id_hedge = 0;
+    uint16_t id_tree_oak = 0;
+    uint16_t id_tilled_soil = 0;
+    uint16_t id_furrow = 0;
 
     // Data-Driven Registry IDs
     uint16_t id_void = 0;
@@ -103,6 +159,12 @@ private:
     uint16_t id_stone_brick_floor_web = 0;
     uint16_t id_stone_brick_floor_web_thick = 0;
     uint16_t tag_road = 0;
+    uint16_t tag_open_ground = 0;
+    uint16_t tag_water = 0;
+    uint16_t tag_still_water = 0;
+    uint16_t tag_wetland = 0;
+    uint16_t tag_crop = 0;
+    uint16_t tag_route = 0;
 
     std::unordered_map<uint64_t, SewerChunkDescriptor> sewer_chunk_cache;
     struct SewerFeatureInstance {
@@ -113,8 +175,6 @@ private:
         uint8_t rotation = WorldCoords::ROT_SOUTH;
     };
     std::unordered_map<uint64_t, std::vector<SewerFeatureInstance>> sewer_feature_cache;
-    int sewer_cache_seed = 0;
-    bool sewer_cache_seed_valid = false;
 
     std::unordered_map<uint64_t, DungeonLayout> dungeon_layout_cache;
     int dungeon_layout_cache_seed = 0;
@@ -156,15 +216,26 @@ private:
     uint32_t get_default_biome_chunk_data(int p_z) const;
     BiomeLayer& get_or_create_biome_layer(int p_z);
     const BiomeLayer* get_biome_layer(int p_z) const;
-    std::unordered_map<uint64_t, uint32_t>& get_surface_biome_overrides();
-    uint16_t pick_city_spawn_chunk(
-        const class ChunkDb& p_chunk_db,
-        int p_city_distance_sq,
-        int p_max_city_distance_sq,
-        const Vector2i& p_chunk_pos,
-        int p_world_seed,
-        const std::unordered_map<uint16_t, int>* p_city_chunk_counts = nullptr
-    ) const;
+    const Region& get_region(const Vector2i& p_region_pos);
+    overmap::OvermapGenerator& overmap();
+    void generate_region(const Vector2i& p_region_pos, Region& r_region);
+    void apply_auto_tiling(Region& r_region);
+    uint32_t get_surface_chunk_data(int p_chunk_x, int p_chunk_y);
+    uint16_t get_surface_land_id(int p_chunk_x, int p_chunk_y);
+    const ChunkWater* get_water(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id);
+    void add_shore(int p_chunk_x, int p_chunk_y, bool p_wet, ChunkWater& r_water);
+    void add_pools(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id, ChunkWater& r_water);
+    uint8_t road_neighbours(int p_chunk_x, int p_chunk_y);
+    uint16_t channel_tile(uint8_t p_channel, int p_x, int p_y, int p_local_x, int p_local_y) const;
+    bool chunk_has(uint16_t p_chunk_id, uint16_t p_tag) const;
+    uint16_t chunk_of(overmap::Type p_type) const { return overmap_chunk_ids[static_cast<int>(p_type)]; }
+    uint64_t field_label(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id);
+    FieldRows field_rows(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id);
+    void setup_hedgerow(int p_chunk_x, int p_chunk_y);
+    uint16_t crop_tile(const FieldRows& p_rows, int p_x, int p_y);
+    uint16_t hedgerow_tile(int p_x, int p_y, int p_local_x, int p_local_y);
+    int get_dungeon_reach_chunks();
+    const std::vector<DungeonEntranceRef>& get_dungeon_entrances_near(int x, int y);
     void set_biome_chunk_data(int p_chunk_x, int p_chunk_y, int p_z, uint32_t p_data);
     void stamp_dungeon_layout_biomes(const DungeonLayout& p_layout);
     uint16_t get_base_surface_tile(int x, int y, int world_seed);
@@ -176,7 +247,7 @@ private:
         int p_world_y,
         WorldCoords::NeighborBits p_side,
         int p_world_seed
-    ) const;
+    );
     uint16_t get_feature_tile(int x, int y, int z, int world_seed);
     bool find_feature_at(int x, int y, int z, int world_seed, SurfaceFeatureInstance& r_instance, bool p_include_void_tiles = false);
     uint16_t get_base_tile_without_features(int x, int y, int z, int world_seed);
@@ -196,7 +267,7 @@ private:
         int& r_placed_radius
     );
     void reset_dungeon_cache();
-    void rebuild_sewer_network(int p_world_seed);
+    void add_region_sewers(const Vector2i& p_region_pos, const Region& p_region);
     const SewerChunkDescriptor* get_sewer_chunk_descriptor(int p_chunk_x, int p_chunk_y, int p_world_seed);
     const SewerFeatureInstance* get_sewer_feature_instance(int x, int y, int z, int world_seed);
     uint16_t get_sewer_tile(int x, int y, int z, int world_seed);
@@ -226,40 +297,41 @@ public:
     ~WorldGenerator();
 
     void setup_biome_rules();
-    Dictionary init_region(const Vector2i& regionPos, int world_seed, const Ref<FastNoiseLite>& biome_noise);
+    void set_world_seed(int p_world_seed);
+    Dictionary get_region_chunk_ids(const Vector2i& p_region_pos);
+    // Packed chunk data of one region, row by row.
+    PackedInt32Array get_region_chunks(const Vector2i& p_region_pos);
+    // Every region built so far.
+    Array get_built_regions() const;
+    // The whole world at coarse resolution, with its roads and settlements.
+    Dictionary get_world_map();
+    // The chunk in the middle of the city where a new game starts.
+    Vector2i get_start_chunk();
     uint16_t get_tile(int x, int y, int world_seed);
     uint16_t get_tile(int x, int y, int z, int world_seed);
     uint32_t get_biome_chunk_data(int p_chunk_x, int p_chunk_y, int p_z, int p_world_seed);
     uint16_t get_biome_id_for_chunk(int p_chunk_x, int p_chunk_y, int p_z, int p_world_seed);
     uint16_t get_biome_id_for_cell(int x, int y, int z, int world_seed);
-    uint16_t get_chunk_id_for_cell(int x, int y) const;
-    uint8_t get_chunk_rotation_for_cell(int x, int y) const;
+    uint16_t get_chunk_id_for_cell(int x, int y);
+    uint8_t get_chunk_rotation_for_cell(int x, int y);
     String get_structure_id_for_chunk(uint16_t p_chunk_id) const;
-    String get_structure_id_for_cell(int x, int y, int world_seed) const;
-    String get_structure_id_for_cell(int x, int y, int z, int world_seed) const;
+    String get_structure_id_for_cell(int x, int y, int world_seed);
+    String get_structure_id_for_cell(int x, int y, int z, int world_seed);
     DungeonStructureContext get_dungeon_structure_context(int x, int y, int z, int world_seed);
     SurfaceFeatureContext get_surface_feature_context(int x, int y, int z, int world_seed);
-    CityStructureContext get_city_structure_context(int x, int y, int z) const;
+    CityStructureContext get_city_structure_context(int x, int y, int z);
     String get_dungeon_type_for_cell(int x, int y, int z, int world_seed);
     bool is_stone_brick_floor_loot_candidate(int x, int y, int z, int world_seed);
     Dictionary get_ore_debug_info(int x, int y, int z, int world_seed);
     Array get_ore_candidates_for_chunk(int chunk_x, int chunk_y, int world_seed);
-    
-    void apply_auto_tiling(const Vector2i& p_region_pos);
+
     uint16_t pick_weighted_tile(const BiomeInfo& info, uint32_t hash);
+    uint16_t pick_ground_tile(const BiomeInfo& info, int x, int y);
     
     uint32_t get_hash(int x, int y, uint32_t seed) const {
         return static_cast<uint32_t>(Rng::hash_pos(seed, Vector2i(x, y), Rng::BIOME) >> 32);
     }
 
-    // Accessors for GameWorld to handle saving/loading
-    const std::unordered_map<uint64_t, uint32_t>& get_region_chunks() const;
-    const std::unordered_map<int, BiomeLayer>& get_biome_layers() const { return biome_layers; }
-    void set_region_chunks(const std::unordered_map<uint64_t, uint32_t>& chunks);
-    void set_biome_layers(const std::unordered_map<int, BiomeLayer>& layers);
-    void clear_region_chunks();
-    Dictionary serialize_city_structures() const;
-    void deserialize_city_structures(const Array& p_data);
     void invalidate_cache();
 };
 

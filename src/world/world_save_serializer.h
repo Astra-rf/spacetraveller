@@ -9,13 +9,11 @@ class EntityArchive;
 class EntityLedger;
 class QuestTracker;
 class WorldBubble;
-class WorldGenerator;
 class WorldSpawnState;
 
 namespace WorldSaveSerializer {
     Dictionary build_save_data(
         int world_seed,
-        const WorldGenerator& generator,
         const WorldBubble& bubble,
         const EntityLedger& entity_ledger,
         const EntityArchive& entity_archive,
@@ -26,7 +24,6 @@ namespace WorldSaveSerializer {
     void load_save_data(
         const Dictionary& data,
         int& world_seed,
-        WorldGenerator& generator,
         WorldBubble& bubble,
         EntityLedger& entity_ledger,
         EntityArchive& entity_archive,

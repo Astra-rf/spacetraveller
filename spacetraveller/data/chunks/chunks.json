@@ -1,20 +1,412 @@
 [
   {
     "id": "forest",
+    "map_color": "#3f6e33",
     "tile_group": "forest_floor",
     "ambient_entity_group": "forest_animals",
     "ambient_entity_chance": 0.0001,
     "ambient_loot_table": "forest_floor_items",
-    "ambient_loot_chance": 0.0061
+    "ambient_loot_chance": 0.0061,
+    "tags": ["OPEN_GROUND"]
   },
   {
     "id": "plains",
+    "map_color": "#7d9a4e",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "mixed_forest",
+    "map_color": "#2d5a3d",
+    "tile_group": "mixed_forest_floor",
+    "ambient_entity_group": "forest_animals",
+    "ambient_entity_chance": 0.0001,
+    "ambient_loot_table": "forest_floor_items",
+    "ambient_loot_chance": 0.0061,
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "conifer_forest",
+    "map_color": "#1f4a44",
+    "tile_group": "conifer_floor",
+    "ambient_entity_group": "forest_animals",
+    "ambient_entity_chance": 0.0001,
+    "ambient_loot_table": "forest_floor_items",
+    "ambient_loot_chance": 0.0061,
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "jungle",
+    "map_color": "#1c6b2c",
+    "tile_group": "jungle_floor",
+    "ambient_entity_group": "forest_animals",
+    "ambient_entity_chance": 0.0001,
+    "ambient_loot_table": "forest_floor_items",
+    "ambient_loot_chance": 0.0061,
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "bamboo_forest",
+    "map_color": "#6fa035",
+    "tile_group": "bamboo_floor",
+    "ambient_entity_group": "forest_animals",
+    "ambient_entity_chance": 0.0001,
+    "ambient_loot_table": "forest_floor_items",
+    "ambient_loot_chance": 0.0061,
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "dry_forest",
+    "map_color": "#6e7c39",
+    "tile_group": "dry_forest_floor",
+    "ambient_entity_group": "forest_animals",
+    "ambient_entity_chance": 0.0001,
+    "ambient_loot_table": "forest_floor_items",
+    "ambient_loot_chance": 0.0061,
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "dry_grassland",
+    "map_color": "#aeab5f",
+    "tile_group": "dry_grassland_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "scrub",
+    "map_color": "#a08a55",
+    "tile_group": "scrub_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "savanna",
+    "map_color": "#c4a64c",
+    "tile_group": "savanna_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "heath",
+    "map_color": "#7f7985",
+    "tile_group": "heath_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "bog",
+    "map_color": "#67654a",
+    "tile_group": "bog_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "desert",
+    "map_color": "#dcc08a",
+    "tile_group": "desert_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "dunes",
+    "map_color": "#ecd39a",
+    "tile_group": "dunes_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "tundra",
+    "map_color": "#bbbda6",
+    "tile_group": "tundra_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "bare_rock",
+    "map_color": "#9f988d",
+    "tile_group": "bare_rock_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "snowfield",
+    "map_color": "#e8e6df",
+    "tile_group": "snowfield_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "beach",
+    "map_color": "#b19765",
+    "tile_group": "beach_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "ocean",
+    "map_color": "#45808a",
+    "tile_group": "open_water",
+    "tags": ["OPEN_GROUND", "WATER", "STILL_WATER"]
+  },
+  {
+    "id": "lake",
+    "map_color": "#4f8fb0",
+    "tile_group": "open_water",
+    "tags": ["OPEN_GROUND", "WATER", "STILL_WATER"]
+  },
+  {
+    "id": "river",
+    "map_color": "#3f8fd6",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "WATER"]
+  },
+  {
+    "id": "stream",
+    "map_color": "#7cc4e4",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "WATER"]
+  },
+  {
+    "id": "rapids",
+    "map_color": "#c4ecf8",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "WATER"]
+  },
+  {
+    "id": "waterfall",
+    "map_color": "#ffffff",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "WATER"]
+  },
+  {
+    "id": "spring",
+    "map_color": "#3fe0c8",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "WATER"]
+  },
+  {
+    "id": "ford",
+    "map_color": "#d9c58c",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "WATER"]
+  },
+  {
+    "id": "estuary",
+    "map_color": "#5a98a6",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "WATER", "STILL_WATER"]
+  },
+  {
+    "id": "oxbow_lake",
+    "map_color": "#5fa4c4",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "WATER"]
+  },
+  {
+    "id": "marsh",
+    "map_color": "#55806c",
+    "tile_group": "marsh_floor",
+    "tags": ["OPEN_GROUND", "WETLAND"]
+  },
+  {
+    "id": "salt_marsh",
+    "map_color": "#93a77f",
+    "tile_group": "salt_marsh_floor",
+    "tags": ["OPEN_GROUND", "WETLAND"]
+  },
+  {
+    "id": "mangrove",
+    "map_color": "#2f5b47",
+    "tile_group": "mangrove_floor",
+    "tags": ["OPEN_GROUND", "WETLAND"]
+  },
+  {
+    "id": "mudflat",
+    "map_color": "#8c7f66",
+    "tile_group": "mudflat_floor",
+    "tags": ["OPEN_GROUND", "WETLAND"]
+  },
+  {
+    "id": "stone_road",
+    "map_color": "#d8d4cb",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "ROUTE"]
+  },
+  {
+    "id": "dirt_road",
+    "map_color": "#8f7048",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "ROUTE"]
+  },
+  {
+    "id": "trail",
+    "map_color": "#5a4330",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "ROUTE"]
+  },
+  {
+    "id": "bridge",
+    "map_color": "#7a4a2b",
+    "tile_group": "grass_dirt",
+    "tags": ["OPEN_GROUND", "ROUTE"]
+  },
+  {
+    "id": "noble_house",
+    "map_color": "#8154b4",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "cottage",
+    "map_color": "#cf6a45",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "market_hall",
+    "map_color": "#d8a84d",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "smithy",
+    "map_color": "#9d6044",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "wheat_field",
+    "map_color": "#c6a04c",
+    "tile_group": "wheat_field_floor",
+    "tags": ["OPEN_GROUND", "CROP"]
+  },
+  {
+    "id": "barley_field",
+    "map_color": "#d2b566",
+    "tile_group": "barley_field_floor",
+    "tags": ["OPEN_GROUND", "CROP"]
+  },
+  {
+    "id": "ploughed_field",
+    "map_color": "#a98a50",
+    "tile_group": "ploughed_field_floor",
+    "tags": ["OPEN_GROUND", "CROP"]
+  },
+  {
+    "id": "hedgerow",
+    "map_color": "#7f7c40",
+    "tile_group": "hedgerow_floor",
+    "tags": ["OPEN_GROUND"]
+  },
+  {
+    "id": "barn",
+    "map_color": "#a8493c",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "farmhouse",
+    "map_color": "#6b3f2e",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "boss_hall",
+    "map_color": "#ff2e93",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "shack",
+    "map_color": "#8e3b4a",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "loot_store",
+    "map_color": "#d8a84d",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "prison_cage",
+    "map_color": "#9aa0ab",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "watchtower",
+    "map_color": "#f4e04d",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "fallen_wall",
+    "map_color": "#77747a",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "chief_hall",
+    "map_color": "#b04fd1",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "longhouse",
+    "map_color": "#7b3f26",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "earth_bank",
+    "map_color": "#5d4c38",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "standing_stone",
+    "map_color": "#d5d2ca",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "family_tent",
+    "map_color": "#9c4632",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "store_tent",
+    "map_color": "#f3ead6",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "well",
+    "map_color": "#3fa9d6",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "jungle_hut",
+    "map_color": "#d9b36c",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "garden_patch",
+    "map_color": "#a3a83a",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "stone_shrine",
+    "map_color": "#dcd8cf",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "animal_pen",
+    "map_color": "#c9b27c",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "fence",
+    "map_color": "#6b5638",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "trodden_grass",
+    "map_color": "#7d7a48",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "log_wall",
+    "map_color": "#33261c",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "trampled_earth",
+    "map_color": "#94805c",
+    "tile_group": "grass_dirt"
+  },
+  {
+    "id": "campfire",
+    "map_color": "#ff8c1a",
     "tile_group": "grass_dirt"
   },
   {
     "id": "crypt_entrance",
+    "map_color": "#00f5ff",
     "tile_group": "grass_dirt",
-    "wilderness_spawn_chance": 0.0005,
     "structure_type": "crypt_entrance",
     "dungeon_type": "crypt",
     "feature_spawns": [
@@ -40,35 +432,36 @@
   },
   {
     "id": "spider_cave_entrance",
+    "map_color": "#c77dff",
     "tile_group": "grass_dirt",
-    "wilderness_spawn_chance": 0.0003,
     "structure_type": "cave_entrance",
     "dungeon_type": "spider_cave"
   },
   {
     "id": "goblin_cave_entrance",
+    "map_color": "#b6ff00",
     "tile_group": "grass_dirt",
-    "wilderness_spawn_chance": 0.00025,
     "structure_type": "cave_entrance",
     "dungeon_type": "goblin_cave"
   },
   {
     "id": "bear_cave_entrance",
+    "map_color": "#ff9e7a",
     "tile_group": "grass_dirt",
-    "wilderness_spawn_chance": 0.00017,
     "structure_type": "cave_entrance",
     "dungeon_type": "bear_cave"
   },
   {
     "id": "mine_entrance",
+    "map_color": "#ffffb3",
     "tile_group": "grass_dirt",
-    "wilderness_spawn_chance": 0.00014,
     "structure_type": "mine_entrance",
     "dungeon_type": "mine"
   },
   {
     "id": "road",
-    "tags": ["ROAD"],
+    "map_color": "#d9c9a3",
+    "tags": ["ROAD", "ROUTE"],
     "feature_spawns": [
       {
         "pool": "roadside_features",
@@ -92,12 +485,14 @@
   },
   {
     "id": "building",
+    "map_color": "#b5623f",
     "tile_group": "grass_dirt",
     "city_spawn_weight": 40,
     "structure_type": "building"
   },
   {
     "id": "food_market",
+    "map_color": "#ffd23f",
     "tile_group": "grass_dirt",
     "city_spawn_weight": 5,
     "structure_type": "food_market",
@@ -146,6 +541,7 @@
   },
   {
     "id": "equipment_market",
+    "map_color": "#ff8c1a",
     "tile_group": "grass_dirt",
     "city_spawn_weight": 3,
     "structure_type": "equipment_market",
@@ -184,6 +580,7 @@
   },
   {
     "id": "park",
+    "map_color": "#5fd38d",
     "tile_group": "garden",
     "city_spawn_weight": 35,
     "city_zone_min": 0.15,
@@ -194,6 +591,7 @@
   },
   {
     "id": "tavern",
+    "map_color": "#e5383b",
     "tile_group": "grass_dirt",
     "structure_type": "tavern",
     "city_spawn_weight": 5,
@@ -204,6 +602,7 @@
   },
   {
     "id": "adventurer_guild",
+    "map_color": "#3a86ff",
     "tile_group": "grass_dirt",
     "structure_type": "adventurer_guild",
     "city_spawn_weight": 3,
@@ -214,6 +613,7 @@
   },
   {
     "id": "church",
+    "map_color": "#8ecdf7",
     "tile_group": "grass_dirt",
     "city_spawn_weight": 1,
     "city_zone_min": 0.0,
@@ -224,12 +624,14 @@
   },
   {
     "id": "graveyard",
+    "map_color": "#8d8d99",
     "tile_group": "grass_dirt",
     "city_spawn_weight": 1,
     "structure_type": "graveyard"
   },
   {
     "id": "farm",
+    "map_color": "#c6a04c",
     "tile_group": "grass_dirt",
     "city_spawn_weight": 30,
     "city_zone_min": 0.7,
@@ -237,12 +639,14 @@
   },
   {
     "id": "palace",
+    "map_color": "#b04fd1",
     "tile_group": "grass_dirt"
   },
   {
     "id": "alley",
+    "map_color": "#9c8a6c",
     "tile_group": "garden",
-    "tags": ["ROAD"],
+    "tags": ["ROAD", "ROUTE"],
     "feature_spawns": [
       {
         "pool": "alley_features",
@@ -254,25 +658,30 @@
   },
   {
     "id": "gate",
-    "tile_group": "gate_floor"
+    "map_color": "#ffffff",
+    "tile_group": "gate_floor",
+    "tags": ["ROUTE"]
   },
   {
     "id": "plaza",
-    "tile_group": "wood_floor"
+    "map_color": "#efe0b4",
+    "tile_group": "wood_floor",
+    "tags": ["ROUTE"]
   },
   {
     "id": "wall",
+    "map_color": "#4a4a55",
     "tile_group": "wood_wall"
   },
   {
     "id": "dungeon",
+    "map_color": "#3c3c44",
     "tile_group": "stone_brick_floor"
   },
   {
     "id": "bandit_camp",
+    "map_color": "#ff5fae",
     "tile_group": "grass_dirt",
-    "wilderness_spawn_chance": 0.0007,
-    "wilderness_footprint": [ 2, 2 ],
     "structure_type": "bandit_camp",
     "feature_spawns": [
       {

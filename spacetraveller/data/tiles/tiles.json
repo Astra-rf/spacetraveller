@@ -55,6 +55,7 @@
   {
     "id": "tree_stump",
     "name": "Tree Stump",
+    "floor": "grass",
     "solid": false,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -62,6 +63,7 @@
   {
     "id": "tree_dead",
     "name": "Dead Tree",
+    "floor": "grass",
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -96,6 +98,243 @@
     "name": "Flower",
     "solid": false,
     "tags": ["GROUND", "VEGETATION"]
+  },
+  {
+    "id": "leaf_litter",
+    "name": "Leaf Litter",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "needle_litter",
+    "name": "Needle Litter",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "moss",
+    "name": "Moss",
+    "solid": false,
+    "tags": ["GROUND", "VEGETATION"]
+  },
+  {
+    "id": "wet_earth",
+    "name": "Wet Earth",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "dry_grass",
+    "name": "Dry Grass",
+    "solid": false,
+    "tags": ["GROUND", "VEGETATION"]
+  },
+  {
+    "id": "tree_spruce",
+    "name": "Spruce Tree",
+    "floor": "needle_litter",
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "tree_smashed"
+  },
+  {
+    "id": "tree_jungle",
+    "name": "Jungle Tree",
+    "floor": "wet_earth",
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "tree_smashed"
+  },
+  {
+    "id": "tree_palm",
+    "name": "Palm Tree",
+    "floor": "wet_earth",
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "tree_smashed"
+  },
+  {
+    "id": "tree_acacia",
+    "name": "Acacia Tree",
+    "floor": "dry_grass",
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "tree_smashed"
+  },
+  {
+    "id": "bamboo",
+    "name": "Bamboo",
+    "floor": "leaf_litter",
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "tree_smashed"
+  },
+  {
+    "id": "fallen_log",
+    "name": "Fallen Log",
+    "floor": "needle_litter",
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION", "TRANSPARENT"],
+    "smash_loot_table": "tree_smashed"
+  },
+  {
+    "id": "fern",
+    "name": "Fern",
+    "floor": "wet_earth",
+    "solid": false,
+    "tags": ["VEGETATION"]
+  },
+  {
+    "id": "thorn_bush",
+    "name": "Thorn Bush",
+    "floor": "dry_grass",
+    "solid": false,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "bush_smashed"
+  },
+  {
+    "id": "sand",
+    "name": "Sand",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "gravel",
+    "name": "Gravel",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "stone_ground",
+    "name": "Bare Stone",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "snow",
+    "name": "Snow",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "frozen_earth",
+    "name": "Frozen Earth",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "peat",
+    "name": "Peat",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "tall_grass",
+    "name": "Tall Grass",
+    "floor": "dry_grass",
+    "solid": false,
+    "tags": ["VEGETATION"]
+  },
+  {
+    "id": "heather",
+    "name": "Heather",
+    "floor": "grass",
+    "solid": false,
+    "tags": ["VEGETATION"]
+  },
+  {
+    "id": "dry_shrub",
+    "name": "Dry Shrub",
+    "floor": "sand",
+    "solid": false,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "bush_smashed"
+  },
+  {
+    "id": "cactus",
+    "name": "Cactus",
+    "floor": "sand",
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION", "TRANSPARENT"]
+  },
+  {
+    "id": "boulder",
+    "name": "Boulder",
+    "floor": "stone_ground",
+    "solid": true,
+    "tags": ["TRANSPARENT"]
+  },
+  {
+    "id": "shallow_water",
+    "name": "Shallow Water",
+    "solid": false,
+    "tags": ["FLOOR"]
+  },
+  {
+    "id": "deep_water",
+    "name": "Deep Water",
+    "solid": true,
+    "tags": ["TRANSPARENT"]
+  },
+  {
+    "id": "white_water",
+    "name": "White Water",
+    "solid": true,
+    "tags": ["TRANSPARENT"]
+  },
+  {
+    "id": "river_stone",
+    "name": "River Stone",
+    "floor": "shallow_water",
+    "solid": true,
+    "tags": ["TRANSPARENT"]
+  },
+  {
+    "id": "mud",
+    "name": "Mud",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "salt_grass",
+    "name": "Salt Grass",
+    "solid": false,
+    "tags": ["GROUND", "VEGETATION"]
+  },
+  {
+    "id": "reeds",
+    "name": "Reeds",
+    "floor": "shallow_water",
+    "solid": false,
+    "tags": ["VEGETATION"]
+  },
+  {
+    "id": "mangrove",
+    "name": "Mangrove",
+    "floor": "shallow_water",
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "tree_smashed"
+  },
+  {
+    "id": "tilled_soil",
+    "name": "Tilled Soil",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "furrow",
+    "name": "Furrow",
+    "solid": false,
+    "tags": ["GROUND"]
+  },
+  {
+    "id": "hedge",
+    "name": "Hedge",
+    "floor": "grass",
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "bush_smashed"
   },
   {
     "id": "w_wall",

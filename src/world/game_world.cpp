@@ -76,7 +76,11 @@ void GameWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_screen_tiles", "offsets"), &GameWorld::set_screen_tiles);
     ClassDB::bind_method(D_METHOD("set_calendar_turn", "calendar_turn"), &GameWorld::set_calendar_turn);
     ClassDB::bind_method(D_METHOD("get_entity_schedule_tags", "entity_id"), &GameWorld::get_entity_schedule_tags);
-    ClassDB::bind_method(D_METHOD("init_region", "regionPos"), &GameWorld::init_region);
+    ClassDB::bind_method(D_METHOD("get_region_chunk_ids", "regionPos"), &GameWorld::get_region_chunk_ids);
+    ClassDB::bind_method(D_METHOD("get_start_chunk"), &GameWorld::get_start_chunk);
+    ClassDB::bind_method(D_METHOD("get_region_chunks", "regionPos"), &GameWorld::get_region_chunks);
+    ClassDB::bind_method(D_METHOD("get_built_regions"), &GameWorld::get_built_regions);
+    ClassDB::bind_method(D_METHOD("get_world_map"), &GameWorld::get_world_map);
 
     ClassDB::bind_method(D_METHOD("place_tile", "x", "y", "tile_id", "layer"), &GameWorld::place_tile, DEFVAL(LAYER_TILE));
     ClassDB::bind_method(D_METHOD("get_tile_at", "x", "y", "layer"), &GameWorld::get_tile_at, DEFVAL(LAYER_TILE));
@@ -404,7 +408,7 @@ void GameWorld::set_world_seed(int seed) {
         biome_noise->set_seed(seed);
     }
     if (generator) {
-        generator->invalidate_cache();
+        generator->set_world_seed(seed);
     }
 }
 
@@ -573,17 +577,24 @@ void GameWorld::clear_tile_metadata(const Vector2i& pos) {
     bubble.clear_tile_metadata(pos);
 }
 
-Dictionary GameWorld::init_region(const Vector2i& regionPos) {
-    Dictionary result = generator->init_region(regionPos, world_seed, biome_noise);
+Dictionary GameWorld::get_region_chunk_ids(const Vector2i& regionPos) {
+    return generator->get_region_chunk_ids(regionPos);
+}
 
-    bubble.invalidate_region_cache(Rect2i(
-        regionPos.x * WorldCoords::REGION_SIZE,
-        regionPos.y * WorldCoords::REGION_SIZE,
-        WorldCoords::REGION_SIZE,
-        WorldCoords::REGION_SIZE
-    ));
+Vector2i GameWorld::get_start_chunk() {
+    return generator->get_start_chunk();
+}
 
-    return result;
+PackedInt32Array GameWorld::get_region_chunks(const Vector2i& regionPos) {
+    return generator->get_region_chunks(regionPos);
+}
+
+Array GameWorld::get_built_regions() const {
+    return generator->get_built_regions();
+}
+
+Dictionary GameWorld::get_world_map() {
+    return generator->get_world_map();
 }
 
 void GameWorld::drop_item(const Vector2i& pos, const String& item_id, int amount) {
@@ -938,13 +949,24 @@ bool GameWorld::teleport_player_to_cell(const Vector2i& cell_pos) {
     return true;
 }
 
+// Lands on the open tile nearest the chunk's middle, so a jump never ends in deep water or a wall.
 bool GameWorld::teleport_player_to_chunk(const Vector2i& chunk_pos) {
     const int cs = WorldCoords::CHUNK_SIZE;
-    Vector2i target(
-        chunk_pos.x * cs + cs / 2,
-        chunk_pos.y * cs + cs / 2
-    );
-    return teleport_player_to_cell(target);
+    const Vector2i middle(chunk_pos.x * cs + cs / 2, chunk_pos.y * cs + cs / 2);
+    const Entity* player = entity_ledger.get_entity_pool().get_entity(player_entity_id);
+    TileDb* tile_db = TileDb::get_singleton();
+    if (!player || !tile_db) return teleport_player_to_cell(middle);
+    for (int ring = 0; ring <= cs; ring++) {
+        for (int dy = -ring; dy <= ring; dy++) {
+            for (int dx = -ring; dx <= ring; dx++) {
+                if (std::max(std::abs(dx), std::abs(dy)) != ring) continue;
+                const Vector2i cell = middle + Vector2i(dx, dy);
+                const TileInfo* info = tile_db->get_tile_info(generator->get_tile(cell.x, cell.y, player->z, world_seed));
+                if (info && !info->solid) return teleport_player_to_cell(cell);
+            }
+        }
+    }
+    return teleport_player_to_cell(middle);
 }
 
 bool GameWorld::would_player_move_fall(int target_x, int target_y) {
@@ -1882,7 +1904,6 @@ void GameWorld::sync_entity_streaming(const Vector2i& player_pos) {
 Dictionary GameWorld::get_save_data() const {
     return WorldSaveSerializer::build_save_data(
         world_seed,
-        *generator,
         bubble,
         entity_ledger,
         entity_archive,
@@ -1897,13 +1918,13 @@ void GameWorld::load_save_data(const Dictionary &p_data) {
     WorldSaveSerializer::load_save_data(
         p_data,
         world_seed,
-        *generator,
         bubble,
         entity_ledger,
         entity_archive,
         spawn_state,
         quest_tracker.get()
     );
+    set_world_seed(world_seed);
 
     bubble.clear_active_area();
     const Entity* loaded_player = entity_ledger.get_entity_pool().get_entity(player_entity_id);

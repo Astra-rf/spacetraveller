@@ -44,7 +44,6 @@ func _ready() -> void:
 	NameDb.initialize_data()
 	FactionDb.initialize_data()
 	JobDb.initialize_data()
-	SpawnDb.initialize_data()
 	EntityGroupDb.initialize_data()
 	QuestDb.initialize_data()
 	ScenarioDb.initialize_data()
@@ -58,7 +57,7 @@ func _ready() -> void:
 		new_game_scenario_id = _resolve_scenario_id(new_game_options)
 		new_game_location = ScenarioDb.get_location(new_game_scenario_id)
 
-	_GameWorld.generate_world(Vector2i(2899, 2899), new_game_location)
+	_GameWorld.generate_world(new_game_location)
 
 	if not SaveManager.loaded_save_data.is_empty():
 		SaveManager.apply_loaded_data()

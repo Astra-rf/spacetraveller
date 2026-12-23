@@ -205,7 +205,15 @@ class MapContext extends InputContext:
 		if event.is_action_pressed("ui_cancel"):
 			manager.pop_mode()
 			return true
-			
+
+		if event.is_action_pressed("map_world_view"):
+			manager.map_view_toggled.emit()
+			return true
+
+		if event.is_action_pressed("map_names"):
+			manager.map_names_toggled.emit()
+			return true
+
 		if view_processor.handle_input(event):
 			return true
 		return false

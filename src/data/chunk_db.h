@@ -2,6 +2,7 @@
 #define SPACETRAVELLER_CHUNK_DB_H
 
 #include <godot_cpp/classes/object.hpp>
+#include <godot_cpp/variant/color.hpp>
 #include "database.h"
 
 namespace godot {
@@ -25,15 +26,13 @@ struct ChunkFeatureSpawnInfo {
 };
 
 struct ChunkInfo {
-    Vector2i atlas;
+    Color map_color;
     std::vector<uint16_t> tags;
     int city_spawn_weight = 0;
     float city_zone_min = 0.0f;
     float city_zone_max = 1.0f;
     int city_min_count = 0;
     int city_max_count = -1;
-    float wilderness_spawn_chance = 0.0f;
-    Vector2i wilderness_footprint = Vector2i(1, 1);
     String structure_type;
     String dungeon_type;
     String tile_group;
@@ -51,7 +50,6 @@ struct CityChunkSpawnInfo {
     float city_zone_max = 1.0f;
     int city_min_count = 0;
     int city_max_count = -1;
-    Vector2i wilderness_footprint = Vector2i(1, 1);
 };
 
 class ChunkDb : public Object, public DataBase<ChunkInfo, ChunkDb> {
@@ -60,7 +58,6 @@ class ChunkDb : public Object, public DataBase<ChunkInfo, ChunkDb> {
 private:
     std::vector<ChunkInfo> fast_cache;
     std::vector<CityChunkSpawnInfo> city_spawn_chunks;
-    std::vector<CityChunkSpawnInfo> wilderness_spawn_chunks;
     int city_spawn_total_weight = 0;
 
 protected:
@@ -78,13 +75,11 @@ public:
     const ChunkInfo* get_chunk_info(const String &p_id) const;
     const ChunkInfo* get_chunk_info(uint16_t p_id) const;
     const std::vector<CityChunkSpawnInfo>& get_city_spawn_chunks() const { return city_spawn_chunks; }
-    const std::vector<CityChunkSpawnInfo>& get_wilderness_spawn_chunks() const { return wilderness_spawn_chunks; }
     int get_city_spawn_total_weight() const { return city_spawn_total_weight; }
     bool has_tag(const String &p_id, const String &p_tag) const;
     bool has_tag(uint16_t p_id, uint16_t p_tag_id) const;
 
     // GDScript/Standard access
-    Vector2i get_atlas_coords(const String &p_id) const;
     bool has_tag_gd(const String &p_id, const String &p_tag) const { return has_tag(p_id, p_tag); }
     bool is_city_structure_type(const String &p_structure_type) const;
 };

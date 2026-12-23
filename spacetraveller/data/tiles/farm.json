@@ -6,6 +6,12 @@
     "tags": ["SMASHABLE"]
   },
   {
+    "id": "crop_barley",
+    "name": "Barley Crop",
+    "solid": false,
+    "tags": ["SMASHABLE"]
+  },
+  {
     "id": "crop_grow",
     "name": "Growing Crop",
     "solid": false,

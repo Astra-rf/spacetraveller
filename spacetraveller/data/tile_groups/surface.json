@@ -3,14 +3,15 @@
     "id": "grass_dirt",
     "entries": [
       { "tile": "grass", "weight": 95 },
-      { "tile": "dirt", "weight": 5 }
+      { "tile": "dirt", "weight": 5, "patch": true }
     ]
   },
   {
     "id": "forest_floor",
     "entries": [
-      { "tile": "grass", "weight": 960 },
-      { "tile": "dirt", "weight": 126 },
+      { "tile": "grass", "weight": 760 },
+      { "tile": "leaf_litter", "weight": 200, "patch": true },
+      { "tile": "dirt", "weight": 126, "patch": true },
       { "tile": "bush_stalk", "weight": 200 },
       { "tile": "tree_oak", "weight": 120 },
       { "tile": "tree_birch", "weight": 60 },
@@ -18,7 +19,266 @@
       { "tile": "bush", "weight": 30 },
       { "tile": "tree_stump", "weight": 10 },
       { "tile": "tree_dead", "weight": 10 },
-      { "tile": "water", "weight": 1 }
+      { "tile": "water", "weight": 1, "patch": true }
+    ]
+  },
+  {
+    "id": "mixed_forest_floor",
+    "entries": [
+      { "tile": "grass", "weight": 500 },
+      { "tile": "leaf_litter", "weight": 200, "patch": true },
+      { "tile": "needle_litter", "weight": 200, "patch": true },
+      { "tile": "dirt", "weight": 60, "patch": true },
+      { "tile": "bush_stalk", "weight": 120 },
+      { "tile": "fern", "weight": 40 },
+      { "tile": "bush", "weight": 30 },
+      { "tile": "tree_oak", "weight": 65 },
+      { "tile": "tree_birch", "weight": 50 },
+      { "tile": "tree_pine", "weight": 55 },
+      { "tile": "tree_spruce", "weight": 65 },
+      { "tile": "tree_stump", "weight": 10 },
+      { "tile": "tree_dead", "weight": 8 }
+    ]
+  },
+  {
+    "id": "conifer_floor",
+    "entries": [
+      { "tile": "needle_litter", "weight": 600 },
+      { "tile": "moss", "weight": 150, "patch": true },
+      { "tile": "grass", "weight": 30, "patch": true },
+      { "tile": "dirt", "weight": 40, "patch": true },
+      { "tile": "fern", "weight": 80 },
+      { "tile": "fallen_log", "weight": 15 },
+      { "tile": "tree_pine", "weight": 85 },
+      { "tile": "tree_spruce", "weight": 115 },
+      { "tile": "tree_stump", "weight": 15 },
+      { "tile": "tree_dead", "weight": 15 }
+    ]
+  },
+  {
+    "id": "jungle_floor",
+    "entries": [
+      { "tile": "wet_earth", "weight": 500 },
+      { "tile": "grass", "weight": 40, "patch": true },
+      { "tile": "fern", "weight": 300 },
+      { "tile": "tree_jungle", "weight": 170 },
+      { "tile": "tree_palm", "weight": 35 },
+      { "tile": "tree_dead", "weight": 6 },
+      { "tile": "water", "weight": 2, "patch": true }
+    ]
+  },
+  {
+    "id": "dry_grassland_floor",
+    "entries": [
+      { "tile": "dry_grass", "weight": 850 },
+      { "tile": "grass", "weight": 40, "patch": true },
+      { "tile": "dirt", "weight": 30, "patch": true },
+      { "tile": "tall_grass", "weight": 70 },
+      { "tile": "dry_shrub", "weight": 10 },
+      { "tile": "thorn_bush", "weight": 8 }
+    ]
+  },
+  {
+    "id": "scrub_floor",
+    "entries": [
+      { "tile": "dry_grass", "weight": 650 },
+      { "tile": "dirt", "weight": 120, "patch": true },
+      { "tile": "thorn_bush", "weight": 140 },
+      { "tile": "dry_shrub", "weight": 120 },
+      { "tile": "tree_acacia", "weight": 6 },
+      { "tile": "tree_dead", "weight": 6 },
+      { "tile": "boulder", "weight": 4 }
+    ]
+  },
+  {
+    "id": "savanna_floor",
+    "entries": [
+      { "tile": "dry_grass", "weight": 700 },
+      { "tile": "dirt", "weight": 40, "patch": true },
+      { "tile": "tall_grass", "weight": 300 },
+      { "tile": "thorn_bush", "weight": 20 },
+      { "tile": "tree_acacia", "weight": 14 },
+      { "tile": "tree_dead", "weight": 2 }
+    ]
+  },
+  {
+    "id": "heath_floor",
+    "entries": [
+      { "tile": "grass", "weight": 600 },
+      { "tile": "moss", "weight": 60, "patch": true },
+      { "tile": "dirt", "weight": 20, "patch": true },
+      { "tile": "heather", "weight": 300 },
+      { "tile": "bush", "weight": 10 },
+      { "tile": "tree_birch", "weight": 4 },
+      { "tile": "tree_pine", "weight": 4 },
+      { "tile": "boulder", "weight": 3 }
+    ]
+  },
+  {
+    "id": "bog_floor",
+    "entries": [
+      { "tile": "moss", "weight": 600 },
+      { "tile": "peat", "weight": 200, "patch": true },
+      { "tile": "water", "weight": 15, "patch": true },
+      { "tile": "fern", "weight": 20 },
+      { "tile": "heather", "weight": 20 },
+      { "tile": "tree_dead", "weight": 6 },
+      { "tile": "tree_birch", "weight": 3 },
+      { "tile": "tree_pine", "weight": 3 }
+    ]
+  },
+  {
+    "id": "desert_floor",
+    "entries": [
+      { "tile": "sand", "weight": 950 },
+      { "tile": "dry_shrub", "weight": 12 },
+      { "tile": "cactus", "weight": 5 },
+      { "tile": "boulder", "weight": 3 },
+      { "tile": "tree_dead", "weight": 1 }
+    ]
+  },
+  {
+    "id": "dunes_floor",
+    "entries": [
+      { "tile": "sand", "weight": 1000 },
+      { "tile": "dry_shrub", "weight": 2 }
+    ]
+  },
+  {
+    "id": "tundra_floor",
+    "entries": [
+      { "tile": "frozen_earth", "weight": 600 },
+      { "tile": "moss", "weight": 120, "patch": true },
+      { "tile": "snow", "weight": 60, "patch": true },
+      { "tile": "gravel", "weight": 30, "patch": true },
+      { "tile": "dry_shrub", "weight": 20 },
+      { "tile": "boulder", "weight": 5 },
+      { "tile": "tree_spruce", "weight": 3 }
+    ]
+  },
+  {
+    "id": "bare_rock_floor",
+    "entries": [
+      { "tile": "stone_ground", "weight": 750 },
+      { "tile": "gravel", "weight": 200, "patch": true },
+      { "tile": "boulder", "weight": 20 },
+      { "tile": "dry_shrub", "weight": 5 }
+    ]
+  },
+  {
+    "id": "snowfield_floor",
+    "entries": [
+      { "tile": "snow", "weight": 1000 },
+      { "tile": "stone_ground", "weight": 3, "patch": true },
+      { "tile": "boulder", "weight": 4 }
+    ]
+  },
+  {
+    "id": "open_water",
+    "entries": [
+      { "tile": "deep_water", "weight": 100 }
+    ]
+  },
+  {
+    "id": "beach_floor",
+    "entries": [
+      { "tile": "sand", "weight": 1000 },
+      { "tile": "dry_shrub", "weight": 4 },
+      { "tile": "boulder", "weight": 2 }
+    ]
+  },
+  {
+    "id": "marsh_floor",
+    "entries": [
+      { "tile": "grass", "weight": 600 },
+      { "tile": "wet_earth", "weight": 120, "patch": true },
+      { "tile": "tall_grass", "weight": 120 },
+      { "tile": "bush_stalk", "weight": 40 },
+      { "tile": "fern", "weight": 25 },
+      { "tile": "tree_willow", "weight": 8 },
+      { "tile": "tree_dead", "weight": 4 }
+    ]
+  },
+  {
+    "id": "salt_marsh_floor",
+    "entries": [
+      { "tile": "salt_grass", "weight": 800 },
+      { "tile": "mud", "weight": 120, "patch": true },
+      { "tile": "reeds", "weight": 30 }
+    ]
+  },
+  {
+    "id": "mangrove_floor",
+    "entries": [
+      { "tile": "mud", "weight": 700 },
+      { "tile": "mangrove", "weight": 160 },
+      { "tile": "reeds", "weight": 25 },
+      { "tile": "fern", "weight": 15 }
+    ]
+  },
+  {
+    "id": "mudflat_floor",
+    "entries": [
+      { "tile": "mud", "weight": 950 },
+      { "tile": "sand", "weight": 10, "patch": true },
+      { "tile": "gravel", "weight": 10, "patch": true }
+    ]
+  },
+  {
+    "id": "wheat_field_floor",
+    "entries": [
+      { "tile": "crop_wheat", "weight": 960 },
+      { "tile": "crop_dead", "weight": 12 },
+      { "tile": "tall_grass", "weight": 10 },
+      { "tile": "flower", "weight": 6 }
+    ]
+  },
+  {
+    "id": "barley_field_floor",
+    "entries": [
+      { "tile": "crop_barley", "weight": 960 },
+      { "tile": "crop_dead", "weight": 12 },
+      { "tile": "tall_grass", "weight": 10 },
+      { "tile": "flower", "weight": 6 }
+    ]
+  },
+  {
+    "id": "ploughed_field_floor",
+    "entries": [
+      { "tile": "tilled_soil", "weight": 985 },
+      { "tile": "gravel", "weight": 8 },
+      { "tile": "tall_grass", "weight": 4 }
+    ]
+  },
+  {
+    "id": "hedgerow_floor",
+    "entries": [
+      { "tile": "grass", "weight": 600 },
+      { "tile": "tall_grass", "weight": 260 },
+      { "tile": "dirt", "weight": 40, "patch": true },
+      { "tile": "flower", "weight": 30 },
+      { "tile": "bush", "weight": 12 }
+    ]
+  },
+  {
+    "id": "bamboo_floor",
+    "entries": [
+      { "tile": "leaf_litter", "weight": 600 },
+      { "tile": "grass", "weight": 80, "patch": true },
+      { "tile": "fern", "weight": 120 },
+      { "tile": "bamboo", "weight": 200 },
+      { "tile": "tree_jungle", "weight": 15 }
+    ]
+  },
+  {
+    "id": "dry_forest_floor",
+    "entries": [
+      { "tile": "dry_grass", "weight": 700 },
+      { "tile": "dirt", "weight": 100, "patch": true },
+      { "tile": "thorn_bush", "weight": 90 },
+      { "tile": "tree_acacia", "weight": 110 },
+      { "tile": "tree_dead", "weight": 25 },
+      { "tile": "tree_stump", "weight": 10 }
     ]
   },
   {

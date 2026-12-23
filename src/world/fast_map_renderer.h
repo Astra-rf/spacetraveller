@@ -1,8 +1,9 @@
 #ifndef SPACETRAVELLER_FAST_MAP_RENDERER_H
 #define SPACETRAVELLER_FAST_MAP_RENDERER_H
 
+#include <godot_cpp/classes/image_texture.hpp>
 #include <godot_cpp/classes/node2d.hpp>
-#include <godot_cpp/classes/texture2d.hpp>
+#include <godot_cpp/variant/packed_int32_array.hpp>
 #include <godot_cpp/variant/rid.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
 #include <unordered_map>
@@ -10,17 +11,19 @@
 
 namespace godot {
 
+// Draws whole regions as blocks of colour, one pixel per chunk, one canvas item per region.
 class FastMapRenderer : public Node2D {
     GDCLASS(FastMapRenderer, Node2D)
 
 private:
     static const int TILE_SIZE = 12;
 
-    Ref<Texture2D> tilesheet;
-    std::unordered_map<uint64_t, RID> cell_rids;
-    std::unordered_map<uint64_t, Vector2i> cell_atlases;
+    struct DrawnRegion {
+        RID rid;
+        Ref<ImageTexture> texture;
+    };
 
-    void draw_cell(const Vector2i& p_pos, const Vector2i& p_atlas);
+    std::unordered_map<uint64_t, DrawnRegion> regions;
 
 protected:
     static void _bind_methods();
@@ -29,11 +32,9 @@ public:
     FastMapRenderer();
     ~FastMapRenderer();
 
-    void set_tilesheet(const Ref<Texture2D>& p_texture);
-    Ref<Texture2D> get_tilesheet() const;
-
     void clear();
-    void set_cell(const Vector2i& p_pos, const Vector2i& p_atlas);
+    void set_region(const Vector2i& p_region, const PackedInt32Array& p_chunks);
+    bool has_region(const Vector2i& p_region) const;
 
     static int get_tile_size() { return TILE_SIZE; }
 };

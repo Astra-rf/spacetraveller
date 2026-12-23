@@ -1,6 +1,7 @@
-[gd_scene load_steps=36 format=3 uid="uid://da4617sbpgvwl"]
+[gd_scene load_steps=37 format=3 uid="uid://da4617sbpgvwl"]
 
 [ext_resource type="Script" uid="uid://d1fujuoah81jp" path="res://src/world/world.gd" id="1_0bwn5"]
+[ext_resource type="Script" path="res://src/ui/map_keys.gd" id="18_mapkeys"]
 [ext_resource type="Script" uid="uid://b4k6lc8c5x44o" path="res://src/main.gd" id="1_14wn1"]
 [ext_resource type="Script" uid="uid://dehm1c7q22sh1" path="res://src/debug/debug_info.gd" id="1_nm0yd"]
 [ext_resource type="Script" uid="uid://cuftphjy14qda" path="res://src/ui/view_camera.gd" id="4_8p67s"]
@@ -652,18 +653,20 @@ layout_mode = 2
 
 [node name="MapUI" type="Window" parent="Canvas/Window"]
 oversampling_override = 1.0
-title = "Map"
 initial_position = 1
 size = Vector2i(930, 560)
 visible = false
 unfocusable = true
+borderless = true
 script = ExtResource("17_getpj")
+size_preset = 4
 
 [node name="Map" type="Control" parent="Canvas/Window/MapUI"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -216.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -689,6 +692,19 @@ offset_top = 8.0
 offset_right = 72.0
 offset_bottom = 31.0
 text = "Z: 0"
+
+[node name="MapKeys" type="PanelContainer" parent="Canvas/Window/MapUI"]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -216.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("18_mapkeys")
+
+[node name="Rows" type="VBoxContainer" parent="Canvas/Window/MapUI/MapKeys"]
+layout_mode = 2
 
 [node name="EscUI" type="Window" parent="Canvas/Window" node_paths=PackedStringArray("single_tab")]
 oversampling_override = 1.0

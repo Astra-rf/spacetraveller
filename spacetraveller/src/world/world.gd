@@ -300,9 +300,11 @@ func _screen_tiles() -> Rect2i:
 	var to := (area.end / cell).ceil()
 	return Rect2i(Vector2i(from), Vector2i(to - from))
 
-func generate_world(playerPos: Vector2i, location: Dictionary = {}) -> void:
-	var regionChunks = init_region(Vector2i.ZERO)
-	var resolvedPlayerPos: Vector2i = _resolve_start_position(playerPos, location, regionChunks)
+func generate_world(location: Dictionary = {}) -> void:
+	var startChunk: Vector2i = get_start_chunk()
+	var regionSize: float = float(GameWorld.get_region_size())
+	var regionChunks = get_region_chunk_ids(Vector2i(floori(startChunk.x / regionSize), floori(startChunk.y / regionSize)))
+	var resolvedPlayerPos: Vector2i = _resolve_start_position(_get_chunk_center(startChunk), location, regionChunks)
 	spawn_player(resolvedPlayerPos.x, resolvedPlayerPos.y, "human")
 	set_calendar_turn(TimeManager.total_turns)
 	init_world_bubble(resolvedPlayerPos, true)

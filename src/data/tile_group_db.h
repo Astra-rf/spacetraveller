@@ -13,6 +13,7 @@ namespace godot {
 struct TileGroupEntryInfo {
     uint16_t tile_id = 0;
     int weight = 1;
+    bool patch = false; // Grows in clumps over the group's first entry instead of scattering
 };
 
 struct TileGroupInfo {

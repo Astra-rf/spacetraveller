@@ -7,13 +7,13 @@
 #include "data/tile_db.h"
 #include "data/tile_group_db.h"
 #include "core/tag_registry.h"
-#include "city_generation.h"
 #include "cave_generator.h"
 #include "dungeon_generator.h"
-#include "gen_grid.h"
 #include "mine_generator.h"
 #include "ore_generator.h"
 #include "sewer_generator.h"
+#include "world/overmap/overmap_noise.h"
+#include <godot_cpp/classes/image.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <algorithm>
 #include <cmath>
@@ -22,31 +22,28 @@
 
 using namespace godot;
 
-static Vector2i variant_to_vector2i(const Variant& p_value, const Vector2i& p_fallback = Vector2i()) {
-    if (p_value.get_type() != Variant::ARRAY) {
-        return p_fallback;
-    }
-    Array values = p_value;
-    if (values.size() != 2) {
-        return p_fallback;
-    }
-    return Vector2i(static_cast<int>(values[0]), static_cast<int>(values[1]));
+namespace {
+
+constexpr double PATCH_SCALE = 11, PATCH_FINE = 3, PATCH_ROUGH = 0.2;
+constexpr int PATCH_SALT = 170;
+
+double patch_noise(uint32_t p_seed, double p_x, double p_y, int p_salt) {
+    return overmap::simplex2(p_seed, p_x / PATCH_SCALE, p_y / PATCH_SCALE, p_salt) +
+        PATCH_ROUGH * overmap::simplex2(p_seed, p_x / PATCH_FINE, p_y / PATCH_FINE, p_salt + 1);
 }
 
-static bool city_spawn_zone_contains(
-    int p_city_distance_sq,
-    int p_max_city_distance_sq,
-    float p_city_zone_min,
-    float p_city_zone_max
-) {
-    const float city_distance_sq = static_cast<float>(p_city_distance_sq);
-    const float max_city_distance_sq = static_cast<float>(p_max_city_distance_sq);
-    if (p_max_city_distance_sq > 0) {
-        const float min_distance_sq = p_city_zone_min * p_city_zone_min * max_city_distance_sq;
-        const float max_distance_sq = p_city_zone_max * p_city_zone_max * max_city_distance_sq;
-        return city_distance_sq >= min_distance_sq && city_distance_sq <= max_distance_sq;
-    }
-    return p_city_zone_min <= 0.0f;
+// The patch noise level that leaves p_share of all tiles above it, read off a sorted sample.
+double patch_level(double p_share) {
+    static const std::vector<double> sorted = [] {
+        std::vector<double> v(16384);
+        for (size_t i = 0; i < v.size(); i++) v[i] = patch_noise(1, i * 7.31, i * 3.17 + (i % 97) * 11.3, PATCH_SALT);
+        std::sort(v.begin(), v.end());
+        return v;
+    }();
+    const double at = std::clamp(1 - p_share, 0.0, 1.0) * static_cast<double>(sorted.size() - 1);
+    return sorted[static_cast<size_t>(at)];
+}
+
 }
 
 WorldGenerator::WorldGenerator() :
@@ -198,58 +195,474 @@ const BiomeLayer* WorldGenerator::get_biome_layer(int p_z) const {
     return it != biome_layers.end() ? &it->second : nullptr;
 }
 
-std::unordered_map<uint64_t, uint32_t>& WorldGenerator::get_surface_biome_overrides() {
-    return get_or_create_biome_layer(0).overrides;
+void WorldGenerator::set_world_seed(int p_world_seed) {
+    world_seed = p_world_seed;
+    overmap_generator.reset();
+    invalidate_cache();
 }
 
-uint16_t WorldGenerator::pick_city_spawn_chunk(
-    const ChunkDb& p_chunk_db,
-    int p_city_distance_sq,
-    int p_max_city_distance_sq,
-    const Vector2i& p_chunk_pos,
-    int p_world_seed,
-    const std::unordered_map<uint16_t, int>* p_city_chunk_counts
-) const {
-    std::vector<const CityChunkSpawnInfo*> eligible_spawns;
-    int eligible_total_weight = 0;
+const Region& WorldGenerator::get_region(const Vector2i& p_region_pos) {
+    const uint64_t key = WorldCoords::pack_coords(p_region_pos.x, p_region_pos.y);
+    if (last_region && last_region_key == key) return *last_region;
 
-    for (const CityChunkSpawnInfo& spawn_info : p_chunk_db.get_city_spawn_chunks()) {
-        if (spawn_info.weight <= 0) continue;
+    auto it = regions.find(key);
+    if (it == regions.end()) {
+        setup_biome_rules();
+        Region region;
+        generate_region(p_region_pos, region);
+        it = regions.emplace(key, std::move(region)).first;
+        add_region_sewers(p_region_pos, it->second);
+        dungeon_entrance_cache_valid = false;
+    }
+    last_region_key = key;
+    last_region = &it->second;
+    return it->second;
+}
 
-        if (!city_spawn_zone_contains(
-                p_city_distance_sq,
-                p_max_city_distance_sq,
-                spawn_info.city_zone_min,
-                spawn_info.city_zone_max)) {
-            continue;
-        }
+uint32_t WorldGenerator::get_surface_chunk_data(int p_chunk_x, int p_chunk_y) {
+    const Vector2i region_pos = WorldCoords::region_of_chunk(p_chunk_x, p_chunk_y);
+    const Region& region = get_region(region_pos);
+    const int local_x = p_chunk_x - region_pos.x * WorldCoords::REGION_SIZE;
+    const int local_y = p_chunk_y - region_pos.y * WorldCoords::REGION_SIZE;
+    return region.chunks[local_y * WorldCoords::REGION_SIZE + local_x];
+}
 
-        if (p_city_chunk_counts && spawn_info.city_max_count >= 0) {
-            auto count_it = p_city_chunk_counts->find(spawn_info.id);
-            if (count_it != p_city_chunk_counts->end() && count_it->second >= spawn_info.city_max_count) {
-                continue;
+uint16_t WorldGenerator::get_surface_land_id(int p_chunk_x, int p_chunk_y) {
+    const Vector2i region_pos = WorldCoords::region_of_chunk(p_chunk_x, p_chunk_y);
+    const Region& region = get_region(region_pos);
+    const int local_x = p_chunk_x - region_pos.x * WorldCoords::REGION_SIZE;
+    const int local_y = p_chunk_y - region_pos.y * WorldCoords::REGION_SIZE;
+    return region.land[local_y * WorldCoords::REGION_SIZE + local_x];
+}
+
+namespace {
+
+constexpr uint8_t SHORE_LAND = overmap::CHANNEL_STONE + 1;
+constexpr uint8_t WET_PLANT = SHORE_LAND + 1;
+
+}
+
+bool WorldGenerator::chunk_has(uint16_t p_chunk_id, uint16_t p_tag) const {
+    const ChunkDb* chunk_db = ChunkDb::get_singleton();
+    return p_tag != 0 && chunk_db && chunk_db->has_tag(p_chunk_id, p_tag);
+}
+
+const ChunkWater* WorldGenerator::get_water(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id) {
+    static constexpr size_t WATER_KEPT = 4096;
+    // Wild land, water, rural roads and fields take rivers and shores; towns, camps and buildings keep their ground.
+    if (!chunk_has(p_chunk_id, tag_open_ground)) return nullptr;
+
+    const uint64_t key = WorldCoords::pack_coords(p_chunk_x, p_chunk_y);
+    auto it = water_cache.find(key);
+    if (it == water_cache.end()) {
+        if (water_cache.size() >= WATER_KEPT) water_cache.clear();
+        it = water_cache.try_emplace(key).first;
+        overmap().carve_channels(p_chunk_x, p_chunk_y, it->second.tiles);
+        add_shore(p_chunk_x, p_chunk_y, chunk_has(p_chunk_id, tag_still_water), it->second);
+        if (chunk_has(p_chunk_id, tag_wetland)) add_pools(p_chunk_x, p_chunk_y, p_chunk_id, it->second);
+    }
+    return it->second.tiles.empty() ? nullptr : &it->second;
+}
+
+// Every chunk around counts as water or land at its middle; a smooth blur of those, roughened
+// with noise, puts each tile in the sea, its shallows or on land. Built-up chunks side with the
+// chunk being drawn, so water runs right up to a town and never cuts into it.
+void WorldGenerator::add_shore(int p_chunk_x, int p_chunk_y, bool p_wet, ChunkWater& r_water) {
+    static constexpr int REACH = 2, SIDE = REACH * 2 + 1;
+    static constexpr double RADIUS = 1.6, COARSE = 0.12, COARSE_SCALE = 12, FINE = 0.05, FINE_SCALE = 4, DEEP = 0.64;
+    const int T = WorldCoords::CHUNK_SIZE;
+    float wet[SIDE][SIDE];
+    bool mixed = false;
+    std::unordered_map<uint16_t, int> votes;
+    for (int dy = -REACH; dy <= REACH; dy++) {
+        for (int dx = -REACH; dx <= REACH; dx++) {
+            const int nx = p_chunk_x + dx, ny = p_chunk_y + dy;
+            const uint16_t id = static_cast<uint16_t>(get_surface_chunk_data(nx, ny) & WorldCoords::ID_MASK);
+            const bool open = chunk_has(id, tag_open_ground);
+            const bool water = open ? chunk_has(id, tag_still_water) : p_wet;
+            wet[dy + REACH][dx + REACH] = water ? 1.0f : 0.0f;
+            mixed |= water != p_wet;
+            if (open && !water) {
+                const uint16_t land = get_surface_land_id(nx, ny);
+                votes[land ? land : id] += REACH + 1 - std::max(std::abs(dx), std::abs(dy));
             }
         }
-
-        eligible_spawns.push_back(&spawn_info);
-        eligible_total_weight += spawn_info.weight;
     }
-
-    if (eligible_total_weight <= 0) {
-        return id_building;
+    if (!mixed) {
+        if (p_wet) r_water.tiles.assign(T * T, overmap::CHANNEL_DEEP);
+        return;
     }
-
-    const uint64_t h = Rng::hash_pos(static_cast<uint32_t>(p_world_seed), p_chunk_pos, Rng::BIOME);
-    const int roll = static_cast<int>(h % static_cast<uint64_t>(eligible_total_weight));
-    int cumulative = 0;
-    for (const CityChunkSpawnInfo* spawn_info : eligible_spawns) {
-        cumulative += spawn_info->weight;
-        if (roll < cumulative) {
-            return spawn_info->id;
+    int best = 0;
+    for (const auto& [land, count] : votes) {
+        if (count > best) {
+            best = count;
+            r_water.land = land;
         }
     }
+    if (r_water.tiles.empty()) r_water.tiles.assign(T * T, overmap::CHANNEL_NONE);
 
-    return id_building;
+    const uint32_t seed = static_cast<uint32_t>(world_seed);
+    bool any = false;
+    for (int ty = 0; ty < T; ty++) {
+        for (int tx = 0; tx < T; tx++) {
+            const double u = (tx + 0.5) / T, v = (ty + 0.5) / T;
+            double sum = 0, weight = 0;
+            for (int dy = -REACH; dy <= REACH; dy++) {
+                for (int dx = -REACH; dx <= REACH; dx++) {
+                    const double ex = dx + 0.5 - u, ey = dy + 0.5 - v;
+                    double k = 1 - (ex * ex + ey * ey) / (RADIUS * RADIUS);
+                    if (k <= 0) continue;
+                    k *= k;
+                    sum += k * wet[dy + REACH][dx + REACH];
+                    weight += k;
+                }
+            }
+            const double wx = static_cast<double>(p_chunk_x) * T + tx, wy = static_cast<double>(p_chunk_y) * T + ty;
+            const double field = sum / weight + COARSE * overmap::simplex2(seed, wx / COARSE_SCALE, wy / COARSE_SCALE, 163) +
+                FINE * overmap::simplex2(seed, wx / FINE_SCALE, wy / FINE_SCALE, 164);
+            uint8_t& tile = r_water.tiles[ty * T + tx];
+            if (field > 0.5) {
+                const uint8_t sea = field > DEEP ? overmap::CHANNEL_DEEP : overmap::CHANNEL_SHALLOW;
+                tile = tile >= overmap::CHANNEL_SHALLOW ? std::max(tile, sea) : sea;
+            } else if (p_wet && tile == overmap::CHANNEL_NONE) {
+                tile = SHORE_LAND;
+            }
+            any |= tile != overmap::CHANNEL_NONE;
+        }
+    }
+    if (!any) r_water.tiles.clear();
+}
+
+// Wetland water from smooth noise: reed-fringed ponds in a marsh, winding creeks across a salt
+// marsh, mangroves standing in shallows, a few puddles on a mudflat. Pools shrink away from any
+// side that borders dry land, so they never end in a straight chunk edge.
+void WorldGenerator::add_pools(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id, ChunkWater& r_water) {
+    static constexpr double FADE = 6, FADE_RISE = 0.8, FRINGE = 0.1;
+    static constexpr double CREEK_SCALE = 18, CREEK_WIDTH = 0.07, CREEK_POOLS = 0.6;
+    static constexpr double REEDS = 0.5, MANGROVES = 0.25;
+    const int T = WorldCoords::CHUNK_SIZE;
+    const bool marsh = p_chunk_id == chunk_of(overmap::Type::MARSH);
+    const bool mangrove = p_chunk_id == chunk_of(overmap::Type::MANGROVE);
+    const bool creeks = p_chunk_id == chunk_of(overmap::Type::SALT_MARSH);
+    double scale = 11, level = 0.38;
+    if (mangrove) {
+        scale = 8;
+        level = -0.15;
+    } else if (p_chunk_id == chunk_of(overmap::Type::MUDFLAT)) {
+        scale = 9;
+        level = 0.5;
+    } else if (creeks) {
+        scale = 5;
+        level = CREEK_POOLS;
+    }
+    r_water.plant = mangrove ? id_mangrove : id_reeds;
+
+    static const int SIDES[4][2] = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+    bool dry_side[4];
+    for (int i = 0; i < 4; i++) {
+        const uint16_t id = static_cast<uint16_t>(get_surface_chunk_data(p_chunk_x + SIDES[i][0], p_chunk_y + SIDES[i][1]) & WorldCoords::ID_MASK);
+        dry_side[i] = !chunk_has(id, tag_wetland) && !chunk_has(id, tag_water);
+    }
+    if (r_water.tiles.empty()) r_water.tiles.assign(T * T, overmap::CHANNEL_NONE);
+
+    const uint32_t seed = static_cast<uint32_t>(world_seed);
+    bool any = false;
+    for (int ty = 0; ty < T; ty++) {
+        for (int tx = 0; tx < T; tx++) {
+            uint8_t& tile = r_water.tiles[ty * T + tx];
+            if (tile >= overmap::CHANNEL_SHALLOW) {
+                any = true;
+                continue;
+            }
+            const double edge[4] = {ty + 0.5, T - tx - 0.5, T - ty - 0.5, tx + 0.5};
+            double rise = 0;
+            for (int i = 0; i < 4; i++) {
+                if (dry_side[i]) rise = std::max(rise, FADE_RISE * std::max(0.0, 1 - edge[i] / FADE));
+            }
+            const double wx = static_cast<double>(p_chunk_x) * T + tx, wy = static_cast<double>(p_chunk_y) * T + ty;
+            double margin = overmap::simplex2(seed, wx / scale, wy / scale, 165) - level - rise;
+            if (creeks) {
+                margin = std::max(margin, CREEK_WIDTH * (1 - rise / FADE_RISE) -
+                    std::abs(overmap::simplex2(seed, wx / CREEK_SCALE, wy / CREEK_SCALE, 166)));
+            }
+            if (margin > 0) {
+                const double roll = overmap::unit(seed, static_cast<int64_t>(wx), static_cast<int64_t>(wy), 167);
+                const bool plant = mangrove ? roll < MANGROVES : marsh && margin < FRINGE && roll < REEDS;
+                tile = plant ? WET_PLANT : overmap::CHANNEL_SHALLOW;
+            }
+            any |= tile != overmap::CHANNEL_NONE;
+        }
+    }
+    if (!any) r_water.tiles.clear();
+}
+
+uint8_t WorldGenerator::road_neighbours(int p_chunk_x, int p_chunk_y) {
+    uint8_t bits = 0;
+    auto road = [&](int dx, int dy, WorldCoords::NeighborBits bit) {
+        const uint16_t id = static_cast<uint16_t>(get_surface_chunk_data(p_chunk_x + dx, p_chunk_y + dy) & WorldCoords::ID_MASK);
+        if (chunk_has(id, tag_route)) bits |= bit;
+    };
+    road(0, -1, WorldCoords::NEIGH_NORTH);
+    road(1, 0, WorldCoords::NEIGH_EAST);
+    road(0, 1, WorldCoords::NEIGH_SOUTH);
+    road(-1, 0, WorldCoords::NEIGH_WEST);
+    return bits;
+}
+
+// Where a road crosses a river, a bridge deck carries it over the water, or a ford makes a
+// band of shallow water with wavy edges.
+uint16_t WorldGenerator::channel_tile(uint8_t p_channel, int p_x, int p_y, int p_local_x, int p_local_y) const {
+    static constexpr int DECK_WIDTH = 5, DECK_FROM = (WorldCoords::CHUNK_SIZE - DECK_WIDTH) / 2;
+    static constexpr double FORD_HALF = 6, FORD_WOBBLE = 2.5, FORD_SCALE = 6;
+    if (p_channel >= overmap::CHANNEL_SHALLOW && last_crossing_roads) {
+        const bool along_x = last_crossing_roads & (WorldCoords::NEIGH_WEST | WorldCoords::NEIGH_EAST);
+        const bool along_y = last_crossing_roads & (WorldCoords::NEIGH_NORTH | WorldCoords::NEIGH_SOUTH);
+        if (last_bridge) {
+            auto on_deck = [](int v) { return v >= DECK_FROM && v < DECK_FROM + DECK_WIDTH; };
+            if ((along_x && on_deck(p_local_y)) || (along_y && on_deck(p_local_x))) return id_bridge;
+        } else if (p_channel > overmap::CHANNEL_SHALLOW) {
+            const double half = FORD_HALF + FORD_WOBBLE * overmap::simplex2(static_cast<uint32_t>(world_seed), p_x / FORD_SCALE, p_y / FORD_SCALE, 162);
+            const double middle = WorldCoords::CHUNK_SIZE / 2.0;
+            if ((along_x && std::abs(p_local_y + 0.5 - middle) < half) || (along_y && std::abs(p_local_x + 0.5 - middle) < half)) {
+                p_channel = overmap::CHANNEL_SHALLOW;
+            }
+        }
+    }
+    return channel_tile_ids[p_channel];
+}
+
+// A field is every chunk of one crop that hangs together; the farm layout parts plots with hedgerows.
+uint64_t WorldGenerator::field_label(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id) {
+    static constexpr size_t FIELD_MOST = 4096, LABELS_KEPT = 1 << 16;
+    const uint64_t key = WorldCoords::pack_coords(p_chunk_x, p_chunk_y);
+    const auto found = field_of_chunk.find(key);
+    if (found != field_of_chunk.end()) return found->second;
+    if (field_of_chunk.size() >= LABELS_KEPT) field_of_chunk.clear();
+
+    std::vector<Vector2i> chunks{Vector2i(p_chunk_x, p_chunk_y)};
+    std::unordered_set<uint64_t> seen{key};
+    uint64_t first = key;
+    for (size_t i = 0; i < chunks.size() && chunks.size() < FIELD_MOST; i++) {
+        static const int SIDES[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (const auto& side : SIDES) {
+            const Vector2i next = chunks[i] + Vector2i(side[0], side[1]);
+            const uint64_t next_key = WorldCoords::pack_coords(next.x, next.y);
+            if (seen.count(next_key) || (get_surface_chunk_data(next.x, next.y) & WorldCoords::ID_MASK) != p_chunk_id) continue;
+            seen.insert(next_key);
+            chunks.push_back(next);
+            first = std::min(first, next_key);
+        }
+    }
+    for (const Vector2i& chunk : chunks) field_of_chunk[WorldCoords::pack_coords(chunk.x, chunk.y)] = first;
+    return first;
+}
+
+FieldRows WorldGenerator::field_rows(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id) {
+    const auto rule = biome_rules.find(p_chunk_id);
+    if (rule == biome_rules.end()) return {};
+    const uint64_t label = field_label(p_chunk_x, p_chunk_y, p_chunk_id);
+    const bool ploughed = p_chunk_id == chunk_of(overmap::Type::PLOUGHED_FIELD);
+    FieldRows rows;
+    rows.crop = &rule->second;
+    rows.gap = ploughed ? id_furrow : id_tilled_soil;
+    rows.period = ploughed ? 3 : 4;
+    rows.along_x = overmap::unit(static_cast<uint32_t>(world_seed), static_cast<int64_t>(label & 0xffffffff), static_cast<int64_t>(label >> 32), 168) < 0.5;
+    return rows;
+}
+
+// The chunks around a hedgerow, each one side of it: a field, or everything off the farmland.
+void WorldGenerator::setup_hedgerow(int p_chunk_x, int p_chunk_y) {
+    static constexpr uint64_t OFF_FARM = UINT64_MAX;
+    std::vector<uint64_t> labels;
+    last_hedge_sides.clear();
+    for (int dy = -2; dy <= 2; dy++) {
+        for (int dx = -2; dx <= 2; dx++) {
+            const int nx = p_chunk_x + dx, ny = p_chunk_y + dy;
+            const uint16_t id = static_cast<uint16_t>(get_surface_chunk_data(nx, ny) & WorldCoords::ID_MASK);
+            int8_t& slot = last_hedge_slots[(dy + 2) * 5 + dx + 2];
+            if (id == chunk_of(overmap::Type::HEDGEROW)) {
+                slot = -1;
+                continue;
+            }
+            const bool crop = chunk_has(id, tag_crop);
+            const uint64_t label = crop ? field_label(nx, ny, id) : OFF_FARM;
+            const auto known = std::find(labels.begin(), labels.end(), label);
+            slot = static_cast<int8_t>(known - labels.begin());
+            if (known != labels.end()) continue;
+            labels.push_back(label);
+            last_hedge_sides.push_back(crop ? field_rows(nx, ny, id) : FieldRows{});
+        }
+    }
+}
+
+uint16_t WorldGenerator::crop_tile(const FieldRows& p_rows, int p_x, int p_y) {
+    const int across = p_rows.along_x ? p_y : p_x;
+    if (((across % p_rows.period) + p_rows.period) % p_rows.period == p_rows.period - 1) return p_rows.gap;
+    return pick_weighted_tile(*p_rows.crop, get_hash(p_x, p_y, static_cast<uint32_t>(world_seed)));
+}
+
+// The fields around share out the hedgerow by a smooth blur, as the shore does with land and sea.
+// Where two sides come out about even runs the hedge, with a grass margin along it and a gap now
+// and then; beyond the margin each field's rows carry on up to it.
+uint16_t WorldGenerator::hedgerow_tile(int p_x, int p_y, int p_local_x, int p_local_y) {
+    static constexpr double RADIUS = 1.6, HEDGE = 0.05, MARGIN = 0.16, WOBBLE = 0.03, WOBBLE_SCALE = 10;
+    static constexpr double GAP = 0.72, GAP_SCALE = 7, TREES = 0.06;
+    const int T = WorldCoords::CHUNK_SIZE;
+    const double u = (p_local_x + 0.5) / T, v = (p_local_y + 0.5) / T;
+    double weight[25] = {};
+    for (int dy = -2; dy <= 2; dy++) {
+        for (int dx = -2; dx <= 2; dx++) {
+            const int side = last_hedge_slots[(dy + 2) * 5 + dx + 2];
+            if (side < 0) continue;
+            const double ex = dx + 0.5 - u, ey = dy + 0.5 - v;
+            const double k = 1 - (ex * ex + ey * ey) / (RADIUS * RADIUS);
+            if (k > 0) weight[side] += k * k;
+        }
+    }
+    int top = -1;
+    double first = 0, second = 0;
+    for (int i = 0; i < static_cast<int>(last_hedge_sides.size()); i++) {
+        if (weight[i] > first) {
+            second = first;
+            first = weight[i];
+            top = i;
+        } else if (weight[i] > second) {
+            second = weight[i];
+        }
+    }
+    if (top < 0) return pick_ground_tile(*last_biome_ptr, p_x, p_y);
+
+    const uint32_t seed = static_cast<uint32_t>(world_seed);
+    if (second > 0) {
+        const double balance = (first - second) / (first + second) + WOBBLE * overmap::simplex2(seed, p_x / WOBBLE_SCALE, p_y / WOBBLE_SCALE, 168);
+        if (balance < HEDGE && overmap::simplex2(seed, p_x / GAP_SCALE, p_y / GAP_SCALE, 169) < GAP) {
+            return overmap::unit(seed, p_x, p_y, 168) < TREES ? id_tree_oak : id_hedge;
+        }
+        if (balance < MARGIN) return pick_ground_tile(*last_biome_ptr, p_x, p_y);
+    }
+    const FieldRows& rows = last_hedge_sides[top];
+    return rows.crop ? crop_tile(rows, p_x, p_y) : pick_ground_tile(*last_biome_ptr, p_x, p_y);
+}
+
+overmap::OvermapGenerator& WorldGenerator::overmap() {
+    if (!overmap_generator) {
+        overmap_generator = std::make_unique<overmap::OvermapGenerator>(static_cast<uint32_t>(world_seed));
+    }
+    return *overmap_generator;
+}
+
+Vector2i WorldGenerator::get_start_chunk() {
+    const overmap::Site* site = overmap().start_site();
+    return site ? Vector2i(site->x, site->y) : Vector2i(static_cast<int>(overmap::CENTER_X), static_cast<int>(overmap::CENTER_Y));
+}
+
+Dictionary WorldGenerator::get_region_chunk_ids(const Vector2i& p_region_pos) {
+    const Region& region = get_region(p_region_pos);
+    Dictionary result;
+    for (int y = 0; y < WorldCoords::REGION_SIZE; y++) {
+        for (int x = 0; x < WorldCoords::REGION_SIZE; x++) {
+            const uint32_t packed = region.chunks[y * WorldCoords::REGION_SIZE + x];
+            const uint64_t key = WorldCoords::pack_coords(
+                p_region_pos.x * WorldCoords::REGION_SIZE + x,
+                p_region_pos.y * WorldCoords::REGION_SIZE + y
+            );
+            result[key] = id_reg->get_string(static_cast<uint16_t>(packed & WorldCoords::ID_MASK));
+        }
+    }
+    return result;
+}
+
+PackedInt32Array WorldGenerator::get_region_chunks(const Vector2i& p_region_pos) {
+    const Region& region = get_region(p_region_pos);
+    PackedInt32Array result;
+    result.resize(static_cast<int64_t>(region.chunks.size()));
+    for (size_t i = 0; i < region.chunks.size(); i++) {
+        result[static_cast<int64_t>(i)] = static_cast<int32_t>(region.chunks[i]);
+    }
+    return result;
+}
+
+Array WorldGenerator::get_built_regions() const {
+    Array result;
+    for (const auto& pair : regions) {
+        result.push_back(WorldCoords::unpack_coords(pair.first));
+    }
+    return result;
+}
+
+Dictionary WorldGenerator::get_world_map() {
+    static const char* SITE_TYPES[] = {"city", "town", "village", "stronghold", "barbarian"};
+    std::vector<std::array<uint8_t, 3>> type_colours(static_cast<size_t>(overmap::Type::COUNT), {0, 0, 0});
+    if (ChunkDb* chunk_db = ChunkDb::get_singleton()) {
+        for (size_t i = 0; i < type_colours.size(); i++) {
+            const ChunkInfo* info = chunk_db->get_chunk_info(String(overmap::chunk_id(static_cast<overmap::Type>(i))));
+            if (!info) continue;
+            type_colours[i] = {static_cast<uint8_t>(info->map_color.get_r8()), static_cast<uint8_t>(info->map_color.get_g8()),
+                static_cast<uint8_t>(info->map_color.get_b8())};
+        }
+    }
+    const overmap::WorldMap map = overmap().world_map(type_colours);
+    PackedByteArray pixels;
+    pixels.resize(static_cast<int64_t>(map.rgb.size()));
+    std::copy(map.rgb.begin(), map.rgb.end(), pixels.ptrw());
+
+    Array roads;
+    for (const overmap::Road& road : overmap().road_list()) {
+        PackedVector2Array points;
+        for (const auto& [x, y] : road.pts) {
+            points.push_back(Vector2(static_cast<real_t>(x), static_cast<real_t>(y)));
+        }
+        Dictionary entry;
+        entry["kind"] = static_cast<int>(road.kind);
+        entry["points"] = points;
+        roads.push_back(entry);
+    }
+
+    Array sites;
+    for (const overmap::Site& site : overmap().sites()) {
+        Dictionary entry;
+        entry["name"] = String::utf8(site.name.c_str());
+        entry["type"] = SITE_TYPES[static_cast<int>(site.type)];
+        entry["position"] = Vector2i(site.x, site.y);
+        sites.push_back(entry);
+    }
+
+    Dictionary result;
+    result["origin"] = Vector2i(map.x0, map.y0);
+    result["cell"] = map.cell;
+    result["image"] = Image::create_from_data(map.w, map.h, false, Image::FORMAT_RGB8, pixels);
+    result["roads"] = roads;
+    result["sites"] = sites;
+    return result;
+}
+
+int WorldGenerator::get_dungeon_reach_chunks() {
+    if (dungeon_reach_chunks >= 0) return dungeon_reach_chunks;
+    dungeon_reach_chunks = 0;
+    DungeonDb* dungeon_db = DungeonDb::get_singleton();
+    if (!dungeon_db) return dungeon_reach_chunks;
+    const Array ids = dungeon_db->get_ids();
+    for (int i = 0; i < ids.size(); i++) {
+        const DungeonInfo* info = dungeon_db->get_dungeon_info(String(ids[i]));
+        if (info) dungeon_reach_chunks = std::max(dungeon_reach_chunks, info->radius_chunks + 1);
+    }
+    return dungeon_reach_chunks;
+}
+
+// Dungeons reach under neighbouring regions, so those regions' entrances must be known.
+const std::vector<WorldGenerator::DungeonEntranceRef>& WorldGenerator::get_dungeon_entrances_near(int x, int y) {
+    const int reach = get_dungeon_reach_chunks();
+    const Vector2i from = WorldCoords::region_of_chunk(WorldCoords::chunk_coord(x) - reach, WorldCoords::chunk_coord(y) - reach);
+    const Vector2i to = WorldCoords::region_of_chunk(WorldCoords::chunk_coord(x) + reach, WorldCoords::chunk_coord(y) + reach);
+    for (int region_y = from.y; region_y <= to.y; region_y++) {
+        for (int region_x = from.x; region_x <= to.x; region_x++) {
+            get_region(Vector2i(region_x, region_y));
+        }
+    }
+    if (!dungeon_entrance_cache_valid) {
+        rebuild_dungeon_entrance_cache();
+    }
+    return dungeon_entrance_cache;
 }
 
 void WorldGenerator::set_biome_chunk_data(int p_chunk_x, int p_chunk_y, int p_z, uint32_t p_data) {
@@ -299,18 +712,21 @@ void WorldGenerator::reset_dungeon_cache() {
     dungeon_entrance_cache_valid = false;
 }
 
-void WorldGenerator::rebuild_sewer_network(int p_world_seed) {
+void WorldGenerator::add_region_sewers(const Vector2i& p_region_pos, const Region& p_region) {
     static constexpr uint64_t SEWER_CHUNK_SALT = 0x534557455243484BULL; // "SEWERCHK"
     static constexpr uint64_t SEWER_FEATURE_SALT = 0x5345574645415455ULL; // "SEWFEATU"
     static constexpr uint64_t SEWER_GATE_SALT = 0x5345574741544553ULL; // "SEWGATES"
 
-    sewer_chunk_cache.clear();
-    sewer_feature_cache.clear();
-    sewer_cache_seed = p_world_seed;
-    sewer_cache_seed_valid = true;
-
-    const BiomeLayer* surface_layer = get_biome_layer(0);
-    if (!surface_layer || id_road == 0) return;
+    if (id_road == 0) return;
+    const Vector2i origin = p_region_pos * WorldCoords::REGION_SIZE;
+    auto chunk_id_at = [&](int p_x, int p_y) -> uint16_t {
+        const int local_x = p_x - origin.x;
+        const int local_y = p_y - origin.y;
+        if (local_x < 0 || local_y < 0 || local_x >= WorldCoords::REGION_SIZE || local_y >= WorldCoords::REGION_SIZE) {
+            return 0;
+        }
+        return static_cast<uint16_t>(p_region.chunks[local_y * WorldCoords::REGION_SIZE + local_x] & WorldCoords::ID_MASK);
+    };
 
     FeatureDb* feature_db = FeatureDb::get_singleton();
     const FeaturePoolInfo* room_feature_pool = feature_db
@@ -321,17 +737,16 @@ void WorldGenerator::rebuild_sewer_network(int p_world_seed) {
         : nullptr;
 
     auto is_sewer_route_chunk = [&](int p_x, int p_y) {
-        const auto it = surface_layer->overrides.find(WorldCoords::pack_coords(p_x, p_y));
-        if (it == surface_layer->overrides.end()) return false;
-        const uint16_t chunk_id = static_cast<uint16_t>(it->second & WorldCoords::ID_MASK);
+        const uint16_t chunk_id = chunk_id_at(p_x, p_y);
         return chunk_id == id_road || chunk_id == id_gate;
     };
 
-    for (const auto& pair : surface_layer->overrides) {
-        const uint16_t chunk_id = static_cast<uint16_t>(pair.second & WorldCoords::ID_MASK);
-        if (chunk_id != id_road && chunk_id != id_gate) continue;
+    std::vector<uint64_t> region_sewer_keys;
+    for (int i = 0; i < WorldCoords::REGION_SIZE * WorldCoords::REGION_SIZE; i++) {
+        const Vector2i pos = origin + Vector2i(i % WorldCoords::REGION_SIZE, i / WorldCoords::REGION_SIZE);
+        if (!is_sewer_route_chunk(pos.x, pos.y)) continue;
+        const uint16_t chunk_id = chunk_id_at(pos.x, pos.y);
 
-        const Vector2i pos = WorldCoords::unpack_coords(pair.first);
         SewerChunkDescriptor descriptor;
         if (is_sewer_route_chunk(pos.x, pos.y - 1)) descriptor.connections |= WorldCoords::NEIGH_NORTH;
         if (is_sewer_route_chunk(pos.x + 1, pos.y)) descriptor.connections |= WorldCoords::NEIGH_EAST;
@@ -339,7 +754,7 @@ void WorldGenerator::rebuild_sewer_network(int p_world_seed) {
         if (is_sewer_route_chunk(pos.x - 1, pos.y)) descriptor.connections |= WorldCoords::NEIGH_WEST;
 
         descriptor.variant = Rng::at(
-            static_cast<uint32_t>(p_world_seed),
+            static_cast<uint32_t>(world_seed),
             pos,
             Rng::BIOME,
             SEWER_CHUNK_SALT
@@ -351,7 +766,9 @@ void WorldGenerator::rebuild_sewer_network(int p_world_seed) {
         }
         const uint64_t manhole_divisor = degree >= 2 ? 11ULL : 20ULL;
         descriptor.manhole = chunk_id == id_road && degree >= 1 && degree <= 2 && descriptor.variant % manhole_divisor == 0;
-        sewer_chunk_cache.emplace(pair.first, descriptor);
+        const uint64_t key = WorldCoords::pack_coords(pos.x, pos.y);
+        sewer_chunk_cache.emplace(key, descriptor);
+        region_sewer_keys.push_back(key);
     }
 
     auto append_neighbors = [&](uint64_t p_key, std::vector<uint64_t>& r_neighbors) {
@@ -368,12 +785,12 @@ void WorldGenerator::rebuild_sewer_network(int p_world_seed) {
 
     std::unordered_set<uint64_t> visited;
     std::vector<uint64_t> neighbors;
-    for (auto& pair : sewer_chunk_cache) {
-        if (!visited.insert(pair.first).second) continue;
+    for (uint64_t start_key : region_sewer_keys) {
+        if (!visited.insert(start_key).second) continue;
 
         std::vector<uint64_t> component;
         std::queue<uint64_t> component_queue;
-        component_queue.push(pair.first);
+        component_queue.push(start_key);
         while (!component_queue.empty()) {
             const uint64_t current = component_queue.front();
             component_queue.pop();
@@ -394,9 +811,8 @@ void WorldGenerator::rebuild_sewer_network(int p_world_seed) {
             uint64_t selected = component.front();
             int selected_rank = -1;
             for (uint64_t key : component) {
-                const auto surface_it = surface_layer->overrides.find(key);
-                const bool is_road = surface_it != surface_layer->overrides.end() &&
-                    static_cast<uint16_t>(surface_it->second & WorldCoords::ID_MASK) == id_road;
+                const Vector2i pos = WorldCoords::unpack_coords(key);
+                const bool is_road = chunk_id_at(pos.x, pos.y) == id_road;
                 int degree = 0;
                 for (int bit = 0; bit < 4; bit++) {
                     if ((sewer_chunk_cache[key].connections & (1 << bit)) != 0) degree++;
@@ -506,7 +922,7 @@ void WorldGenerator::rebuild_sewer_network(int p_world_seed) {
                 const SewerRoomPlacement room = sewer_generator->get_room_placement(descriptor);
                 if (room.valid) {
                     Rng::Seeded room_rng = Rng::at(
-                        static_cast<uint32_t>(p_world_seed), chunk_pos, Rng::BIOME, SEWER_FEATURE_SALT
+                        static_cast<uint32_t>(world_seed), chunk_pos, Rng::BIOME, SEWER_FEATURE_SALT
                     );
                     add_feature(
                         key,
@@ -532,7 +948,7 @@ void WorldGenerator::rebuild_sewer_network(int p_world_seed) {
                 }
 
                 Rng::Seeded gate_rng = Rng::at(
-                    static_cast<uint32_t>(p_world_seed), chunk_pos, Rng::BIOME, SEWER_GATE_SALT
+                    static_cast<uint32_t>(world_seed), chunk_pos, Rng::BIOME, SEWER_GATE_SALT
                 );
                 if (!pathway_feature_pool || connected_count < 1 || connected_count > 2 || !gate_rng.chance(0.02f)) {
                     continue;
@@ -581,9 +997,7 @@ const SewerChunkDescriptor* WorldGenerator::get_sewer_chunk_descriptor(
     int p_chunk_y,
     int p_world_seed
 ) {
-    if (!sewer_cache_seed_valid || sewer_cache_seed != p_world_seed) {
-        rebuild_sewer_network(p_world_seed);
-    }
+    get_region(WorldCoords::region_of_chunk(p_chunk_x, p_chunk_y));
     const auto it = sewer_chunk_cache.find(WorldCoords::pack_coords(p_chunk_x, p_chunk_y));
     return it != sewer_chunk_cache.end() ? &it->second : nullptr;
 }
@@ -648,20 +1062,23 @@ void WorldGenerator::rebuild_dungeon_entrance_cache() {
     DungeonDb* dungeon_db = DungeonDb::get_singleton();
     if (!chunk_db || !dungeon_db) return;
 
-    const auto& surface_chunks = get_region_chunks();
-    for (const auto& pair : surface_chunks) {
-        const uint16_t chunk_id = static_cast<uint16_t>(pair.second & WorldCoords::ID_MASK);
-        const ChunkInfo* chunk_info = chunk_db->get_chunk_info(chunk_id);
-        if (!chunk_info || chunk_info->dungeon_type.is_empty()) continue;
+    for (const auto& pair : regions) {
+        const Vector2i origin = WorldCoords::unpack_coords(pair.first) * WorldCoords::REGION_SIZE;
+        const std::vector<uint32_t>& chunks = pair.second.chunks;
+        for (size_t i = 0; i < chunks.size(); i++) {
+            const uint16_t chunk_id = static_cast<uint16_t>(chunks[i] & WorldCoords::ID_MASK);
+            const ChunkInfo* chunk_info = chunk_db->get_chunk_info(chunk_id);
+            if (!chunk_info || chunk_info->dungeon_type.is_empty()) continue;
 
-        const DungeonInfo* dungeon_info = dungeon_db->get_dungeon_info(chunk_info->dungeon_type);
-        if (!dungeon_info) continue;
+            const DungeonInfo* dungeon_info = dungeon_db->get_dungeon_info(chunk_info->dungeon_type);
+            if (!dungeon_info) continue;
 
-        DungeonEntranceRef ref;
-        ref.dungeon_type = chunk_info->dungeon_type;
-        ref.entrance_chunk = WorldCoords::unpack_coords(pair.first);
-        ref.start_z = dungeon_info->start_z;
-        dungeon_entrance_cache.push_back(ref);
+            DungeonEntranceRef ref;
+            ref.dungeon_type = chunk_info->dungeon_type;
+            ref.entrance_chunk = origin + Vector2i(i % WorldCoords::REGION_SIZE, i / WorldCoords::REGION_SIZE);
+            ref.start_z = dungeon_info->start_z;
+            dungeon_entrance_cache.push_back(ref);
+        }
     }
 }
 
@@ -679,6 +1096,18 @@ void WorldGenerator::setup_biome_rules() {
     id_gate = id_reg->register_string("gate");
     id_alley = id_reg->register_string("alley");
     id_forest = id_reg->register_string("forest");
+    for (int i = 0; i < static_cast<int>(overmap::Type::COUNT); i++) {
+        overmap_chunk_ids[i] = id_reg->register_string(overmap::chunk_id(static_cast<overmap::Type>(i)));
+    }
+    const char* channel_names[] = {"void", "wet_earth", "gravel", "shallow_water", "deep_water", "white_water", "river_stone"};
+    for (int i = 0; i <= overmap::CHANNEL_STONE; i++) channel_tile_ids[i] = id_reg->register_string(channel_names[i]);
+    id_bridge = id_reg->register_string("bridge");
+    id_reeds = id_reg->register_string("reeds");
+    id_mangrove = id_reg->register_string("mangrove");
+    id_hedge = id_reg->register_string("hedge");
+    id_tree_oak = id_reg->register_string("tree_oak");
+    id_tilled_soil = id_reg->register_string("tilled_soil");
+    id_furrow = id_reg->register_string("furrow");
     id_plains = id_reg->register_string("plains");
     id_underground_earth = id_reg->register_string("underground_earth");
     id_solid_rock = id_reg->register_string("solid_rock");
@@ -715,6 +1144,12 @@ void WorldGenerator::setup_biome_rules() {
 
     TagRegistry* tag_reg = TagRegistry::get_singleton();
     tag_road = tag_reg ? tag_reg->get_tag_id("ROAD") : 0;
+    tag_open_ground = tag_reg ? tag_reg->get_tag_id("OPEN_GROUND") : 0;
+    tag_water = tag_reg ? tag_reg->get_tag_id("WATER") : 0;
+    tag_still_water = tag_reg ? tag_reg->get_tag_id("STILL_WATER") : 0;
+    tag_wetland = tag_reg ? tag_reg->get_tag_id("WETLAND") : 0;
+    tag_crop = tag_reg ? tag_reg->get_tag_id("CROP") : 0;
+    tag_route = tag_reg ? tag_reg->get_tag_id("ROUTE") : 0;
 
     auto reg_tile_group = [&](const String& name, const String& tile_group_id) {
         uint16_t b_id = id_reg->register_string(name);
@@ -726,12 +1161,19 @@ void WorldGenerator::setup_biome_rules() {
         }
 
         BiomeInfo info;
+        int ground_weight = 0;
         for (const TileGroupEntryInfo& entry : tile_group->entries) {
             if (entry.tile_id == 0 || entry.weight <= 0) continue;
+            if (info.ground_tiles.empty() || entry.patch) ground_weight += entry.weight;
             info.ground_tiles.push_back({entry.tile_id, entry.weight});
             info.total_weight += entry.weight;
         }
         if (info.ground_tiles.empty() || info.total_weight <= 0) return;
+        for (const TileGroupEntryInfo& entry : tile_group->entries) {
+            if (entry.patch && entry.weight > 0 && entry.tile_id != info.ground_tiles[0].id) {
+                info.patches.push_back({entry.tile_id, patch_level(static_cast<double>(entry.weight) / ground_weight)});
+            }
+        }
         if (name == String("alley")) {
             alley_gap_tiles = info;
         }
@@ -763,133 +1205,21 @@ void WorldGenerator::setup_biome_rules() {
     reg_tiled("alley", "alley_bricks", "alley_flagstone");
 }
 
-Dictionary WorldGenerator::init_region(const Vector2i& regionPos, int world_seed, const Ref<FastNoiseLite>& biome_noise) {
-    setup_biome_rules();
-    
-    biome_layers.clear();
-    auto& surface_chunks = get_surface_biome_overrides();
-    last_chunk_valid = false;
-    reset_dungeon_cache();
-
-    const Vector2i city_center(127, 128);
-    GenGrid cityGenGrid(WorldCoords::REGION_SIZE);
-    CityGeneration::spawn_city(cityGenGrid, city_center.x, city_center.y, world_seed);
-
-    std::vector<int> city_distance_sq_by_cell(WorldCoords::REGION_SIZE * WorldCoords::REGION_SIZE, 0);
-    int max_city_distance_sq = 0;
-
-    for (int y = 0; y < WorldCoords::REGION_SIZE; y++) {
-        for (int x = 0; x < WorldCoords::REGION_SIZE; x++) {
-            if (cityGenGrid.getPixel(x, y).id != id_building) continue;
-
-            const int dx = x - city_center.x;
-            const int dy = y - city_center.y;
-            const int distance_sq = dx * dx + dy * dy;
-            city_distance_sq_by_cell[y * WorldCoords::REGION_SIZE + x] = distance_sq;
-            if (distance_sq > max_city_distance_sq) {
-                max_city_distance_sq = distance_sq;
-            }
-        }
-    }
-
-    struct CityLot {
-        Vector2i global_pos;
-        int distance_sq = 0;
-        uint64_t key = 0;
+void WorldGenerator::generate_region(const Vector2i& regionPos, Region& r_region) {
+    std::vector<overmap::Type> land;
+    const std::vector<overmap::Type> ground = overmap().generate_region(regionPos.x, regionPos.y, &land);
+    const int size = WorldCoords::REGION_SIZE;
+    auto type_at = [&](int x, int y) { return ground[y * size + x]; };
+    // A building faces the street, road or lane beside it.
+    auto lot_rotation = [&](int x, int y) -> uint8_t {
+        auto faces = [&](int nx, int ny) { return nx >= 0 && ny >= 0 && nx < size && ny < size && overmap::is_frontage(type_at(nx, ny)); };
+        if (faces(x, y + 1)) return WorldCoords::ROT_SOUTH;
+        if (faces(x, y - 1)) return WorldCoords::ROT_NORTH;
+        if (faces(x - 1, y)) return WorldCoords::ROT_WEST;
+        if (faces(x + 1, y)) return WorldCoords::ROT_EAST;
+        return WorldCoords::ROT_SOUTH;
     };
 
-    ChunkDb* city_chunk_db = ChunkDb::get_singleton();
-    std::vector<CityLot> city_lots;
-    std::unordered_map<uint64_t, uint16_t> assigned_city_chunks;
-    std::unordered_map<uint16_t, int> city_chunk_counts;
-    std::vector<Vector2i> selected_city_lots;
-
-    if (city_chunk_db) {
-        for (int y = 0; y < WorldCoords::REGION_SIZE; y++) {
-            for (int x = 0; x < WorldCoords::REGION_SIZE; x++) {
-                if (cityGenGrid.getPixel(x, y).id != id_building) continue;
-                const int gx = regionPos.x * WorldCoords::REGION_SIZE + x;
-                const int gy = regionPos.y * WorldCoords::REGION_SIZE + y;
-                city_lots.push_back({
-                    Vector2i(gx, gy),
-                    city_distance_sq_by_cell[y * WorldCoords::REGION_SIZE + x],
-                    WorldCoords::pack_coords(gx, gy)
-                });
-            }
-        }
-
-        auto choose_spread_lot = [&](const CityChunkSpawnInfo& rule) -> const CityLot* {
-            const CityLot* best_lot = nullptr;
-            int best_distance = -1;
-            uint64_t best_hash = 0;
-
-            for (const CityLot& lot : city_lots) {
-                if (assigned_city_chunks.find(lot.key) != assigned_city_chunks.end()) continue;
-                if (!city_spawn_zone_contains(
-                        lot.distance_sq,
-                        max_city_distance_sq,
-                        rule.city_zone_min,
-                        rule.city_zone_max)) {
-                    continue;
-                }
-
-                int distance = selected_city_lots.empty() ? 0 : 0x7FFFFFFF;
-                for (const Vector2i& selected : selected_city_lots) {
-                    const int dx = lot.global_pos.x - selected.x;
-                    const int dy = lot.global_pos.y - selected.y;
-                    distance = std::min(distance, dx * dx + dy * dy);
-                }
-
-                const uint64_t hash = Rng::hash_pos(
-                    static_cast<uint32_t>(world_seed),
-                    lot.global_pos,
-                    Rng::BIOME
-                ) ^ static_cast<uint64_t>(rule.id);
-                if (!best_lot || distance > best_distance ||
-                    (distance == best_distance && hash > best_hash)) {
-                    best_lot = &lot;
-                    best_distance = distance;
-                    best_hash = hash;
-                }
-            }
-            return best_lot;
-        };
-
-        for (const CityChunkSpawnInfo& rule : city_chunk_db->get_city_spawn_chunks()) {
-            if (rule.city_min_count <= 0) continue;
-            int& count = city_chunk_counts[rule.id];
-            while (count < rule.city_min_count) {
-                const CityLot* lot = choose_spread_lot(rule);
-                if (!lot) break;
-                assigned_city_chunks[lot->key] = rule.id;
-                selected_city_lots.push_back(lot->global_pos);
-                count++;
-            }
-        }
-
-        std::sort(city_lots.begin(), city_lots.end(), [&](const CityLot& a, const CityLot& b) {
-            const uint64_t hash_a = Rng::hash_pos(static_cast<uint32_t>(world_seed), a.global_pos, Rng::BIOME);
-            const uint64_t hash_b = Rng::hash_pos(static_cast<uint32_t>(world_seed), b.global_pos, Rng::BIOME);
-            return hash_a != hash_b ? hash_a < hash_b : a.key < b.key;
-        });
-
-        for (const CityLot& lot : city_lots) {
-            if (assigned_city_chunks.find(lot.key) != assigned_city_chunks.end()) continue;
-            const uint16_t chunk_id = pick_city_spawn_chunk(
-                *city_chunk_db,
-                lot.distance_sq,
-                max_city_distance_sq,
-                lot.global_pos,
-                world_seed,
-                &city_chunk_counts
-            );
-            assigned_city_chunks[lot.key] = chunk_id;
-            city_chunk_counts[chunk_id]++;
-        }
-    }
-
-    city_structure_instances.clear();
-    city_structure_by_chunk.clear();
     struct CityPlacementCandidate {
         Vector2i anchor_chunk;
         Vector2i origin_chunk;
@@ -902,24 +1232,18 @@ Dictionary WorldGenerator::init_region(const Vector2i& regionPos, int world_seed
         bool requires_palace_lot = false;
     };
     std::vector<CityPlacementCandidate> placement_candidates;
-    const uint16_t city_wall_id = id_reg->get_id("wall");
-    const uint16_t city_gate_id = id_reg->get_id("gate");
-    const uint16_t city_water_id = id_reg->get_id("water");
-    const uint16_t city_palace_id = id_reg->get_id("palace");
-    const uint16_t city_plaza_id = id_reg->get_id("plaza");
+    ChunkDb* city_chunk_db = ChunkDb::get_singleton();
+    const uint16_t city_palace_id = chunk_of(overmap::Type::PALACE);
     if (city_chunk_db && s_db) {
-        for (int y = 0; y < WorldCoords::REGION_SIZE; y++) {
-            for (int x = 0; x < WorldCoords::REGION_SIZE; x++) {
-                if (cityGenGrid.getPixel(x, y).id != id_building) continue;
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                const overmap::Type type = type_at(x, y);
+                const bool camp = type == overmap::Type::BANDIT_CAMP;
+                if (!overmap::is_lot(type) && !camp) continue;
 
-                const int gx = regionPos.x * WorldCoords::REGION_SIZE + x;
-                const int gy = regionPos.y * WorldCoords::REGION_SIZE + y;
-                const int city_distance_sq = city_distance_sq_by_cell[y * WorldCoords::REGION_SIZE + x];
-                const uint64_t city_lot_key = WorldCoords::pack_coords(gx, gy);
-                auto assignment_it = assigned_city_chunks.find(city_lot_key);
-                const uint16_t chunk_id = assignment_it != assigned_city_chunks.end()
-                    ? assignment_it->second
-                    : pick_city_spawn_chunk(*city_chunk_db, city_distance_sq, max_city_distance_sq, Vector2i(gx, gy), world_seed);
+                const int gx = regionPos.x * size + x;
+                const int gy = regionPos.y * size + y;
+                const uint16_t chunk_id = chunk_of(type);
                 const ChunkInfo* chunk_info = city_chunk_db->get_chunk_info(chunk_id);
                 if (!chunk_info || chunk_info->structure_type.is_empty()) continue;
 
@@ -929,27 +1253,39 @@ Dictionary WorldGenerator::init_region(const Vector2i& regionPos, int world_seed
                 const String structure_id = (*structures)[structure_hash % structures->size()];
                 const StructureInfo* structure = s_db->get_structure_info(structure_id);
                 if (!structure || structure->size.x <= 0 || structure->size.y <= 0) continue;
-
-                const uint8_t preferred_rotation = static_cast<uint8_t>(cityGenGrid.getPixel(x, y).meta & WorldCoords::ROTATION_MASK);
-                uint8_t rotation = preferred_rotation;
-                if (std::find(structure->placement_rotations.begin(), structure->placement_rotations.end(), rotation) == structure->placement_rotations.end()) {
+                uint8_t rotation = camp ? WorldCoords::ROT_SOUTH : lot_rotation(x, y);
+                if (!structure->placement_rotations.empty() && (camp || std::find(structure->placement_rotations.begin(), structure->placement_rotations.end(), rotation) == structure->placement_rotations.end())) {
                     rotation = structure->placement_rotations[structure_hash % structure->placement_rotations.size()];
                 }
                 const Vector2i placed_size = get_rotated_surface_feature_size(structure->size, rotation);
                 const int footprint_width = (placed_size.x + WorldCoords::CHUNK_SIZE - 1) / WorldCoords::CHUNK_SIZE;
                 const int footprint_height = (placed_size.y + WorldCoords::CHUNK_SIZE - 1) / WorldCoords::CHUNK_SIZE;
                 Vector2i origin_chunk(x, y);
-                switch (rotation) {
-                    case WorldCoords::ROT_SOUTH:
-                        origin_chunk.y -= footprint_height - 1;
-                        break;
-                    case WorldCoords::ROT_EAST:
-                        origin_chunk.x -= footprint_width - 1;
-                        break;
-                    case WorldCoords::ROT_NORTH:
-                    case WorldCoords::ROT_WEST:
-                    default:
-                        break;
+                if (camp) {
+                    // The first footprint around the camp that stays on its own chunks.
+                    auto fits = [&](int ox, int oy) {
+                        for (int dy = 0; dy < footprint_height; dy++) {
+                            for (int dx = 0; dx < footprint_width; dx++) {
+                                const int cx = ox + dx, cy = oy + dy;
+                                if (cx < 0 || cy < 0 || cx >= size || cy >= size || !overmap::is_camp(type_at(cx, cy))) return false;
+                            }
+                        }
+                        return true;
+                    };
+                    bool found = false;
+                    for (int oy = 0; oy < footprint_height && !found; oy++) {
+                        for (int ox = 0; ox < footprint_width && !found; ox++) {
+                            if (fits(x - ox, y - oy)) {
+                                origin_chunk = Vector2i(x - ox, y - oy);
+                                found = true;
+                            }
+                        }
+                    }
+                    if (!found) continue;
+                } else if (rotation == WorldCoords::ROT_SOUTH) {
+                    origin_chunk.y -= footprint_height - 1;
+                } else if (rotation == WorldCoords::ROT_EAST) {
+                    origin_chunk.x -= footprint_width - 1;
                 }
                 placement_candidates.push_back({
                     Vector2i(x, y), origin_chunk, chunk_id, structure_id, structure->size, placed_size, rotation,
@@ -962,20 +1298,20 @@ Dictionary WorldGenerator::init_region(const Vector2i& regionPos, int world_seed
         if (palace_structures && !palace_structures->empty()) {
             for (int y = 0; y < WorldCoords::REGION_SIZE; y++) {
                 for (int x = 0; x < WorldCoords::REGION_SIZE; x++) {
-                    if (cityGenGrid.getPixel(x, y).id != city_palace_id) continue;
-                    if ((x > 0 && cityGenGrid.getPixel(x - 1, y).id == city_palace_id) ||
-                        (y > 0 && cityGenGrid.getPixel(x, y - 1).id == city_palace_id)) {
+                    if (type_at(x, y) != overmap::Type::PALACE) continue;
+                    if ((x > 0 && type_at(x - 1, y) == overmap::Type::PALACE) ||
+                        (y > 0 && type_at(x, y - 1) == overmap::Type::PALACE)) {
                         continue;
                     }
 
                     int palace_width = 0;
                     while (x + palace_width < WorldCoords::REGION_SIZE &&
-                           cityGenGrid.getPixel(x + palace_width, y).id == city_palace_id) {
+                           type_at(x + palace_width, y) == overmap::Type::PALACE) {
                         palace_width++;
                     }
                     int palace_height = 0;
                     while (y + palace_height < WorldCoords::REGION_SIZE &&
-                           cityGenGrid.getPixel(x, y + palace_height).id == city_palace_id) {
+                           type_at(x, y + palace_height) == overmap::Type::PALACE) {
                         palace_height++;
                     }
 
@@ -1006,85 +1342,6 @@ Dictionary WorldGenerator::init_region(const Vector2i& regionPos, int world_seed
                 }
             }
         }
-
-        // Multi-chunk wilderness structures need to be planned as one instance
-        // before the remaining wilderness cells are filled with forest/plains.
-        // This keeps their footprint contiguous and lets the normal structure
-        // context/rendering and save data handle them just like palace layouts.
-        for (const CityChunkSpawnInfo& rule : city_chunk_db->get_wilderness_spawn_chunks()) {
-            const Vector2i requested_footprint = rule.wilderness_footprint;
-            if (requested_footprint.x <= 1 && requested_footprint.y <= 1) continue;
-
-            const ChunkInfo* chunk_info = city_chunk_db->get_chunk_info(rule.id);
-            if (!chunk_info || chunk_info->structure_type.is_empty() ||
-                chunk_info->wilderness_spawn_chance <= 0.0f) {
-                continue;
-            }
-
-            const std::vector<String>* structures = s_db->get_structure_ids_by_type(chunk_info->structure_type);
-            if (!structures || structures->empty()) continue;
-
-            for (int y = 0; y + requested_footprint.y <= WorldCoords::REGION_SIZE; y += requested_footprint.y) {
-                for (int x = 0; x + requested_footprint.x <= WorldCoords::REGION_SIZE; x += requested_footprint.x) {
-                    const Vector2i global_anchor(
-                        regionPos.x * WorldCoords::REGION_SIZE + x,
-                        regionPos.y * WorldCoords::REGION_SIZE + y
-                    );
-                    Rng::Seeded spawn_rng = Rng::at(
-                        static_cast<uint32_t>(world_seed),
-                        global_anchor,
-                        Rng::BIOME,
-                        0x42414E4449544341ULL + static_cast<uint64_t>(rule.id) // "BANDITCA"
-                    );
-                    if (!spawn_rng.chance(chunk_info->wilderness_spawn_chance)) continue;
-
-                    const uint64_t structure_hash = Rng::hash_pos(
-                        static_cast<uint32_t>(world_seed),
-                        global_anchor,
-                        Rng::BIOME
-                    ) ^ static_cast<uint64_t>(rule.id);
-                    const String structure_id = (*structures)[structure_hash % structures->size()];
-                    const StructureInfo* structure = s_db->get_structure_info(structure_id);
-                    if (!structure || structure->size.x <= 0 || structure->size.y <= 0 ||
-                        structure->placement_rotations.empty()) {
-                        continue;
-                    }
-
-                    const uint8_t rotation = structure->placement_rotations[
-                        structure_hash % structure->placement_rotations.size()
-                    ];
-                    const Vector2i placed_size = get_rotated_surface_feature_size(structure->size, rotation);
-                    const int footprint_width = (placed_size.x + WorldCoords::CHUNK_SIZE - 1) / WorldCoords::CHUNK_SIZE;
-                    const int footprint_height = (placed_size.y + WorldCoords::CHUNK_SIZE - 1) / WorldCoords::CHUNK_SIZE;
-                    if (footprint_width != requested_footprint.x || footprint_height != requested_footprint.y) {
-                        continue;
-                    }
-
-                    bool open_wilderness = true;
-                    for (int dy = 0; dy < footprint_height && open_wilderness; dy++) {
-                        for (int dx = 0; dx < footprint_width; dx++) {
-                            if (cityGenGrid.getPixel(x + dx, y + dy).id != id_void) {
-                                open_wilderness = false;
-                                break;
-                            }
-                        }
-                    }
-                    if (!open_wilderness) continue;
-
-                    placement_candidates.push_back({
-                        Vector2i(x, y),
-                        Vector2i(x, y),
-                        rule.id,
-                        structure_id,
-                        structure->size,
-                        placed_size,
-                        rotation,
-                        footprint_width * footprint_height,
-                        false
-                    });
-                }
-            }
-        }
     }
 
     std::sort(placement_candidates.begin(), placement_candidates.end(), [](const CityPlacementCandidate& a, const CityPlacementCandidate& b) {
@@ -1111,12 +1368,10 @@ Dictionary WorldGenerator::init_region(const Vector2i& regionPos, int world_seed
                     break;
                 }
 
-                const uint16_t lot_id = cityGenGrid.getPixel(x, y).id;
+                const overmap::Type lot = type_at(x, y);
                 const bool wrong_lot = candidate.requires_palace_lot
-                    ? lot_id != city_palace_id
-                    : lot_id == id_road || lot_id == id_alley || lot_id == city_wall_id ||
-                        lot_id == city_gate_id || lot_id == city_water_id || lot_id == city_palace_id || lot_id == city_plaza_id ||
-                        lot_id == id_forest || lot_id == id_plains;
+                    ? lot != overmap::Type::PALACE
+                    : !overmap::is_lot(lot) && !overmap::is_wild_land(lot) && !overmap::is_camp(lot);
                 if (wrong_lot) {
                     can_place = false;
                     break;
@@ -1149,144 +1404,87 @@ Dictionary WorldGenerator::init_region(const Vector2i& regionPos, int world_seed
         }
     }
 
-    Dictionary result;
-    for (int y = 0; y < WorldCoords::REGION_SIZE; y++) {
-        for (int x = 0; x < WorldCoords::REGION_SIZE; x++) {
-            CityPixel pixel = cityGenGrid.getPixel(x, y);
-            uint16_t chunk_id = pixel.id;
-            const int gx = regionPos.x * WorldCoords::REGION_SIZE + x;
-            const int gy = regionPos.y * WorldCoords::REGION_SIZE + y;
-            const uint64_t planned_key = WorldCoords::pack_coords(gx, gy);
-            auto planned_it = planned_city_chunks.find(planned_key);
-            
+    r_region.chunks.assign(size * size, 0);
+    r_region.land.assign(size * size, 0);
+    for (int y = 0; y < size; y++) {
+        for (int x = 0; x < size; x++) {
+            const overmap::Type type = type_at(x, y);
+            if (land[y * size + x] != overmap::Type::NONE) r_region.land[y * size + x] = chunk_of(land[y * size + x]);
+            uint16_t chunk_id = chunk_of(type);
+            uint8_t rot = overmap::is_lot(type) ? lot_rotation(x, y) : WorldCoords::ROT_SOUTH;
+            const int gx = regionPos.x * size + x;
+            const int gy = regionPos.y * size + y;
+            auto planned_it = planned_city_chunks.find(WorldCoords::pack_coords(gx, gy));
+
             if (planned_it != planned_city_chunks.end()) {
                 chunk_id = static_cast<uint16_t>(planned_it->second & WorldCoords::ID_MASK);
-                pixel.meta = static_cast<uint8_t>(planned_it->second >> WorldCoords::ORIENTATION_SHIFT);
-            } else if (chunk_id == id_void) {
-                uint32_t h = get_hash(gx, gy, static_cast<uint32_t>(world_seed));
-
-                ChunkDb* chunk_db = ChunkDb::get_singleton();
-                if (chunk_db) {
-                    for (const CityChunkSpawnInfo& spawn_info : chunk_db->get_wilderness_spawn_chunks()) {
-                        if (spawn_info.wilderness_footprint.x > 1 || spawn_info.wilderness_footprint.y > 1) continue;
-                        const ChunkInfo* spawn_chunk = chunk_db->get_chunk_info(spawn_info.id);
-                        if (!spawn_chunk || spawn_chunk->wilderness_spawn_chance <= 0.0f) continue;
-
-                        Rng::Seeded spawn_rng = Rng::at(
-                            static_cast<uint32_t>(world_seed),
-                            Vector2i(gx, gy),
-                            Rng::BIOME,
-                            0x44554E47454F4E53ULL + static_cast<uint64_t>(spawn_info.id) // "DUNGEONS"
-                        );
-                        if (spawn_rng.chance(spawn_chunk->wilderness_spawn_chance)) {
-                            chunk_id = spawn_info.id;
-                            break;
-                        }
-                    }
-                }
-
-                if (chunk_id == id_void) {
-                    chunk_id = (h % 100 < 50) ? id_forest : id_plains;
-                }
-            } else if (chunk_id == id_building) {
-                ChunkDb* chunk_db = ChunkDb::get_singleton();
-                if (chunk_db) {
-                    const int city_distance_sq = city_distance_sq_by_cell[y * WorldCoords::REGION_SIZE + x];
-                    auto assignment_it = assigned_city_chunks.find(planned_key);
-                    if (assignment_it != assigned_city_chunks.end()) {
-                        chunk_id = assignment_it->second;
-                    } else {
-                        chunk_id = pick_city_spawn_chunk(*chunk_db, city_distance_sq, max_city_distance_sq, Vector2i(gx, gy), world_seed);
-                    }
-                }
+                rot = static_cast<uint8_t>(planned_it->second >> WorldCoords::ORIENTATION_SHIFT);
             }
 
-            uint8_t rot = pixel.meta & WorldCoords::ROTATION_MASK;
-
-            uint64_t key = planned_key;
-
-            const uint32_t packed_chunk = (static_cast<uint32_t>(rot) << WorldCoords::ORIENTATION_SHIFT) | chunk_id;
-            surface_chunks[key] = packed_chunk;
+            const uint32_t packed_chunk = (static_cast<uint32_t>(rot & WorldCoords::ROTATION_MASK) << WorldCoords::ORIENTATION_SHIFT) | chunk_id;
+            r_region.chunks[y * size + x] = packed_chunk;
             if (chunk_id == id_crypt_entrance) {
                 set_biome_chunk_data(gx, gy, -1, packed_chunk);
                 set_biome_chunk_data(gx, gy, -2, packed_chunk);
             }
-            result[key] = id_reg->get_string(chunk_id);
         }
     }
 
-    apply_auto_tiling(regionPos);
-    rebuild_sewer_network(world_seed);
-    return result;
+    apply_auto_tiling(r_region);
 }
 
-void WorldGenerator::apply_auto_tiling(const Vector2i& p_region_pos) {
+void WorldGenerator::apply_auto_tiling(Region& r_region) {
     ChunkDb* chunk_db = ChunkDb::get_singleton();
     TagRegistry* tag_reg = TagRegistry::get_singleton();
-    uint16_t road_tag_id = tag_reg ? tag_reg->get_tag_id("ROAD") : 0;
+    const uint16_t road_tag_id = tag_reg ? tag_reg->get_tag_id("ROAD") : 0;
+    const int size = WorldCoords::REGION_SIZE;
 
-    std::vector<uint16_t> grid(WorldCoords::REGION_SIZE * WorldCoords::REGION_SIZE, 0);
-    std::vector<uint64_t> chunk_keys;
-    auto& surface_chunks = get_surface_biome_overrides();
-    chunk_keys.reserve(surface_chunks.size());
+    auto id_at = [&](int p_x, int p_y) -> uint16_t {
+        if (p_x < 0 || p_y < 0 || p_x >= size || p_y >= size) return 0;
+        return static_cast<uint16_t>(r_region.chunks[p_y * size + p_x] & WorldCoords::ID_MASK);
+    };
 
-    for (auto& pair : surface_chunks) {
-        chunk_keys.push_back(pair.first);
-        Vector2i pos = WorldCoords::unpack_coords(pair.first);
-        int rel_x = pos.x - p_region_pos.x * WorldCoords::REGION_SIZE;
-        int rel_y = pos.y - p_region_pos.y * WorldCoords::REGION_SIZE;
-        if (rel_x >= 0 && rel_x < WorldCoords::REGION_SIZE && rel_y >= 0 && rel_y < WorldCoords::REGION_SIZE) {
-            grid[rel_y * WorldCoords::REGION_SIZE + rel_x] = static_cast<uint16_t>(pair.second & WorldCoords::ID_MASK);
+    for (int y = 0; y < size; y++) {
+        for (int x = 0; x < size; x++) {
+            const uint16_t chunk_id = id_at(x, y);
+            auto it_rule = biome_rules.find(chunk_id);
+            if (it_rule == biome_rules.end() || !it_rule->second.auto_tiled) continue;
+
+            uint32_t mask = 0;
+            auto check_neighbor = [&](int p_dx, int p_dy, WorldCoords::NeighborBits p_bit) {
+                const uint16_t n_id = id_at(x + p_dx, y + p_dy);
+                if (n_id == 0) return;
+                const bool connects = n_id == chunk_id ||
+                    (chunk_id == id_alley && chunk_db && road_tag_id != 0 && chunk_db->has_tag(n_id, road_tag_id)) ||
+                    (chunk_id == id_road && n_id == id_gate);
+                if (connects) mask |= p_bit;
+            };
+            check_neighbor(0, -1, WorldCoords::NEIGH_NORTH);
+            check_neighbor(1, 0, WorldCoords::NEIGH_EAST);
+            check_neighbor(0, 1, WorldCoords::NEIGH_SOUTH);
+            check_neighbor(-1, 0, WorldCoords::NEIGH_WEST);
+
+            uint32_t& packed = r_region.chunks[y * size + x];
+            packed = (packed & ~(WorldCoords::NEIGHBOR_MASK << WorldCoords::NEIGHBOR_SHIFT)) | (mask << WorldCoords::NEIGHBOR_SHIFT);
         }
     }
+}
 
-    for (uint64_t key : chunk_keys) {
-        uint32_t packed = surface_chunks[key];
-        uint16_t chunk_id = static_cast<uint16_t>(packed & WorldCoords::ID_MASK);
-
-        auto it_rule = biome_rules.find(chunk_id);
-        if (it_rule == biome_rules.end() || !it_rule->second.auto_tiled) continue;
-
-        Vector2i pos = WorldCoords::unpack_coords(key);
-        int rel_x = pos.x - p_region_pos.x * WorldCoords::REGION_SIZE;
-        int rel_y = pos.y - p_region_pos.y * WorldCoords::REGION_SIZE;
-
-        uint32_t mask = 0;
-        bool current_is_alley = (chunk_id == id_alley);
-
-        auto get_grid_id = [&](int nx, int ny) -> uint16_t {
-            if (nx < 0 || nx >= WorldCoords::REGION_SIZE || ny < 0 || ny >= WorldCoords::REGION_SIZE) {
-                int gx = p_region_pos.x * WorldCoords::REGION_SIZE + nx;
-                int gy = p_region_pos.y * WorldCoords::REGION_SIZE + ny;
-                uint64_t n_key = WorldCoords::pack_coords(gx, gy);
-                auto n_it = surface_chunks.find(n_key);
-                return (n_it != surface_chunks.end()) ? static_cast<uint16_t>(n_it->second & WorldCoords::ID_MASK) : 0;
-            }
-            return grid[ny * WorldCoords::REGION_SIZE + nx];
-        };
-
-        auto check_neighbor = [&](int dx, int dy, WorldCoords::NeighborBits bit) {
-            uint16_t n_id = get_grid_id(rel_x + dx, rel_y + dy);
-            if (n_id != 0) {
-                bool neighbor_connects = false;
-                if (current_is_alley && chunk_db && road_tag_id != 0) {
-                    if (chunk_db->has_tag(n_id, road_tag_id)) neighbor_connects = true;
-                }
-                if (!neighbor_connects && chunk_id == id_road && n_id == id_gate) {
-                    neighbor_connects = true;
-                }
-                if (!neighbor_connects && n_id == chunk_id) neighbor_connects = true;
-                if (neighbor_connects) mask |= bit;
-            }
-        };
-
-        check_neighbor(0, -1, WorldCoords::NEIGH_NORTH);
-        check_neighbor(1, 0, WorldCoords::NEIGH_EAST);
-        check_neighbor(0, 1, WorldCoords::NEIGH_SOUTH);
-        check_neighbor(-1, 0, WorldCoords::NEIGH_WEST);
-
-        surface_chunks[key] = (packed & ~(WorldCoords::NEIGHBOR_MASK << WorldCoords::NEIGHBOR_SHIFT)) | (mask << WorldCoords::NEIGHBOR_SHIFT);
+// Ground is the group's first tile or one of its patches; each patch grows where its own noise
+// is high enough to cover its share of the ground, in clumps several tiles across.
+uint16_t WorldGenerator::pick_ground_tile(const BiomeInfo& info, int x, int y) {
+    const uint16_t tile = pick_weighted_tile(info, get_hash(x, y, static_cast<uint32_t>(world_seed)));
+    if (info.patches.empty()) return tile;
+    const uint16_t base = info.ground_tiles[0].id;
+    bool ground = tile == base;
+    for (const GroundPatch& patch : info.patches) ground |= tile == patch.id;
+    if (!ground) return tile;
+    for (size_t i = 0; i < info.patches.size(); i++) {
+        if (patch_noise(static_cast<uint32_t>(world_seed), x, y, PATCH_SALT + static_cast<int>(i) * 2) > info.patches[i].level) {
+            return info.patches[i].id;
+        }
     }
+    return base;
 }
 
 uint16_t WorldGenerator::pick_weighted_tile(const BiomeInfo& info, uint32_t hash) {
@@ -1344,18 +1542,11 @@ uint16_t WorldGenerator::get_alley_surface_tile(int p_local_x, int p_local_y, in
     const int south_dist = WorldCoords::CHUNK_SIZE - 1 - p_local_y;
 
     ChunkDb* chunk_db = ChunkDb::get_singleton();
-    const BiomeLayer* surface_layer = get_biome_layer(0);
     const int chunk_x = WorldCoords::chunk_coord(p_world_x);
     const int chunk_y = WorldCoords::chunk_coord(p_world_y);
 
     auto get_surface_chunk_id = [&](int p_chunk_x, int p_chunk_y) -> uint16_t {
-        if (!surface_layer) return 0;
-
-        const uint64_t key = WorldCoords::pack_coords(p_chunk_x, p_chunk_y);
-        auto it = surface_layer->overrides.find(key);
-        if (it == surface_layer->overrides.end()) return 0;
-
-        return static_cast<uint16_t>(it->second & WorldCoords::ID_MASK);
+        return static_cast<uint16_t>(get_surface_chunk_data(p_chunk_x, p_chunk_y) & WorldCoords::ID_MASK);
     };
 
     auto is_road_network_chunk = [&](uint16_t p_chunk_id) -> bool {
@@ -1364,7 +1555,7 @@ uint16_t WorldGenerator::get_alley_surface_tile(int p_local_x, int p_local_y, in
     };
 
     auto has_complete_road_network_corner = [&](int p_offset_x, int p_offset_y) -> bool {
-        if (!chunk_db || !surface_layer || tag_road == 0) return false;
+        if (!chunk_db || tag_road == 0) return false;
 
         const uint16_t current_id = get_surface_chunk_id(chunk_x, chunk_y);
         const uint16_t side_x_id = get_surface_chunk_id(chunk_x + p_offset_x, chunk_y);
@@ -1454,7 +1645,7 @@ bool WorldGenerator::alley_garden_strip_has_building_entrance(
     int p_world_y,
     WorldCoords::NeighborBits p_side,
     int p_world_seed
-) const {
+) {
     int adjacent_chunk_x = WorldCoords::chunk_coord(p_world_x);
     int adjacent_chunk_y = WorldCoords::chunk_coord(p_world_y);
     uint8_t required_rotation = WorldCoords::ROT_SOUTH;
@@ -1485,14 +1676,7 @@ bool WorldGenerator::alley_garden_strip_has_building_entrance(
             return false;
     }
 
-    const BiomeLayer* surface_layer = get_biome_layer(0);
-    if (!surface_layer) return false;
-
-    uint64_t adjacent_key = WorldCoords::pack_coords(adjacent_chunk_x, adjacent_chunk_y);
-    auto chunk_it = surface_layer->overrides.find(adjacent_key);
-    if (chunk_it == surface_layer->overrides.end()) return false;
-
-    const uint32_t packed = chunk_it->second;
+    const uint32_t packed = get_surface_chunk_data(adjacent_chunk_x, adjacent_chunk_y);
     const uint16_t adjacent_chunk_id = static_cast<uint16_t>(packed & WorldCoords::ID_MASK);
     const uint8_t adjacent_rotation = static_cast<uint8_t>((packed >> WorldCoords::ORIENTATION_SHIFT) & WorldCoords::ROTATION_MASK);
     if (adjacent_rotation != required_rotation) return false;
@@ -1531,6 +1715,8 @@ bool WorldGenerator::alley_garden_strip_has_building_entrance(
 
 uint32_t WorldGenerator::get_biome_chunk_data(int p_chunk_x, int p_chunk_y, int p_z, int) {
     setup_biome_rules();
+    const uint32_t surface_data = get_surface_chunk_data(p_chunk_x, p_chunk_y);
+    if (p_z == 0) return surface_data;
     const BiomeLayer* layer = get_biome_layer(p_z);
     if (!layer) return get_default_biome_chunk_data(p_z);
 
@@ -1548,26 +1734,14 @@ uint16_t WorldGenerator::get_biome_id_for_cell(int x, int y, int z, int world_se
         WorldCoords::chunk_coord(x), WorldCoords::chunk_coord(y), z, world_seed);
 }
 
-uint16_t WorldGenerator::get_chunk_id_for_cell(int x, int y) const {
-    int cx = WorldCoords::chunk_coord(x);
-    int cy = WorldCoords::chunk_coord(y);
-    uint64_t chunk_key = WorldCoords::pack_coords(cx, cy);
-    const BiomeLayer* layer = get_biome_layer(0);
-    if (!layer) return id_void;
-    auto it = layer->overrides.find(chunk_key);
-    if (it == layer->overrides.end()) return id_void;
-    return static_cast<uint16_t>(it->second & WorldCoords::ID_MASK);
+uint16_t WorldGenerator::get_chunk_id_for_cell(int x, int y) {
+    const uint32_t packed = get_surface_chunk_data(WorldCoords::chunk_coord(x), WorldCoords::chunk_coord(y));
+    return static_cast<uint16_t>(packed & WorldCoords::ID_MASK);
 }
 
-uint8_t WorldGenerator::get_chunk_rotation_for_cell(int x, int y) const {
-    int cx = WorldCoords::chunk_coord(x);
-    int cy = WorldCoords::chunk_coord(y);
-    uint64_t chunk_key = WorldCoords::pack_coords(cx, cy);
-    const BiomeLayer* layer = get_biome_layer(0);
-    if (!layer) return WorldCoords::ROT_SOUTH;
-    auto it = layer->overrides.find(chunk_key);
-    if (it == layer->overrides.end()) return WorldCoords::ROT_SOUTH;
-    return static_cast<uint8_t>((it->second >> WorldCoords::ORIENTATION_SHIFT) & WorldCoords::ROTATION_MASK);
+uint8_t WorldGenerator::get_chunk_rotation_for_cell(int x, int y) {
+    const uint32_t packed = get_surface_chunk_data(WorldCoords::chunk_coord(x), WorldCoords::chunk_coord(y));
+    return static_cast<uint8_t>((packed >> WorldCoords::ORIENTATION_SHIFT) & WorldCoords::ROTATION_MASK);
 }
 
 String WorldGenerator::get_structure_id_for_chunk(uint16_t p_chunk_id) const {
@@ -1581,11 +1755,11 @@ String WorldGenerator::get_structure_id_for_chunk(uint16_t p_chunk_id) const {
     return structures->front();
 }
 
-String WorldGenerator::get_structure_id_for_cell(int x, int y, int world_seed) const {
+String WorldGenerator::get_structure_id_for_cell(int x, int y, int world_seed) {
     return get_structure_id_for_cell(x, y, 0, world_seed);
 }
 
-String WorldGenerator::get_structure_id_for_cell(int x, int y, int z, int world_seed) const {
+String WorldGenerator::get_structure_id_for_cell(int x, int y, int z, int world_seed) {
     uint16_t chunk_id = get_chunk_id_for_cell(x, y);
     ChunkDb* chunk_db = ChunkDb::get_singleton();
     const ChunkInfo* chunk_info = chunk_db ? chunk_db->get_chunk_info(chunk_id) : nullptr;
@@ -1617,25 +1791,22 @@ uint16_t WorldGenerator::get_base_surface_tile(int x, int y, int world_seed) {
     uint64_t chunk_key = WorldCoords::pack_coords(cx, cy);
 
     if (!last_chunk_valid || last_chunk_key != chunk_key) {
-        const BiomeLayer* surface_layer = get_biome_layer(0);
-        if (!surface_layer) {
-            last_chunk_valid = false;
-            return id_void;
-        }
-        auto it = surface_layer->overrides.find(chunk_key);
-        if (it == surface_layer->overrides.end()) {
-            last_chunk_valid = false;
-            return id_void;
-        }
-        
-        uint32_t packed = it->second;
+        const uint32_t packed = get_surface_chunk_data(cx, cy);
         last_chunk_id = static_cast<uint16_t>(packed & WorldCoords::ID_MASK);
         last_chunk_rotation = static_cast<uint8_t>(packed >> WorldCoords::ORIENTATION_SHIFT);
         last_chunk_neighbors = static_cast<uint8_t>((packed >> WorldCoords::NEIGHBOR_SHIFT) & WorldCoords::NEIGHBOR_MASK);
         last_chunk_key = chunk_key;
-        
-        auto it_rule = biome_rules.find(last_chunk_id);
+
+        const uint16_t land_id = get_surface_land_id(cx, cy);
+        auto it_rule = biome_rules.find(land_id ? land_id : last_chunk_id);
         last_biome_ptr = (it_rule != biome_rules.end()) ? &it_rule->second : nullptr;
+        last_water = get_water(cx, cy, last_chunk_id);
+        last_bridge = last_chunk_id == chunk_of(overmap::Type::BRIDGE);
+        const bool crossing = last_bridge || last_chunk_id == chunk_of(overmap::Type::FORD);
+        last_crossing_roads = last_water && crossing ? road_neighbours(cx, cy) : 0;
+        last_rows = chunk_has(last_chunk_id, tag_crop) ? field_rows(cx, cy, last_chunk_id) : FieldRows{};
+        last_hedgerow = last_biome_ptr && last_chunk_id == chunk_of(overmap::Type::HEDGEROW);
+        if (last_hedgerow) setup_hedgerow(cx, cy);
         last_chunk_valid = true;
     }
 
@@ -1697,10 +1868,26 @@ uint16_t WorldGenerator::get_base_surface_tile(int x, int y, int world_seed) {
         if (tile_id != id_void) return tile_id;
     }
 
-    if (last_biome_ptr) {
-        uint32_t h = get_hash(x, y, static_cast<uint32_t>(world_seed));
-        return pick_weighted_tile(*last_biome_ptr, h);
+    if (last_water) {
+        int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
+        int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
+        const uint8_t water = last_water->tiles[ly * WorldCoords::CHUNK_SIZE + lx];
+        if (water == WET_PLANT) return last_water->plant;
+        if (water == SHORE_LAND) {
+            const auto land = biome_rules.find(last_water->land);
+            if (land != biome_rules.end()) return pick_ground_tile(land->second, x, y);
+        } else if (water != overmap::CHANNEL_NONE) {
+            return channel_tile(water, x, y, lx, ly);
+        }
     }
+
+    if (last_rows.crop) return crop_tile(last_rows, x, y);
+    if (last_hedgerow) {
+        int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
+        int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
+        return hedgerow_tile(x, y, lx, ly);
+    }
+    if (last_biome_ptr) return pick_ground_tile(*last_biome_ptr, x, y);
 
     return id_void;
 }
@@ -2785,11 +2972,7 @@ uint16_t WorldGenerator::get_dungeon_tile(int x, int y, int z, int world_seed) {
         }
     }
 
-    if (!dungeon_entrance_cache_valid) {
-        rebuild_dungeon_entrance_cache();
-    }
-
-    for (const DungeonEntranceRef& entrance : dungeon_entrance_cache) {
+    for (const DungeonEntranceRef& entrance : get_dungeon_entrances_near(x, y)) {
         if (entrance.start_z != z) continue;
 
         DungeonLayout* layout = get_or_create_dungeon_layout(entrance.dungeon_type, entrance.entrance_chunk, world_seed);
@@ -2863,11 +3046,7 @@ DungeonStructureContext WorldGenerator::get_dungeon_structure_context(int x, int
         }
     }
 
-    if (!dungeon_entrance_cache_valid) {
-        rebuild_dungeon_entrance_cache();
-    }
-
-    for (const DungeonEntranceRef& entrance : dungeon_entrance_cache) {
+    for (const DungeonEntranceRef& entrance : get_dungeon_entrances_near(x, y)) {
         if (entrance.start_z != z) continue;
 
         DungeonLayout* layout = get_or_create_dungeon_layout(entrance.dungeon_type, entrance.entrance_chunk, world_seed);
@@ -2903,9 +3082,11 @@ SurfaceFeatureContext WorldGenerator::get_surface_feature_context(int x, int y, 
     return context;
 }
 
-CityStructureContext WorldGenerator::get_city_structure_context(int x, int y, int z) const {
-    const uint64_t chunk_key = WorldCoords::pack_coords(
-        WorldCoords::chunk_coord(x), WorldCoords::chunk_coord(y));
+CityStructureContext WorldGenerator::get_city_structure_context(int x, int y, int z) {
+    const int chunk_x = WorldCoords::chunk_coord(x);
+    const int chunk_y = WorldCoords::chunk_coord(y);
+    get_region(WorldCoords::region_of_chunk(chunk_x, chunk_y));
+    const uint64_t chunk_key = WorldCoords::pack_coords(chunk_x, chunk_y);
     auto index_it = city_structure_by_chunk.find(chunk_key);
     if (index_it == city_structure_by_chunk.end() || index_it->second >= city_structure_instances.size()) {
         return CityStructureContext{};
@@ -2964,11 +3145,7 @@ String WorldGenerator::get_dungeon_type_for_cell(int x, int y, int z, int world_
         }
     }
 
-    if (!dungeon_entrance_cache_valid) {
-        rebuild_dungeon_entrance_cache();
-    }
-
-    for (const DungeonEntranceRef& entrance : dungeon_entrance_cache) {
+    for (const DungeonEntranceRef& entrance : get_dungeon_entrances_near(x, y)) {
         if (entrance.start_z != z) continue;
 
         DungeonLayout* layout = get_or_create_dungeon_layout(entrance.dungeon_type, entrance.entrance_chunk, world_seed);
@@ -3024,29 +3201,22 @@ uint16_t WorldGenerator::get_base_tile_without_features(int x, int y, int z, int
     ChunkDb* chunk_db = ChunkDb::get_singleton();
     const ChunkInfo* chunk_info = chunk_db ? chunk_db->get_chunk_info(chunk_id) : nullptr;
     if (chunk_info && !chunk_info->structure_type.is_empty() && s_db) {
-        int cx = (x >= 0) ? (x / WorldCoords::CHUNK_SIZE) : ((x - (WorldCoords::CHUNK_SIZE - 1)) / WorldCoords::CHUNK_SIZE);
-        int cy = (y >= 0) ? (y / WorldCoords::CHUNK_SIZE) : ((y - (WorldCoords::CHUNK_SIZE - 1)) / WorldCoords::CHUNK_SIZE);
-        uint64_t chunk_key = WorldCoords::pack_coords(cx, cy);
-        const BiomeLayer* surface_layer = get_biome_layer(0);
-        if (surface_layer) {
-            auto it = surface_layer->overrides.find(chunk_key);
-            if (it == surface_layer->overrides.end()) return id_void;
-            uint8_t rotation = static_cast<uint8_t>(it->second >> WorldCoords::ORIENTATION_SHIFT);
-            int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
-            int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
-            int rx = lx, ry = ly;
-            int max_coord = WorldCoords::CHUNK_SIZE - 1;
-            switch (rotation) {
-                case WorldCoords::ROT_WEST: rx = ly; ry = max_coord - lx; break;
-                case WorldCoords::ROT_NORTH: rx = max_coord - lx; ry = max_coord - ly; break;
-                case WorldCoords::ROT_EAST: rx = max_coord - ly; ry = lx; break;
-            }
-
-            String structure_id = get_structure_id_for_cell(x, y, z, world_seed);
-            uint32_t structure_hash = get_hash(x, y, static_cast<uint32_t>(world_seed));
-            uint16_t tile_id = s_db->get_tile_at(structure_id, rx, ry, z, structure_hash);
-            if (tile_id != id_void) return tile_id;
+        const uint32_t packed = get_surface_chunk_data(WorldCoords::chunk_coord(x), WorldCoords::chunk_coord(y));
+        const uint8_t rotation = static_cast<uint8_t>(packed >> WorldCoords::ORIENTATION_SHIFT);
+        int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
+        int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
+        int rx = lx, ry = ly;
+        const int max_coord = WorldCoords::CHUNK_SIZE - 1;
+        switch (rotation) {
+            case WorldCoords::ROT_WEST: rx = ly; ry = max_coord - lx; break;
+            case WorldCoords::ROT_NORTH: rx = max_coord - lx; ry = max_coord - ly; break;
+            case WorldCoords::ROT_EAST: rx = max_coord - ly; ry = lx; break;
         }
+
+        String structure_id = get_structure_id_for_cell(x, y, z, world_seed);
+        uint32_t structure_hash = get_hash(x, y, static_cast<uint32_t>(world_seed));
+        uint16_t tile_id = s_db->get_tile_at(structure_id, rx, ry, z, structure_hash);
+        if (tile_id != id_void) return tile_id;
     }
 
     uint16_t sewer_tile_id = get_sewer_tile(x, y, z, world_seed);
@@ -3088,99 +3258,17 @@ Array WorldGenerator::get_ore_candidates_for_chunk(int chunk_x, int chunk_y, int
     return ore_generator ? ore_generator->get_candidates_for_chunk(chunk_x, chunk_y, world_seed) : Array();
 }
 
-const std::unordered_map<uint64_t, uint32_t>& WorldGenerator::get_region_chunks() const {
-    static const std::unordered_map<uint64_t, uint32_t> empty;
-    const BiomeLayer* layer = get_biome_layer(0);
-    return layer ? layer->overrides : empty;
-}
-
-void WorldGenerator::set_region_chunks(const std::unordered_map<uint64_t, uint32_t>& chunks) {
-    setup_biome_rules();
-    biome_layers.clear();
-    BiomeLayer layer;
-    layer.z = 0;
-    layer.default_chunk_data = get_default_biome_chunk_data(0);
-    layer.overrides = chunks;
-    biome_layers[0] = std::move(layer);
-    city_structure_instances.clear();
-    city_structure_by_chunk.clear();
-    last_chunk_valid = false;
-    sewer_chunk_cache.clear();
-    sewer_feature_cache.clear();
-    sewer_cache_seed_valid = false;
-    reset_dungeon_cache();
-}
-
-void WorldGenerator::set_biome_layers(const std::unordered_map<int, BiomeLayer>& layers) {
-    setup_biome_rules();
-    biome_layers = layers;
-    city_structure_instances.clear();
-    city_structure_by_chunk.clear();
-    last_chunk_valid = false;
-    sewer_chunk_cache.clear();
-    sewer_feature_cache.clear();
-    sewer_cache_seed_valid = false;
-    reset_dungeon_cache();
-}
-
-Dictionary WorldGenerator::serialize_city_structures() const {
-    Array instances;
-    for (const CityStructureInstance& instance : city_structure_instances) {
-        Dictionary data;
-        data["id"] = instance.structure_id;
-        data["origin"] = Array::make(instance.origin.x, instance.origin.y);
-        data["source_size"] = Array::make(instance.source_size.x, instance.source_size.y);
-        data["placed_size"] = Array::make(instance.placed_size.x, instance.placed_size.y);
-        data["rotation"] = instance.rotation;
-        instances.push_back(data);
-    }
-    Dictionary result;
-    result["instances"] = instances;
-    return result;
-}
-
-void WorldGenerator::deserialize_city_structures(const Array& p_data) {
-    city_structure_instances.clear();
-    city_structure_by_chunk.clear();
-    for (int i = 0; i < p_data.size(); i++) {
-        if (p_data[i].get_type() != Variant::DICTIONARY) continue;
-        Dictionary data = p_data[i];
-        CityStructureInstance instance;
-        instance.structure_id = String(data.get("id", ""));
-        instance.origin = variant_to_vector2i(data.get("origin", Array()), Vector2i());
-        instance.source_size = variant_to_vector2i(data.get("source_size", Array()), Vector2i());
-        instance.placed_size = variant_to_vector2i(data.get("placed_size", Array()), Vector2i());
-        instance.rotation = static_cast<uint8_t>(static_cast<int>(data.get("rotation", 0)) & WorldCoords::ROTATION_MASK);
-        if (instance.structure_id.is_empty() || instance.source_size.x <= 0 || instance.source_size.y <= 0 || instance.placed_size.x <= 0 || instance.placed_size.y <= 0) continue;
-
-        const size_t index = city_structure_instances.size();
-        city_structure_instances.push_back(instance);
-        const int min_chunk_x = WorldCoords::chunk_coord(instance.origin.x);
-        const int min_chunk_y = WorldCoords::chunk_coord(instance.origin.y);
-        const int max_chunk_x =
-            WorldCoords::chunk_coord(instance.origin.x + instance.placed_size.x - 1);
-        const int max_chunk_y =
-            WorldCoords::chunk_coord(instance.origin.y + instance.placed_size.y - 1);
-        for (int chunk_y = min_chunk_y; chunk_y <= max_chunk_y; chunk_y++) {
-            for (int chunk_x = min_chunk_x; chunk_x <= max_chunk_x; chunk_x++) {
-                city_structure_by_chunk[WorldCoords::pack_coords(chunk_x, chunk_y)] = index;
-            }
-        }
-    }
-}
-
-void WorldGenerator::clear_region_chunks() {
-    biome_layers.clear();
-    city_structure_instances.clear();
-    city_structure_by_chunk.clear();
-    invalidate_cache();
-}
-
 void WorldGenerator::invalidate_cache() {
+    regions.clear();
+    last_region = nullptr;
+    biome_layers.clear();
+    city_structure_instances.clear();
+    city_structure_by_chunk.clear();
     last_chunk_valid = false;
+    water_cache.clear();
+    field_of_chunk.clear();
     sewer_chunk_cache.clear();
     sewer_feature_cache.clear();
-    sewer_cache_seed_valid = false;
     reset_dungeon_cache();
     if (ore_generator) ore_generator->clear_cache();
 }

@@ -6,7 +6,7 @@
 #include <vector>
 
 // Where each sprite is on the tilesheets, read from data/tilesets/sprites.json.
-// Things are looked up by section ("tiles", "items", "creatures", "map", "ui") and by
+// Things are looked up by section ("tiles", "items", "creatures", "ui") and by
 // their own id, so data files do not mention sprites. All tilesheets share this layout.
 namespace godot::SpriteList {
 

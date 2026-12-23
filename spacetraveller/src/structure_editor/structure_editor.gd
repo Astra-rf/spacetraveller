@@ -167,6 +167,7 @@ const CONTENT_TYPES := {
 		"erase_label": "erase POI"
 	}
 }
+const TILE_GROUP_PREFIX := "__tg__"
 const CONTENT_CAPTURE_ORDER := ["tile", "npc", "item", "loot_table", "entity_group", "point_of_interest", "tile_group"]
 const CONTENT_PICK_ORDER := ["npc", "item", "loot_table", "entity_group", "point_of_interest", "tile_group", "tile"]
 
@@ -581,6 +582,13 @@ func _label_for_entry(id: String, type: String) -> String:
 func _update_selection_labels() -> void:
 	TileIDLabel1.text = "ID1: " + _label_for_entry(tileID1, tileType1)
 	TileIDLabel2.text = "ID2: " + _label_for_entry(tileID2, tileType2)
+	var pickers := {
+		"tile": TileGrid, "tile_group": TileGroupList,
+		"item": ItemGrid, "loot_table": ItemGroupList,
+		"npc": NpcGrid, "entity_group": NpcGroupList,
+	}
+	for type in pickers:
+		pickers[type].selected_id = tileID1 if type == tileType1 else ""
 
 func get_tool_entry_for_button(button: String) -> Dictionary:
 	if button == "right":
@@ -727,9 +735,12 @@ func place_entry(world_pos: Vector2i, id: String, type: String = "tile", amount:
 	if id.is_empty() and !_is_erase_type(type):
 		return
 	if type == "tile":
-		_remove_tile_group_rule(world_pos)
+		_remove_replaced_tile_group(world_pos, id)
 	elif type == "tile_group":
-		World.place_tile(world_pos.x, world_pos.y, "void")
+		if TileGroupDb.is_object(id):
+			World.clear_object(world_pos.x, world_pos.y)
+		else:
+			World.place_tile(world_pos.x, world_pos.y, "void")
 	elif type == "item" or type == "item_erase":
 		_remove_loot_table_rule(world_pos)
 	elif type == "loot_table" or type == "loot_table_erase":
@@ -775,6 +786,13 @@ func place_entry(world_pos: Vector2i, id: String, type: String = "tile", amount:
 			_remove_tile_group_rule(world_pos)
 		_:
 			World.place_tile(world_pos.x, world_pos.y, id)
+
+# Ground can go under a group of objects; any other tile takes the group's place.
+func _remove_replaced_tile_group(world_pos: Vector2i, tile_id: String) -> void:
+	var group := _has_group_rule_at(world_pos, "tile_group")
+	var goes_under := tile_id != "void" and !TileDb.is_object(tile_id) and !TileDb.is_solid(tile_id)
+	if !group.is_empty() and !(goes_under and TileGroupDb.is_object(group)):
+		_remove_tile_group_rule(world_pos)
 
 func place_npc(world_pos: Vector2i, race_id: String, job_id: String = "") -> bool:
 	if !World or race_id.is_empty():
@@ -1159,9 +1177,9 @@ func _get_item_contents_at(world_pos: Vector2i, local_pos: Vector2i, level_key: 
 func _content_at_type(type: String, world_pos: Vector2i, local_pos: Vector2i, level_key: String, pos_key: String) -> Variant:
 	match type:
 		"tile":
-			var tile_id := str(World.get_tile_at(world_pos.x, world_pos.y))
-			if !tile_id.is_empty() and tile_id != "void":
-				return tile_id
+			var cell: int = World.get_cell(world_pos.x, world_pos.y)
+			if cell != 0:
+				return cell
 		"item":
 			var items := _get_item_contents_at(world_pos, local_pos, level_key)
 			if !items.is_empty():
@@ -1209,12 +1227,14 @@ func _apply_selected_content_options(type: String, rule: Dictionary, is_primary:
 			PoiInitialVisitorSpawn.button_pressed = bool(rule.get("initial_visitor_spawn", false))
 		_set_poi_warning("")
 
+func top_tile(cell: int) -> String:
+	return IdRegistry.get_string(cell >> 16 if cell >> 16 != 0 else cell)
+
 func _select_content_value(type: String, value: Variant, is_primary: bool) -> bool:
 	if type == "tile":
-		var tile_id := str(value).strip_edges()
-		if tile_id.is_empty():
+		if value == null:
 			return false
-		select_entry(tile_id, "tile", is_primary)
+		select_entry(top_tile(value), "tile", is_primary)
 		return true
 	if type == "item":
 		if !(value is Array):
@@ -1268,7 +1288,7 @@ func _clear_content_type_at(type: String, world_pos: Vector2i) -> void:
 func _place_content_value(type: String, world_pos: Vector2i, local_pos: Vector2i, value: Variant) -> void:
 	match type:
 		"tile":
-			World.place_tile(world_pos.x, world_pos.y, str(value))
+			World.set_cell(world_pos.x, world_pos.y, value)
 		"item":
 			if !(value is Array):
 				return
@@ -1806,32 +1826,15 @@ func _clear_current_chunk(clear_rules: bool = false) -> void:
 		for y in range(area_world_origin.y, area_world_origin.y + editor_area_size.y):
 			World.place_tile(x, y, "void")
 
+func _palette_tile(entry: Variant) -> String:
+	if !(entry is Dictionary):
+		return str(entry)
+	if entry.has("tile_group"):
+		return TILE_GROUP_PREFIX + str(entry["tile_group"])
+	return str(entry.get("tile", "void"))
+
 func _level_has_non_void(level_data: Dictionary) -> bool:
-	var palette: Array = level_data.get("palette", [])
-	var blueprint: String = str(level_data.get("blueprint", ""))
-	if palette.is_empty() or blueprint.is_empty():
-		return false
-	var rle: String = blueprint.replace("(", "").replace(")", "").replace("[", "").replace("]", "")
-	for raw_part in rle.split(","):
-		var part: String = raw_part.strip_edges()
-		if part.is_empty():
-			continue
-		var pieces: PackedStringArray = part.split("x")
-		if pieces.size() != 2:
-			continue
-		var count: int = int(pieces[0])
-		var palette_index: int = int(pieces[1])
-		if count <= 0 or palette_index < 0 or palette_index >= palette.size():
-			continue
-		var entry = palette[palette_index]
-		var tile_name := ""
-		if entry is Dictionary:
-			tile_name = str(entry.get("tile", str(entry.get("tile_group", ""))))
-		else:
-			tile_name = str(entry)
-		if tile_name != "void":
-			return true
-	return false
+	return level_data.get("palette", []).any(func(entry): return _palette_tile(entry) != "void")
 
 func _level_has_rules(level_data: Dictionary) -> bool:
 	if !level_data.has("rules"):
@@ -1858,23 +1861,28 @@ func _structure_size_from_variant(value: Variant, fallback: Vector2i = Vector2i(
 func _decode_level_tiles(level_data: Dictionary, source_size: Vector2i) -> Dictionary:
 	if source_size.x <= 0 or source_size.y <= 0:
 		return {"ok": false, "error": "invalid level dimensions"}
-	var total := source_size.x * source_size.y
-	var tiles: Array = []
-	tiles.resize(total)
-	for i in range(total):
-		tiles[i] = "void"
-
-	var palette_var: Variant = level_data.get("palette", [])
-	if !(palette_var is Array):
+	if !(level_data.get("palette", []) is Array):
 		return {"ok": false, "error": "palette is not an array"}
-	var blueprint_var: Variant = level_data.get("blueprint", "")
-	if !(blueprint_var is String):
-		return {"ok": false, "error": "blueprint is not a string"}
-	var palette: Array = palette_var
-	var blueprint: String = blueprint_var
-	var rle: String = blueprint.replace("(", "").replace(")", "").replace("[", "").replace("]", "")
-	var current_pos := 0
+	var palette: Array = level_data.get("palette", [])
+	var total := source_size.x * source_size.y
+	var ground := _decode_tiles(level_data.get("blueprint", ""), palette, total)
+	if !ground.ok:
+		return ground
+	if !level_data.has("objects"):
+		var none: Array = []
+		none.resize(total)
+		none.fill("void")
+		return {"ok": true, "ground": ground.tiles, "objects": none}
+	var objects := _decode_tiles(level_data["objects"], palette, total)
+	if !objects.ok:
+		return objects
+	return {"ok": true, "ground": ground.tiles, "objects": objects.tiles}
 
+func _decode_tiles(blueprint: Variant, palette: Array, total: int) -> Dictionary:
+	if !(blueprint is String):
+		return {"ok": false, "error": "blueprint is not a string"}
+	var tiles: Array = []
+	var rle: String = blueprint.replace("(", "").replace(")", "").replace("[", "").replace("]", "")
 	for raw_part in rle.split(","):
 		var part: String = raw_part.strip_edges()
 		if part.is_empty():
@@ -1886,20 +1894,13 @@ func _decode_level_tiles(level_data: Dictionary, source_size: Vector2i) -> Dicti
 		var palette_index: int = int(pieces[1])
 		if count <= 0 or palette_index < 0 or palette_index >= palette.size():
 			return {"ok": false, "error": "invalid RLE run '" + part + "'"}
-		if count > total - current_pos:
+		if count > total - tiles.size():
 			return {"ok": false, "error": "RLE exceeds " + str(total) + " cells"}
-		var tile_id := "void"
-		var entry = palette[palette_index]
-		if entry is Dictionary:
-			tile_id = str(entry.get("tile", str(entry.get("tile_group", ""))))
-		else:
-			tile_id = str(entry)
+		var tile_id := _palette_tile(palette[palette_index])
 		for _i in range(count):
-			tiles[current_pos] = tile_id
-			current_pos += 1
-
-	if current_pos != total:
-		return {"ok": false, "error": "RLE has " + str(current_pos) + " cells; expected " + str(total)}
+			tiles.append(tile_id)
+	if tiles.size() != total:
+		return {"ok": false, "error": "RLE has " + str(tiles.size()) + " cells; expected " + str(total)}
 	return {"ok": true, "tiles": tiles}
 
 func _validate_levels(levels_to_validate: Dictionary, size: Vector2i, structure_id: String = "") -> bool:
@@ -1914,46 +1915,28 @@ func _validate_levels(levels_to_validate: Dictionary, size: Vector2i, structure_
 			return false
 	return true
 
-func _append_rle_run(parts: PackedStringArray, palette: Array, id_to_index: Dictionary, tile_id: String, count: int) -> void:
-	if count <= 0:
-		return
-	if !id_to_index.has(tile_id):
-		id_to_index[tile_id] = palette.size()
-		palette.append(tile_id)
-	parts.append("%dx%d" % [count, int(id_to_index[tile_id])])
-
-func _encode_tiles_to_level(tiles: Array) -> Dictionary:
+func _encode_tiles_to_level(ground: Array, objects: Array) -> Dictionary:
 	var palette: Array = []
-	var id_to_index: Dictionary = {}
+	var level := {"blueprint": _encode_tiles(ground, palette)}
+	if objects.any(func(tile_id): return tile_id != "void"):
+		level["objects"] = _encode_tiles(objects, palette)
+	level["palette"] = palette.map(func(tile_id: String) -> Dictionary:
+		if tile_id.begins_with(TILE_GROUP_PREFIX):
+			return {"tile_group": tile_id.trim_prefix(TILE_GROUP_PREFIX)}
+		return {"tile": tile_id})
+	return level
+
+func _encode_tiles(tiles: Array, palette: Array) -> String:
 	var parts := PackedStringArray()
-	var current_id := ""
-	var count := 0
-
-	for tile_id_variant in tiles:
-		var tile_id := str(tile_id_variant)
-		if tile_id.is_empty():
-			tile_id = "void"
-		if tile_id == current_id:
-			count += 1
-		else:
-			_append_rle_run(parts, palette, id_to_index, current_id, count)
-			current_id = tile_id
-			count = 1
-	_append_rle_run(parts, palette, id_to_index, current_id, count)
-
-	# Convert palette from strings to dict format
-	var dict_palette: Array = []
-	for entry in palette:
-		var s := str(entry)
-		if s.begins_with("__tg__"):
-			dict_palette.append({"tile_group": s.trim_prefix("__tg__")})
-		else:
-			dict_palette.append({"tile": s})
-
-	return {
-		"palette": dict_palette,
-		"blueprint": "(" + ", ".join(parts) + ")"
-	}
+	var run_start := 0
+	for i in range(1, tiles.size() + 1):
+		if i < tiles.size() and tiles[i] == tiles[run_start]:
+			continue
+		if !palette.has(tiles[run_start]):
+			palette.append(tiles[run_start])
+		parts.append("%dx%d" % [i - run_start, palette.find(tiles[run_start])])
+		run_start = i
+	return "(" + ", ".join(parts) + ")"
 
 func _rule_pos_from_variant(value: Variant) -> Vector2i:
 	if value is Vector2i:
@@ -2216,50 +2199,20 @@ func _split_editor_rules_from_levels(imported_levels: Dictionary, root_size: Vec
 			_create_tile_group_rules_from_palette(str(key), value, root_size)
 
 func _create_tile_group_rules_from_palette(key: String, level_data: Dictionary, size: Vector2i) -> void:
-	var palette: Array = level_data.get("palette", [])
-	var blueprint: String = str(level_data.get("blueprint", ""))
-	var total := size.x * size.y
-	if total <= 0:
+	var decoded := _decode_level_tiles(level_data, size)
+	if !decoded.ok:
 		return
-
-	var tg_indices := {}
-	for i in range(palette.size()):
-		var entry = palette[i]
-		if entry is Dictionary:
-			var tg := str(entry.get("tile_group", ""))
-			if !tg.is_empty():
-				tg_indices[i] = tg
-
-	if tg_indices.is_empty():
-		return
-
-	var rle: String = blueprint.replace("(", "").replace(")", "").replace("[", "").replace("]", "")
-	var current_pos := 0
-	for raw_part in rle.split(","):
-		var part: String = raw_part.strip_edges()
-		if part.is_empty():
-			continue
-		var pieces: PackedStringArray = part.split("x")
-		if pieces.size() != 2:
-			continue
-		var count: int = int(pieces[0])
-		var palette_index: int = int(pieces[1])
-		if !tg_indices.has(palette_index):
-			current_pos += count
-			continue
-		var tg_name: String = tg_indices[palette_index]
-		var rules := _get_level_rule_dict(editor_tile_group_rules_by_level, key)
-		for _i in range(count):
-			if current_pos >= total:
-				return
-			var x := current_pos % size.x
-			var y := current_pos / size.x
-			rules[_pos_key(Vector2i(x, y))] = {
+	for tiles: Array in [decoded.ground, decoded.objects]:
+		for i in range(tiles.size()):
+			var tile_id: String = tiles[i]
+			if !tile_id.begins_with(TILE_GROUP_PREFIX):
+				continue
+			var pos := Vector2i(i % size.x, i / size.x)
+			_get_level_rule_dict(editor_tile_group_rules_by_level, key)[_pos_key(pos)] = {
 				"type": "tile_group_ref",
-				"tile_group": tg_name,
-				"pos": [x, y]
+				"tile_group": tile_id.trim_prefix(TILE_GROUP_PREFIX),
+				"pos": [pos.x, pos.y]
 			}
-			current_pos += 1
 
 func _rules_for_level(key: String) -> Array:
 	var result: Array = []
@@ -2359,26 +2312,23 @@ func _apply_editor_rules_for_level(z: int) -> void:
 	_refresh_poi_markers()
 	_refresh_tile_group_markers()
 
+func _resize_tiles(tiles: Array, source_size: Vector2i, target_size: Vector2i) -> Array:
+	var result: Array = []
+	for y in range(target_size.y):
+		for x in range(target_size.x):
+			var inside := x < source_size.x and y < source_size.y
+			result.append(tiles[y * source_size.x + x] if inside else "void")
+	return result
+
 func _compact_level_to_size(level_data: Dictionary, source_size: Vector2i, target_size: Vector2i, level_key: String = "") -> Dictionary:
 	var decoded := _decode_level_tiles(level_data, source_size)
 	if !bool(decoded.get("ok", false)):
 		push_error("Cannot resize invalid RLE level: " + str(decoded.get("error", "unknown error")))
 		return {}
-	var source_tiles: Array = decoded["tiles"]
-	var target_tiles: Array = []
-	target_tiles.resize(target_size.x * target_size.y)
+	var ground := _resize_tiles(decoded.ground, source_size, target_size)
+	var objects := _resize_tiles(decoded.objects, source_size, target_size)
 
-	for y in range(target_size.y):
-		for x in range(target_size.x):
-			var target_index := y * target_size.x + x
-			var tile_id := "void"
-			if x < source_size.x and y < source_size.y:
-				var source_index := y * source_size.x + x
-				if source_index >= 0 and source_index < source_tiles.size():
-					tile_id = str(source_tiles[source_index])
-			target_tiles[target_index] = tile_id
-
-	# Inject tile_group overrides into the tile array
+	# Inject tile_group overrides
 	if !level_key.is_empty():
 		var tg_rules: Dictionary = editor_tile_group_rules_by_level.get(level_key, {})
 		for pos_key in tg_rules.keys():
@@ -2388,9 +2338,10 @@ func _compact_level_to_size(level_data: Dictionary, source_size: Vector2i, targe
 				continue
 			var pos := _rule_pos_from_variant(rule.get("pos", []))
 			if pos.x >= 0 and pos.x < target_size.x and pos.y >= 0 and pos.y < target_size.y:
-				target_tiles[pos.y * target_size.x + pos.x] = "__tg__" + tg_name
+				var layer := objects if TileGroupDb.is_object(tg_name) else ground
+				layer[pos.y * target_size.x + pos.x] = TILE_GROUP_PREFIX + tg_name
 
-	var compact_level := _encode_tiles_to_level(target_tiles)
+	var compact_level := _encode_tiles_to_level(ground, objects)
 	var rules := _filter_rules_for_size(level_data.get("rules", []), target_size)
 	if level_data.has("rules"):
 		compact_level["rules"] = rules
@@ -2421,19 +2372,7 @@ func _apply_level(z: int) -> void:
 	_clear_current_chunk()
 	var key: String = _level_key(z)
 	if levels.has(key):
-		var level_data: Dictionary = levels[key]
-		var palette: Array = level_data.get("palette", [])
-		# Convert dict palette entries to plain strings for C++ import
-		var string_palette: Array = []
-		for entry in palette:
-			if entry is Dictionary:
-				if entry.has("tile_group"):
-					string_palette.append("void")
-				else:
-					string_palette.append(str(entry.get("tile", "")))
-			else:
-				string_palette.append(str(entry))
-		Editor.import_from_rle(level_data.get("blueprint", ""), string_palette, _editor_world_origin(), z, structure_size)
+		Editor.import_from_rle(levels[key], _editor_world_origin(), z, structure_size)
 	_apply_editor_rules_for_level(z)
 	_reset_level_edit_state()
 	_update_z_label()

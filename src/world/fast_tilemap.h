@@ -60,10 +60,10 @@ protected:
     bool has_rendered = false;
 
     void draw_item_at(int ox, int oy, uint16_t item_id, RenderingServer* rs, RID texture_rid, class ItemDb* item_db, Layer p_layer = LAYER_TILE);
-    void update_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer = LAYER_TILE);
-    void draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db);
+    void update_tile_at(int ox, int oy, const Vector2i& render_focus, const TileCell& tile, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer = LAYER_TILE);
+    void draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, const TileCell& tile, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db);
 
-    void _draw_tile(RID tile_rid, const TileInfo* info, int ox, int oy, const Vector2i& render_focus, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db) const;
+    void _draw_tile(RID tile_rid, const TileCell& tile, int ox, int oy, const Vector2i& render_focus, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db) const;
     Vector2i _pick_sprite(const TileInfo* info, int ox, int oy, const Vector2i& render_focus, int depth, const WorldBubble::CellVisuals& cells, TileDb* tile_db) const;
 
     uint32_t _get_variant_index(int x, int y, int variant_count) const {

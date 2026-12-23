@@ -3,12 +3,15 @@ class_name ViewCamera
 
 # Panning camera for the map, structure editor, etc.
 
-@export var ZOOM_LVL : Array[float] = [0.75, 1.0, 1.5, 2.0]
+# Camera zoom at which tiles have their normal size on screen.
+const NORMAL_TILE_ZOOM := 2.0
+
+var ZOOM_LVL : Array[float] = [1.0]
 @export var DRAG_SPEED : float = 1.0
 @export var limits : Rect2 = Rect2(-1e8, -1e8, 2e8, 2e8)
 @export var margins : MarginContainer
 @export var viewport : SubViewport
-@export var zoomID : int = 1
+var zoomID : int = 0
 @export var locked :bool = false
 var centerNode
 var _home_position := Vector2.ZERO
@@ -26,6 +29,13 @@ func set_zoom_levels(levels: Array[float], id: int) -> void:
 	ZOOM_LVL = levels
 	zoomID = clampi(id, 0, levels.size() - 1)
 	_apply_zoom()
+
+## The zoom levels of the game view, which the structure editor shares.
+func use_play_zooms(id: int) -> void:
+	var levels: Array[float] = []
+	for level in SettingsManager.PLAY_ZOOMS:
+		levels.append(level * NORMAL_TILE_ZOOM)
+	set_zoom_levels(levels, id)
 
 func _apply_zoom() -> void:
 	zoom = Vector2.ONE * ZOOM_LVL[zoomID] * Tilesets.zoom_scale

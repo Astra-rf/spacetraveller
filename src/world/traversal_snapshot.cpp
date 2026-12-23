@@ -51,7 +51,7 @@ uint8_t TraversalSnapshot::compute_cost(int x, int y) const {
     if (!compute_walkable(x, y)) return 0;
     if (road_tag == 0) return 1;
     TileDb* tile_db = TileDb::get_singleton();
-    const bool road = tile_db && tile_db->has_tag(bubble->query_tile_id(x, y), road_tag);
+    const bool road = tile_db && tile_db->has_tag(bubble->query_cell(x, y).ground, road_tag);
     return road ? ROAD_COST : OFF_ROAD_COST;
 }
 

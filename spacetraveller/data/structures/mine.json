@@ -3,7 +3,8 @@
         "id": "mine_entrance",
         "levels": {
             "-1": {
-                "blueprint": "(225x0, 7x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 2x2, 1x3, 1x4, 1x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 7x1, 200x0)",
+                "blueprint": "(225x0, 7x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 7x1, 200x0)",
+                "objects": "(300x0, 1x3, 1x4, 274x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "solid_rock"},
@@ -13,7 +14,8 @@
                 ]
             },
             "-2": {
-                "blueprint": "(225x0, 7x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 3x2, 1x3, 1x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 2x1, 3x2, 2x1, 200x0)",
+                "blueprint": "(225x0, 7x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 2x1, 3x2, 2x1, 200x0)",
+                "objects": "(301x0, 1x3, 274x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "solid_rock"},
@@ -22,15 +24,16 @@
                 ]
             },
             "0": {
-                "blueprint": "(125x0, 14x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 1x2, 1x5, 8x2, 1x6, 1x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 6x2, 1x4, 5x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 1x2, 1x7, 10x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 6x1, 2x3, 6x1, 125x0)",
+                "blueprint": "(125x0, 14x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 6x1, 2x3, 6x1, 125x0)",
+                "objects": "(175x0, 1x4, 8x0, 1x5, 115x0, 1x6, 90x0, 1x7, 184x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile": "w_floor"},
                     {"tile": "w_door_c"},
-                    {"tile": "stairs_down"},
                     {"tile": "w_crate"},
                     {"tile": "barrel"},
+                    {"tile": "stairs_down"},
                     {"tile": "shelf_small"}
                 ],
                 "rules": [
@@ -65,10 +68,12 @@
         "id": "mine_room_storage",
         "levels": {
             "0": {
-                "blueprint": "(4x0, 2x1, 5x0, 3x2, 3x1, 2x3, 1x0, 1x1, 1x2, 1x4, 4x1, 1x2, 1x4, 21x1, 1x0, 1x3, 4x1, 1x4, 1x3, 1x1, 5x0, 2x1, 4x0)",
+                "blueprint": "(4x0, 2x1, 5x0, 8x1, 1x0, 30x1, 1x0, 8x1, 5x0, 2x1, 4x0)",
+                "objects": "(11x2, 3x3, 3x2, 2x4, 2x2, 1x3, 1x5, 4x2, 1x3, 1x5, 22x2, 1x4, 4x2, 1x5, 1x4, 12x2)",
                 "palette": [
                     {"tile": "solid_rock"},
                     {"tile": "solid_rock_floor"},
+                    {"tile": "void"},
                     {"tile": "w_crate"},
                     {"tile": "barrel"},
                     {"tile": "shelf_small"}
@@ -100,10 +105,12 @@
         "id": "mine_room_workshop",
         "levels": {
             "0": {
-                "blueprint": "(4x0, 2x1, 5x0, 2x2, 6x1, 1x0, 6x1, 2x3, 8x1, 2x3, 4x1, 1x3, 4x1, 1x3, 2x1, 1x0, 3x3, 5x1, 5x0, 2x1, 4x0)",
+                "blueprint": "(4x0, 2x1, 5x0, 8x1, 1x0, 30x1, 1x0, 8x1, 5x0, 2x1, 4x0)",
+                "objects": "(11x2, 2x3, 13x2, 2x4, 8x2, 2x4, 4x2, 1x4, 4x2, 1x4, 3x2, 3x4, 16x2)",
                 "palette": [
                     {"tile": "solid_rock"},
                     {"tile": "solid_rock_floor"},
+                    {"tile": "void"},
                     {"tile": "shelf_small"},
                     {"tile": "barrel"}
                 ],
@@ -134,10 +141,12 @@
         "id": "mine_room_bunks",
         "levels": {
             "0": {
-                "blueprint": "(4x0, 2x1, 5x0, 1x2, 7x1, 1x0, 2x1, 1x3, 4x1, 1x3, 14x1, 1x3, 4x1, 1x3, 2x1, 1x0, 2x4, 6x1, 5x0, 2x1, 4x0)",
+                "blueprint": "(4x0, 2x1, 5x0, 8x1, 1x0, 30x1, 1x0, 8x1, 5x0, 2x1, 4x0)",
+                "objects": "(11x2, 1x3, 10x2, 1x4, 4x2, 1x4, 14x2, 1x4, 4x2, 1x4, 3x2, 2x5, 17x2)",
                 "palette": [
                     {"tile": "solid_rock"},
                     {"tile": "solid_rock_floor"},
+                    {"tile": "void"},
                     {"tile": "w_crate"},
                     {"tile": "bedroll"},
                     {"tile": "barrel"}
@@ -169,10 +178,12 @@
         "id": "mine_end_working_face",
         "levels": {
             "0": {
-                "blueprint": "(5x0, 2x1, 6x0, 10x1, 2x0, 1x1, 1x2, 6x1, 1x2, 1x1, 1x0, 36x1, 1x0, 10x1, 2x0, 2x3, 8x1, 6x0, 2x1, 5x0)",
+                "blueprint": "(5x0, 2x1, 6x0, 10x1, 2x0, 10x1, 1x0, 36x1, 1x0, 10x1, 2x0, 10x1, 6x0, 2x1, 5x0)",
+                "objects": "(26x2, 1x3, 6x2, 1x3, 51x2, 2x4, 21x2)",
                 "palette": [
                     {"tile": "solid_rock"},
                     {"tile": "solid_rock_floor"},
+                    {"tile": "void"},
                     {"tile": "mine_support"},
                     {"tile": "w_crate"}
                 ],
@@ -200,10 +211,12 @@
         "id": "mine_support_frame",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x1, 1x0)",
+                "blueprint": "(3x0)",
+                "objects": "(1x1, 1x2, 1x1)",
                 "palette": [
+                    {"tile": "solid_rock_floor"},
                     {"tile": "mine_support"},
-                    {"tile": "solid_rock_floor"}
+                    {"tile": "void"}
                 ]
             }
         },
@@ -225,10 +238,12 @@
         "id": "mine_room_shelf",
         "levels": {
             "0": {
-                "blueprint": "(4x0, 2x1, 5x0, 7x1, 1x2, 1x0, 2x1, 2x3, 8x1, 2x3, 3x1, 1x4, 8x1, 2x4, 2x1, 1x0, 5x1, 2x4, 1x1, 5x0, 2x1, 4x0)",
+                "blueprint": "(4x0, 2x1, 5x0, 8x1, 1x0, 30x1, 1x0, 8x1, 5x0, 2x1, 4x0)",
+                "objects": "(18x2, 1x3, 3x2, 2x4, 8x2, 2x4, 3x2, 1x5, 8x2, 2x5, 8x2, 2x5, 12x2)",
                 "palette": [
                     {"tile": "solid_rock"},
                     {"tile": "solid_rock_floor"},
+                    {"tile": "void"},
                     {"tile": "shelf_small"},
                     {"tile": "barrel"},
                     {"tile": "w_crate"}

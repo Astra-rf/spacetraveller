@@ -11,16 +11,17 @@
         "id": "horse_carriage",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x1, 1x2, 1x1, 1x0, 1x3, 1x1, 1x4, 2x5, 1x4, 1x6, 1x0, 1x1, 1x7, 1x1, 1x0, 1x3)",
+                "blueprint": "(1x0, 1x1, 1x2, 1x1, 2x0, 1x1, 4x3, 2x0, 1x1, 1x4, 1x1, 2x0)",
+                "objects": "(1x5, 3x0, 1x5, 1x6, 1x0, 1x7, 2x0, 1x7, 1x0, 1x5, 3x0, 1x5, 1x6)",
                 "palette": [
-                    {"tile": "vehicle_wheel"},
+                    {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile": "w_door_c"},
-                    {"tile": "w_fence"},
-                    {"tile": "chair"},
                     {"tile": "w_floor"},
-                    {"tile": "void"},
-                    {"tile_group": "window"}
+                    {"tile_group": "window"},
+                    {"tile": "vehicle_wheel"},
+                    {"tile": "w_fence"},
+                    {"tile": "chair"}
                 ]
             }
         },
@@ -42,17 +43,18 @@
         "id": "merchant_carriage",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x1, 1x2, 1x1, 1x0, 1x3, 1x1, 1x4, 2x5, 1x6, 1x7, 1x0, 1x1, 1x8, 1x1, 1x0, 1x3, 1x9, 3x7, 2x9)",
+                "blueprint": "(1x0, 1x1, 1x2, 1x1, 2x0, 1x1, 4x3, 2x0, 1x1, 1x4, 1x1, 1x3, 7x0)",
+                "objects": "(1x5, 3x0, 1x5, 1x6, 1x0, 1x7, 2x0, 1x8, 1x0, 1x5, 3x0, 1x5, 1x6, 1x9, 3x0, 2x9)",
                 "palette": [
-                    {"tile": "vehicle_wheel"},
+                    {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile": "w_door_c"},
+                    {"tile": "w_floor"},
+                    {"tile_group": "window"},
+                    {"tile": "vehicle_wheel"},
                     {"tile": "w_fence"},
                     {"tile": "w_crate"},
-                    {"tile": "w_floor"},
                     {"tile": "chair"},
-                    {"tile": "void"},
-                    {"tile_group": "window"},
                     {"tile": "barrel"}
                 ],
                 "rules": [
@@ -116,17 +118,18 @@
         "id": "horse_carriage_prison",
         "levels": {
             "0": {
-                "blueprint": "(4x0, 1x1, 1x2, 1x3, 1x4, 1x3, 1x2, 1x1, 1x0, 2x5, 1x0, 1x6, 1x3, 3x5, 1x7, 1x6, 4x0, 1x1, 1x2, 1x3, 1x8, 1x3, 1x2, 1x1)",
+                "blueprint": "(1x0, 2x1, 3x0, 1x2, 1x3, 1x2, 2x0, 4x1, 1x0, 1x2, 4x1, 2x0, 2x1, 3x0, 1x2, 1x4, 1x2, 2x0)",
+                "objects": "(4x5, 1x6, 1x7, 3x0, 1x7, 1x6, 1x5, 2x0, 1x5, 5x0, 1x8, 1x0, 4x5, 1x6, 1x7, 3x0, 1x7, 1x6)",
                 "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_door_c"},
+                    {"tile_group": "window"},
                     {"tile": "iron_bars"},
                     {"tile": "w_fence"},
                     {"tile": "vehicle_wheel"},
-                    {"tile": "w_wall"},
-                    {"tile": "w_door_c"},
-                    {"tile": "w_floor"},
-                    {"tile": "void"},
-                    {"tile": "chair"},
-                    {"tile_group": "window"}
+                    {"tile": "chair"}
                 ],
                 "rules": [
                     {

@@ -390,7 +390,7 @@ class SelectionTool extends Tool:
 			var rel_p: Vector2i = rel_p_variant
 			var contents: Dictionary = contents_variant
 			if contents.has("tile") and editor.is_inside_bubble(current_pos + rel_p):
-				preview_data[current_pos + rel_p] = contents["tile"]
+				preview_data[current_pos + rel_p] = editor.top_tile(contents["tile"])
 		editor.Editor.update_preview_tiles_with_data(preview_data)
 
 	func _update_visuals():

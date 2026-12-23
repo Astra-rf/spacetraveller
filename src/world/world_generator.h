@@ -13,6 +13,7 @@
 #include "core/rng.h"
 #include "world/dungeon_generator.h"
 #include "world/sewer_generator.h"
+#include "data/tile_cell.h"
 #include "world/overmap/overmap_generator.h"
 
 namespace godot {
@@ -249,30 +250,31 @@ private:
     void add_shore(int p_chunk_x, int p_chunk_y, bool p_wet, ChunkWater& r_water);
     void add_pools(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id, ChunkWater& r_water);
     uint8_t road_neighbours(int p_chunk_x, int p_chunk_y);
-    uint16_t channel_tile(uint8_t p_channel, int p_x, int p_y, int p_local_x, int p_local_y) const;
+    TileCell channel_cell(uint8_t p_channel, int p_x, int p_y, int p_local_x, int p_local_y) const;
     bool chunk_has(uint16_t p_chunk_id, uint16_t p_tag) const;
     uint16_t chunk_of(overmap::Type p_type) const { return overmap_chunk_ids[static_cast<int>(p_type)]; }
     uint64_t field_label(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id);
     FieldRows field_rows(int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id);
     void setup_farmland(int p_chunk_x, int p_chunk_y);
-    uint16_t crop_tile(const FieldRows& p_rows, int p_x, int p_y);
-    uint16_t farm_tile(int p_x, int p_y, int p_local_x, int p_local_y);
-    uint16_t hedge_bank_tile(int p_x, int p_y);
+    TileCell crop_cell(const FieldRows& p_rows, int p_x, int p_y);
+    TileCell farm_cell(int p_x, int p_y, int p_local_x, int p_local_y);
+    TileCell hedge_bank_cell(int p_x, int p_y);
     uint16_t get_ground_id(int p_chunk_x, int p_chunk_y);
     void setup_lands(int p_chunk_x, int p_chunk_y);
     LandMix land_at(int p_x, int p_y) const;
-    uint16_t land_tile(int p_x, int p_y);
-    uint16_t clear_ground_tile(int p_x, int p_y);
+    TileCell land_cell(int p_x, int p_y);
+    TileCell clear_land_cell(int p_x, int p_y);
     overmap::Type route_kind(uint16_t p_chunk_id) const;
     double route_crossing(int p_chunk_x, int p_chunk_y, int p_side);
     const RoutePath& route_path(int p_chunk_x, int p_chunk_y);
-    uint16_t route_tile(int p_x, int p_y, int p_local_x, int p_local_y);
+    TileCell route_cell(int p_x, int p_y, int p_local_x, int p_local_y);
     int get_dungeon_reach_chunks();
     const std::vector<DungeonEntranceRef>& get_dungeon_entrances_near(int x, int y);
     void set_biome_chunk_data(int p_chunk_x, int p_chunk_y, int p_z, uint32_t p_data);
     void stamp_dungeon_layout_biomes(const DungeonLayout& p_layout);
-    uint16_t get_base_surface_tile(int x, int y, int world_seed);
-    uint16_t get_alley_surface_tile(int p_local_x, int p_local_y, int p_world_x, int p_world_y, int p_world_seed);
+    TileCell get_base_surface_cell(int x, int y, int world_seed);
+    TileCell get_natural_cell(int x, int y);
+    TileCell get_alley_surface_cell(int p_local_x, int p_local_y, int p_world_x, int p_world_y, int p_world_seed);
     bool alley_garden_strip_has_building_entrance(
         int p_local_x,
         int p_local_y,
@@ -281,11 +283,11 @@ private:
         WorldCoords::NeighborBits p_side,
         int p_world_seed
     );
-    uint16_t get_feature_tile(int x, int y, int z, int world_seed);
+    TileCell get_feature_cell(int x, int y, int z, int world_seed);
     bool find_feature_at(int x, int y, int z, int world_seed, SurfaceFeatureInstance& r_instance, bool p_include_void_tiles = false);
-    uint16_t get_base_tile_without_features(int x, int y, int z, int world_seed);
-    uint16_t get_dungeon_tile(int x, int y, int z, int world_seed);
-    uint16_t get_dungeon_layout_tile(const DungeonLayout& p_layout, int x, int y, bool p_include_dynamic) const;
+    TileCell get_base_cell_without_features(int x, int y, int z, int world_seed);
+    TileCell get_dungeon_cell(int x, int y, int z, int world_seed);
+    TileCell get_dungeon_layout_cell(const DungeonLayout& p_layout, int x, int y, bool p_include_dynamic) const;
     DungeonLayout* get_or_create_dungeon_layout(const String& p_dungeon_type, const Vector2i& p_entrance_chunk, int p_world_seed);
     void try_place_dynamic_dungeon_features(DungeonLayout& r_layout, const DungeonInfo& p_info, int p_world_seed);
     bool try_place_spider_nest(
@@ -303,7 +305,7 @@ private:
     void add_region_sewers(const Vector2i& p_region_pos, const Region& p_region);
     const SewerChunkDescriptor* get_sewer_chunk_descriptor(int p_chunk_x, int p_chunk_y, int p_world_seed);
     const SewerFeatureInstance* get_sewer_feature_instance(int x, int y, int z, int world_seed);
-    uint16_t get_sewer_tile(int x, int y, int z, int world_seed);
+    TileCell get_sewer_cell(int x, int y, int z, int world_seed);
     void rebuild_dungeon_entrance_cache();
     bool validate_surface_feature_anchor(
         const String& p_feature_id,
@@ -316,7 +318,7 @@ private:
         int p_source_chunk_x,
         int p_source_chunk_y
     );
-    uint16_t get_surface_feature_tile_at(
+    TileCell get_surface_feature_cell_at(
         const String& p_feature_id,
         int p_local_x,
         int p_local_y,
@@ -341,8 +343,8 @@ public:
     Dictionary get_world_map();
     // The chunk in the middle of the city where a new game starts.
     Vector2i get_start_chunk();
-    uint16_t get_tile(int x, int y, int world_seed);
-    uint16_t get_tile(int x, int y, int z, int world_seed);
+    TileCell get_cell(int x, int y, int world_seed);
+    TileCell get_cell(int x, int y, int z, int world_seed);
     uint32_t get_biome_chunk_data(int p_chunk_x, int p_chunk_y, int p_z, int p_world_seed);
     uint16_t get_biome_id_for_chunk(int p_chunk_x, int p_chunk_y, int p_z, int p_world_seed);
     uint16_t get_biome_id_for_cell(int x, int y, int z, int world_seed);
@@ -362,6 +364,7 @@ public:
     Array get_ore_candidates_for_chunk(int chunk_x, int chunk_y, int world_seed);
 
     uint16_t pick_weighted_tile(const BiomeInfo& info, uint32_t hash);
+    TileCell pick_weighted_cell(const BiomeInfo& info, uint32_t hash);
     uint16_t ground_tile(const BiomeInfo& info, int x, int y) const;
     bool is_ground(const BiomeInfo& p_land, uint16_t p_tile) const;
     

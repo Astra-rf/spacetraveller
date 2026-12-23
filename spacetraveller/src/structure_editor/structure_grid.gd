@@ -1,7 +1,12 @@
 extends FlowContainer
 
 signal selection_changed(id: String, is_primary: bool)
+signal selected_id_changed
 
+var selected_id := "":
+	set(value):
+		selected_id = value
+		selected_id_changed.emit()
 var spacing = 1
 var _db: Object
 var _ids: Array = []
@@ -58,6 +63,7 @@ func add_entry_button(id: String, db: Object) -> void:
 	button.texture_normal = new_atlas
 	button.tooltip_text = id
 	
+	button.add_child(PickerMark.new(self, id))
 	add_child(button)
 	button.gui_input.connect(func(event):
 		if event is InputEventMouseButton and event.pressed:

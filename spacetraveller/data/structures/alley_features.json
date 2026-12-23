@@ -8,17 +8,12 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(2x0, 1x1, 1x2, 1x0, 4x2)",
+                "blueprint": "(9x0)",
+                "objects": "(2x1, 1x2, 1x0, 1x1, 4x0)",
                 "palette": [
-                    {
-                        "tile": "barrel"
-                    },
-                    {
-                        "tile": "w_crate"
-                    },
-                    {
-                        "tile": "void"
-                    }
+                    {"tile": "void"},
+                    {"tile": "barrel"},
+                    {"tile": "w_crate"}
                 ],
                 "rules": []
             }
@@ -33,17 +28,12 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(3x0, 1x1, 1x2, 4x1)",
+                "blueprint": "(9x0)",
+                "objects": "(3x1, 1x0, 1x2, 4x0)",
                 "palette": [
-                    {
-                        "tile": "w_crate"
-                    },
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "barrel"
-                    }
+                    {"tile": "void"},
+                    {"tile": "w_crate"},
+                    {"tile": "barrel"}
                 ],
                 "rules": []
             }
@@ -60,15 +50,9 @@
             "0": {
                 "blueprint": "(1x0, 3x1, 2x0, 1x1, 1x2, 1x1, 2x0, 3x1, 1x0)",
                 "palette": [
-                    {
-                        "tile": "alley_flagstone"
-                    },
-                    {
-                        "tile": "water"
-                    },
-                    {
-                        "tile": "fountain"
-                    }
+                    {"tile": "alley_flagstone"},
+                    {"tile": "water"},
+                    {"tile": "fountain"}
                 ],
                 "rules": []
             }
@@ -83,14 +67,11 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(4x0, 1x1, 4x0)",
+                "blueprint": "(9x0)",
+                "objects": "(4x0, 1x1, 4x0)",
                 "palette": [
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "dog_house"
-                    }
+                    {"tile": "void"},
+                    {"tile": "dog_house"}
                 ],
                 "rules": []
             }
@@ -105,14 +86,12 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(4x0, 1x1, 4x0)",
+                "blueprint": "(9x0)",
+                "objects": "(4x1, 1x2, 4x1)",
                 "palette": [
-                    {
-                        "tile": "w_floor"
-                    },
-                    {
-                        "tile": "gallows"
-                    }
+                    {"tile": "w_floor"},
+                    {"tile": "void"},
+                    {"tile": "gallows"}
                 ],
                 "rules": []
             }
@@ -127,14 +106,12 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(4x0, 1x1, 4x0)",
+                "blueprint": "(9x0)",
+                "objects": "(4x1, 1x2, 4x1)",
                 "palette": [
-                    {
-                        "tile": "w_floor"
-                    },
-                    {
-                        "tile": "statue_body"
-                    }
+                    {"tile": "w_floor"},
+                    {"tile": "void"},
+                    {"tile": "statue_body"}
                 ],
                 "rules": []
             }
@@ -149,14 +126,12 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(3x0, 3x1, 3x0)",
+                "blueprint": "(9x0)",
+                "objects": "(3x1, 3x2, 3x1)",
                 "palette": [
-                    {
-                        "tile": "chair"
-                    },
-                    {
-                        "tile": "table"
-                    }
+                    {"tile": "void"},
+                    {"tile": "chair"},
+                    {"tile": "table"}
                 ],
                 "rules": []
             }
@@ -171,14 +146,11 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(5x0, 1x1, 6x0)",
+                "blueprint": "(12x0)",
+                "objects": "(5x0, 1x1, 6x0)",
                 "palette": [
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "cooking_pot"
-                    }
+                    {"tile": "void"},
+                    {"tile": "cooking_pot"}
                 ],
                 "rules": [
                     {
@@ -201,12 +173,8 @@
             "0": {
                 "blueprint": "(1x0, 3x1, 1x0, 9x1, 1x0)",
                 "palette": [
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "water"
-                    }
+                    {"tile": "void"},
+                    {"tile": "water"}
                 ],
                 "rules": []
             }
@@ -223,12 +191,8 @@
             "0": {
                 "blueprint": "(1x0, 2x1, 1x0, 4x1, 1x0, 3x1)",
                 "palette": [
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "water"
-                    }
+                    {"tile": "void"},
+                    {"tile": "water"}
                 ],
                 "rules": []
             }
@@ -245,15 +209,9 @@
             "0": {
                 "blueprint": "(1x0, 2x1, 1x2, 5x1, 1x2, 2x1, 1x0, 2x1, 1x2, 1x1, 1x0)",
                 "palette": [
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "water"
-                    },
-                    {
-                        "tile": "bridge"
-                    }
+                    {"tile": "void"},
+                    {"tile": "water"},
+                    {"tile": "bridge"}
                 ],
                 "rules": []
             }

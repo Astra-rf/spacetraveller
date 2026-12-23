@@ -1,30 +1,35 @@
 [
   {
     "id": "crop_wheat",
+    "object": true,
     "name": "Wheat Crop",
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "crop_barley",
+    "object": true,
     "name": "Barley Crop",
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "crop_grow",
+    "object": true,
     "name": "Growing Crop",
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "crop_cabbage",
+    "object": true,
     "name": "Cabbage Crop",
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "crop_dead",
+    "object": true,
     "name": "Dead Crop",
     "solid": false,
     "tags": ["SMASHABLE"]
@@ -32,7 +37,7 @@
   {
     "id": "haybale",
     "name": "Cabbage Crop",
-    "floor": "dirt",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"]
   }  

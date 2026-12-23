@@ -166,7 +166,7 @@
     "dungeon_stuff": [16, 9],
     "gravestone": [[0, 10], [1, 10], [2, 10], [3, 10]],
     "statue_head": [4, 10],
-    "statue_bust": [5, 10],
+    "statue_bust": [[5, 10], [13, 13], [14, 13], [15, 13], [16, 13], [17, 13]],
     "statue_body": [6, 10],
     "throne": [7, 10],
     "banner_church": [8, 10],

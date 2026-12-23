@@ -35,12 +35,20 @@ Color modulation_for_light_level(LightLevel p_level) {
 
 enum Side { SIDE_NORTH = 1, SIDE_EAST = 2, SIDE_SOUTH = 4, SIDE_WEST = 8 };
 
-const TileInfo* tile_info_at(const WorldBubble::CellVisuals& p_cells, int ox, int oy, int p_depth, const TileDb* p_tile_db) {
+TileCell tile_at(const WorldBubble::CellVisuals& p_cells, int ox, int oy, int p_depth) {
     const auto it = p_cells.find(WorldCoords::pack_coords(ox, oy));
-    if (it == p_cells.end()) return nullptr;
+    if (it == p_cells.end()) return {};
     const WorldBubble::CellVisual& cell = it->second;
-    if (p_depth == 0) return cell.tile_id != 0 ? p_tile_db->get_tile_info(cell.tile_id) : nullptr;
-    return cell.draw_below_tile && cell.below_depth == p_depth ? p_tile_db->get_tile_info(cell.below_tile_id) : nullptr;
+    if (p_depth == 0) return cell.tile;
+    return cell.draw_below_tile && cell.below_depth == p_depth ? cell.below_tile : TileCell{};
+}
+
+// Whether a square's ground or its object passes a test.
+template<typename Test>
+bool either(const TileCell& p_tile, const TileDb* p_tile_db, Test p_test) {
+    const TileInfo* ground = p_tile.ground != 0 ? p_tile_db->get_tile_info(p_tile.ground) : nullptr;
+    const TileInfo* object = p_tile.object != 0 ? p_tile_db->get_tile_info(p_tile.object) : nullptr;
+    return (ground && p_test(*ground)) || (object && p_test(*object));
 }
 
 }
@@ -203,8 +211,8 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
 
             if (visual.draw_item && show_items) {
                 // The tile goes underneath, for tilesets with see-through item sprites.
-                if (visual.tile_id != 0) {
-                    update_tile_at(ox, oy, render_focus, visual.tile_id, snapshot.cells[l], rs, texture_rid, tile_db, (Layer)l);
+                if (!visual.tile.empty()) {
+                    update_tile_at(ox, oy, render_focus, visual.tile, snapshot.cells[l], rs, texture_rid, tile_db, (Layer)l);
                 } else {
                     rs->canvas_item_clear(pair.second);
                 }
@@ -218,10 +226,10 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
                     TilesheetLayout::sprite_region(Vector2i(visual.overlay_atlas_x, visual.overlay_atlas_y))
                 );
             } else if (l == LAYER_TILE && visual.draw_below_tile) {
-                draw_below_tile_at(ox, oy, render_focus, visual.below_tile_id, visual.below_depth, snapshot.cells[l], rs, texture_rid, tile_db);
+                draw_below_tile_at(ox, oy, render_focus, visual.below_tile, visual.below_depth, snapshot.cells[l], rs, texture_rid, tile_db);
                 used_below_tile = true;
-            } else if (visual.tile_id != 0) {
-                update_tile_at(ox, oy, render_focus, visual.tile_id, snapshot.cells[l], rs, texture_rid, tile_db, (Layer)l);
+            } else if (!visual.tile.empty()) {
+                update_tile_at(ox, oy, render_focus, visual.tile, snapshot.cells[l], rs, texture_rid, tile_db, (Layer)l);
             } else {
                 rs->canvas_item_clear(pair.second);
             }
@@ -289,10 +297,10 @@ Vector2i FastTileMap::_pick_sprite(const TileInfo* info, int ox, int oy, const V
         if (!autotile_enabled || info->atlas_variants.size() != 4) return info->atlas_variants[0];
         const Vector2i sides[] = { Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, 0) };
         for (int i = 0; i < 4; i++) {
-            const TileInfo* other = tile_info_at(cells, ox + sides[i].x, oy + sides[i].y, depth, tile_db);
-            if (other && std::find(info->faces.begin(), info->faces.end(), other->joins) != info->faces.end()) {
-                return info->atlas_variants[i];
-            }
+            const bool faced = either(tile_at(cells, ox + sides[i].x, oy + sides[i].y, depth), tile_db, [&](const TileInfo& other) {
+                return std::find(info->faces.begin(), info->faces.end(), other.joins) != info->faces.end();
+            });
+            if (faced) return info->atlas_variants[i];
         }
         return info->atlas_variants[0];
     }
@@ -301,9 +309,9 @@ Vector2i FastTileMap::_pick_sprite(const TileInfo* info, int ox, int oy, const V
     Vector2i atlas = info->atlas_variants[variant_idx];
     if (autotile_enabled && info->autotile) {
         const auto joins = [&](int x, int y) {
-            const TileInfo* other = tile_info_at(cells, x, y, depth, tile_db);
-            if (!other) return info->joins_unseen;
-            return info->joins != 0 && other->joins == info->joins;
+            const TileCell other = tile_at(cells, x, y, depth);
+            if (other.empty()) return info->joins_unseen;
+            return info->joins != 0 && either(other, tile_db, [&](const TileInfo& tile) { return tile.joins == info->joins; });
         };
         static constexpr int ALL_SIDES = SIDE_NORTH + SIDE_EAST + SIDE_SOUTH + SIDE_WEST;
         int sides = 0;
@@ -317,7 +325,7 @@ Vector2i FastTileMap::_pick_sprite(const TileInfo* info, int ox, int oy, const V
     return atlas;
 }
 
-void FastTileMap::_draw_tile(RID tile_rid, const TileInfo* info, int ox, int oy, const Vector2i& render_focus, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db) const {
+void FastTileMap::_draw_tile(RID tile_rid, const TileCell& tile, int ox, int oy, const Vector2i& render_focus, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db) const {
     const auto draw = [&](const Vector2i& atlas, int y) {
         rs->canvas_item_add_texture_rect_region(
             tile_rid,
@@ -327,49 +335,42 @@ void FastTileMap::_draw_tile(RID tile_rid, const TileInfo* info, int ox, int oy,
         );
     };
 
-    const Vector2i atlas = _pick_sprite(info, ox, oy, render_focus, depth, cells, tile_db);
-    if (!autotile_enabled || !info) {
-        draw(atlas, oy);
+    const TileInfo* ground = tile.ground != 0 ? tile_db->get_tile_info(tile.ground) : nullptr;
+    const TileInfo* object = tile.object != 0 ? tile_db->get_tile_info(tile.object) : nullptr;
+    const auto sprite = [&](const TileInfo* info) { return _pick_sprite(info, ox, oy, render_focus, depth, cells, tile_db); };
+    if (!autotile_enabled) {
+        draw(sprite(object ? object : ground), oy);
         return;
     }
 
-    const TileInfo* north = tile_info_at(cells, ox, oy - 1, depth, tile_db);
-    const TileInfo* west = tile_info_at(cells, ox - 1, oy, depth, tile_db);
+    if (ground) draw(sprite(ground), oy);
 
-    if (info->floor != 0) {
-        const TileInfo* usual = tile_db->get_tile_info(info->floor);
-        const TileInfo* floor = nullptr;
-        const Vector2i around[] = { Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1) };
-        for (const Vector2i& side : around) {
-            const TileInfo* other = tile_info_at(cells, ox + side.x, oy + side.y, depth, tile_db);
-            if (other && other->is_floor && (!floor || other == usual)) floor = other;
-        }
-        draw(_pick_sprite(floor ? floor : usual, ox, oy, render_focus, depth, cells, tile_db), oy);
-    } else {
-        draw(atlas, oy);
+    const auto casts_shadow = [](const TileInfo& info) { return info.casts_shadow; };
+    if (!either(tile, tile_db, casts_shadow)) {
+        const int shadow = (either(tile_at(cells, ox, oy - 1, depth), tile_db, casts_shadow) ? 1 : 0) +
+            (either(tile_at(cells, ox - 1, oy, depth), tile_db, casts_shadow) ? 2 : 0);
+        static const std::vector<Vector2i> shadows = SpriteList::find_all("ui", "wall_shadow"); // North, west, both
+        if (shadow != 0 && shadows.size() == 3) draw(shadows[shadow - 1], oy);
     }
 
-    const int shadow = info->casts_shadow ? 0 : (north && north->casts_shadow ? 1 : 0) + (west && west->casts_shadow ? 2 : 0);
-    static const std::vector<Vector2i> shadows = SpriteList::find_all("ui", "wall_shadow"); // North, west, both
-    if (shadow != 0 && shadows.size() == 3) draw(shadows[shadow - 1], oy);
-
-    if (info->floor != 0) draw(atlas, oy);
+    if (object) draw(sprite(object), oy);
 
     // Tiles in full darkness are drawn black, which would blot out the tile behind
+    const TileInfo* top = object ? object : ground;
     const auto cell = cells.find(WorldCoords::pack_coords(ox, oy));
-    if (info->tall && depth == 0 && cell != cells.end() && cell->second.light_level != LightLevel::Blank) {
-        draw(atlas - Vector2i(0, 1), oy - 1);
+    if (top && top->tall && depth == 0 && cell != cells.end() && cell->second.light_level != LightLevel::Blank) {
+        draw(sprite(top) - Vector2i(0, 1), oy - 1);
     }
 }
 
-void FastTileMap::draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db) {
+void FastTileMap::draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, const TileCell& tile, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db) {
     uint64_t offset_key = WorldCoords::pack_coords(ox, oy);
     auto it_rid = tile_rids[LAYER_TILE].find(offset_key);
     if (it_rid == tile_rids[LAYER_TILE].end()) return;
 
     RID tile_rid = it_rid->second;
     rs->canvas_item_clear(tile_rid);
-    _draw_tile(tile_rid, tile_db->get_tile_info(tile_id), ox, oy, render_focus, depth, cells, rs, texture_rid, tile_db);
+    _draw_tile(tile_rid, tile, ox, oy, render_focus, depth, cells, rs, texture_rid, tile_db);
 
     float overlay_alpha = 0.18f + 0.08f * static_cast<float>(depth - 1);
     if (overlay_alpha > 0.48f) overlay_alpha = 0.48f;
@@ -380,14 +381,14 @@ void FastTileMap::draw_below_tile_at(int ox, int oy, const Vector2i& render_focu
     );
 }
 
-void FastTileMap::update_tile_at(int ox, int oy, const Vector2i& render_focus, uint16_t tile_id, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer) {
+void FastTileMap::update_tile_at(int ox, int oy, const Vector2i& render_focus, const TileCell& tile, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer) {
     uint64_t offset_key = WorldCoords::pack_coords(ox, oy);
     auto it_rid = tile_rids[p_layer].find(offset_key);
     if (it_rid == tile_rids[p_layer].end()) return;
 
     RID tile_rid = it_rid->second;
     rs->canvas_item_clear(tile_rid);
-    _draw_tile(tile_rid, tile_db->get_tile_info(tile_id), ox, oy, render_focus, 0, cells, rs, texture_rid, tile_db);
+    _draw_tile(tile_rid, tile, ox, oy, render_focus, 0, cells, rs, texture_rid, tile_db);
 }
 
 void FastTileMap::_process(double delta) {

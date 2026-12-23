@@ -8,23 +8,14 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(2x0, 1x1, 3x2, 1x3, 3x4, 2x2, 1x1, 3x4, 1x3, 1x1)",
+                "blueprint": "(1x0, 1x1, 1x0, 3x2, 4x1, 2x2, 1x0, 4x1, 1x0)",
+                "objects": "(2x3, 4x0, 1x4, 9x0, 1x4, 1x0)",
                 "palette": [
-                    {
-                        "tile": "w_crate"
-                    },
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "carpet_green"
-                    },
-                    {
-                        "tile": "barrel"
-                    },
-                    {
-                        "tile": "carpet_blue"
-                    }
+                    {"tile": "void"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "carpet_green"},
+                    {"tile": "w_crate"},
+                    {"tile": "barrel"}
                 ],
                 "rules": [
                     {
@@ -47,20 +38,13 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(1x0, 2x1, 2x0, 1x2, 1x1, 3x3, 1x0, 2x2, 3x3, 2x2)",
+                "blueprint": "(4x0, 2x1, 1x0, 4x2, 2x1, 3x2, 2x1)",
+                "objects": "(1x3, 2x1, 2x3, 5x1, 1x3, 7x1)",
                 "palette": [
-                    {
-                        "tile": "barrel"
-                    },
-                    {
-                        "tile": "carpet_yellow"
-                    },
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "carpet_red"
-                    }
+                    {"tile": "carpet_yellow"},
+                    {"tile": "void"},
+                    {"tile": "carpet_red"},
+                    {"tile": "barrel"}
                 ],
                 "rules": [
                     {
@@ -83,23 +67,14 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(1x0, 2x1, 1x2, 1x3, 2x4, 4x1, 7x4)",
+                "blueprint": "(5x0, 2x1, 4x0, 7x1)",
+                "objects": "(1x2, 2x1, 1x3, 1x4, 13x1)",
                 "palette": [
-                    {
-                        "tile": "barrel"
-                    },
-                    {
-                        "tile": "carpet_green"
-                    },
-                    {
-                        "tile": "chair"
-                    },
-                    {
-                        "tile": "w_crate"
-                    },
-                    {
-                        "tile": "void"
-                    }
+                    {"tile": "carpet_green"},
+                    {"tile": "void"},
+                    {"tile": "barrel"},
+                    {"tile": "chair"},
+                    {"tile": "w_crate"}
                 ],
                 "rules": [
                     {
@@ -122,23 +97,14 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x1, 1x2, 1x1, 1x3, 2x0, 2x4, 2x1, 7x0)",
+                "blueprint": "(1x0, 4x1, 2x0, 4x1, 7x0)",
+                "objects": "(2x0, 1x2, 1x0, 1x3, 2x0, 2x4, 9x0)",
                 "palette": [
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "carpet_purple"
-                    },
-                    {
-                        "tile": "chair"
-                    },
-                    {
-                        "tile": "barrel"
-                    },
-                    {
-                        "tile": "table"
-                    }
+                    {"tile": "void"},
+                    {"tile": "carpet_purple"},
+                    {"tile": "chair"},
+                    {"tile": "barrel"},
+                    {"tile": "table"}
                 ],
                 "rules": [
                     {
@@ -161,20 +127,13 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(2x0, 4x1, 1x2, 3x3, 2x1, 1x2, 3x3, 2x0)",
+                "blueprint": "(1x0, 5x1, 1x0, 3x2, 2x1, 1x0, 4x2, 1x1)",
+                "objects": "(2x3, 14x0, 2x3)",
                 "palette": [
-                    {
-                        "tile": "barrel"
-                    },
-                    {
-                        "tile": "carpet_blue"
-                    },
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "carpet_red"
-                    }
+                    {"tile": "void"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "carpet_red"},
+                    {"tile": "barrel"}
                 ],
                 "rules": [
                     {
@@ -197,17 +156,12 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(2x0, 2x1, 1x2, 2x0, 1x1, 3x2, 3x0, 3x2, 1x0)",
+                "blueprint": "(18x0)",
+                "objects": "(2x0, 2x1, 1x2, 2x0, 1x1, 3x2, 3x0, 3x2, 1x0)",
                 "palette": [
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "w_crate"
-                    },
-                    {
-                        "tile": "barrel"
-                    }
+                    {"tile": "void"},
+                    {"tile": "w_crate"},
+                    {"tile": "barrel"}
                 ],
                 "rules": []
             }
@@ -222,20 +176,13 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(4x0, 2x1, 1x0, 2x1, 2x0, 1x2, 1x0, 2x1, 1x3, 2x0)",
+                "blueprint": "(18x0)",
+                "objects": "(4x0, 2x1, 1x0, 2x1, 2x0, 1x2, 1x0, 2x1, 1x3, 2x0)",
                 "palette": [
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "barrel"
-                    },
-                    {
-                        "tile": "dungeon_stuff"
-                    },
-                    {
-                        "tile": "chair"
-                    }
+                    {"tile": "void"},
+                    {"tile": "barrel"},
+                    {"tile": "dungeon_stuff"},
+                    {"tile": "chair"}
                 ],
                 "rules": []
             }
@@ -250,20 +197,13 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(2x0, 5x1, 1x2, 2x1, 2x3, 4x1, 2x3)",
+                "blueprint": "(18x0)",
+                "objects": "(2x1, 5x0, 1x2, 2x0, 2x3, 4x0, 2x3)",
                 "palette": [
-                    {
-                        "tile": "barrel"
-                    },
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "coffin"
-                    },
-                    {
-                        "tile": "w_crate"
-                    }
+                    {"tile": "void"},
+                    {"tile": "barrel"},
+                    {"tile": "coffin"},
+                    {"tile": "w_crate"}
                 ],
                 "rules": []
             }
@@ -278,17 +218,12 @@
         ],
         "levels": {
             "0": {
-                "blueprint": "(3x0, 1x1, 2x2, 4x0, 1x1, 7x0)",
+                "blueprint": "(18x0)",
+                "objects": "(3x0, 1x1, 2x2, 4x0, 1x1, 7x0)",
                 "palette": [
-                    {
-                        "tile": "void"
-                    },
-                    {
-                        "tile": "barrel"
-                    },
-                    {
-                        "tile": "w_crate"
-                    }
+                    {"tile": "void"},
+                    {"tile": "barrel"},
+                    {"tile": "w_crate"}
                 ],
                 "rules": []
             }

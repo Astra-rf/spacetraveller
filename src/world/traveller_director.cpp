@@ -167,9 +167,9 @@ std::vector<Vector3i> TravellerDirector::edge_roads(const Vector2i& p_center) co
     const int z = bubble->get_active_z();
     const int radius = bubble->get_active_radius() - 2;
     auto consider = [&](int x, int y) {
-        const uint16_t tile_id = bubble->query_tile_id_at_z(x, y, z);
-        const TileInfo* tile = tile_db->get_tile_info(tile_id);
-        if (!tile || tile->solid || !tile_db->has_tag(tile_id, road_tag)) return;
+        const TileCell cell = bubble->query_cell_at_z(x, y, z);
+        const TileInfo* tile = tile_db->get_tile_info(cell.top());
+        if (!tile || tile->solid || !tile_db->has_tag(cell.ground, road_tag)) return;
         if (!generator->is_city_street(x, y)) return;
         if (!hidden(Vector3i(x, y, z))) return;
         if (tracker->get_at(Vector3i(x, y, z)) != EntityPool::INVALID_ID) return;

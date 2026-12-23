@@ -39,6 +39,8 @@ public:
     Vector2i get_atlas_coords(const String &p_id) const;
 
     const TileGroupInfo* get_tile_group(const String &p_id) const;
+    // Whether the group fills a square's object, going by its first tile, rather than its ground.
+    bool is_object(const String &p_id) const;
 };
 
 }

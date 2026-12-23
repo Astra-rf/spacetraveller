@@ -6,7 +6,8 @@
         "id": "house01",
         "levels": {
             "-1": {
-                "blueprint": "(50x0, 13x1, 11x0, 1x1, 7x2, 1x1, 3x2, 1x1, 11x0, 1x1, 7x2, 1x1, 3x2, 1x1, 11x0, 1x1, 7x2, 1x3, 3x2, 1x1, 11x0, 9x1, 3x2, 1x1, 11x0, 1x1, 6x2, 1x1, 1x4, 3x2, 1x1, 11x0, 1x1, 6x2, 1x1, 1x5, 3x2, 1x1, 11x0, 1x1, 6x2, 1x1, 1x4, 3x2, 1x1, 11x0, 3x1, 1x3, 5x1, 3x2, 8x1, 4x0, 1x1, 15x2, 1x3, 2x2, 1x1, 4x0, 1x1, 15x2, 1x1, 2x2, 1x1, 4x0, 1x1, 1x6, 14x2, 1x1, 1x7, 1x8, 1x1, 4x0, 10x1, 1x3, 9x1, 4x0, 1x1, 7x2, 1x1, 3x2, 1x4, 6x2, 1x1, 4x0, 1x1, 7x2, 1x1, 3x2, 1x4, 6x2, 1x1, 4x0, 1x1, 18x2, 1x1, 4x0, 1x1, 18x2, 1x1, 4x0, 1x1, 18x2, 1x1, 4x0, 1x1, 7x2, 1x1, 3x2, 1x1, 6x2, 1x1, 4x0, 20x1, 50x0)",
+                "blueprint": "(50x0, 13x1, 11x0, 1x1, 7x2, 1x1, 3x2, 1x1, 11x0, 1x1, 7x2, 1x1, 3x2, 1x1, 11x0, 1x1, 7x2, 1x3, 3x2, 1x1, 11x0, 9x1, 3x2, 1x1, 11x0, 1x1, 6x2, 1x1, 4x2, 1x1, 11x0, 1x1, 6x2, 1x1, 4x2, 1x1, 11x0, 1x1, 6x2, 1x1, 4x2, 1x1, 11x0, 3x1, 1x3, 5x1, 3x2, 8x1, 4x0, 1x1, 15x2, 1x3, 2x2, 1x1, 4x0, 1x1, 15x2, 1x1, 2x2, 1x1, 4x0, 1x1, 15x2, 1x1, 2x2, 1x1, 4x0, 10x1, 1x3, 9x1, 4x0, 1x1, 7x2, 1x1, 10x2, 1x1, 4x0, 1x1, 7x2, 1x1, 10x2, 1x1, 4x0, 1x1, 18x2, 1x1, 4x0, 1x1, 18x2, 1x1, 4x0, 1x1, 18x2, 1x1, 4x0, 1x1, 7x2, 1x1, 3x2, 1x1, 6x2, 1x1, 4x0, 20x1, 50x0)",
+                "objects": "(178x0, 1x4, 23x0, 1x5, 23x0, 1x4, 88x0, 1x6, 15x0, 1x7, 1x8, 41x0, 1x4, 23x0, 1x4, 177x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
@@ -20,27 +21,27 @@
                 ]
             },
             "0": {
-                "blueprint": "(50x0, 4x1, 1x2, 4x1, 3x2, 1x1, 11x0, 1x1, 1x3, 1x4, 3x5, 1x4, 1x3, 1x1, 1x5, 1x6, 1x7, 1x1, 11x0, 1x2, 7x5, 1x1, 3x5, 1x1, 11x0, 1x1, 1x8, 1x5, 1x7, 1x6, 3x5, 1x9, 3x5, 1x1, 11x0, 9x1, 3x5, 1x1, 11x0, 1x1, 1x6, 2x5, 1x10, 1x5, 1x7, 1x1, 1x11, 3x5, 1x1, 11x0, 1x2, 1x6, 4x5, 1x8, 1x1, 1x6, 3x5, 1x2, 11x0, 1x1, 1x7, 4x5, 1x8, 1x1, 1x11, 3x5, 1x1, 11x0, 3x1, 1x9, 5x1, 3x5, 2x1, 1x2, 5x1, 4x0, 1x2, 15x5, 1x9, 2x5, 1x1, 4x0, 1x2, 15x5, 1x1, 2x5, 1x1, 4x0, 1x2, 1x12, 14x5, 1x1, 1x13, 1x14, 1x1, 4x0, 10x1, 1x9, 9x1, 4x0, 1x1, 1x6, 2x5, 2x7, 2x5, 1x1, 3x5, 1x11, 2x5, 1x15, 1x16, 1x13, 1x15, 1x1, 4x0, 1x2, 1x6, 1x7, 1x5, 2x6, 2x5, 1x1, 3x5, 1x11, 5x5, 1x15, 1x2, 4x0, 1x1, 1x6, 16x5, 1x15, 1x1, 4x0, 1x1, 1x6, 17x5, 1x1, 4x0, 1x2, 1x6, 2x5, 2x6, 12x5, 1x17, 1x2, 4x0, 1x1, 1x6, 2x5, 2x7, 2x5, 1x1, 3x5, 1x1, 4x5, 2x15, 1x1, 4x0, 4x1, 2x2, 4x1, 1x9, 4x1, 2x2, 3x1, 13x0, 3x18, 21x0, 3x18, 10x0)",
+                "blueprint": "(50x0, 4x1, 1x2, 4x1, 3x2, 1x1, 11x0, 1x1, 7x3, 1x1, 3x3, 1x1, 11x0, 1x2, 7x3, 1x1, 3x3, 1x1, 11x0, 1x1, 7x3, 1x4, 3x3, 1x1, 11x0, 9x1, 3x3, 1x1, 11x0, 1x1, 6x3, 1x1, 4x3, 1x1, 11x0, 1x2, 6x3, 1x1, 4x3, 1x2, 11x0, 1x1, 6x3, 1x1, 4x3, 1x1, 11x0, 3x1, 1x4, 5x1, 3x3, 2x1, 1x2, 5x1, 4x0, 1x2, 15x3, 1x4, 2x3, 1x1, 4x0, 1x2, 15x3, 1x1, 2x3, 1x1, 4x0, 1x2, 15x3, 1x1, 2x3, 1x1, 4x0, 10x1, 1x4, 9x1, 4x0, 1x1, 7x3, 1x1, 10x3, 1x1, 4x0, 1x2, 7x3, 1x1, 10x3, 1x2, 4x0, 1x1, 18x3, 1x1, 4x0, 1x1, 18x3, 1x1, 4x0, 1x2, 18x3, 1x2, 4x0, 1x1, 7x3, 1x1, 3x3, 1x1, 6x3, 1x1, 4x0, 4x1, 2x2, 4x1, 1x4, 4x1, 2x2, 3x1, 13x0, 3x5, 21x0, 3x5, 10x0)",
+                "objects": "(75x0, 1x6, 1x7, 3x0, 1x7, 1x6, 2x0, 1x8, 1x9, 37x0, 1x10, 1x0, 1x9, 1x8, 44x0, 1x8, 2x0, 1x7, 1x0, 1x9, 1x0, 1x11, 16x0, 1x8, 4x0, 1x10, 1x0, 1x8, 16x0, 1x9, 4x0, 1x10, 1x0, 1x11, 88x0, 1x12, 15x0, 1x13, 1x14, 30x0, 1x8, 2x0, 2x9, 6x0, 1x11, 2x0, 1x15, 1x16, 1x13, 1x15, 6x0, 1x8, 1x9, 1x0, 2x8, 6x0, 1x11, 5x0, 1x15, 6x0, 1x8, 16x0, 1x15, 6x0, 1x8, 23x0, 1x8, 2x0, 2x8, 12x0, 1x17, 6x0, 1x8, 2x0, 2x9, 11x0, 2x15, 75x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile_group": "window"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "alley_flagstone"},
                     {"tile": "dresser"},
                     {"tile": "bed"},
-                    {"tile": "w_floor"},
                     {"tile": "table"},
                     {"tile": "chair"},
                     {"tile": "wardrobe"},
-                    {"tile": "w_door_c"},
-                    {"tile": "bed"},
                     {"tile": "bookcase"},
                     {"tile": "stairs_down"},
                     {"tile": "barrel"},
                     {"tile": "toilet"},
                     {"tile": "bar"},
                     {"tile": "fireplace"},
-                    {"tile": "pot"},
-                    {"tile": "alley_flagstone"}
+                    {"tile": "pot"}
                 ],
                 "rules": [
                     {
@@ -163,40 +164,41 @@
         "id": "house02",
         "levels": {
             "-1": {
-                "blueprint": "(50x0, 20x1, 4x0, 1x1, 7x2, 1x1, 1x3, 1x2, 1x4, 7x2, 1x1, 4x0, 1x1, 7x2, 4x1, 7x2, 1x1, 4x0, 1x1, 10x2, 1x1, 7x2, 1x1, 4x0, 1x1, 10x2, 1x1, 7x2, 1x1, 4x0, 1x1, 10x2, 1x1, 7x2, 1x1, 4x0, 9x1, 1x4, 2x1, 7x2, 1x1, 4x0, 1x1, 5x2, 1x1, 12x2, 1x1, 4x0, 1x1, 5x2, 1x1, 12x2, 1x1, 4x0, 1x1, 5x2, 1x1, 12x2, 1x1, 4x0, 1x1, 5x2, 1x1, 12x2, 1x1, 4x0, 1x1, 5x2, 1x4, 12x2, 1x1, 4x0, 1x1, 5x2, 1x1, 12x2, 1x1, 4x0, 7x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 7x2, 1x1, 4x2, 1x1, 10x0, 1x1, 6x2, 1x5, 1x1, 4x2, 1x1, 10x0, 14x1, 50x0)",
+                "blueprint": "(50x0, 20x1, 4x0, 1x1, 7x2, 1x1, 2x2, 1x3, 7x2, 1x1, 4x0, 1x1, 7x2, 4x1, 7x2, 1x1, 4x0, 1x1, 10x2, 1x1, 7x2, 1x1, 4x0, 1x1, 10x2, 1x1, 7x2, 1x1, 4x0, 1x1, 10x2, 1x1, 7x2, 1x1, 4x0, 9x1, 1x3, 2x1, 7x2, 1x1, 4x0, 1x1, 5x2, 1x1, 12x2, 1x1, 4x0, 1x1, 5x2, 1x1, 12x2, 1x1, 4x0, 1x1, 5x2, 1x1, 12x2, 1x1, 4x0, 1x1, 5x2, 1x1, 12x2, 1x1, 4x0, 1x1, 5x2, 1x3, 12x2, 1x1, 4x0, 1x1, 5x2, 1x1, 12x2, 1x1, 4x0, 7x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 12x2, 1x1, 10x0, 1x1, 7x2, 1x1, 4x2, 1x1, 10x0, 1x1, 7x2, 1x1, 4x2, 1x1, 10x0, 14x1, 50x0)",
+                "objects": "(83x0, 1x4, 411x0, 1x5, 80x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile": "alley_bricks"},
-                    {"tile": "toilet"},
                     {"tile": "w_door_c"},
+                    {"tile": "toilet"},
                     {"tile": "stairs_up"}
                 ],
                 "rules": []
             },
             "0": {
-                "blueprint": "(50x0, 3x1, 2x2, 15x1, 4x0, 1x1, 1x3, 1x4, 2x5, 1x6, 2x4, 1x1, 1x7, 1x4, 1x8, 2x4, 1x9, 1x10, 1x9, 2x4, 1x1, 4x0, 1x1, 2x4, 2x5, 3x4, 4x1, 7x4, 1x2, 4x0, 1x2, 1x11, 9x4, 1x1, 7x4, 1x2, 4x0, 1x1, 10x4, 1x1, 2x4, 3x12, 2x4, 1x2, 4x0, 1x1, 2x13, 8x4, 1x1, 3x4, 1x14, 3x4, 1x1, 4x0, 9x1, 1x8, 2x1, 7x4, 1x1, 4x0, 1x1, 1x6, 1x15, 2x4, 1x13, 1x1, 12x4, 1x1, 4x0, 1x2, 1x4, 1x15, 3x4, 1x1, 12x4, 1x2, 4x0, 1x2, 5x4, 1x1, 12x4, 1x2, 4x0, 1x1, 5x4, 1x1, 6x4, 3x16, 3x4, 1x1, 4x0, 1x1, 2x4, 1x16, 2x4, 1x8, 5x4, 5x1, 2x4, 1x1, 4x0, 1x1, 2x4, 1x16, 2x4, 1x1, 6x4, 1x3, 1x1, 1x9, 3x4, 1x1, 4x0, 7x1, 4x4, 1x14, 2x4, 1x1, 1x9, 3x4, 1x1, 10x0, 1x1, 2x4, 1x14, 2x12, 1x14, 1x4, 1x1, 4x4, 1x1, 10x0, 1x1, 3x4, 2x12, 7x4, 1x1, 10x0, 1x2, 3x4, 1x14, 8x4, 1x2, 10x0, 1x1, 7x4, 1x1, 4x4, 1x1, 10x0, 1x1, 6x4, 1x17, 1x1, 1x9, 1x18, 2x9, 1x1, 10x0, 2x1, 1x8, 1x1, 1x2, 5x1, 2x2, 2x1, 11x0, 3x19, 21x0, 3x19, 12x0)",
+                "blueprint": "(50x0, 3x1, 2x2, 15x1, 4x0, 1x1, 7x3, 1x1, 2x3, 1x4, 7x3, 1x1, 4x0, 1x1, 7x3, 4x1, 7x3, 1x2, 4x0, 1x2, 10x3, 1x1, 7x3, 1x2, 4x0, 1x1, 10x3, 1x1, 7x3, 1x2, 4x0, 1x1, 10x3, 1x1, 7x3, 1x1, 4x0, 9x1, 1x4, 2x1, 7x3, 1x1, 4x0, 1x1, 5x3, 1x1, 12x3, 1x1, 4x0, 1x2, 5x3, 1x1, 12x3, 1x2, 4x0, 1x2, 5x3, 1x1, 12x3, 1x2, 4x0, 1x1, 5x3, 1x1, 12x3, 1x1, 4x0, 1x1, 5x3, 1x4, 5x3, 5x1, 2x3, 1x1, 4x0, 1x1, 5x3, 1x1, 7x3, 1x1, 4x3, 1x1, 4x0, 7x1, 7x3, 1x1, 4x3, 1x1, 10x0, 1x1, 7x3, 1x1, 4x3, 1x1, 10x0, 1x1, 12x3, 1x1, 10x0, 1x2, 12x3, 1x2, 10x0, 1x1, 7x3, 1x1, 4x3, 1x1, 10x0, 1x1, 7x3, 1x1, 4x3, 1x1, 10x0, 2x1, 1x4, 1x1, 1x2, 5x1, 2x2, 2x1, 11x0, 3x5, 21x0, 3x5, 12x0)",
+                "objects": "(75x0, 1x6, 1x0, 2x7, 1x8, 3x0, 1x9, 4x0, 1x10, 1x11, 1x10, 10x0, 2x7, 20x0, 1x12, 36x0, 3x13, 8x0, 2x14, 12x0, 1x15, 33x0, 1x8, 1x7, 2x0, 1x14, 20x0, 1x7, 58x0, 3x16, 11x0, 1x16, 23x0, 1x16, 9x0, 1x6, 1x0, 1x10, 19x0, 1x15, 3x0, 1x10, 17x0, 1x15, 2x13, 1x15, 21x0, 2x13, 22x0, 1x15, 50x0, 1x17, 1x0, 1x10, 1x18, 2x10, 75x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile_group": "window"},
-                    {"tile": "pot"},
                     {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "alley_flagstone"},
+                    {"tile": "pot"},
                     {"tile": "bed"},
                     {"tile": "dresser"},
                     {"tile": "toilet"},
-                    {"tile": "w_door_c"},
                     {"tile": "bar"},
                     {"tile": "fireplace"},
                     {"tile": "chest"},
                     {"tile": "table"},
                     {"tile": "wardrobe"},
                     {"tile": "chair"},
-                    {"tile": "bed"},
                     {"tile": "bookcase"},
                     {"tile": "stairs_down"},
-                    {"tile": "barrel"},
-                    {"tile": "alley_flagstone"}
+                    {"tile": "barrel"}
                 ],
                 "rules": [
                     {
@@ -320,12 +322,15 @@
         "id": "house03",
         "levels": {
             "0": {
-                "blueprint": "(98x0, 5x1, 2x2, 4x1, 1x2, 3x1, 9x0, 1x1, 4x3, 2x4, 1x5, 1x1, 1x6, 2x7, 1x8, 1x7, 1x1, 1x0, 1x9, 7x0, 1x1, 4x3, 2x4, 1x3, 1x1, 2x3, 1x10, 2x3, 1x1, 9x0, 1x1, 2x3, 1x11, 4x3, 1x1, 5x3, 1x1, 2x0, 1x12, 6x0, 1x1, 1x8, 1x3, 1x11, 4x3, 1x1, 5x3, 1x1, 9x0, 1x1, 2x3, 1x11, 4x3, 1x1, 5x3, 6x1, 4x0, 2x1, 1x13, 1x1, 4x3, 1x13, 9x3, 1x6, 1x1, 4x0, 1x1, 1x14, 1x3, 1x1, 2x15, 2x3, 1x1, 4x3, 1x10, 5x3, 1x1, 4x0, 9x1, 3x3, 4x16, 1x10, 2x3, 1x2, 4x0, 1x1, 7x3, 1x1, 2x3, 1x10, 4x16, 1x10, 2x3, 1x2, 4x0, 1x1, 7x3, 1x1, 5x3, 1x10, 4x3, 1x2, 4x0, 1x2, 18x3, 1x1, 4x0, 1x2, 3x3, 1x10, 6x3, 2x11, 6x3, 1x1, 4x0, 1x2, 7x3, 7x1, 3x3, 2x1, 4x0, 1x1, 1x3, 1x10, 2x3, 1x10, 3x3, 1x11, 1x3, 2x11, 1x1, 5x3, 1x1, 4x0, 1x1, 11x3, 1x17, 1x1, 5x3, 1x2, 4x0, 1x1, 2x3, 2x7, 1x18, 4x3, 1x19, 1x11, 1x3, 1x1, 5x3, 1x1, 4x0, 2x1, 1x2, 4x1, 1x2, 8x1, 1x13, 3x1, 19x0, 3x20, 21x0, 3x20, 4x0)",
+                "blueprint": "(98x0, 5x1, 2x2, 4x1, 1x2, 3x1, 9x0, 1x1, 7x3, 1x1, 5x3, 1x1, 9x0, 1x1, 7x3, 1x1, 5x3, 1x1, 9x0, 1x1, 7x3, 1x1, 5x3, 1x1, 9x0, 1x1, 7x3, 1x1, 5x3, 1x1, 9x0, 1x1, 7x3, 1x1, 5x3, 6x1, 4x0, 2x1, 1x4, 1x1, 4x3, 1x4, 10x3, 1x1, 4x0, 1x1, 2x3, 1x1, 4x3, 1x1, 10x3, 1x1, 4x0, 9x1, 10x3, 1x2, 4x0, 1x1, 7x3, 1x1, 10x3, 1x2, 4x0, 1x1, 7x3, 1x1, 10x3, 1x2, 4x0, 1x2, 18x3, 1x1, 4x0, 1x2, 18x3, 1x1, 4x0, 1x2, 7x3, 7x1, 3x3, 2x1, 4x0, 1x1, 12x3, 1x1, 5x3, 1x1, 4x0, 1x1, 12x3, 1x1, 5x3, 1x2, 4x0, 1x1, 12x3, 1x1, 5x3, 1x1, 4x0, 2x1, 1x2, 4x1, 1x2, 8x1, 1x4, 3x1, 19x0, 3x5, 21x0, 3x5, 4x0)",
+                "objects": "(127x0, 2x6, 1x7, 1x0, 1x8, 2x9, 1x10, 1x9, 2x0, 1x11, 12x0, 2x6, 4x0, 1x12, 15x0, 1x13, 13x0, 1x14, 7x0, 1x10, 1x0, 1x13, 23x0, 1x13, 38x0, 1x8, 6x0, 1x15, 2x0, 2x16, 7x0, 1x12, 22x0, 4x17, 1x12, 18x0, 1x12, 4x17, 1x12, 21x0, 1x12, 37x0, 1x12, 6x0, 2x13, 37x0, 1x12, 2x0, 1x12, 3x0, 1x13, 1x0, 2x13, 23x0, 1x18, 14x0, 2x9, 1x19, 4x0, 1x20, 1x13, 82x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile_group": "window"},
                     {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "alley_flagstone"},
                     {"tile": "bed"},
                     {"tile": "dresser"},
                     {"tile": "pot"},
@@ -335,14 +340,12 @@
                     {"tile": "chair"},
                     {"tile": "bookcase"},
                     {"tile": "tree_stump"},
-                    {"tile": "w_door_c"},
                     {"tile": "toilet"},
                     {"tile": "wardrobe"},
                     {"tile": "table"},
                     {"tile": "chest"},
                     {"tile": "fireplace"},
-                    {"tile": "barrel_wine"},
-                    {"tile": "alley_flagstone"}
+                    {"tile": "barrel_wine"}
                 ],
                 "rules": [
                     {
@@ -458,17 +461,18 @@
         "id": "house04",
         "levels": {
             "0": {
-                "blueprint": "(104x0, 2x1, 2x2, 5x1, 15x0, 1x1, 4x3, 1x4, 2x5, 1x1, 15x0, 1x2, 5x3, 2x5, 1x1, 15x0, 1x1, 7x3, 3x1, 1x2, 2x1, 4x0, 7x1, 1x6, 2x1, 4x3, 1x1, 1x7, 1x3, 1x8, 1x4, 1x1, 4x0, 1x1, 2x9, 3x3, 1x1, 2x3, 1x1, 4x3, 1x1, 2x3, 1x8, 1x3, 1x1, 4x0, 1x2, 1x3, 1x10, 3x3, 1x1, 1x11, 1x12, 1x1, 1x7, 3x3, 1x1, 4x3, 1x2, 4x0, 1x1, 5x3, 6x1, 1x6, 2x1, 4x3, 1x2, 4x0, 1x1, 5x3, 1x1, 7x3, 1x1, 4x3, 1x1, 4x0, 1x1, 1x13, 8x3, 1x10, 3x3, 1x1, 1x6, 1x1, 2x3, 1x1, 4x0, 1x1, 1x13, 7x3, 3x9, 4x3, 1x1, 1x3, 1x11, 1x1, 4x0, 1x2, 1x13, 1x10, 6x3, 1x10, 6x3, 1x1, 1x3, 1x14, 1x1, 4x0, 1x1, 1x13, 4x3, 1x1, 9x3, 1x1, 1x11, 1x14, 1x1, 4x0, 12x1, 3x3, 5x1, 8x0, 1x1, 1x15, 1x13, 1x3, 1x1, 6x3, 1x14, 1x1, 11x0, 1x1, 3x3, 1x6, 6x3, 1x14, 1x1, 11x0, 1x1, 1x16, 1x3, 1x17, 1x1, 6x3, 1x14, 1x1, 11x0, 2x1, 1x2, 3x1, 1x6, 1x1, 2x2, 3x1, 16x0, 3x18, 21x0, 3x18, 10x0)",
+                "blueprint": "(104x0, 2x1, 2x2, 5x1, 15x0, 1x1, 7x3, 1x1, 15x0, 1x2, 7x3, 1x1, 15x0, 1x1, 7x3, 3x1, 1x2, 2x1, 4x0, 7x1, 1x4, 2x1, 4x3, 1x1, 4x3, 1x1, 4x0, 1x1, 5x3, 1x1, 2x3, 1x1, 4x3, 1x1, 4x3, 1x1, 4x0, 1x2, 5x3, 1x1, 2x3, 1x1, 4x3, 1x1, 4x3, 1x2, 4x0, 1x1, 5x3, 6x1, 1x4, 2x1, 4x3, 1x2, 4x0, 1x1, 5x3, 1x1, 7x3, 1x1, 4x3, 1x1, 4x0, 1x1, 13x3, 1x1, 1x4, 1x1, 2x3, 1x1, 4x0, 1x1, 15x3, 1x1, 2x3, 1x1, 4x0, 1x2, 15x3, 1x1, 2x3, 1x1, 4x0, 1x1, 5x3, 1x1, 9x3, 1x1, 2x3, 1x1, 4x0, 12x1, 3x3, 5x1, 8x0, 1x1, 3x3, 1x1, 7x3, 1x1, 11x0, 1x1, 3x3, 1x4, 7x3, 1x1, 11x0, 1x1, 3x3, 1x1, 7x3, 1x1, 11x0, 2x1, 1x2, 3x1, 1x4, 1x1, 2x2, 3x1, 16x0, 3x5, 21x0, 3x5, 10x0)",
+                "objects": "(133x0, 1x6, 2x7, 22x0, 2x7, 49x0, 1x8, 1x0, 1x7, 1x6, 6x0, 2x9, 14x0, 1x7, 8x0, 1x10, 4x0, 1x11, 1x12, 1x0, 1x8, 62x0, 1x13, 8x0, 1x10, 14x0, 1x13, 7x0, 3x9, 6x0, 1x11, 6x0, 1x13, 1x10, 6x0, 1x10, 8x0, 1x14, 6x0, 1x13, 15x0, 1x11, 1x14, 34x0, 1x15, 1x13, 8x0, 1x14, 23x0, 1x14, 13x0, 1x16, 1x0, 1x17, 7x0, 1x14, 78x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile_group": "window"},
                     {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "alley_flagstone"},
                     {"tile": "dresser"},
                     {"tile": "bed"},
-                    {"tile": "w_door_c"},
                     {"tile": "wardrobe"},
-                    {"tile": "bed"},
                     {"tile": "table"},
                     {"tile": "chair"},
                     {"tile": "barrel"},
@@ -477,8 +481,7 @@
                     {"tile": "bookcase"},
                     {"tile": "fireplace"},
                     {"tile": "stairs_up"},
-                    {"tile": "chest"},
-                    {"tile": "alley_flagstone"}
+                    {"tile": "chest"}
                 ],
                 "rules": [
                     {
@@ -581,17 +584,17 @@
                 ]
             },
             "1": {
-                "blueprint": "(104x0, 2x1, 2x2, 5x1, 15x0, 1x1, 1x3, 1x4, 3x5, 1x6, 1x5, 1x1, 15x0, 1x2, 1x3, 6x5, 1x1, 15x0, 1x1, 7x5, 3x1, 1x2, 2x1, 4x0, 7x1, 1x7, 2x1, 4x5, 1x1, 1x4, 1x5, 2x8, 1x1, 4x0, 1x1, 4x9, 1x5, 1x1, 2x5, 1x1, 1x10, 3x5, 1x1, 2x5, 2x8, 1x1, 4x0, 1x2, 5x5, 1x1, 1x11, 1x12, 1x1, 1x10, 3x5, 1x1, 4x5, 1x2, 4x0, 1x1, 5x5, 6x1, 1x7, 2x1, 4x5, 1x2, 4x0, 1x1, 1x11, 3x9, 1x5, 1x1, 7x5, 1x1, 1x5, 2x6, 1x5, 1x1, 4x0, 1x1, 8x5, 1x13, 4x5, 1x1, 1x7, 2x1, 1x7, 1x1, 4x0, 1x1, 7x5, 1x14, 1x13, 6x5, 1x1, 1x11, 1x5, 1x1, 4x0, 1x2, 8x5, 1x13, 6x5, 1x1, 2x5, 1x1, 4x0, 1x1, 2x9, 1x11, 1x9, 1x5, 1x1, 8x5, 1x15, 1x1, 1x5, 1x12, 1x1, 4x0, 12x1, 3x5, 5x1, 8x0, 1x1, 1x15, 2x5, 1x1, 6x5, 1x10, 1x1, 11x0, 1x1, 3x5, 1x7, 6x5, 1x10, 1x1, 11x0, 1x1, 1x16, 1x5, 1x11, 1x1, 6x5, 1x10, 1x1, 11x0, 2x1, 1x2, 3x1, 1x7, 1x1, 2x2, 3x1, 53x0)",
+                "blueprint": "(104x0, 2x1, 2x2, 5x1, 15x0, 1x1, 7x3, 1x1, 15x0, 1x2, 7x3, 1x1, 15x0, 1x1, 7x3, 3x1, 1x2, 2x1, 4x0, 7x1, 1x4, 2x1, 4x3, 1x1, 4x3, 1x1, 4x0, 1x1, 5x3, 1x1, 2x3, 1x1, 4x3, 1x1, 4x3, 1x1, 4x0, 1x2, 5x3, 1x1, 2x3, 1x1, 4x3, 1x1, 4x3, 1x2, 4x0, 1x1, 5x3, 6x1, 1x4, 2x1, 4x3, 1x2, 4x0, 1x1, 5x3, 1x1, 7x3, 1x1, 4x3, 1x1, 4x0, 1x1, 13x3, 1x1, 1x4, 2x1, 1x4, 1x1, 4x0, 1x1, 15x3, 1x1, 2x3, 1x1, 4x0, 1x2, 15x3, 1x1, 2x3, 1x1, 4x0, 1x1, 5x3, 1x1, 9x3, 1x1, 2x3, 1x1, 4x0, 12x1, 3x3, 5x1, 8x0, 1x1, 3x3, 1x1, 7x3, 1x1, 11x0, 1x1, 3x3, 1x4, 7x3, 1x1, 11x0, 1x1, 3x3, 1x1, 7x3, 1x1, 11x0, 2x1, 1x2, 3x1, 1x4, 1x1, 2x2, 3x1, 53x0)",
+                "objects": "(129x0, 1x5, 1x6, 3x0, 1x7, 18x0, 1x5, 55x0, 1x6, 1x0, 2x5, 6x0, 4x8, 5x0, 1x9, 6x0, 2x5, 12x0, 1x10, 1x11, 1x0, 1x9, 38x0, 1x10, 3x8, 11x0, 2x7, 15x0, 1x12, 22x0, 1x13, 1x12, 7x0, 1x10, 15x0, 1x12, 15x0, 2x8, 1x10, 1x8, 10x0, 1x14, 2x0, 1x11, 34x0, 1x14, 9x0, 1x9, 23x0, 1x9, 13x0, 1x15, 1x0, 1x10, 7x0, 1x9, 78x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile_group": "window"},
-                    {"tile": "bed"},
-                    {"tile": "dresser"},
                     {"tile": "w_floor"},
-                    {"tile": "wardrobe"},
                     {"tile": "w_door_c"},
                     {"tile": "bed"},
+                    {"tile": "dresser"},
+                    {"tile": "wardrobe"},
                     {"tile": "barrel_wine"},
                     {"tile": "bookcase"},
                     {"tile": "barrel"},

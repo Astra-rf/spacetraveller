@@ -77,6 +77,8 @@ var text: Color
 ## Between text and muted: labels that matter less than their value.
 var soft: Color
 var muted: Color
+## Marks what is selected.
+var accent: Color
 
 var _index := -1
 var _style: Dictionary = STYLES[0]
@@ -95,6 +97,7 @@ func apply(index: int) -> void:
 	_style = STYLES[index]
 	text = _style.text
 	muted = _style.muted
+	accent = _style.accent
 	soft = text.lerp(muted, 0.5)
 	# merge_with tells the controls about the change once instead of for every item.
 	ThemeDB.get_project_theme().merge_with(_build_theme())

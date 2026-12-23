@@ -690,7 +690,7 @@ button_scene = ExtResource("11_btns")
 [node name="Footer" type="HBoxContainer" parent="LoadWindow/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
-size_flags_vertical = 10
+size_flags_vertical = 8
 alignment = 2
 
 [node name="Load" type="Button" parent="LoadWindow/MarginContainer/VBoxContainer/Footer"]

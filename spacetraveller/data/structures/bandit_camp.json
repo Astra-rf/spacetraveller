@@ -3,11 +3,12 @@
         "id": "bandit_camp",
         "levels": {
             "0": {
-                "blueprint": "(49x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 46x1, 2x0, 22x1, 5x2, 19x1, 2x0, 20x1, 8x2, 18x1, 2x0, 5x1, 6x2, 7x1, 4x2, 1x3, 6x2, 17x1, 2x0, 3x1, 11x2, 1x1, 10x2, 1x3, 3x2, 17x1, 2x0, 1x1, 20x2, 1x3, 1x2, 1x4, 4x2, 18x1, 2x0, 1x1, 17x2, 1x1, 9x2, 18x1, 2x0, 2x1, 7x2, 3x1, 12x2, 1x3, 3x2, 18x1, 2x0, 17x1, 10x2, 19x1, 2x0, 21x1, 6x2, 19x1, 2x0, 21x1, 6x2, 19x1, 2x0, 22x1, 5x2, 19x1, 2x0, 22x1, 4x2, 20x1, 2x0, 21x1, 5x2, 20x1, 2x0, 21x1, 5x2, 20x1, 2x0, 21x1, 4x2, 21x1, 2x0, 21x1, 4x2, 21x1, 2x0, 21x1, 4x2, 21x1, 2x0, 22x1, 3x2, 21x1, 2x0, 22x1, 3x2, 21x1, 2x0, 22x1, 3x2, 21x1, 2x0, 22x1, 3x2, 21x1, 2x0, 21x1, 4x2, 21x1, 2x0, 21x1, 4x2, 21x1, 2x0, 21x1, 3x2, 22x1, 2x0, 21x1, 3x2, 22x1, 2x0, 21x1, 4x2, 21x1, 23x0, 4x2, 22x0, 23x1, 2x2, 23x1)",
+                "blueprint": "(983x0, 5x1, 41x0, 8x1, 25x0, 6x1, 7x0, 11x1, 22x0, 11x1, 1x0, 14x1, 20x0, 27x1, 21x0, 17x1, 1x0, 9x1, 22x0, 7x1, 3x0, 16x1, 37x0, 10x1, 42x0, 6x1, 42x0, 6x1, 43x0, 5x1, 43x0, 4x1, 43x0, 5x1, 43x0, 5x1, 43x0, 4x1, 44x0, 4x1, 44x0, 4x1, 45x0, 3x1, 45x0, 3x1, 45x0, 3x1, 45x0, 3x1, 44x0, 4x1, 44x0, 4x1, 44x0, 3x1, 45x0, 3x1, 45x0, 4x1, 44x0, 4x1, 45x0, 2x1, 23x0)",
+                "objects": "(49x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 22x0, 1x3, 23x0, 2x2, 25x0, 1x3, 20x0, 2x2, 21x0, 1x3, 1x0, 1x4, 22x0, 2x2, 46x0, 2x2, 24x0, 1x3, 21x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 2x2, 46x0, 23x2, 4x0, 22x2, 48x0)",
                 "palette": [
-                    {"tile": "palisade"},
                     {"tile": "void"},
                     {"tile": "dirt"},
+                    {"tile": "palisade"},
                     {"tile": "chair"},
                     {"tile": "campfire"}
                 ],
@@ -56,14 +57,16 @@
         "id": "bandit_camp_stable",
         "levels": {
             "0": {
-                "blueprint": "(13x0, 10x1, 2x0, 1x1, 1x2, 1x3, 1x4, 1x5, 1x6, 1x4, 1x6, 1x7, 1x1, 2x0, 1x1, 1x3, 1x2, 1x4, 2x3, 1x4, 1x3, 1x5, 1x1, 2x0, 1x1, 1x5, 1x3, 1x4, 2x3, 1x4, 2x3, 1x1, 2x0, 1x1, 2x3, 1x4, 2x3, 1x4, 2x3, 1x1, 2x0, 1x1, 1x8, 2x4, 1x8, 2x4, 1x8, 1x4, 1x1, 2x0, 1x1, 4x3, 1x7, 1x9, 1x3, 1x7, 1x1, 2x0, 1x1, 5x3, 1x9, 1x3, 1x7, 1x1, 2x0, 1x1, 1x3, 2x0, 3x3, 1x0, 1x3, 1x1, 25x0)",
+                "blueprint": "(13x0, 10x1, 2x0, 1x1, 1x2, 2x3, 1x4, 4x3, 1x1, 2x0, 1x1, 1x3, 1x2, 5x3, 1x4, 1x1, 2x0, 1x1, 1x4, 7x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 1x3, 2x0, 3x3, 1x0, 1x3, 1x1, 25x0)",
+                "objects": "(26x0, 1x5, 1x0, 1x6, 1x0, 1x7, 1x6, 1x7, 1x8, 5x0, 1x5, 1x6, 2x0, 1x6, 8x0, 1x6, 2x0, 1x6, 8x0, 1x6, 2x0, 1x6, 6x0, 1x9, 2x6, 1x9, 2x6, 1x9, 1x6, 8x0, 1x8, 1x10, 1x0, 1x8, 9x0, 1x10, 1x0, 1x8, 38x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
-                    {"tile": "crop_wheat"},
+                    {"tile": "tilled_soil"},
                     {"tile": "dirt"},
-                    {"tile": "w_fence"},
                     {"tile": "water"},
+                    {"tile": "crop_wheat"},
+                    {"tile": "w_fence"},
                     {"tile": "haybale"},
                     {"tile": "w_crate"},
                     {"tile": "w_gate"},
@@ -107,13 +110,17 @@
         "id": "bandit_camp_barracks",
         "levels": {
             "0": {
-                "blueprint": "(3x0, 1x1, 2x0, 1x1, 2x0, 1x1, 2x0, 1x1, 12x0, 1x2, 1x3, 1x4, 1x2, 1x3, 1x4, 1x2, 1x3, 1x4, 1x2, 1x3, 9x4, 2x5, 2x0, 1x4, 1x3, 2x4, 1x3, 2x4, 1x3, 2x4, 1x3, 5x4, 1x6, 2x7, 1x4, 1x8, 1x4, 2x0, 16x4, 1x6, 2x7, 1x4, 1x9, 1x4, 1x1, 1x0, 1x2, 1x3, 1x4, 1x2, 1x3, 1x4, 1x2, 1x3, 1x4, 1x2, 1x3, 5x4, 1x6, 2x7, 1x4, 1x9, 1x10, 1x1, 1x0, 1x4, 1x3, 2x4, 1x3, 2x4, 1x3, 2x4, 1x3, 5x4, 1x6, 2x7, 1x4, 1x9, 1x4, 1x1, 1x0, 20x4, 1x11, 1x4, 1x1, 1x0, 20x4, 1x12, 1x4, 1x1, 1x0, 22x4, 2x0, 1x13, 1x14, 2x4, 1x14, 2x4, 1x14, 2x4, 1x14, 6x4, 1x15, 3x4, 1x13, 14x0, 3x1, 1x0, 1x16, 6x0, 16x17, 3x18, 5x17)",
+                "blueprint": "(3x0, 1x1, 2x0, 1x1, 2x0, 1x1, 2x0, 1x1, 12x0, 22x2, 2x0, 22x2, 2x0, 22x2, 1x1, 1x0, 22x2, 1x1, 1x0, 22x2, 1x1, 1x0, 22x2, 1x1, 1x0, 22x2, 1x1, 1x0, 22x2, 2x0, 22x2, 14x0, 3x1, 1x0, 1x3, 6x0, 16x4, 3x5, 5x4)",
+                "objects": "(25x4, 1x6, 1x7, 1x4, 1x6, 1x7, 1x4, 1x6, 1x7, 1x4, 1x6, 1x7, 9x4, 2x8, 3x4, 1x7, 2x4, 1x7, 2x4, 1x7, 2x4, 1x7, 5x4, 1x9, 2x10, 1x4, 1x11, 19x4, 1x9, 2x10, 1x4, 1x12, 3x4, 1x6, 1x7, 1x4, 1x6, 1x7, 1x4, 1x6, 1x7, 1x4, 1x6, 1x7, 5x4, 1x9, 2x10, 1x4, 1x12, 1x13, 3x4, 1x7, 2x4, 1x7, 2x4, 1x7, 2x4, 1x7, 5x4, 1x9, 2x10, 1x4, 1x12, 23x4, 1x14, 23x4, 1x15, 27x4, 1x16, 1x17, 2x4, 1x17, 2x4, 1x17, 2x4, 1x17, 6x4, 1x18, 3x4, 1x16, 49x4)",
                 "palette": [
                     {"tile": "w_wall"},
                     {"tile_group": "window"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "void"},
+                    {"tile": "dirt"},
                     {"tile": "dresser"},
                     {"tile": "bed"},
-                    {"tile": "w_floor"},
                     {"tile": "shelf_small"},
                     {"tile": "chair"},
                     {"tile": "table"},
@@ -124,10 +131,7 @@
                     {"tile": "barrel_wine"},
                     {"tile": "candelabra"},
                     {"tile": "wardrobe"},
-                    {"tile": "coat_rack"},
-                    {"tile": "w_door_c"},
-                    {"tile": "void"},
-                    {"tile": "dirt"}
+                    {"tile": "coat_rack"}
                 ],
                 "rules": [
                     {
@@ -180,29 +184,30 @@
         "id": "bandit_camp_leader",
         "levels": {
             "0": {
-                "blueprint": "(16x0, 5x1, 4x0, 1x2, 1x3, 1x4, 1x5, 4x3, 1x5, 1x4, 1x0, 2x6, 8x3, 1x7, 2x0, 1x5, 3x3, 1x4, 1x3, 1x4, 2x3, 1x5, 1x0, 5x3, 3x8, 3x3, 1x1, 1x0, 2x5, 1x4, 1x3, 3x0, 1x9, 3x0, 3x3, 1x8, 5x10, 2x3, 1x1, 1x0, 1x3, 1x2, 1x11, 1x3, 1x0, 9x3, 1x8, 5x10, 1x8, 1x3, 1x1, 6x0, 1x9, 4x0, 1x9, 2x0, 3x3, 2x8, 4x3, 2x0, 1x6, 2x3, 1x7, 2x3, 1x0, 1x2, 1x3, 1x5, 1x3, 1x4, 1x0, 2x12, 6x3, 1x12, 1x0, 1x1, 4x3, 2x13, 1x0, 1x5, 1x3, 1x4, 2x3, 6x0, 2x3, 3x0, 1x1, 1x3, 2x14, 1x3, 2x13, 1x0, 1x4, 2x3, 1x5, 1x3, 1x0, 1x15, 1x0, 1x16, 5x3, 1x4, 2x0, 1x17, 2x14, 1x3, 1x18, 1x10, 1x0, 1x3, 1x2, 2x5, 1x4, 1x0, 1x3, 1x9, 6x3, 1x4, 3x0, 4x1, 4x0, 2x1, 5x0, 1x9, 1x0, 3x1, 2x0, 16x19, 3x20, 5x19)",
+                "blueprint": "(16x0, 5x1, 4x0, 10x2, 1x0, 11x2, 2x0, 10x2, 1x0, 11x2, 1x1, 1x0, 4x2, 3x0, 1x3, 3x0, 11x2, 1x1, 1x0, 4x2, 1x0, 17x2, 1x1, 6x0, 1x3, 4x0, 1x3, 2x0, 9x2, 2x0, 6x2, 1x0, 5x2, 1x0, 9x2, 1x0, 1x1, 4x2, 2x4, 1x0, 5x2, 6x0, 2x2, 3x0, 1x1, 4x2, 2x4, 1x0, 5x2, 1x0, 1x2, 1x0, 7x2, 2x0, 5x2, 1x4, 1x0, 5x2, 1x0, 1x2, 1x3, 7x2, 3x0, 4x1, 4x0, 2x1, 5x0, 1x3, 1x0, 3x1, 2x0, 16x5, 3x6, 5x5)",
+                "objects": "(25x5, 1x7, 1x5, 1x8, 1x9, 4x5, 1x9, 1x8, 1x5, 2x10, 8x5, 1x11, 2x5, 1x9, 3x5, 1x8, 1x5, 1x8, 2x5, 1x9, 6x5, 3x12, 5x5, 2x9, 1x8, 11x5, 1x12, 5x13, 5x5, 1x7, 1x14, 11x5, 1x12, 5x13, 1x12, 19x5, 2x12, 6x5, 1x10, 2x5, 1x11, 3x5, 1x7, 1x5, 1x9, 1x5, 1x8, 1x5, 2x15, 6x5, 1x15, 9x5, 1x9, 1x5, 1x8, 15x5, 2x16, 4x5, 1x8, 2x5, 1x9, 2x5, 1x17, 1x5, 1x18, 5x5, 1x8, 2x5, 1x19, 2x16, 1x5, 1x20, 1x13, 2x5, 1x7, 2x9, 1x8, 9x5, 1x8, 49x5)",
                 "palette": [
                     {"tile": "w_wall"},
                     {"tile_group": "window"},
-                    {"tile": "chest"},
                     {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "carpet_red"},
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "chest"},
                     {"tile": "shelf_small"},
                     {"tile": "barrel"},
                     {"tile": "bookcase"},
                     {"tile": "candelabra"},
                     {"tile": "chair"},
-                    {"tile": "w_door_c"},
                     {"tile": "table"},
                     {"tile": "dog_house"},
                     {"tile": "bar"},
-                    {"tile": "carpet_red"},
                     {"tile": "bed"},
                     {"tile": "toilet"},
                     {"tile": "coat_rack"},
                     {"tile": "dresser"},
-                    {"tile": "dining_chair"},
-                    {"tile": "void"},
-                    {"tile": "dirt"}
+                    {"tile": "dining_chair"}
                 ],
                 "rules": [
                     {
@@ -256,11 +261,12 @@
         "id": "bandit_camp_prisoner",
         "levels": {
             "0": {
-                "blueprint": "(13x0, 10x1, 2x0, 1x1, 8x0, 1x1, 2x0, 1x1, 2x0, 2x2, 1x0, 1x2, 2x0, 1x1, 2x0, 1x1, 1x0, 5x2, 2x0, 1x1, 2x0, 1x1, 1x0, 6x2, 1x0, 1x1, 2x0, 1x1, 2x0, 5x2, 1x0, 1x1, 2x0, 1x1, 2x0, 4x2, 2x0, 1x1, 2x0, 1x1, 3x0, 2x2, 3x0, 1x1, 2x0, 1x1, 3x0, 2x2, 3x0, 1x1, 2x0, 4x1, 2x3, 4x1, 6x0, 3x2, 4x0)",
+                "blueprint": "(40x0, 2x1, 1x0, 1x1, 7x0, 5x1, 7x0, 6x1, 7x0, 5x1, 7x0, 4x1, 9x0, 2x1, 10x0, 2x1, 10x0, 3x1, 9x0, 3x1, 4x0)",
+                "objects": "(13x0, 10x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 4x2, 2x3, 4x2, 13x0)",
                 "palette": [
                     {"tile": "void"},
-                    {"tile": "iron_bars"},
                     {"tile": "dirt"},
+                    {"tile": "iron_bars"},
                     {"tile": "iron_gate"}
                 ],
                 "rules": [
@@ -295,17 +301,18 @@
         "id": "bandit_camp_workshop",
         "levels": {
             "0": {
-                "blueprint": "(13x0, 10x1, 2x0, 1x1, 3x2, 1x1, 1x3, 3x2, 1x1, 2x0, 1x1, 1x2, 6x1, 1x3, 1x1, 2x0, 6x1, 1x4, 3x1, 2x0, 2x1, 1x5, 4x6, 1x5, 2x1, 2x0, 4x1, 1x7, 5x1, 2x0, 10x1, 2x0, 8x1, 1x3, 1x1, 2x0, 7x1, 2x3, 1x1, 2x0, 4x1, 1x9, 1x10, 4x1, 6x0, 3x8, 4x0)",
+                "blueprint": "(13x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 2x1, 1x2, 4x1, 1x2, 2x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 6x0, 3x3, 4x0)",
+                "objects": "(26x0, 3x4, 1x0, 1x5, 3x4, 4x0, 1x4, 6x0, 1x5, 9x0, 1x6, 8x0, 4x7, 9x0, 1x8, 27x0, 1x5, 10x0, 2x5, 7x0, 1x9, 1x10, 17x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_floor"},
+                    {"tile": "w_wall"},
+                    {"tile": "dirt"},
                     {"tile": "bookcase"},
                     {"tile": "barrel"},
                     {"tile": "dining_chair"},
-                    {"tile": "w_wall"},
                     {"tile": "bar"},
                     {"tile": "chair"},
-                    {"tile": "dirt"},
                     {"tile": "furnace"},
                     {"tile": "anvil"}
                 ],

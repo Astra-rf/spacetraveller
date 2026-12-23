@@ -15,14 +15,16 @@
         "id": "tavern",
         "levels": {
             "0": {
-                "blueprint": "(50x0, 13x1, 1x2, 3x1, 1x3, 2x1, 4x0, 1x1, 1x4, 1x5, 1x6, 1x1, 1x4, 1x5, 1x6, 1x1, 1x7, 1x5, 2x6, 1x5, 1x8, 1x6, 1x9, 2x5, 1x1, 4x0, 1x1, 2x5, 1x10, 1x1, 2x5, 1x10, 1x1, 7x5, 1x9, 2x5, 1x2, 4x0, 1x1, 1x11, 2x5, 1x1, 1x11, 2x5, 1x1, 7x5, 1x9, 2x5, 1x2, 4x0, 3x1, 1x3, 3x1, 1x3, 1x1, 1x5, 7x9, 2x5, 1x1, 4x0, 1x2, 1x12, 1x13, 5x5, 1x1, 10x5, 1x1, 4x0, 7x1, 1x3, 1x1, 10x5, 1x1, 4x0, 1x1, 11x5, 1x10, 6x5, 1x1, 4x0, 1x1, 3x5, 1x10, 7x5, 2x6, 1x10, 4x5, 1x1, 4x0, 1x2, 1x5, 1x10, 2x6, 1x10, 5x5, 1x10, 2x6, 5x5, 1x2, 4x0, 1x2, 2x5, 2x6, 8x5, 1x10, 5x5, 1x2, 4x0, 1x1, 2x5, 2x10, 14x5, 1x1, 4x0, 1x1, 18x5, 1x1, 4x0, 1x1, 6x5, 2x10, 10x5, 1x1, 4x0, 1x2, 5x5, 1x10, 2x6, 1x10, 9x5, 1x1, 4x0, 1x2, 6x5, 2x6, 1x10, 9x5, 1x1, 4x0, 1x1, 6x5, 2x10, 4x5, 1x1, 1x3, 1x1, 1x3, 1x1, 1x3, 1x1, 4x0, 1x1, 12x5, 1x1, 1x5, 1x1, 1x5, 1x1, 1x5, 1x1, 4x0, 1x1, 12x5, 1x1, 1x14, 1x1, 1x14, 1x1, 1x14, 1x1, 4x0, 3x1, 2x3, 15x1, 5x0, 1x15, 1x0, 2x16, 22x0, 2x16, 17x0)",
+                "blueprint": "(50x0, 13x1, 1x2, 3x1, 1x3, 2x1, 4x0, 1x1, 3x4, 1x1, 3x4, 1x1, 10x4, 1x1, 4x0, 1x1, 3x4, 1x1, 3x4, 1x1, 10x4, 1x2, 4x0, 1x1, 3x4, 1x1, 3x4, 1x1, 10x4, 1x2, 4x0, 3x1, 1x3, 3x1, 1x3, 1x1, 10x4, 1x1, 4x0, 1x2, 7x4, 1x1, 10x4, 1x1, 4x0, 7x1, 1x3, 1x1, 10x4, 1x1, 4x0, 1x1, 18x4, 1x1, 4x0, 1x1, 18x4, 1x1, 4x0, 1x2, 18x4, 1x2, 4x0, 1x2, 18x4, 1x2, 4x0, 1x1, 18x4, 1x1, 4x0, 1x1, 18x4, 1x1, 4x0, 1x1, 18x4, 1x1, 4x0, 1x2, 18x4, 1x1, 4x0, 1x2, 18x4, 1x1, 4x0, 1x1, 12x4, 1x1, 1x3, 1x1, 1x3, 1x1, 1x3, 1x1, 4x0, 1x1, 12x4, 1x1, 1x4, 1x1, 1x4, 1x1, 1x4, 1x1, 4x0, 1x1, 12x4, 1x1, 1x4, 1x1, 1x4, 1x1, 1x4, 1x1, 4x0, 3x1, 2x3, 15x1, 7x0, 2x5, 22x0, 2x5, 17x0)",
+                "objects": "(75x0, 1x6, 1x0, 1x7, 1x0, 1x6, 1x0, 1x7, 1x0, 1x8, 1x0, 2x7, 1x0, 1x9, 1x7, 1x10, 10x0, 1x11, 3x0, 1x11, 8x0, 1x10, 8x0, 1x12, 3x0, 1x12, 10x0, 1x10, 17x0, 7x10, 8x0, 1x13, 1x14, 57x0, 1x11, 15x0, 1x11, 7x0, 2x7, 1x11, 11x0, 1x11, 2x7, 1x11, 5x0, 1x11, 2x7, 13x0, 2x7, 8x0, 1x11, 13x0, 2x11, 50x0, 2x11, 21x0, 1x11, 2x7, 1x11, 21x0, 2x7, 1x11, 21x0, 2x11, 53x0, 1x15, 1x0, 1x15, 1x0, 1x15, 30x0, 1x16, 44x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile_group": "window"},
                     {"tile": "w_door_c"},
-                    {"tile": "bed"},
                     {"tile": "w_floor"},
+                    {"tile": "road_flagstone"},
+                    {"tile": "bed"},
                     {"tile": "table"},
                     {"tile": "fireplace"},
                     {"tile": "barrel_wine"},
@@ -32,8 +34,7 @@
                     {"tile": "stairs_up"},
                     {"tile": "stairs_down"},
                     {"tile": "toilet"},
-                    {"tile": "hanging_sign"},
-                    {"tile": "road_flagstone"}
+                    {"tile": "hanging_sign"}
                 ],
                 "rules": [
                     {
@@ -104,10 +105,17 @@
                         "weight": 1.0
                     },
                     {
-                        "allowed_roles": [ "tavern_worker" ],
-                        "dwell_turns": [ 43200.0, 43200.0 ],
+                        "allowed_roles": [
+                            "tavern_worker"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
                         "positions": [ [ 3, 3 ] ],
-                        "tags": [ "sleep" ],
+                        "tags": [
+                            "sleep"
+                        ],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
@@ -132,8 +140,8 @@
             }
         },
         "size": [
-            24,
-            24
+            24.0,
+            24.0
         ],
         "type": "tavern"
     },
@@ -149,19 +157,20 @@
         "id": "adventurer_guild",
         "levels": {
             "0": {
-                "blueprint": "(62x0, 2x1, 2x2, 2x1, 18x0, 1x1, 4x3, 1x1, 6x0, 7x1, 5x0, 1x1, 1x4, 1x5, 2x4, 3x1, 4x0, 1x1, 1x6, 1x7, 1x8, 1x1, 1x9, 1x1, 5x0, 1x1, 6x4, 1x1, 4x0, 1x1, 1x4, 1x5, 1x4, 1x1, 1x10, 7x1, 3x4, 1x3, 1x5, 1x4, 1x1, 4x0, 1x2, 14x4, 1x5, 2x3, 1x5, 1x2, 4x0, 1x2, 16x4, 1x3, 1x4, 1x2, 4x0, 1x1, 18x4, 1x1, 4x0, 2x1, 3x4, 1x1, 1x11, 1x4, 2x5, 2x4, 3x1, 4x4, 1x1, 5x0, 1x1, 3x4, 1x1, 1x11, 1x4, 2x3, 1x5, 1x3, 1x1, 1x12, 1x1, 4x4, 1x2, 5x0, 1x2, 1x3, 2x4, 8x1, 1x10, 1x1, 4x4, 1x1, 5x0, 1x1, 3x4, 1x1, 7x11, 1x4, 1x1, 4x4, 1x1, 4x0, 2x1, 3x4, 1x7, 8x4, 1x7, 2x4, 1x5, 1x4, 1x1, 4x0, 1x2, 4x4, 10x7, 1x4, 1x5, 2x3, 1x2, 4x0, 1x2, 1x5, 14x4, 1x5, 2x3, 1x2, 4x0, 1x2, 2x3, 1x5, 5x4, 2x13, 7x4, 1x5, 1x2, 4x0, 6x1, 3x4, 2x13, 3x4, 6x1, 8x0, 1x1, 1x13, 8x4, 1x13, 1x1, 12x0, 1x1, 1x13, 8x4, 1x13, 1x1, 12x0, 5x1, 2x10, 5x1, 54x0)",
+                "blueprint": "(62x0, 2x1, 2x2, 2x1, 18x0, 1x1, 4x3, 1x1, 6x0, 7x1, 5x0, 1x1, 4x3, 3x1, 4x0, 1x1, 3x3, 1x1, 1x3, 1x1, 5x0, 1x1, 6x3, 1x1, 4x0, 1x1, 3x3, 1x1, 1x4, 7x1, 6x3, 1x1, 4x0, 1x2, 18x3, 1x2, 4x0, 1x2, 18x3, 1x2, 4x0, 1x1, 18x3, 1x1, 4x0, 2x1, 3x3, 1x1, 6x3, 3x1, 4x3, 1x1, 5x0, 1x1, 3x3, 1x1, 6x3, 1x1, 1x3, 1x1, 4x3, 1x2, 5x0, 1x2, 3x3, 8x1, 1x4, 1x1, 4x3, 1x1, 5x0, 1x1, 3x3, 1x1, 8x3, 1x1, 4x3, 1x1, 4x0, 2x1, 17x3, 1x1, 4x0, 1x2, 18x3, 1x2, 4x0, 1x2, 18x3, 1x2, 4x0, 1x2, 18x3, 1x2, 4x0, 6x1, 8x3, 6x1, 8x0, 1x1, 10x3, 1x1, 12x0, 1x1, 10x3, 1x1, 12x0, 5x1, 2x4, 5x1, 54x0)",
+                "objects": "(87x0, 4x5, 21x0, 1x6, 10x0, 1x7, 1x8, 1x9, 1x0, 1x10, 20x0, 1x6, 13x0, 1x5, 1x6, 21x0, 1x6, 2x5, 1x6, 22x0, 1x5, 36x0, 1x11, 1x0, 2x6, 20x0, 1x11, 1x0, 2x5, 1x6, 1x5, 1x0, 1x12, 12x0, 1x5, 27x0, 7x11, 16x0, 1x8, 8x0, 1x8, 2x0, 1x6, 11x0, 10x8, 1x0, 1x6, 2x5, 6x0, 1x6, 14x0, 1x6, 2x5, 6x0, 2x5, 1x6, 5x0, 2x13, 7x0, 1x6, 14x0, 2x13, 18x0, 1x13, 8x0, 1x13, 14x0, 1x13, 8x0, 1x13, 79x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_wall"},
                     {"tile_group": "window"},
-                    {"tile": "table"},
                     {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "table"},
                     {"tile": "chair"},
                     {"tile": "fireplace"},
                     {"tile": "bar"},
                     {"tile": "barrel"},
                     {"tile": "toilet"},
-                    {"tile": "w_door_c"},
                     {"tile": "bookcase"},
                     {"tile": "stairs_down"},
                     {"tile": "sign"}
@@ -236,11 +245,12 @@
         "id": "food_market",
         "levels": {
             "0": {
-                "blueprint": "(35x0, 1x1, 22x0, 4x1, 20x0, 3x1, 42x0, 2x1, 21x0, 2x1, 6x0, 2x1, 13x0, 2x1, 8x0, 1x1, 35x0, 1x2, 1x0, 3x2, 2x0, 2x2, 2x0, 3x2, 1x0, 1x2, 5x0, 24x2, 1x0, 1x2, 1x0, 11x2, 1x0, 9x2, 6x0, 6x2, 1x0, 4x2, 4x0, 1x2, 7x0, 1x1, 2x0, 6x2, 1x0, 1x1, 13x0, 4x1, 1x0, 3x2, 1x0, 2x1, 16x0, 1x1, 1x0, 2x2, 1x0, 1x1, 20x0, 2x2, 22x0, 2x2, 22x0, 2x2, 23x0, 1x2, 22x0, 3x2, 21x0, 3x2, 20x0, 4x2, 20x0, 5x2, 10x0)",
+                "blueprint": "(219x0, 1x1, 1x0, 3x1, 2x0, 2x1, 2x0, 3x1, 1x0, 1x1, 5x0, 24x1, 1x0, 1x1, 1x0, 11x1, 1x0, 9x1, 6x0, 6x1, 1x0, 4x1, 4x0, 1x1, 10x0, 6x1, 20x0, 3x1, 21x0, 2x1, 22x0, 2x1, 22x0, 2x1, 22x0, 2x1, 23x0, 1x1, 22x0, 3x1, 21x0, 3x1, 20x0, 4x1, 20x0, 5x1, 10x0)",
+                "objects": "(35x0, 1x2, 22x0, 4x2, 20x0, 3x2, 42x0, 2x2, 21x0, 2x2, 6x0, 2x2, 13x0, 2x2, 8x0, 1x2, 133x0, 1x2, 9x0, 1x2, 13x0, 4x2, 5x0, 2x2, 16x0, 1x2, 4x0, 1x2, 202x0)",
                 "palette": [
                     {"tile": "void"},
-                    {"tile": "flower"},
-                    {"tile": "dirt"}
+                    {"tile": "dirt"},
+                    {"tile": "flower"}
                 ],
                 "rules": []
             }
@@ -252,15 +262,25 @@
         "type": "food_market"
     },
     {
+        "dungeon_room": {
+            "entrances": [
+                "north",
+                "east",
+                "south",
+                "west"
+            ]
+        },
         "id": "church",
         "levels": {
             "-1": {
-                "blueprint": "(55x0, 10x1, 14x0, 1x1, 1x2, 2x3, 2x1, 2x3, 1x2, 1x1, 9x0, 6x1, 3x3, 2x1, 3x3, 6x1, 4x0, 1x1, 1x2, 2x3, 1x4, 1x1, 3x5, 2x1, 3x5, 1x1, 1x4, 2x3, 1x2, 1x1, 4x0, 1x1, 4x3, 1x6, 8x3, 1x6, 4x3, 1x1, 4x0, 1x1, 4x3, 1x6, 8x3, 1x6, 4x3, 1x1, 4x0, 1x1, 4x3, 1x6, 8x3, 1x6, 4x3, 1x1, 4x0, 1x1, 4x3, 10x1, 4x3, 1x1, 4x0, 1x1, 1x7, 3x3, 1x1, 1x8, 1x3, 1x9, 1x1, 1x10, 3x11, 1x12, 3x3, 1x7, 1x1, 4x0, 1x1, 4x3, 1x1, 3x3, 1x1, 4x11, 1x13, 4x3, 1x1, 4x0, 1x1, 8x3, 1x1, 1x14, 3x11, 1x12, 4x3, 1x1, 4x0, 1x1, 4x3, 10x1, 4x3, 1x1, 4x0, 1x1, 1x7, 3x3, 1x1, 1x8, 1x3, 1x9, 1x1, 1x10, 3x11, 1x12, 3x3, 1x7, 1x1, 4x0, 1x1, 4x3, 1x1, 3x3, 1x1, 4x11, 1x13, 4x3, 1x1, 4x0, 1x1, 8x3, 1x1, 1x14, 3x11, 1x12, 4x3, 1x1, 4x0, 1x1, 4x3, 10x1, 4x3, 1x1, 4x0, 1x1, 1x7, 3x3, 1x1, 1x8, 1x3, 1x9, 1x1, 1x10, 3x11, 1x12, 3x3, 1x7, 1x1, 4x0, 1x1, 4x3, 1x1, 3x3, 1x1, 4x11, 1x13, 4x3, 1x1, 4x0, 1x1, 8x3, 1x1, 1x14, 3x11, 1x12, 4x3, 1x1, 4x0, 20x1, 50x0)",
+                "blueprint": "(55x0, 10x1, 14x0, 1x1, 3x2, 2x1, 3x2, 1x1, 9x0, 6x1, 3x2, 2x1, 3x2, 6x1, 4x0, 1x1, 4x3, 1x1, 3x2, 2x1, 3x2, 1x1, 4x3, 1x1, 4x0, 1x1, 18x3, 1x1, 4x0, 1x1, 18x3, 1x1, 4x0, 1x1, 18x3, 1x1, 4x0, 1x1, 4x3, 10x1, 4x3, 1x1, 4x0, 1x1, 4x3, 1x1, 3x3, 1x1, 9x3, 1x1, 4x0, 1x1, 4x3, 1x1, 3x3, 1x1, 9x3, 1x1, 4x0, 1x1, 8x3, 1x1, 9x3, 1x1, 4x0, 1x1, 4x3, 10x1, 4x3, 1x1, 4x0, 1x1, 4x3, 1x1, 3x3, 1x1, 9x3, 1x1, 4x0, 1x1, 4x3, 1x1, 3x3, 1x1, 9x3, 1x1, 4x0, 1x1, 8x3, 1x1, 9x3, 1x1, 4x0, 1x1, 4x3, 10x1, 4x3, 1x1, 4x0, 1x1, 4x3, 1x1, 3x3, 1x1, 9x3, 1x1, 4x0, 1x1, 4x3, 1x1, 3x3, 1x1, 9x3, 1x1, 4x0, 1x1, 8x3, 1x1, 9x3, 1x1, 4x0, 20x1, 50x0)",
+                "objects": "(80x0, 1x4, 6x0, 1x4, 35x0, 1x4, 2x0, 1x5, 1x0, 3x6, 2x0, 3x6, 1x0, 1x5, 2x0, 1x4, 10x0, 1x7, 8x0, 1x7, 14x0, 1x7, 8x0, 1x7, 14x0, 1x7, 8x0, 1x7, 34x0, 1x8, 4x0, 1x9, 1x0, 1x10, 1x0, 1x11, 3x0, 1x12, 3x0, 1x8, 19x0, 1x13, 19x0, 1x14, 3x0, 1x12, 34x0, 1x8, 4x0, 1x9, 1x0, 1x10, 1x0, 1x11, 3x0, 1x12, 3x0, 1x8, 19x0, 1x13, 19x0, 1x14, 3x0, 1x12, 34x0, 1x8, 4x0, 1x9, 1x0, 1x10, 1x0, 1x11, 3x0, 1x12, 3x0, 1x8, 19x0, 1x13, 19x0, 1x14, 3x0, 1x12, 79x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "stone_brick_wall"},
-                    {"tile": "candelabra"},
                     {"tile": "w_floor"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "candelabra"},
                     {"tile": "stairs_up"},
                     {"tile": "bar"},
                     {"tile": "beaded_curtain_c"},
@@ -268,7 +288,6 @@
                     {"tile": "table"},
                     {"tile": "bed"},
                     {"tile": "bed_frame_iron"},
-                    {"tile": "stone_brick_floor"},
                     {"tile": "iron_bars"},
                     {"tile": "iron_gate"},
                     {"tile": "toilet"}
@@ -284,7 +303,6 @@
                     {
                         "dialogue_id": "guard_church",
                         "entity": "human",
-                        "faction": "church",
                         "job": "guard",
                         "positions": [ [ 17, 9 ], [ 6, 9 ] ],
                         "type": "spawn_entity"
@@ -309,29 +327,29 @@
                 ]
             },
             "0": {
-                "blueprint": "(55x0, 10x1, 14x0, 1x1, 1x2, 1x3, 1x4, 2x5, 1x4, 1x3, 1x2, 1x1, 12x0, 3x1, 8x3, 3x1, 10x0, 1x1, 1x6, 1x1, 8x3, 1x1, 1x6, 1x1, 7x0, 2x1, 1x7, 1x1, 1x8, 1x1, 1x9, 2x3, 2x10, 2x3, 1x9, 1x1, 1x8, 1x1, 1x7, 2x1, 4x0, 1x1, 1x2, 3x11, 10x3, 3x11, 1x2, 1x1, 4x0, 1x1, 4x11, 10x3, 4x11, 1x1, 4x0, 1x12, 7x11, 4x13, 7x11, 1x12, 4x0, 1x12, 1x11, 5x14, 1x11, 4x13, 1x11, 5x14, 1x11, 1x12, 4x0, 1x12, 7x11, 4x13, 7x11, 1x12, 4x0, 1x12, 1x11, 5x14, 1x11, 4x13, 1x11, 5x14, 1x11, 1x12, 4x0, 1x1, 7x11, 4x13, 7x11, 1x1, 4x0, 1x1, 1x11, 5x14, 1x11, 4x13, 1x11, 5x14, 1x11, 1x1, 4x0, 1x12, 7x11, 4x13, 7x11, 1x12, 4x0, 1x12, 1x11, 5x14, 1x11, 4x13, 1x11, 5x14, 1x11, 1x12, 4x0, 1x12, 7x11, 4x13, 7x11, 1x12, 4x0, 1x12, 7x11, 4x13, 7x11, 1x12, 4x0, 1x1, 7x11, 4x13, 7x11, 1x1, 4x0, 1x1, 1x2, 2x11, 1x5, 3x11, 4x13, 3x11, 1x5, 2x11, 1x2, 1x1, 4x0, 9x1, 2x8, 9x1, 50x0)",
+                "blueprint": "(55x0, 10x1, 14x0, 1x1, 8x2, 1x1, 12x0, 3x1, 8x2, 3x1, 10x0, 1x1, 1x3, 1x1, 8x2, 1x1, 1x3, 1x1, 7x0, 2x1, 1x4, 1x1, 1x5, 1x1, 8x2, 1x1, 1x5, 1x1, 1x4, 2x1, 4x0, 1x1, 4x3, 10x2, 4x3, 1x1, 4x0, 1x1, 4x3, 10x2, 4x3, 1x1, 4x0, 1x6, 7x3, 4x7, 7x3, 1x6, 4x0, 1x6, 7x3, 4x7, 7x3, 1x6, 4x0, 1x6, 7x3, 4x7, 7x3, 1x6, 4x0, 1x6, 7x3, 4x7, 7x3, 1x6, 4x0, 1x1, 7x3, 4x7, 7x3, 1x1, 4x0, 1x1, 7x3, 4x7, 7x3, 1x1, 4x0, 1x6, 7x3, 4x7, 7x3, 1x6, 4x0, 1x6, 7x3, 4x7, 7x3, 1x6, 4x0, 1x6, 7x3, 4x7, 7x3, 1x6, 4x0, 1x6, 7x3, 4x7, 7x3, 1x6, 4x0, 1x1, 7x3, 4x7, 7x3, 1x1, 4x0, 1x1, 7x3, 4x7, 7x3, 1x1, 4x0, 9x1, 2x5, 9x1, 50x0)",
+                "objects": "(80x0, 1x8, 1x0, 1x9, 2x10, 1x9, 1x0, 1x8, 38x0, 1x11, 10x0, 1x11, 14x0, 1x12, 2x0, 2x13, 2x0, 1x12, 11x0, 1x8, 16x0, 1x8, 55x0, 5x14, 6x0, 5x14, 32x0, 5x14, 6x0, 5x14, 32x0, 5x14, 6x0, 5x14, 32x0, 5x14, 6x0, 5x14, 79x0, 1x8, 2x0, 1x10, 10x0, 1x10, 2x0, 1x8, 75x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "stone_brick_wall"},
-                    {"tile": "candelabra"},
                     {"tile": "stone_brick_floor"},
+                    {"tile": "w_floor"},
+                    {"tile_group": "window"},
+                    {"tile": "w_door_c"},
+                    {"tile": "stained_window"},
+                    {"tile": "carpet_red"},
+                    {"tile": "candelabra"},
                     {"tile": "church_cross"},
                     {"tile": "banner_church"},
                     {"tile": "stairs_down"},
-                    {"tile_group": "window"},
-                    {"tile": "w_door_c"},
                     {"tile": "pillar"},
                     {"tile": "church_altar"},
-                    {"tile": "w_floor"},
-                    {"tile": "stained_window"},
-                    {"tile": "carpet_red"},
                     {"tile": "chair"}
                 ],
                 "rules": [
                     {
                         "dialogue_id": "guard_church",
                         "entity": "human",
-                        "faction": "church",
                         "job": "guard",
                         "positions": [ [ 10, 20 ], [ 13, 20 ], [ 16, 7 ], [ 7, 7 ] ],
                         "type": "spawn_entity"
@@ -350,13 +368,12 @@
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_roof"}
-                ],
-                "rules": []
+                ]
             }
         },
         "size": [
-            24.0,
-            24.0
+            24,
+            24
         ],
         "type": "church"
     },
@@ -364,12 +381,13 @@
         "id": "graveyard",
         "levels": {
             "-1": {
-                "blueprint": "(16x0, 7x1, 17x0, 1x1, 1x2, 1x3, 1x4, 1x3, 1x2, 1x1, 4x0, 6x1, 1x0, 7x1, 2x3, 1x5, 2x3, 1x1, 4x0, 1x1, 4x3, 1x1, 1x0, 1x1, 5x3, 1x1, 5x3, 1x1, 4x0, 1x1, 4x3, 1x1, 1x0, 1x1, 5x3, 1x1, 1x2, 1x6, 3x3, 1x1, 4x0, 1x1, 4x3, 1x1, 1x0, 1x1, 2x3, 1x1, 2x3, 4x1, 2x3, 1x1, 4x0, 1x1, 1x7, 3x3, 1x1, 1x0, 1x1, 2x3, 1x1, 2x3, 1x1, 2x3, 1x1, 2x3, 1x1, 4x0, 2x1, 2x3, 2x1, 1x0, 1x1, 2x3, 1x1, 2x3, 1x1, 2x3, 1x1, 2x3, 1x1, 5x0, 1x1, 2x3, 1x1, 2x0, 1x1, 2x3, 4x1, 2x3, 1x1, 2x3, 1x1, 2x0, 4x1, 2x3, 1x1, 2x0, 1x1, 2x3, 1x1, 5x3, 1x1, 2x3, 1x1, 2x0, 1x1, 2x3, 1x1, 2x3, 4x1, 2x3, 1x1, 5x3, 1x1, 2x3, 1x1, 2x0, 1x1, 2x3, 1x1, 8x3, 1x1, 2x3, 1x1, 2x3, 1x1, 2x3, 1x1, 2x0, 1x1, 2x3, 1x1, 8x3, 1x1, 2x3, 1x1, 2x3, 1x1, 2x3, 1x1, 2x0, 1x1, 2x3, 5x1, 2x3, 3x1, 2x3, 4x1, 2x3, 1x1, 2x0, 1x1, 2x3, 5x1, 2x3, 1x1, 1x0, 1x1, 2x3, 1x1, 2x0, 1x1, 2x3, 1x1, 2x0, 1x1, 9x3, 1x1, 1x0, 1x1, 2x3, 1x1, 2x0, 1x1, 2x3, 1x1, 2x0, 1x1, 9x3, 3x1, 2x3, 4x1, 2x3, 1x1, 2x0, 4x1, 2x3, 2x1, 10x3, 1x1, 2x3, 1x1, 5x0, 1x1, 2x3, 2x1, 10x3, 1x1, 2x3, 1x1, 5x0, 1x1, 2x3, 5x1, 2x3, 3x1, 5x3, 1x1, 5x0, 1x1, 2x3, 5x1, 2x3, 1x1, 1x0, 1x1, 5x3, 1x1, 5x0, 1x1, 9x3, 1x1, 1x0, 7x1, 5x0, 1x1, 9x3, 1x1, 13x0, 11x1, 9x0)",
+                "blueprint": "(16x0, 7x1, 17x0, 1x1, 5x2, 1x1, 4x0, 6x1, 1x0, 7x1, 5x2, 1x1, 4x0, 1x1, 4x2, 1x1, 1x0, 1x1, 5x2, 1x1, 5x2, 1x1, 4x0, 1x1, 4x2, 1x1, 1x0, 1x1, 5x2, 1x1, 5x2, 1x1, 4x0, 1x1, 4x2, 1x1, 1x0, 1x1, 2x2, 1x1, 2x2, 4x1, 2x2, 1x1, 4x0, 1x1, 4x2, 1x1, 1x0, 1x1, 2x2, 1x1, 2x2, 1x1, 2x2, 1x1, 2x2, 1x1, 4x0, 2x1, 2x2, 2x1, 1x0, 1x1, 2x2, 1x1, 2x2, 1x1, 2x2, 1x1, 2x2, 1x1, 5x0, 1x1, 2x2, 1x1, 2x0, 1x1, 2x2, 4x1, 2x2, 1x1, 2x2, 1x1, 2x0, 4x1, 2x2, 1x1, 2x0, 1x1, 2x2, 1x1, 5x2, 1x1, 2x2, 1x1, 2x0, 1x1, 2x2, 1x1, 2x2, 4x1, 2x2, 1x1, 5x2, 1x1, 2x2, 1x1, 2x0, 1x1, 2x2, 1x1, 8x2, 1x1, 2x2, 1x1, 2x2, 1x1, 2x2, 1x1, 2x0, 1x1, 2x2, 1x1, 8x2, 1x1, 2x2, 1x1, 2x2, 1x1, 2x2, 1x1, 2x0, 1x1, 2x2, 5x1, 2x2, 3x1, 2x2, 4x1, 2x2, 1x1, 2x0, 1x1, 2x2, 5x1, 2x2, 1x1, 1x0, 1x1, 2x2, 1x1, 2x0, 1x1, 2x2, 1x1, 2x0, 1x1, 9x2, 1x1, 1x0, 1x1, 2x2, 1x1, 2x0, 1x1, 2x2, 1x1, 2x0, 1x1, 9x2, 3x1, 2x2, 4x1, 2x2, 1x1, 2x0, 4x1, 2x2, 2x1, 10x2, 1x1, 2x2, 1x1, 5x0, 1x1, 2x2, 2x1, 10x2, 1x1, 2x2, 1x1, 5x0, 1x1, 2x2, 5x1, 2x2, 3x1, 5x2, 1x1, 5x0, 1x1, 2x2, 5x1, 2x2, 1x1, 1x0, 1x1, 5x2, 1x1, 5x0, 1x1, 9x2, 1x1, 1x0, 7x1, 5x0, 1x1, 9x2, 1x1, 13x0, 11x1, 9x0)",
+                "objects": "(41x0, 1x3, 1x0, 1x4, 1x0, 1x3, 21x0, 1x5, 45x0, 1x3, 1x6, 33x0, 1x7, 427x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "stone_brick_wall"},
-                    {"tile": "candelabra"},
                     {"tile": "stone_brick_floor"},
+                    {"tile": "candelabra"},
                     {"tile": "church_cross"},
                     {"tile": "sarcophagus"},
                     {"tile": "chest"},
@@ -378,23 +396,24 @@
                 "rules": []
             },
             "0": {
-                "blueprint": "(25x0, 12x1, 1x2, 2x1, 1x2, 1x1, 2x2, 3x1, 2x0, 2x1, 6x3, 1x1, 1x2, 1x4, 1x5, 1x4, 3x1, 3x5, 2x1, 1x2, 2x0, 2x1, 1x3, 4x6, 1x7, 2x1, 1x4, 1x5, 1x4, 1x1, 1x2, 1x1, 3x4, 1x2, 2x1, 2x0, 1x1, 1x8, 1x3, 1x9, 2x6, 1x10, 1x7, 14x1, 2x0, 1x1, 1x9, 1x3, 4x10, 1x7, 3x1, 8x11, 3x1, 2x0, 1x1, 1x9, 1x3, 1x12, 3x10, 1x13, 12x11, 2x1, 2x0, 2x1, 6x3, 1x1, 11x11, 2x1, 2x0, 10x1, 3x11, 5x1, 2x11, 2x1, 2x0, 10x1, 3x11, 1x1, 1x14, 1x1, 1x14, 1x1, 2x11, 2x1, 2x0, 5x1, 8x11, 1x1, 1x15, 1x1, 1x15, 1x1, 2x11, 2x1, 2x0, 1x1, 1x15, 1x14, 1x1, 9x11, 5x1, 2x11, 2x1, 2x0, 4x1, 9x11, 1x1, 1x15, 1x1, 1x15, 5x1, 2x0, 1x1, 1x15, 1x14, 1x1, 2x11, 4x1, 3x11, 1x1, 1x14, 1x1, 1x14, 5x1, 2x0, 4x1, 2x11, 1x1, 1x14, 1x15, 1x1, 3x11, 9x1, 2x0, 1x1, 1x15, 1x14, 1x1, 2x11, 4x1, 10x11, 2x1, 2x0, 4x1, 2x11, 1x1, 1x14, 1x15, 1x1, 10x11, 2x1, 2x0, 1x1, 1x15, 1x14, 1x1, 2x11, 4x1, 3x11, 9x1, 2x0, 4x1, 2x11, 1x1, 1x14, 1x15, 1x1, 3x11, 1x1, 1x14, 1x1, 1x14, 1x1, 1x14, 3x1, 2x0, 1x1, 1x15, 1x14, 1x1, 2x11, 4x1, 3x11, 1x1, 1x15, 1x1, 1x15, 1x1, 1x15, 3x1, 2x0, 4x1, 2x11, 1x1, 1x14, 1x15, 1x1, 3x11, 9x1, 2x0, 4x1, 2x11, 4x1, 3x11, 9x1, 2x0, 10x1, 3x11, 9x1, 11x0, 1x1, 3x11, 1x1, 9x0)",
+                "blueprint": "(51x0, 6x1, 18x0, 1x1, 4x2, 19x0, 1x1, 5x2, 18x0, 1x1, 5x2, 3x0, 8x3, 7x0, 1x1, 5x2, 12x3, 6x0, 6x1, 1x0, 11x3, 14x0, 3x3, 5x0, 2x3, 14x0, 3x3, 1x0, 1x4, 1x0, 1x4, 1x0, 2x3, 9x0, 8x3, 5x0, 2x3, 6x0, 1x4, 1x0, 9x3, 5x0, 2x3, 8x0, 9x3, 13x0, 1x4, 1x0, 2x3, 4x0, 3x3, 1x0, 1x4, 1x0, 1x4, 11x0, 2x3, 1x0, 1x4, 2x0, 3x3, 13x0, 1x4, 1x0, 2x3, 4x0, 10x3, 8x0, 2x3, 1x0, 1x4, 2x0, 10x3, 6x0, 1x4, 1x0, 2x3, 4x0, 3x3, 15x0, 2x3, 1x0, 1x4, 2x0, 3x3, 1x0, 1x4, 1x0, 1x4, 1x0, 1x4, 7x0, 1x4, 1x0, 2x3, 4x0, 3x3, 15x0, 2x3, 1x0, 1x4, 2x0, 3x3, 15x0, 2x3, 4x0, 3x3, 21x0, 3x3, 21x0, 3x3, 10x0)",
+                "objects": "(25x5, 12x0, 1x6, 2x0, 1x6, 1x0, 2x6, 3x0, 2x5, 9x0, 1x6, 1x7, 1x8, 1x7, 3x0, 3x8, 2x0, 1x6, 2x5, 3x0, 4x9, 1x10, 2x0, 1x7, 1x8, 1x7, 1x0, 1x6, 1x0, 3x7, 1x6, 2x0, 2x5, 1x0, 1x11, 1x0, 1x12, 2x9, 1x0, 1x10, 14x0, 2x5, 1x0, 1x12, 5x0, 1x10, 14x0, 2x5, 1x0, 1x12, 1x0, 1x13, 3x0, 1x14, 14x0, 2x5, 22x0, 2x5, 22x0, 2x5, 22x0, 2x5, 14x0, 1x15, 1x0, 1x15, 5x0, 2x5, 1x0, 1x15, 20x0, 2x5, 14x0, 1x15, 1x0, 1x15, 5x0, 2x5, 1x0, 1x15, 20x0, 2x5, 8x0, 1x15, 13x0, 2x5, 1x0, 1x15, 20x0, 2x5, 8x0, 1x15, 13x0, 2x5, 1x0, 1x15, 20x0, 2x5, 8x0, 1x15, 13x0, 2x5, 1x0, 1x15, 12x0, 1x15, 1x0, 1x15, 1x0, 1x15, 3x0, 2x5, 8x0, 1x15, 13x0, 2x5, 22x0, 2x5, 22x0, 11x5, 5x0, 9x5)",
                 "palette": [
-                    {"tile": "w_fence"},
                     {"tile": "void"},
-                    {"tile": "flower"},
                     {"tile": "stone_brick_wall"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "dirt"},
+                    {"tile": "upturned_dirt"},
+                    {"tile": "w_fence"},
+                    {"tile": "flower"},
                     {"tile": "chair"},
                     {"tile": "table"},
                     {"tile": "coffin"},
                     {"tile": "iron_bars"},
                     {"tile": "w_crate"},
                     {"tile": "barrel"},
-                    {"tile": "stone_brick_floor"},
-                    {"tile": "dirt"},
                     {"tile": "stairs_down"},
                     {"tile": "iron_gate"},
-                    {"tile": "upturned_dirt"},
                     {"tile": "gravestone"}
                 ],
                 "rules": [

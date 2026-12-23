@@ -14,6 +14,7 @@
 #include <unordered_set>
 #include <vector>
 #include "cell_data.h"
+#include "data/tile_cell.h"
 #include "cell_area.h"
 #include "light_map.h"
 #include "traversal_snapshot.h"
@@ -29,7 +30,7 @@ class TileDb;
 
 class WorldBubble {
 public:
-    using TileSource = std::function<uint16_t(int world_x, int world_y, int world_z)>;
+    using TileSource = std::function<TileCell(int world_x, int world_y, int world_z)>;
     using EntityMarkSource = std::function<Color(uint32_t entity_id)>;
 
     enum Layer {
@@ -45,9 +46,9 @@ public:
     struct CellVisual {
         bool draw_item = false;
         uint16_t item_id = 0;
-        uint16_t tile_id = 0;
+        TileCell tile;
         bool draw_below_tile = false;
-        uint16_t below_tile_id = 0;
+        TileCell below_tile;
         int below_depth = 0;
         LightLevel light_level = LightLevel::Bright;
         bool occluded = false;
@@ -79,8 +80,8 @@ public:
 
 private:
     CellData cell_data;
-    std::unordered_map<uint64_t, uint16_t> tile_overrides[LAYER_MAX];
-    std::unordered_map<uint64_t, uint16_t> generated_tile_cache[LAYER_MAX];
+    std::unordered_map<uint64_t, TileCell> tile_overrides[LAYER_MAX];
+    std::unordered_map<uint64_t, TileCell> generated_tile_cache[LAYER_MAX];
     std::unordered_set<uint64_t> seen_cells;
     std::unordered_set<uint64_t> visible_cells;
     std::vector<uint64_t> newly_seen_cells;
@@ -108,7 +109,11 @@ private:
 
     uint64_t make_cell_key(int world_x, int world_y) const;
     uint64_t make_cell_key_at_z(int world_x, int world_y, int world_z) const;
-    uint16_t resolve_tile_id(int layer, uint64_t cell_key, int world_x, int world_y, int world_z);
+    const TileCell* find_cell(int layer, uint64_t cell_key) const;
+    TileCell resolve_cell(int layer, uint64_t cell_key, int world_x, int world_y, int world_z);
+    uint16_t resolve_tile_id(int layer, uint64_t cell_key, int world_x, int world_y, int world_z) {
+        return resolve_cell(layer, cell_key, world_x, world_y, world_z).top();
+    }
     std::vector<LightEmitter> collect_light_emitters(
         const Vector2i& p_origin,
         const std::vector<uint64_t>& p_offset_keys,
@@ -166,6 +171,8 @@ public:
 
     void place_tile(int x, int y, const String& tile_id, Layer p_layer = LAYER_TILE);
     void place_tile_id(int x, int y, uint16_t tile_id, Layer p_layer = LAYER_TILE);
+    void set_cell(int x, int y, const TileCell& cell, Layer p_layer = LAYER_TILE);
+    TileCell get_cell(int x, int y, Layer p_layer = LAYER_TILE) const;
     String get_tile_at(int x, int y, Layer p_layer = LAYER_TILE) const;
     void fill_tiles(int x, int y, const String& tile_id, const Vector2i& playerPos, const Rect2i& mask = Rect2i(), bool invert_mask = false, bool p_contiguous = true, Layer p_layer = LAYER_TILE);
 
@@ -195,7 +202,7 @@ public:
     Dictionary get_tile_id_cache(Layer p_layer = LAYER_TILE) const;
     void set_tile_id_cache(const Dictionary& p_cache, Layer p_layer = LAYER_TILE);
     void merge_tile_id_cache(const Dictionary& p_cache, Layer p_layer = LAYER_TILE);
-    const std::unordered_map<uint64_t, uint16_t>& get_tile_overrides(Layer p_layer = LAYER_TILE) const {
+    const std::unordered_map<uint64_t, TileCell>& get_tile_overrides(Layer p_layer = LAYER_TILE) const {
         return tile_overrides[p_layer];
     }
 
@@ -227,8 +234,11 @@ public:
     bool tick_overlays(float delta);
     bool has_timed_overlays() const;
 
+    // The tile on top: the object if there is one, else the ground.
     uint16_t query_tile_id(int x, int y);
     uint16_t query_tile_id_at_z(int x, int y, int z);
+    TileCell query_cell(int x, int y) { return query_cell_at_z(x, y, active_z); }
+    TileCell query_cell_at_z(int x, int y, int z);
     TraversalSnapshot build_traversal_snapshot(
         const Vector2i& start,
         const EntityLedger* ledger = nullptr,
@@ -237,7 +247,7 @@ public:
         bool allow_openable_tiles = false
     );
 
-    const std::unordered_map<uint64_t, uint16_t>& get_tile_cache(Layer p_layer = LAYER_TILE) const {
+    const std::unordered_map<uint64_t, TileCell>& get_tile_cache(Layer p_layer = LAYER_TILE) const {
         return generated_tile_cache[p_layer];
     }
 

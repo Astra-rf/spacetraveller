@@ -9,16 +9,11 @@ signal inspection_focus_changed(cell_pos: Vector2i)
 var structure_editor_scene = preload("res://src/structure_editor/structure_editor.tscn")
 var structure_editor_instance = null
 
-var DEFAULT_ZOOM_LVL :int = 3
-# Camera zoom at which tiles have their normal size on screen.
-const NORMAL_CAMERA_ZOOM := 2.0
-var _editor_zoom_levels: Array[float] = []
 var look_focus: Vector2i = Vector2i.ZERO
 var _look_mode_active: bool = false
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
-	_editor_zoom_levels = Player.Camera.ZOOM_LVL
 	SettingsManager.play_zoom_changed.connect(_apply_play_zoom)
 	InputManager.play_zoomed.connect(_on_play_zoomed)
 	_apply_play_zoom()
@@ -175,7 +170,7 @@ func _on_structure_editor_toggled(active: bool):
 		_GameWorld.get_renderer().set_show_entities(true)
 		structure_editor_instance.spacing = 1
 		structure_editor_instance.start_live_world_editor(_GameWorld.get_player_position())
-		Player.Camera.set_zoom_levels(_editor_zoom_levels, DEFAULT_ZOOM_LVL)
+		Player.Camera.use_play_zooms(SettingsManager.PLAY_ZOOMS.find(1.0))
 		Player.Camera.locked = false
 		Canvas.visible = false
 	else:
@@ -194,10 +189,7 @@ func _on_structure_editor_toggled(active: bool):
 func _apply_play_zoom() -> void:
 	if structure_editor_instance != null:
 		return
-	var levels: Array[float] = []
-	for level in SettingsManager.PLAY_ZOOMS:
-		levels.append(level * NORMAL_CAMERA_ZOOM)
-	Player.Camera.set_zoom_levels(levels, SettingsManager.get_val("play_zoom"))
+	Player.Camera.use_play_zooms(SettingsManager.get_val("play_zoom"))
 
 func _on_play_zoomed(step: int) -> void:
 	var current: int = SettingsManager.get_val("play_zoom")

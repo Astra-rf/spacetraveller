@@ -11,16 +11,17 @@
         "id": "stall_fruit_veg",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 4x1, 1x7, 1x0, 1x2, 1x0, 1x3, 1x1, 1x4, 2x1, 1x0, 1x2, 3x0, 2x5, 2x0, 1x6, 8x2)",
+                "blueprint": "(6x0, 3x1, 6x0, 3x1, 1x0, 1x1, 2x0, 10x1)",
+                "objects": "(1x2, 4x1, 1x3, 1x2, 1x1, 1x2, 1x4, 1x1, 1x5, 2x1, 1x2, 1x1, 3x2, 2x6, 2x2, 1x7, 8x1)",
                 "palette": [
-                    {"tile": "bar"},
                     {"tile": "w_floor"},
                     {"tile": "void"},
+                    {"tile": "bar"},
+                    {"tile": "bedroll"},
                     {"tile": "barrel"},
                     {"tile": "chair"},
                     {"tile": "table"},
-                    {"tile": "hanging_sign"},
-                    {"tile": "bedroll"}
+                    {"tile": "hanging_sign"}
                 ],
                 "rules": [
                     {
@@ -95,15 +96,16 @@
         "id": "stall_fish",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x1, 1x2, 1x6, 1x0, 1x3, 1x1, 1x4, 1x3, 1x1, 4x2, 1x1, 1x4, 1x0, 4x1, 1x0, 1x1, 1x5, 8x4)",
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 3x0, 4x1, 10x0)",
+                "objects": "(1x2, 1x3, 1x0, 1x4, 1x2, 1x5, 1x3, 1x0, 1x5, 1x3, 4x0, 1x3, 1x0, 1x2, 4x3, 1x2, 1x3, 1x6, 8x0)",
                 "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_floor"},
                     {"tile": "barrel"},
                     {"tile": "bar"},
-                    {"tile": "w_floor"},
+                    {"tile": "bedroll"},
                     {"tile": "w_crate"},
-                    {"tile": "void"},
-                    {"tile": "hanging_sign"},
-                    {"tile": "bedroll"}
+                    {"tile": "hanging_sign"}
                 ],
                 "rules": [
                     {
@@ -190,17 +192,18 @@
         "id": "stall_food",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x1, 3x2, 1x8, 1x0, 1x3, 1x0, 1x4, 1x5, 1x6, 2x2, 1x0, 1x3, 7x0, 1x7, 8x3)",
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 5x0, 2x1, 10x0)",
+                "objects": "(1x2, 1x3, 3x0, 1x4, 1x2, 1x0, 1x2, 1x5, 1x6, 1x7, 2x0, 1x2, 1x0, 7x2, 1x8, 8x0)",
                 "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_floor"},
                     {"tile": "bar"},
                     {"tile": "w_crate"},
-                    {"tile": "w_floor"},
-                    {"tile": "void"},
+                    {"tile": "bedroll"},
                     {"tile": "chest"},
                     {"tile": "chair"},
                     {"tile": "barrel"},
-                    {"tile": "hanging_sign"},
-                    {"tile": "bedroll"}
+                    {"tile": "hanging_sign"}
                 ],
                 "rules": [
                     {
@@ -276,16 +279,17 @@
         "id": "stall_foraging",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x1, 3x2, 1x7, 1x0, 1x3, 1x0, 1x1, 1x2, 1x4, 1x1, 1x2, 1x0, 1x3, 1x0, 4x5, 2x0, 1x6, 8x3)",
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 3x0, 1x1, 2x0, 1x1, 10x0)",
+                "objects": "(1x2, 1x3, 3x0, 1x4, 1x2, 1x0, 1x2, 1x3, 1x0, 1x5, 1x3, 1x0, 1x2, 1x0, 1x2, 4x6, 2x2, 1x7, 8x0)",
                 "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_floor"},
                     {"tile": "bar"},
                     {"tile": "barrel"},
-                    {"tile": "w_floor"},
-                    {"tile": "void"},
+                    {"tile": "bedroll"},
                     {"tile": "chair"},
                     {"tile": "table"},
-                    {"tile": "hanging_sign"},
-                    {"tile": "bedroll"}
+                    {"tile": "hanging_sign"}
                 ],
                 "rules": [
                     {
@@ -360,18 +364,19 @@
         "id": "stall_weapon",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x9, 3x1, 1x2, 1x0, 1x3, 1x0, 1x4, 1x5, 3x1, 1x0, 1x3, 4x0, 1x7, 1x8, 1x0, 1x6, 8x3)",
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 4x0, 3x1, 10x0)",
+                "objects": "(1x2, 1x3, 3x0, 1x4, 1x2, 1x0, 1x2, 1x5, 1x6, 3x0, 1x2, 1x0, 4x2, 1x7, 1x8, 1x2, 1x9, 8x0)",
                 "palette": [
-                    {"tile": "bar"},
-                    {"tile": "w_floor"},
-                    {"tile": "dungeon_stuff"},
                     {"tile": "void"},
+                    {"tile": "w_floor"},
+                    {"tile": "bar"},
+                    {"tile": "bedroll"},
+                    {"tile": "dungeon_stuff"},
                     {"tile": "w_crate"},
                     {"tile": "chair"},
-                    {"tile": "hanging_sign"},
                     {"tile": "furnace"},
                     {"tile": "anvil"},
-                    {"tile": "bedroll"}
+                    {"tile": "hanging_sign"}
                 ],
                 "rules": [
                     {
@@ -446,17 +451,18 @@
         "id": "stall_clothing",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x8, 3x1, 1x2, 1x0, 1x3, 1x0, 1x3, 2x1, 1x4, 1x1, 1x0, 1x5, 1x6, 4x0, 1x6, 1x0, 1x7, 8x5)",
+                "blueprint": "(1x0, 4x1, 4x0, 6x1, 3x0, 2x1, 1x0, 1x1, 10x0)",
+                "objects": "(1x2, 1x3, 3x0, 1x4, 1x2, 1x5, 1x2, 1x5, 2x0, 1x6, 1x0, 1x2, 1x0, 1x7, 4x2, 1x7, 1x2, 1x8, 8x0)",
                 "palette": [
-                    {"tile": "bar"},
+                    {"tile": "void"},
                     {"tile": "w_floor"},
+                    {"tile": "bar"},
+                    {"tile": "bedroll"},
                     {"tile": "flower"},
                     {"tile": "mannequin"},
                     {"tile": "chair"},
-                    {"tile": "void"},
                     {"tile": "barrel"},
-                    {"tile": "hanging_sign"},
-                    {"tile": "bedroll"}
+                    {"tile": "hanging_sign"}
                 ],
                 "rules": [
                     {
@@ -531,17 +537,18 @@
         "id": "stall_armor",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x1, 1x8, 1x2, 1x3, 1x0, 1x4, 1x5, 1x0, 2x2, 1x6, 1x2, 1x0, 1x4, 1x5, 7x0, 1x7, 8x5)",
+                "blueprint": "(1x0, 4x1, 3x0, 6x1, 3x0, 2x1, 1x0, 1x1, 11x0)",
+                "objects": "(1x2, 1x3, 1x4, 1x0, 1x5, 1x2, 1x6, 1x0, 1x2, 2x0, 1x7, 1x0, 1x2, 1x6, 1x0, 7x2, 1x8, 8x0)",
                 "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_floor"},
                     {"tile": "bar"},
                     {"tile": "bookcase"},
-                    {"tile": "w_floor"},
+                    {"tile": "bedroll"},
                     {"tile": "mannequin"},
                     {"tile": "barrel"},
-                    {"tile": "void"},
                     {"tile": "chair"},
-                    {"tile": "hanging_sign"},
-                    {"tile": "bedroll"}
+                    {"tile": "hanging_sign"}
                 ],
                 "rules": [
                     {

@@ -7,6 +7,7 @@
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
 #include "database.h"
+#include "tile_cell.h"
 #include <vector>
 #include <unordered_map>
 
@@ -56,10 +57,17 @@ struct StructureRuleInfo {
     Dictionary params;
 };
 
+// One square of a level's ground or objects: a tile, or a group to pick one from.
+struct StructureTile {
+    uint16_t tile = 0;
+    uint16_t tile_group = 0;
+};
+
 struct StructureLevelInfo {
-    std::vector<uint16_t> data;
-    std::vector<uint16_t> tile_group_ids;
+    std::vector<StructureTile> ground;
+    std::vector<StructureTile> objects; // Empty where the level has none
     String blueprint;
+    String object_blueprint;
     Array palette;
     Array rule_groups;
     std::vector<StructureRuleInfo> rules;
@@ -67,9 +75,6 @@ struct StructureLevelInfo {
 };
 
 struct StructureInfo {
-    std::vector<uint16_t> data;
-    String blueprint;
-    Array palette;
     std::vector<StructureRuleInfo> rules;
     std::unordered_map<int, StructureLevelInfo> levels;
     String type = "";
@@ -97,8 +102,6 @@ public:
     void initialize_data();
     Array get_ids() const { return DataBase::get_ids(); }
 
-    String get_blueprint(const String &p_id) const;
-    Array get_palette(const String &p_id) const;
     Dictionary get_levels(const String &p_id) const;
     String get_structure_type(const String &p_id) const;
     Array get_structure_types() const;
@@ -109,9 +112,7 @@ public:
     const std::vector<String>* get_structure_ids_by_type(const String& p_type) const;
     uint8_t get_dungeon_room_entrance_mask(const String& p_structure_id) const;
     Vector2i get_structure_size(const String &p_structure_id) const;
-    uint16_t get_tile_at(const String &p_structure_id, int p_x, int p_y) const;
-    uint16_t get_tile_at(const String &p_structure_id, int p_x, int p_y, int p_z) const;
-    uint16_t get_tile_at(const String &p_structure_id, int p_x, int p_y, int p_z, uint32_t p_position_hash) const;
+    TileCell get_cell_at(const String &p_structure_id, int p_x, int p_y, int p_z, uint32_t p_position_hash = 0) const;
 };
 
 }

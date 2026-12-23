@@ -118,6 +118,9 @@ public:
 
     void place_tile(int x, int y, const String& tile_id, BubbleLayer p_layer = LAYER_TILE);
     String get_tile_at(int x, int y, BubbleLayer p_layer = LAYER_TILE) const;
+    int64_t get_cell(int x, int y) const;
+    void set_cell(int x, int y, int64_t p_packed);
+    void clear_object(int x, int y);
     void fill_tiles(int x, int y, const String& tile_id, const Vector2i& player_pos, const Rect2i& mask = Rect2i(), bool invert_mask = false, bool contiguous = true, BubbleLayer p_layer = LAYER_TILE);
     void clear_cache(BubbleLayer p_layer = LAYER_TILE);
     void clear_all_caches();

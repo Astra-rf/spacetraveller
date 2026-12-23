@@ -174,15 +174,17 @@ ActionResult ActionResolver::resolve_smash(const Intent& intent, Entity& entity,
 
     TileDb* tile_db = TileDb::get_singleton();
     IdRegistry* id_reg = IdRegistry::get_singleton();
-    const uint16_t tile_id = bubble.query_tile_id(intent.target.x, intent.target.y);
-    const TileInfo* tile = tile_db ? tile_db->get_tile_info(tile_id) : nullptr;
-    const uint16_t fallback = id_reg ? id_reg->get_id("dirt") : 0;
-    bubble.place_tile_id(
-        intent.target.x,
-        intent.target.y,
-        tile && tile->destroyed_to != 0 ? tile->destroyed_to : fallback,
-        WorldBubble::LAYER_TILE
-    );
+    // A smashed object leaves the ground it stood on; smashed ground turns into something else.
+    TileCell cell = bubble.query_cell(intent.target.x, intent.target.y);
+    const TileInfo* tile = tile_db ? tile_db->get_tile_info(cell.top()) : nullptr;
+    const uint16_t destroyed_to = tile ? tile->destroyed_to : 0;
+    if (cell.object != 0) {
+        cell.object = 0;
+        if (destroyed_to != 0) cell.place(destroyed_to);
+    } else {
+        cell.place(destroyed_to != 0 ? destroyed_to : (id_reg ? id_reg->get_id("dirt") : 0));
+    }
+    bubble.set_cell(intent.target.x, intent.target.y, cell);
 
     return ActionResult::make_success(ActionCost::SMASH);
 }

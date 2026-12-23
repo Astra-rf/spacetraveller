@@ -39,9 +39,9 @@ func _ready() -> void:
 	renderer.set_world_bubble_size(CHUNK_SIZE)
 	World.set_world_seed(randi())
 	World.init_world_bubble(editor_offset, true)
-	World.update_world_bubble(editor_offset)
 
 	Camera.make_current()
+	Camera.use_play_zooms(SettingsManager.PLAY_ZOOMS.find(1.0))
 	Camera.locked = false
 
 	_StructureEditor.World = World

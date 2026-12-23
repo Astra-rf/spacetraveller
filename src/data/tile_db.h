@@ -17,8 +17,8 @@ struct TileInfo {
     bool joins_unseen = false; // Also connects to tiles the player has not seen
     bool casts_shadow = false;
     bool tall = false;
-    bool is_floor = false;
-    uint16_t floor = 0; // For see-through tiles: what to draw underneath if no other floor is around it
+    bool is_object = false; // Stands on the ground instead of being it
+    bool bears_objects = false;
     std::vector<uint16_t> faces; // Turns toward these "joins" groups. The variants are then south, west, north, east
     bool solid;
     std::vector<uint16_t> tags;
@@ -60,6 +60,7 @@ public:
     // GDScript/Standard access
     Vector2i get_atlas_coords(const String &p_id) const;
     bool is_solid(const String &p_id) const;
+    bool is_object(const String &p_id) const;
     bool has_tag(const String &p_id, const String &p_tag) const;
     bool has_tag(uint16_t p_id, uint16_t p_tag) const;
     bool hides_items_at(uint16_t p_id) const;

@@ -20,7 +20,7 @@
   {
     "id": "tree_oak",
     "name": "Oak Tree",
-    "floor": "grass",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -28,7 +28,7 @@
   {
     "id": "tree_birch",
     "name": "Birch Tree",
-    "floor": "grass",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -36,7 +36,7 @@
   {
     "id": "tree_willow",
     "name": "Willow Tree",
-    "floor": "grass",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -44,7 +44,7 @@
   {
     "id": "tree_pine",
     "name": "Pine Tree",
-    "floor": "grass",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -52,7 +52,7 @@
   {
     "id": "tree_poplar",
     "name": "Poplar Tree",
-    "floor": "grass",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -60,7 +60,7 @@
   {
     "id": "tree_stump",
     "name": "Tree Stump",
-    "floor": "grass",
+    "object": true,
     "solid": false,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -68,7 +68,7 @@
   {
     "id": "tree_dead",
     "name": "Dead Tree",
-    "floor": "grass",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -82,14 +82,14 @@
   {
     "id": "bush_stalk",
     "name": "Stalk Bush",
-    "floor": "grass",
+    "object": true,
     "solid": false,
     "tags": ["GROUND", "VEGETATION"]
   },
   {
     "id": "bush",
     "name": "Bush",
-    "floor": "grass",
+    "object": true,
     "solid": false,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "bush_smashed"
@@ -103,7 +103,7 @@
   {
     "id": "flower",
     "name": "Flower",
-    "floor": "grass",
+    "object": true,
     "solid": false,
     "tags": ["GROUND", "VEGETATION"]
   },
@@ -140,7 +140,7 @@
   {
     "id": "tree_spruce",
     "name": "Spruce Tree",
-    "floor": "needle_litter",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -148,7 +148,7 @@
   {
     "id": "tree_jungle",
     "name": "Jungle Tree",
-    "floor": "wet_earth",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -156,7 +156,7 @@
   {
     "id": "tree_palm",
     "name": "Palm Tree",
-    "floor": "wet_earth",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -164,7 +164,7 @@
   {
     "id": "tree_acacia",
     "name": "Acacia Tree",
-    "floor": "dry_grass",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -172,7 +172,7 @@
   {
     "id": "bamboo",
     "name": "Bamboo",
-    "floor": "leaf_litter",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -180,7 +180,7 @@
   {
     "id": "fallen_log",
     "name": "Fallen Log",
-    "floor": "needle_litter",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION", "TRANSPARENT"],
     "smash_loot_table": "tree_smashed"
@@ -188,14 +188,14 @@
   {
     "id": "fern",
     "name": "Fern",
-    "floor": "wet_earth",
+    "object": true,
     "solid": false,
     "tags": ["VEGETATION"]
   },
   {
     "id": "thorn_bush",
     "name": "Thorn Bush",
-    "floor": "dry_grass",
+    "object": true,
     "solid": false,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "bush_smashed"
@@ -239,21 +239,21 @@
   {
     "id": "tall_grass",
     "name": "Tall Grass",
-    "floor": "dry_grass",
+    "object": true,
     "solid": false,
     "tags": ["VEGETATION"]
   },
   {
     "id": "heather",
     "name": "Heather",
-    "floor": "grass",
+    "object": true,
     "solid": false,
     "tags": ["VEGETATION"]
   },
   {
     "id": "dry_shrub",
     "name": "Dry Shrub",
-    "floor": "sand",
+    "object": true,
     "solid": false,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "bush_smashed"
@@ -261,14 +261,14 @@
   {
     "id": "cactus",
     "name": "Cactus",
-    "floor": "sand",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION", "TRANSPARENT"]
   },
   {
     "id": "boulder",
     "name": "Boulder",
-    "floor": "stone_ground",
+    "object": true,
     "solid": true,
     "tags": ["TRANSPARENT"]
   },
@@ -293,7 +293,7 @@
   {
     "id": "river_stone",
     "name": "River Stone",
-    "floor": "shallow_water",
+    "object": true,
     "solid": true,
     "tags": ["TRANSPARENT"]
   },
@@ -312,14 +312,14 @@
   {
     "id": "reeds",
     "name": "Reeds",
-    "floor": "shallow_water",
+    "object": true,
     "solid": false,
     "tags": ["VEGETATION"]
   },
   {
     "id": "mangrove",
     "name": "Mangrove",
-    "floor": "shallow_water",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "tree_smashed"
@@ -340,7 +340,7 @@
     "id": "hedge",
     "name": "Hedge",
     "joins": "hedge",
-    "floor": "grass",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "VEGETATION"],
     "smash_loot_table": "bush_smashed"
@@ -408,14 +408,14 @@
   {
     "id": "stairs_down",
     "name": "Stairs Down",
-    "floor": "solid_rock_floor",
+    "object": true,
     "solid": false,
     "tags": ["DESCENT_LEVEL"]
   },
   {
     "id": "stairs_up",
     "name": "Stairs Up",
-    "floor": "solid_rock_floor",
+    "object": true,
     "solid": false,
     "tags": ["ASCEND_LEVEL"]
   },
@@ -543,7 +543,7 @@
   {
     "id": "gallows",
     "name": "Gallows",
-    "floor": "grass",
+    "object": true,
     "solid": false,
     "tags": []
   },
@@ -556,7 +556,7 @@
   {
     "id": "campfire",
     "name": "Campfire",
-    "floor": "dirt",
+    "object": true,
     "solid": false,
     "light": { "strength": 13 },
     "tool": { "qualities": ["heat", "cooking", "firestarting"] },
@@ -565,7 +565,7 @@
   {
     "id": "mine_support",
     "name": "Mine Support",
-    "floor": "solid_rock_floor",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -573,7 +573,7 @@
   {
     "id": "vehicle_wheel",
     "name": "Wheel",
-    "floor": "grass",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
     "smash_loot_table": "wooden_furniture_small_smashed"

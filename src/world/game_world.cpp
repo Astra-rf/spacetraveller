@@ -84,6 +84,9 @@ void GameWorld::_bind_methods() {
 
     ClassDB::bind_method(D_METHOD("place_tile", "x", "y", "tile_id", "layer"), &GameWorld::place_tile, DEFVAL(LAYER_TILE));
     ClassDB::bind_method(D_METHOD("get_tile_at", "x", "y", "layer"), &GameWorld::get_tile_at, DEFVAL(LAYER_TILE));
+    ClassDB::bind_method(D_METHOD("get_cell", "x", "y"), &GameWorld::get_cell);
+    ClassDB::bind_method(D_METHOD("set_cell", "x", "y", "packed"), &GameWorld::set_cell);
+    ClassDB::bind_method(D_METHOD("clear_object", "x", "y"), &GameWorld::clear_object);
     ClassDB::bind_method(D_METHOD("fill_tiles", "x", "y", "tile_id", "player_pos", "mask", "invert_mask", "contiguous", "layer"), &GameWorld::fill_tiles, DEFVAL(Rect2i()), DEFVAL(false), DEFVAL(true), DEFVAL(LAYER_TILE));
     ClassDB::bind_method(D_METHOD("clear_cache", "layer"), &GameWorld::clear_cache, DEFVAL(LAYER_TILE));
     ClassDB::bind_method(D_METHOD("clear_all_caches"), &GameWorld::clear_all_caches);
@@ -373,7 +376,7 @@ void GameWorld::setup_renderer() {
     add_child(renderer);
 
     bubble.set_tile_source([this](int x, int y, int z) {
-        return generator->get_tile(x, y, z, world_seed);
+        return generator->get_cell(x, y, z, world_seed);
     });
     bubble.set_entity_mark_source([this](uint32_t entity_id) {
         return debug_npc_mark(entity_id);
@@ -484,6 +487,18 @@ void GameWorld::place_tile(int x, int y, const String& tile_id, BubbleLayer p_la
 
 String GameWorld::get_tile_at(int x, int y, BubbleLayer p_layer) const {
     return bubble.get_tile_at(x, y, (WorldBubble::Layer)p_layer);
+}
+
+int64_t GameWorld::get_cell(int x, int y) const {
+    return bubble.get_cell(x, y).pack();
+}
+
+void GameWorld::set_cell(int x, int y, int64_t p_packed) {
+    bubble.set_cell(x, y, TileCell::unpack(p_packed));
+}
+
+void GameWorld::clear_object(int x, int y) {
+    bubble.set_cell(x, y, TileCell{bubble.query_cell(x, y).ground});
 }
 
 void GameWorld::fill_tiles(int x, int y, const String& tile_id, const Vector2i& player_pos, const Rect2i& mask, bool invert_mask, bool contiguous, BubbleLayer p_layer) {
@@ -990,7 +1005,7 @@ bool GameWorld::teleport_player_to_chunk(const Vector2i& chunk_pos) {
             for (int dx = -ring; dx <= ring; dx++) {
                 if (std::max(std::abs(dx), std::abs(dy)) != ring) continue;
                 const Vector2i cell = middle + Vector2i(dx, dy);
-                const TileInfo* info = tile_db->get_tile_info(generator->get_tile(cell.x, cell.y, player->z, world_seed));
+                const TileInfo* info = tile_db->get_tile_info(generator->get_cell(cell.x, cell.y, player->z, world_seed).top());
                 if (info && !info->solid) return teleport_player_to_cell(cell);
             }
         }

@@ -22,7 +22,7 @@ const DISPLAY_MODES: Array[Dictionary] = [
 
 # How large the game view is drawn, compared with its normal size. Whole numbers keep
 # the pixels even. The settings file stores the position in this list.
-const PLAY_ZOOMS: Array[float] = [0.5, 1.0, 2.0, 3.0]
+const PLAY_ZOOMS: Array[float] = [1.0, 2.0, 3.0]
 
 var registry = {
 	"display_mode": {
@@ -48,7 +48,7 @@ var registry = {
 	},
 	"play_zoom": {
 		"section": "Video",
-		"default": 1,
+		"default": 0,
 		"apply": func(): play_zoom_changed.emit(),
 		"ui": {
 			"label": "Zoom",

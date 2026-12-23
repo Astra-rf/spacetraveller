@@ -56,24 +56,19 @@ uint64_t WorldBubble::make_cell_key_at_z(int world_x, int world_y, int world_z) 
     return WorldCoords::pack_coords_3d(world_x, world_y, world_z);
 }
 
-uint16_t WorldBubble::resolve_tile_id(int layer, uint64_t cell_key, int world_x, int world_y, int world_z) {
+const TileCell* WorldBubble::find_cell(int layer, uint64_t cell_key) const {
     auto override_it = tile_overrides[layer].find(cell_key);
-    if (override_it != tile_overrides[layer].end()) {
-        return override_it->second;
-    }
-
+    if (override_it != tile_overrides[layer].end()) return &override_it->second;
     auto it = generated_tile_cache[layer].find(cell_key);
-    if (it != generated_tile_cache[layer].end()) {
-        return it->second;
-    }
-    if (layer == LAYER_TILE && tile_source) {
-        uint16_t tile_id = tile_source(world_x, world_y, world_z);
-        if (tile_id != 0) {
-            generated_tile_cache[layer][cell_key] = tile_id;
-            return tile_id;
-        }
-    }
-    return 0;
+    return it != generated_tile_cache[layer].end() ? &it->second : nullptr;
+}
+
+TileCell WorldBubble::resolve_cell(int layer, uint64_t cell_key, int world_x, int world_y, int world_z) {
+    if (const TileCell* known = find_cell(layer, cell_key)) return *known;
+    if (layer != LAYER_TILE || !tile_source) return {};
+    const TileCell cell = tile_source(world_x, world_y, world_z);
+    if (!cell.empty()) generated_tile_cache[layer][cell_key] = cell;
+    return cell;
 }
 
 static bool is_adjacent_to_player(int ox, int oy) {
@@ -196,115 +191,78 @@ static LightStrength view_facing_light(
 }
 
 void WorldBubble::place_tile(int x, int y, const String& tile_id, Layer p_layer) {
-    uint64_t cell_key = make_cell_key(x, y);
     IdRegistry* id_reg = IdRegistry::get_singleton();
-    if (id_reg) {
-        tile_overrides[p_layer][cell_key] = id_reg->get_id(tile_id);
-        if (p_layer == LAYER_TILE) ++traversal_revision;
-    }
+    if (id_reg) place_tile_id(x, y, id_reg->get_id(tile_id), p_layer);
 }
 
 void WorldBubble::place_tile_id(int x, int y, uint16_t tile_id, Layer p_layer) {
-    tile_overrides[p_layer][make_cell_key(x, y)] = tile_id;
+    TileCell cell;
+    if (tile_id != 0) cell = resolve_cell(p_layer, make_cell_key(x, y), x, y, active_z).place(tile_id);
+    set_cell(x, y, cell, p_layer);
+}
+
+void WorldBubble::set_cell(int x, int y, const TileCell& cell, Layer p_layer) {
+    tile_overrides[p_layer][make_cell_key(x, y)] = cell;
     if (p_layer == LAYER_TILE) ++traversal_revision;
+}
+
+TileCell WorldBubble::get_cell(int x, int y, Layer p_layer) const {
+    const TileCell* cell = find_cell(p_layer, make_cell_key(x, y));
+    return cell ? *cell : TileCell{};
 }
 
 String WorldBubble::get_tile_at(int x, int y, Layer p_layer) const {
-    uint64_t cell_key = make_cell_key(x, y);
-    uint16_t tile_id = 0;
-    bool found = false;
-    auto override_it = tile_overrides[p_layer].find(cell_key);
-    if (override_it != tile_overrides[p_layer].end()) {
-        tile_id = override_it->second;
-        found = true;
-    } else {
-        auto generated_it = generated_tile_cache[p_layer].find(cell_key);
-        if (generated_it != generated_tile_cache[p_layer].end()) {
-            tile_id = generated_it->second;
-            found = true;
-        }
-    }
-    if (found) {
-        IdRegistry* id_reg = IdRegistry::get_singleton();
-        if (id_reg) {
-            return id_reg->get_string(tile_id);
-        }
-    }
-    return "void";
+    IdRegistry* id_reg = IdRegistry::get_singleton();
+    return id_reg ? id_reg->get_string(get_cell(x, y, p_layer).top()) : String("void");
 }
 
+// Ground replaces ground like the square it starts on, whatever stands there. An object replaces
+// objects like the one it starts on, or, starting on bare ground, fills that ground.
 void WorldBubble::fill_tiles(int x, int y, const String& tile_id, const Vector2i& playerPos, const Rect2i& mask, bool invert_mask, bool p_contiguous, Layer p_layer) {
     IdRegistry* id_reg = IdRegistry::get_singleton();
-    if (!id_reg) return;
+    TileDb* tile_db = TileDb::get_singleton();
+    if (!id_reg || !tile_db) return;
 
-    uint16_t new_id = id_reg->get_id(tile_id);
-    uint16_t target_id = 0;
+    const uint16_t new_id = id_reg->get_id(tile_id);
+    const TileInfo* info = tile_db->get_tile_info(new_id);
+    const bool fills_objects = info && info->is_object;
+    const TileCell target = resolve_cell(p_layer, make_cell_key(x, y), x, y, active_z);
+    if (new_id == (fills_objects ? target.object : target.ground) && new_id != 0) return;
 
-    uint64_t start_key = make_cell_key(x, y);
-    target_id = resolve_tile_id(p_layer, start_key, x, y, active_z);
+    const Rect2i area(playerPos - Vector2i(active_radius, active_radius), Vector2i(active_radius, active_radius) * 2);
+    const bool has_mask = mask.size.x > 0 && mask.size.y > 0;
+    const auto fill = [&](const Vector2i& p) {
+        if (!area.has_point(p) || (has_mask && mask.has_point(p - playerPos) == invert_mask)) return false;
+        TileCell cell = resolve_cell(p_layer, make_cell_key(p.x, p.y), p.x, p.y, active_z);
+        const bool matches = fills_objects
+            ? cell.object == target.object && (target.object != 0 || cell.ground == target.ground)
+            : cell.ground == target.ground;
+        if (!matches) return false;
+        set_cell(p.x, p.y, cell.place(new_id), p_layer);
+        return true;
+    };
 
-    if (new_id == target_id) return;
-
-    if (p_layer == LAYER_TILE) ++traversal_revision;
-
-    int radius = active_radius;
-    bool has_mask = mask.size.x > 0 && mask.size.y > 0;
-
-    if (p_contiguous) {
-        std::queue<Vector2i> q;
-        q.push(Vector2i(x, y));
-
-        while (!q.empty()) {
-            Vector2i p = q.front();
-            q.pop();
-
-            if (p.x < playerPos.x - radius || p.x >= playerPos.x + radius ||
-                p.y < playerPos.y - radius || p.y >= playerPos.y + radius) continue;
-
-            if (has_mask) {
-                Vector2i relative_p = p - playerPos;
-                bool inside = mask.has_point(relative_p);
-                if (invert_mask) {
-                    if (inside) continue;
-                } else {
-                    if (!inside) continue;
-                }
-            }
-
-            uint64_t key = make_cell_key(p.x, p.y);
-            uint16_t current_id = resolve_tile_id(p_layer, key, p.x, p.y, active_z);
-
-            if (current_id == target_id) {
-                tile_overrides[p_layer][key] = new_id;
-                q.push(Vector2i(p.x + 1, p.y));
-                q.push(Vector2i(p.x - 1, p.y));
-                q.push(Vector2i(p.x, p.y + 1));
-                q.push(Vector2i(p.x, p.y - 1));
-            }
+    if (!p_contiguous) {
+        for (int gy = area.position.y; gy < area.get_end().y; gy++) {
+            for (int gx = area.position.x; gx < area.get_end().x; gx++) fill(Vector2i(gx, gy));
         }
-    } else {
-        for (int gy = playerPos.y - radius; gy < playerPos.y + radius; gy++) {
-            for (int gx = playerPos.x - radius; gx < playerPos.x + radius; gx++) {
-                Vector2i p(gx, gy);
+        return;
+    }
 
-                if (has_mask) {
-                    Vector2i relative_p = p - playerPos;
-                    bool inside = mask.has_point(relative_p);
-                    if (invert_mask) {
-                        if (inside) continue;
-                    } else {
-                        if (!inside) continue;
-                    }
-                }
-
-                uint64_t key = make_cell_key(gx, gy);
-                uint16_t current_id = resolve_tile_id(p_layer, key, gx, gy, active_z);
-
-                if (current_id == target_id) {
-                    tile_overrides[p_layer][key] = new_id;
-                }
-            }
-        }
+    std::unordered_set<uint64_t> visited;
+    std::queue<Vector2i> open;
+    const auto visit = [&](const Vector2i& p) {
+        if (visited.insert(make_cell_key(p.x, p.y)).second) open.push(p);
+    };
+    visit(Vector2i(x, y));
+    while (!open.empty()) {
+        const Vector2i p = open.front();
+        open.pop();
+        if (!fill(p)) continue;
+        visit(p + Vector2i(1, 0));
+        visit(p + Vector2i(-1, 0));
+        visit(p + Vector2i(0, 1));
+        visit(p + Vector2i(0, -1));
     }
 }
 
@@ -412,7 +370,7 @@ void WorldBubble::invalidate_tile_cache(int world_x, int world_y, Layer p_layer)
 }
 
 void WorldBubble::invalidate_region_cache(const Rect2i& p_rect, Layer p_layer) {
-    auto erase_region = [&](std::unordered_map<uint64_t, uint16_t>& cache) {
+    auto erase_region = [&](std::unordered_map<uint64_t, TileCell>& cache) {
         for (auto it = cache.begin(); it != cache.end(); ) {
             Vector3i pos = WorldCoords::unpack_coords_3d(it->first);
             if (pos.z == active_z && p_rect.has_point(Vector2i(pos.x, pos.y))) {
@@ -531,7 +489,7 @@ const WorldBubble::CellEntity* WorldBubble::get_entity_at(int x, int y) const {
 Dictionary WorldBubble::get_tile_id_cache(Layer p_layer) const {
     Dictionary d;
     for (auto const& [key, val] : tile_overrides[p_layer]) {
-        d[key] = (int)val;
+        d[key] = val.pack();
     }
     return d;
 }
@@ -552,7 +510,7 @@ void WorldBubble::merge_tile_id_cache(const Dictionary& p_cache, Layer p_layer) 
         } else {
             key = key_var;
         }
-        tile_overrides[p_layer][key] = (uint16_t)((int)p_cache[key_var]);
+        tile_overrides[p_layer][key] = TileCell::unpack(p_cache[key_var]);
     }
     if (p_layer == LAYER_TILE) ++traversal_revision;
 }
@@ -637,8 +595,11 @@ uint16_t WorldBubble::query_tile_id(int x, int y) {
 }
 
 uint16_t WorldBubble::query_tile_id_at_z(int x, int y, int z) {
-    uint64_t cell_key = make_cell_key_at_z(x, y, z);
-    return resolve_tile_id(LAYER_TILE, cell_key, x, y, z);
+    return query_cell_at_z(x, y, z).top();
+}
+
+TileCell WorldBubble::query_cell_at_z(int x, int y, int z) {
+    return resolve_cell(LAYER_TILE, make_cell_key_at_z(x, y, z), x, y, z);
 }
 
 void WorldBubble::add_overlay(int x, int y, uint16_t atlas_x, uint16_t atlas_y, const Color& color, float lifetime, bool always_visible) {
@@ -1082,24 +1043,24 @@ WorldBubble::BubbleSnapshot WorldBubble::build_snapshot(
                 visual.light_level = LightLevel::Bright;
             }
 
-            visual.tile_id = resolve_tile_id(l, cell_key, cx, cy, active_z);
+            visual.tile = resolve_cell(l, cell_key, cx, cy, active_z);
             bool draw_dynamic = !occlusion_enabled || (!visual.occluded && reveals_dynamics_at(view_origin, cx, cy, visual.light_level));
             bool can_draw_below_air = l == LAYER_TILE
-                && tile_is_air(visual.tile_id)
+                && tile_is_air(visual.tile.top())
                 && (!occlusion_enabled || ((!visual.occluded && light_reveals_detail(visual.light_level)) || visual.seen));
 
             if (can_draw_below_air) {
                 for (int depth = 1; depth <= VERTICAL_AIR_VISIBILITY_DEPTH; depth++) {
                     const int below_z = active_z - depth;
                     const uint64_t below_key = make_cell_key_at_z(cx, cy, below_z);
-                    const uint16_t below_tile = resolve_tile_id(l, below_key, cx, cy, below_z);
-                    if (below_tile != 0 && !tile_is_air(below_tile)) {
+                    const TileCell below_tile = resolve_cell(l, below_key, cx, cy, below_z);
+                    if (!below_tile.empty() && !tile_is_air(below_tile.top())) {
                         const bool below_known = !occlusion_enabled
                             || seen_cells.count(below_key) > 0
                             || visible_cells.count(below_key) > 0;
                         if (below_known) {
                             visual.draw_below_tile = true;
-                            visual.below_tile_id = below_tile;
+                            visual.below_tile = below_tile;
                             visual.below_depth = depth;
                         }
                         break;
@@ -1109,7 +1070,7 @@ WorldBubble::BubbleSnapshot WorldBubble::build_snapshot(
 
             if (draw_dynamic && LAYER_HAS_ITEMS[l]) {
                 const DroppedItem* top = cell_data.get_top_item(cell_key);
-                bool item_hidden_by_tile = tile_db && tile_db->hides_items_at(visual.tile_id) && !is_adjacent_to_player(ox, oy);
+                bool item_hidden_by_tile = tile_db && tile_db->hides_items_at(visual.tile.top()) && !is_adjacent_to_player(ox, oy);
                 if (top && !item_hidden_by_tile) {
                     visual.draw_item = true;
                     visual.item_id = top->id;

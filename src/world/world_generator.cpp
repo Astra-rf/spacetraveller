@@ -436,7 +436,7 @@ uint8_t WorldGenerator::road_neighbours(int p_chunk_x, int p_chunk_y) {
 
 // Where a road crosses a river, a bridge deck carries it over the water, or a ford makes a
 // band of shallow water with wavy edges.
-uint16_t WorldGenerator::channel_tile(uint8_t p_channel, int p_x, int p_y, int p_local_x, int p_local_y) const {
+TileCell WorldGenerator::channel_cell(uint8_t p_channel, int p_x, int p_y, int p_local_x, int p_local_y) const {
     static constexpr int DECK_WIDTH = 5, DECK_FROM = (WorldCoords::CHUNK_SIZE - DECK_WIDTH) / 2;
     static constexpr double FORD_HALF = 6, FORD_WOBBLE = 2.5, FORD_SCALE = 6;
     if (p_channel >= overmap::CHANNEL_SHALLOW && last_crossing_roads) {
@@ -444,7 +444,7 @@ uint16_t WorldGenerator::channel_tile(uint8_t p_channel, int p_x, int p_y, int p
         const bool along_y = last_crossing_roads & (WorldCoords::NEIGH_NORTH | WorldCoords::NEIGH_SOUTH);
         if (last_bridge) {
             auto on_deck = [](int v) { return v >= DECK_FROM && v < DECK_FROM + DECK_WIDTH; };
-            if ((along_x && on_deck(p_local_y)) || (along_y && on_deck(p_local_x))) return id_bridge;
+            if ((along_x && on_deck(p_local_y)) || (along_y && on_deck(p_local_x))) return {id_bridge};
         } else if (p_channel > overmap::CHANNEL_SHALLOW) {
             const double half = FORD_HALF + FORD_WOBBLE * overmap::simplex2(static_cast<uint32_t>(world_seed), p_x / FORD_SCALE, p_y / FORD_SCALE, 162);
             const double middle = WorldCoords::CHUNK_SIZE / 2.0;
@@ -453,7 +453,8 @@ uint16_t WorldGenerator::channel_tile(uint8_t p_channel, int p_x, int p_y, int p
             }
         }
     }
-    return channel_tile_ids[p_channel];
+    if (p_channel == overmap::CHANNEL_STONE) return {channel_tile_ids[overmap::CHANNEL_SHALLOW], channel_tile_ids[p_channel]};
+    return {channel_tile_ids[p_channel]};
 }
 
 // A field is every chunk of one crop that hangs together; the farm layout parts plots with hedgerows.
@@ -518,19 +519,19 @@ void WorldGenerator::setup_farmland(int p_chunk_x, int p_chunk_y) {
     }
 }
 
-uint16_t WorldGenerator::crop_tile(const FieldRows& p_rows, int p_x, int p_y) {
+TileCell WorldGenerator::crop_cell(const FieldRows& p_rows, int p_x, int p_y) {
     const int across = p_rows.along_x ? p_y : p_x;
-    if (((across % p_rows.period) + p_rows.period) % p_rows.period == p_rows.period - 1) return p_rows.gap;
-    return pick_weighted_tile(*p_rows.crop, get_hash(p_x, p_y, static_cast<uint32_t>(world_seed)));
+    if (((across % p_rows.period) + p_rows.period) % p_rows.period == p_rows.period - 1) return {p_rows.gap};
+    return TileCell{id_tilled_soil}.place(pick_weighted_tile(*p_rows.crop, get_hash(p_x, p_y, static_cast<uint32_t>(world_seed))));
 }
 
 // Each tile goes to the side that pulls hardest. Where two sides come out about even there is open
 // ground, with the crops thinning out towards it, and in a hedgerow chunk a hedge along the very
 // line between them, broken by a gap now and then.
-uint16_t WorldGenerator::farm_tile(int p_x, int p_y, int p_local_x, int p_local_y) {
+TileCell WorldGenerator::farm_cell(int p_x, int p_y, int p_local_x, int p_local_y) {
     static constexpr double MARGIN = 0.17, WOBBLE = 0.07, WOBBLE_SCALE = 10, THINNING = 0.12;
     static constexpr double GAP = 0.62, GAP_SCALE = 7;
-    if (last_sides.size() == 1 && last_sides[0].crop) return crop_tile(last_sides[0], p_x, p_y);
+    if (last_sides.size() == 1 && last_sides[0].crop) return crop_cell(last_sides[0], p_x, p_y);
 
     const uint32_t seed = static_cast<uint32_t>(world_seed);
     const SidePull pull = side_pull(last_side_of, p_local_x, p_local_y);
@@ -538,22 +539,23 @@ uint16_t WorldGenerator::farm_tile(int p_x, int p_y, int p_local_x, int p_local_
         const bool on_line = side_pull(last_side_of, p_local_x + 1, p_local_y).side != pull.side ||
             side_pull(last_side_of, p_local_x, p_local_y + 1).side != pull.side ||
             side_pull(last_side_of, p_local_x + 1, p_local_y + 1).side != pull.side;
-        if (on_line) return id_hedge;
+        if (on_line) return {ground_tile(*land_at(p_x, p_y).ground, p_x, p_y), id_hedge};
     }
     const double margin = MARGIN + WOBBLE * overmap::simplex2(seed, p_x / WOBBLE_SCALE, p_y / WOBBLE_SCALE, 168);
-    if (pull.lead < margin) return last_hedgerow ? hedge_bank_tile(p_x, p_y) : clear_ground_tile(p_x, p_y);
-    if (pull.side < 0 || !last_sides[pull.side].crop) return land_tile(p_x, p_y);
+    if (pull.lead < margin) return last_hedgerow ? hedge_bank_cell(p_x, p_y) : clear_land_cell(p_x, p_y);
+    if (pull.side < 0 || !last_sides[pull.side].crop) return land_cell(p_x, p_y);
     const double thin = overmap::unit(seed, p_x, p_y, 169);
-    if (pull.lead < margin + THINNING * thin * thin) return clear_ground_tile(p_x, p_y);
-    return crop_tile(last_sides[pull.side], p_x, p_y);
+    if (pull.lead < margin + THINNING * thin * thin) return clear_land_cell(p_x, p_y);
+    return crop_cell(last_sides[pull.side], p_x, p_y);
 }
 
 // Ferns, bushes and the odd oak at the foot of a hedge; the hedgerow group's first tile stands for
 // bare ground.
-uint16_t WorldGenerator::hedge_bank_tile(int p_x, int p_y) {
+TileCell WorldGenerator::hedge_bank_cell(int p_x, int p_y) {
     const BiomeInfo& bank = biome_rules[chunk_of(overmap::Type::HEDGEROW)];
     const uint16_t tile = pick_weighted_tile(bank, get_hash(p_x, p_y, static_cast<uint32_t>(world_seed)));
-    return tile == bank.ground_tiles[0].id ? ground_tile(*land_at(p_x, p_y).ground, p_x, p_y) : tile;
+    const TileCell ground{ground_tile(*land_at(p_x, p_y).ground, p_x, p_y)};
+    return tile == bank.ground_tiles[0].id ? ground : TileCell(ground).place(tile);
 }
 
 overmap::Type WorldGenerator::route_kind(uint16_t p_chunk_id) const {
@@ -660,7 +662,7 @@ const RoutePath& WorldGenerator::route_path(int p_chunk_x, int p_chunk_y) {
 
 // A trail is one narrow line of dirt that fades out here and there; a dirt road is two wheel
 // ruts with the ground left between them; a stone road is a band of flagstones with a few missing. Nothing solid grows right beside any of them.
-uint16_t WorldGenerator::route_tile(int p_x, int p_y, int p_local_x, int p_local_y) {
+TileCell WorldGenerator::route_cell(int p_x, int p_y, int p_local_x, int p_local_y) {
     static constexpr double TRAIL_WIDTH = 0.8, TRAIL_GAPS = 0.55, TRAIL_CLEAR = 1.5;
     static constexpr double RUT_INNER = 0.9, RUT_OUTER = 2.0, RUT_BREAKS = 0.7, DIRT_CLEAR = 3;
     static constexpr double STONE_WIDTH = 2.2, STONE_MISSING = 0.05, STONE_CLEAR = 3.5;
@@ -674,18 +676,18 @@ uint16_t WorldGenerator::route_tile(int p_x, int p_y, int p_local_x, int p_local
     double clear = TRAIL_CLEAR;
     switch (last_route->kind) {
         case overmap::Type::TRAIL:
-            if (d < TRAIL_WIDTH + rough && gaps < TRAIL_GAPS) return id_dirt;
+            if (d < TRAIL_WIDTH + rough && gaps < TRAIL_GAPS) return {id_dirt};
             break;
         case overmap::Type::DIRT_ROAD:
-            if (d >= RUT_INNER && d < RUT_OUTER && gaps < RUT_BREAKS) return id_dirt;
+            if (d >= RUT_INNER && d < RUT_OUTER && gaps < RUT_BREAKS) return {id_dirt};
             clear = DIRT_CLEAR;
             break;
         default:
-            if (d < STONE_WIDTH + rough) return overmap::unit(seed, p_x, p_y, 199) < STONE_MISSING ? id_dirt : id_road_flagstone;
+            if (d < STONE_WIDTH + rough) return {overmap::unit(seed, p_x, p_y, 199) < STONE_MISSING ? id_dirt : id_road_flagstone};
             clear = STONE_CLEAR;
             break;
     }
-    return d < clear && last_biome_ptr ? clear_ground_tile(p_x, p_y) : 0;
+    return d < clear && last_biome_ptr ? clear_land_cell(p_x, p_y) : TileCell{};
 }
 
 // Which ground a chunk shows: the wild land under it, rough grass under fields without any, or its own.
@@ -732,17 +734,19 @@ LandMix WorldGenerator::land_at(int p_x, int p_y) const {
     return {land, stray ? last_lands[pull.next] : land};
 }
 
-uint16_t WorldGenerator::land_tile(int p_x, int p_y) {
+TileCell WorldGenerator::land_cell(int p_x, int p_y) {
     const LandMix mix = land_at(p_x, p_y);
     const uint16_t tile = pick_weighted_tile(*mix.plants, get_hash(p_x, p_y, static_cast<uint32_t>(world_seed)));
-    return is_ground(*mix.plants, tile) ? ground_tile(*mix.ground, p_x, p_y) : tile;
+    TileCell cell{ground_tile(*mix.ground, p_x, p_y)};
+    return is_ground(*mix.plants, tile) ? cell : cell.place(tile);
 }
 
 // The land with nothing solid growing on it.
-uint16_t WorldGenerator::clear_ground_tile(int p_x, int p_y) {
-    const uint16_t tile = land_tile(p_x, p_y);
-    const TileInfo* info = TileDb::get_singleton()->get_tile_info(tile);
-    return info && info->solid ? ground_tile(*land_at(p_x, p_y).ground, p_x, p_y) : tile;
+TileCell WorldGenerator::clear_land_cell(int p_x, int p_y) {
+    TileCell cell = land_cell(p_x, p_y);
+    const TileInfo* object = TileDb::get_singleton()->get_tile_info(cell.object);
+    if (object && object->solid) cell.object = 0;
+    return cell;
 }
 
 overmap::OvermapGenerator& WorldGenerator::overmap() {
@@ -1225,16 +1229,18 @@ const WorldGenerator::SewerFeatureInstance* WorldGenerator::get_sewer_feature_in
     return nullptr;
 }
 
-uint16_t WorldGenerator::get_sewer_tile(int x, int y, int z, int world_seed) {
-    if (!sewer_generator || (z != 0 && z != -1 && z != -2)) return id_void;
+TileCell WorldGenerator::get_sewer_cell(int x, int y, int z, int world_seed) {
+    if (!sewer_generator || (z != 0 && z != -1 && z != -2)) return {};
     const SewerChunkDescriptor* descriptor = get_sewer_chunk_descriptor(
         WorldCoords::chunk_coord(x),
         WorldCoords::chunk_coord(y),
         world_seed
     );
-    if (!descriptor) return id_void;
+    if (!descriptor) return {};
 
+    TileCell base;
     const uint16_t base_tile = sewer_generator->get_tile(x, y, z, world_seed, *descriptor);
+    if (base_tile != id_void) base = TileCell{id_stone_brick_floor}.place(base_tile);
     const SewerFeatureInstance* feature = get_sewer_feature_instance(x, y, z, world_seed);
     if (feature && s_db) {
         const Vector2i source_pos = resolve_surface_feature_source_pos(
@@ -1243,16 +1249,16 @@ uint16_t WorldGenerator::get_sewer_tile(int x, int y, int z, int world_seed) {
             feature->source_size,
             feature->rotation
         );
-        const uint16_t feature_tile = s_db->get_tile_at(
+        const TileCell feature_cell = s_db->get_cell_at(
             feature->structure_id,
             source_pos.x,
             source_pos.y,
             0,
             get_hash(x, y, static_cast<uint32_t>(world_seed))
         );
-        if (feature_tile != id_void) return feature_tile;
+        return feature_cell.over(base);
     }
-    return base_tile;
+    return base;
 }
 
 void WorldGenerator::rebuild_dungeon_entrance_cache() {
@@ -1702,18 +1708,24 @@ uint16_t WorldGenerator::pick_weighted_tile(const BiomeInfo& info, uint32_t hash
     return info.ground_tiles[0].id;
 }
 
-uint16_t WorldGenerator::get_alley_surface_tile(int p_local_x, int p_local_y, int p_world_x, int p_world_y, int p_world_seed) {
+// A group's pick on the group's main ground.
+TileCell WorldGenerator::pick_weighted_cell(const BiomeInfo& info, uint32_t hash) {
+    if (info.ground_tiles.empty()) return {};
+    return TileCell{info.ground_tiles[0].id}.place(pick_weighted_tile(info, hash));
+}
+
+TileCell WorldGenerator::get_alley_surface_cell(int p_local_x, int p_local_y, int p_world_x, int p_world_y, int p_world_seed) {
     static constexpr int EDGE_PAVEMENT_WIDTH = 2;
     static constexpr int EDGE_GARDEN_WIDTH = 3;
     static constexpr int INNER_PAVEMENT_WIDTH = 2;
     static constexpr int EDGE_BAND_WIDTH = EDGE_PAVEMENT_WIDTH + EDGE_GARDEN_WIDTH + INNER_PAVEMENT_WIDTH;
 
-    auto garden_tile = [&]() -> uint16_t {
+    auto garden_cell = [&]() -> TileCell {
         if (alley_gap_tiles.ground_tiles.empty() || alley_gap_tiles.total_weight <= 0) {
-            return id_alley_bricks;
+            return {id_alley_bricks};
         }
         uint32_t h = get_hash(p_world_x, p_world_y, static_cast<uint32_t>(p_world_seed));
-        return pick_weighted_tile(alley_gap_tiles, h);
+        return pick_weighted_cell(alley_gap_tiles, h);
     };
 
     const bool north_connected = (last_chunk_neighbors & WorldCoords::NEIGH_NORTH) != 0;
@@ -1773,37 +1785,37 @@ uint16_t WorldGenerator::get_alley_surface_tile(int p_local_x, int p_local_y, in
             is_road_network_chunk(diagonal_id);
     };
 
-    auto compact_corner_tile = [&]() -> uint16_t {
-        return id_alley_bricks;
+    auto compact_corner_cell = [&]() -> TileCell {
+        return {id_alley_bricks};
     };
 
-    auto corner_tile = [&](int p_x_edge_dist, int p_y_edge_dist) -> uint16_t {
+    auto corner_cell = [&](int p_x_edge_dist, int p_y_edge_dist) -> TileCell {
         if (p_x_edge_dist >= EDGE_BAND_WIDTH || p_y_edge_dist >= EDGE_BAND_WIDTH) {
-            return id_alley_bricks;
+            return {id_alley_bricks};
         }
 
         const int corner_dist = p_x_edge_dist > p_y_edge_dist ? p_x_edge_dist : p_y_edge_dist;
-        if (corner_dist < EDGE_PAVEMENT_WIDTH) return id_alley_flagstone;
-        if (corner_dist < EDGE_PAVEMENT_WIDTH + EDGE_GARDEN_WIDTH) return garden_tile();
-        return id_alley_flagstone;
+        if (corner_dist < EDGE_PAVEMENT_WIDTH) return {id_alley_flagstone};
+        if (corner_dist < EDGE_PAVEMENT_WIDTH + EDGE_GARDEN_WIDTH) return garden_cell();
+        return {id_alley_flagstone};
     };
 
     if (!simple_straight) {
         if (west_connected && north_connected && west_dist < EDGE_BAND_WIDTH && north_dist < EDGE_BAND_WIDTH) {
-            if (has_complete_road_network_corner(-1, -1)) return compact_corner_tile();
-            return corner_tile(west_dist, north_dist);
+            if (has_complete_road_network_corner(-1, -1)) return compact_corner_cell();
+            return corner_cell(west_dist, north_dist);
         }
         if (east_connected && north_connected && east_dist < EDGE_BAND_WIDTH && north_dist < EDGE_BAND_WIDTH) {
-            if (has_complete_road_network_corner(1, -1)) return compact_corner_tile();
-            return corner_tile(east_dist, north_dist);
+            if (has_complete_road_network_corner(1, -1)) return compact_corner_cell();
+            return corner_cell(east_dist, north_dist);
         }
         if (west_connected && south_connected && west_dist < EDGE_BAND_WIDTH && south_dist < EDGE_BAND_WIDTH) {
-            if (has_complete_road_network_corner(-1, 1)) return compact_corner_tile();
-            return corner_tile(west_dist, south_dist);
+            if (has_complete_road_network_corner(-1, 1)) return compact_corner_cell();
+            return corner_cell(west_dist, south_dist);
         }
         if (east_connected && south_connected && east_dist < EDGE_BAND_WIDTH && south_dist < EDGE_BAND_WIDTH) {
-            if (has_complete_road_network_corner(1, 1)) return compact_corner_tile();
-            return corner_tile(east_dist, south_dist);
+            if (has_complete_road_network_corner(1, 1)) return compact_corner_cell();
+            return corner_cell(east_dist, south_dist);
         }
     }
 
@@ -1811,7 +1823,7 @@ uint16_t WorldGenerator::get_alley_surface_tile(int p_local_x, int p_local_y, in
         in_pavement_strip(east_connected, east_dist) ||
         in_pavement_strip(north_connected, north_dist) ||
         in_pavement_strip(south_connected, south_dist)) {
-        return id_alley_flagstone;
+        return {id_alley_flagstone};
     }
 
     const bool west_garden = in_garden_strip(west_connected, west_dist);
@@ -1827,15 +1839,15 @@ uint16_t WorldGenerator::get_alley_surface_tile(int p_local_x, int p_local_y, in
     if (has_building_entrance) {
         uint32_t h = get_hash(p_world_x, p_world_y, static_cast<uint32_t>(p_world_seed) ^ 0xA11E7u);
         if (h % 100 < 66) {
-            return id_dirt;
+            return {id_dirt};
         }
     }
 
     if (west_garden || east_garden || north_garden || south_garden) {
-        return garden_tile();
+        return garden_cell();
     }
 
-    return id_alley_bricks;
+    return {id_alley_bricks};
 }
 
 bool WorldGenerator::alley_garden_strip_has_building_entrance(
@@ -1987,7 +1999,7 @@ String WorldGenerator::get_structure_id_for_cell(int x, int y, int z, int world_
     return structure_id;
 }
 
-uint16_t WorldGenerator::get_base_surface_tile(int x, int y, int world_seed) {
+TileCell WorldGenerator::get_base_surface_cell(int x, int y, int world_seed) {
     CityStructureContext city_structure = get_city_structure_context(x, y, 0);
 
     int cx = WorldCoords::chunk_coord(x);
@@ -2020,7 +2032,7 @@ uint16_t WorldGenerator::get_base_surface_tile(int x, int y, int world_seed) {
     if (chunk_id == id_alley) {
         int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
         int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
-        return get_alley_surface_tile(lx, ly, x, y, world_seed);
+        return get_alley_surface_cell(lx, ly, x, y, world_seed);
     }
 
     if (last_biome_ptr && last_biome_ptr->auto_tiled) {
@@ -2031,28 +2043,25 @@ uint16_t WorldGenerator::get_base_surface_tile(int x, int y, int world_seed) {
         bool east = lx >= WorldCoords::CHUNK_SIZE - BORDER_WIDTH;
         bool north = ly < BORDER_WIDTH;
         bool south = ly >= WorldCoords::CHUNK_SIZE - BORDER_WIDTH;
-        if ((west || east) && (north || south)) return last_biome_ptr->border_tile_id;
+        if ((west || east) && (north || south)) return {last_biome_ptr->border_tile_id};
         if ((west && !(last_chunk_neighbors & WorldCoords::NEIGH_WEST)) ||
             (east && !(last_chunk_neighbors & WorldCoords::NEIGH_EAST)) ||
             (north && !(last_chunk_neighbors & WorldCoords::NEIGH_NORTH)) ||
             (south && !(last_chunk_neighbors & WorldCoords::NEIGH_SOUTH))) {
-            return last_biome_ptr->border_tile_id;
+            return {last_biome_ptr->border_tile_id};
         }
     }
 
     if (city_structure.valid && s_db) {
-        const uint16_t structure_tile = s_db->get_tile_at(
+        const TileCell structure = s_db->get_cell_at(
             city_structure.structure_id,
             city_structure.local_pos.x,
             city_structure.local_pos.y,
             0,
             get_hash(x, y, static_cast<uint32_t>(world_seed))
         );
-        if (structure_tile != id_void) return structure_tile;
-        if (last_biome_ptr) {
-            return pick_weighted_tile(*last_biome_ptr, get_hash(x, y, static_cast<uint32_t>(world_seed)));
-        }
-        return id_void;
+        if (!last_biome_ptr) return structure;
+        return structure.over(pick_weighted_cell(*last_biome_ptr, get_hash(x, y, static_cast<uint32_t>(world_seed))));
     }
 
     ChunkDb* chunk_db = ChunkDb::get_singleton();
@@ -2069,39 +2078,43 @@ uint16_t WorldGenerator::get_base_surface_tile(int x, int y, int world_seed) {
         }
         String structure_id = get_structure_id_for_cell(x, y, world_seed);
         uint32_t structure_hash = get_hash(x, y, static_cast<uint32_t>(world_seed));
-        uint16_t tile_id = s_db->get_tile_at(structure_id, rx, ry, 0, structure_hash);
-        if (tile_id != id_void) return tile_id;
+        const TileCell structure = s_db->get_cell_at(structure_id, rx, ry, 0, structure_hash);
+        return structure.ground != 0 ? structure : structure.over(get_natural_cell(x, y));
     }
+    return get_natural_cell(x, y);
+}
 
+// Water, country paths, farmland and wild land, for the chunk get_base_surface_cell last set up.
+TileCell WorldGenerator::get_natural_cell(int x, int y) {
     if (last_water) {
         int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
         int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
         const uint8_t water = last_water->tiles[ly * WorldCoords::CHUNK_SIZE + lx];
-        if (water == WET_PLANT) return last_water->plant;
+        if (water == WET_PLANT) return {channel_tile_ids[overmap::CHANNEL_SHALLOW], last_water->plant};
         if (water == SHORE_LAND) {
-            if (!last_lands.empty()) return land_tile(x, y);
+            if (!last_lands.empty()) return land_cell(x, y);
         } else if (water != overmap::CHANNEL_NONE) {
-            return channel_tile(water, x, y, lx, ly);
+            return channel_cell(water, x, y, lx, ly);
         }
     }
 
     if (last_route && !last_route->distance.empty()) {
         int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
         int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
-        const uint16_t tile = route_tile(x, y, lx, ly);
-        if (tile) return tile;
+        const TileCell cell = route_cell(x, y, lx, ly);
+        if (!cell.empty()) return cell;
     }
     if (last_farmland) {
         int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
         int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
-        return farm_tile(x, y, lx, ly);
+        return farm_cell(x, y, lx, ly);
     }
-    if (last_biome_ptr) return land_tile(x, y);
+    if (last_biome_ptr) return land_cell(x, y);
 
-    return id_void;
+    return {};
 }
 
-uint16_t WorldGenerator::get_surface_feature_tile_at(
+TileCell WorldGenerator::get_surface_feature_cell_at(
     const String& p_feature_id,
     int p_local_x,
     int p_local_y,
@@ -2110,7 +2123,7 @@ uint16_t WorldGenerator::get_surface_feature_tile_at(
     uint32_t p_position_hash
 ) const {
     const Vector2i source_pos = resolve_surface_feature_source_pos(p_local_x, p_local_y, p_source_size, p_rotation);
-    return s_db ? s_db->get_tile_at(p_feature_id, source_pos.x, source_pos.y, 0, p_position_hash) : id_void;
+    return s_db ? s_db->get_cell_at(p_feature_id, source_pos.x, source_pos.y, 0, p_position_hash) : TileCell{};
 }
 
 bool WorldGenerator::validate_surface_feature_anchor(
@@ -2127,8 +2140,8 @@ bool WorldGenerator::validate_surface_feature_anchor(
     for (int ly = 0; ly < p_placed_size.y; ly++) {
         for (int lx = 0; lx < p_placed_size.x; lx++) {
             const uint32_t feature_hash = get_hash(p_origin.x + lx, p_origin.y + ly, static_cast<uint32_t>(p_world_seed));
-            const uint16_t feature_tile = get_surface_feature_tile_at(p_feature_id, lx, ly, p_source_size, p_rotation, feature_hash);
-            if (feature_tile == 0 || feature_tile == id_void) continue;
+            const TileCell feature_cell = get_surface_feature_cell_at(p_feature_id, lx, ly, p_source_size, p_rotation, feature_hash);
+            if (feature_cell.empty()) continue;
 
             const int world_x = p_origin.x + lx;
             const int world_y = p_origin.y + ly;
@@ -2180,14 +2193,14 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
     auto candidate_claims_cell = [&](const SurfaceFeatureInstance& p_candidate, int p_world_x, int p_world_y) {
         const int local_x = p_world_x - p_candidate.origin.x;
         const int local_y = p_world_y - p_candidate.origin.y;
-        const uint16_t tile = get_surface_feature_tile_at(
+        const TileCell feature_cell = get_surface_feature_cell_at(
             p_candidate.feature_id,
             local_x,
             local_y,
             p_candidate.source_size,
             p_candidate.rotation
         );
-        if (tile != 0 && tile != id_void) return true;
+        if (!feature_cell.empty()) return true;
 
         const StructureInfo* structure = s_db->get_structure_info(p_candidate.feature_id);
         if (!structure) return false;
@@ -2277,7 +2290,7 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
                             p_candidate.origin.y + ly,
                             static_cast<uint32_t>(world_seed)
                         );
-                        const uint16_t feature_tile = get_surface_feature_tile_at(
+                        const TileCell feature_cell = get_surface_feature_cell_at(
                             p_candidate.feature_id,
                             lx,
                             ly,
@@ -2285,7 +2298,7 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
                             p_candidate.rotation,
                             feature_hash
                         );
-                        if (feature_tile == 0 || feature_tile == id_void) continue;
+                        if (feature_cell.empty()) continue;
 
                         const Vector2i owner_local_pos(
                             p_candidate.origin.x + lx - owner_origin.x,
@@ -2302,14 +2315,14 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
                             owner_structure->size,
                             owner_rotation
                         );
-                        const uint16_t parent_tile = s_db->get_tile_at(
+                        const TileCell parent = s_db->get_cell_at(
                             owner_context.structure_id,
                             source_pos.x,
                             source_pos.y,
                             0,
                             feature_hash
                         );
-                        if (parent_tile != 0 && parent_tile != id_void) return false;
+                        if (!parent.empty()) return false;
                     }
                 }
                 return true;
@@ -2447,7 +2460,7 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
                 const int local_x = x - candidate.origin.x;
                 const int local_y = y - candidate.origin.y;
                 const uint32_t feature_hash = get_hash(x, y, static_cast<uint32_t>(world_seed));
-                const uint16_t tile_id = get_surface_feature_tile_at(
+                const TileCell feature_cell = get_surface_feature_cell_at(
                     candidate.feature_id,
                     local_x,
                     local_y,
@@ -2455,7 +2468,7 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
                     candidate.rotation,
                     feature_hash
                 );
-                if (p_include_void_tiles || (tile_id != 0 && tile_id != id_void)) {
+                if (p_include_void_tiles || !feature_cell.empty()) {
                     r_instance = candidate;
                     return true;
                 }
@@ -2731,8 +2744,8 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
                     const int local_x = x - placed.origin.x;
                     const int local_y = y - placed.origin.y;
                     const uint32_t feature_hash = get_hash(x, y, static_cast<uint32_t>(world_seed));
-                    const uint16_t tile_id = get_surface_feature_tile_at(placed.feature_id, local_x, local_y, placed.source_size, placed.rotation, feature_hash);
-                    if (p_include_void_tiles || (tile_id != 0 && tile_id != id_void)) {
+                    const TileCell feature_cell = get_surface_feature_cell_at(placed.feature_id, local_x, local_y, placed.source_size, placed.rotation, feature_hash);
+                    if (p_include_void_tiles || !feature_cell.empty()) {
                         r_instance = placed;
                         return true;
                     }
@@ -2744,21 +2757,21 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
     return false;
 }
 
-uint16_t WorldGenerator::get_feature_tile(int x, int y, int z, int world_seed) {
+TileCell WorldGenerator::get_feature_cell(int x, int y, int z, int world_seed) {
     SurfaceFeatureInstance instance;
     if (!find_feature_at(x, y, z, world_seed, instance)) {
-        return id_void;
+        return {};
     }
 
     const int local_x = x - instance.origin.x;
     const int local_y = y - instance.origin.y;
     const uint32_t feature_hash = get_hash(x, y, static_cast<uint32_t>(world_seed));
-    return get_surface_feature_tile_at(instance.feature_id, local_x, local_y, instance.source_size, instance.rotation, feature_hash);
+    return get_surface_feature_cell_at(instance.feature_id, local_x, local_y, instance.source_size, instance.rotation, feature_hash);
 }
 
-uint16_t WorldGenerator::get_dungeon_layout_tile(const DungeonLayout& p_layout, int x, int y, bool p_include_dynamic) const {
+TileCell WorldGenerator::get_dungeon_layout_cell(const DungeonLayout& p_layout, int x, int y, bool p_include_dynamic) const {
     if (!p_layout.might_contain(x, y)) {
-        return id_void;
+        return {};
     }
     const uint16_t floor_tile = p_layout.floor_tile_id != 0 ? p_layout.floor_tile_id : id_stone_brick_floor;
     const uint16_t wall_tile = p_layout.wall_tile_id != 0 ? p_layout.wall_tile_id : id_stone_brick_wall;
@@ -2766,7 +2779,8 @@ uint16_t WorldGenerator::get_dungeon_layout_tile(const DungeonLayout& p_layout, 
     if (p_include_dynamic) {
         auto dynamic_it = p_layout.dynamic_tiles.find(dungeon_dynamic_cell_key(x, y));
         if (dynamic_it != p_layout.dynamic_tiles.end()) {
-            return dynamic_it->second;
+            const TileCell cell = get_dungeon_layout_cell(p_layout, x, y, false);
+            return TileCell{cell.ground != 0 ? cell.ground : floor_tile}.place(dynamic_it->second);
         }
     }
 
@@ -2776,7 +2790,7 @@ uint16_t WorldGenerator::get_dungeon_layout_tile(const DungeonLayout& p_layout, 
 
         const bool is_door = DungeonGenerator::room_boundary_has_point(room.bounds, x, y) && p_layout.has_door(x, y);
         if (is_door) {
-            return id_dungeon_door;
+            return {id_dungeon_door};
         }
         if (!room.structure_id.is_empty()) {
             StructureDb* structure_db = s_db ? s_db : StructureDb::get_singleton();
@@ -2787,22 +2801,22 @@ uint16_t WorldGenerator::get_dungeon_layout_tile(const DungeonLayout& p_layout, 
                 source_size,
                 room.rotation
             );
-            const uint16_t tile_id = structure_db ? structure_db->get_tile_at(room.structure_id, source_pos.x, source_pos.y, 0) : 0;
-            return (tile_id != 0 && tile_id != id_void) ? tile_id : id_void;
+            const TileCell cell = structure_db ? structure_db->get_cell_at(room.structure_id, source_pos.x, source_pos.y, 0) : TileCell{};
+            return cell.object != 0 ? cell.over({floor_tile}) : cell;
         }
         if (DungeonGenerator::room_boundary_has_point(room.bounds, x, y)) {
-            return wall_tile;
+            return {wall_tile};
         }
-        return floor_tile;
+        return {floor_tile};
     }
 
     if (p_layout.has_corridor(x, y)) {
-        return floor_tile;
+        return {floor_tile};
     }
     if (p_layout.has_corridor_wall(x, y)) {
-        return p_layout.natural_walls ? id_void : wall_tile;
+        return {p_layout.natural_walls ? id_void : wall_tile};
     }
-    return id_void;
+    return {};
 }
 
 namespace {
@@ -2951,7 +2965,7 @@ void WorldGenerator::try_place_dynamic_dungeon_features(
                 for (int y = room.bounds.origin.y; y < room.bounds.origin.y + room.bounds.size.y; y++) {
                     for (int x = room.bounds.origin.x; x < room.bounds.origin.x + room.bounds.size.x; x++) {
                         const uint16_t floor_tile = r_layout.floor_tile_id != 0 ? r_layout.floor_tile_id : id_stone_brick_floor;
-                        if (get_dungeon_layout_tile(r_layout, x, y, false) == floor_tile) {
+                        if (get_dungeon_layout_cell(r_layout, x, y, false).top() == floor_tile) {
                             candidate_centers.push_back(Vector2i(x, y));
                         }
                     }
@@ -2982,7 +2996,7 @@ void WorldGenerator::try_place_dynamic_dungeon_features(
                 if (cave_center_is_reserved_by_room(r_layout, center, feature.radius_max)) {
                     continue;
                 }
-                if (get_dungeon_layout_tile(r_layout, center.x, center.y, false) != floor_tile) {
+                if (get_dungeon_layout_cell(r_layout, center.x, center.y, false).top() != floor_tile) {
                     continue;
                 }
                 candidate_centers.push_back(center);
@@ -3058,7 +3072,7 @@ bool WorldGenerator::try_place_spider_nest(
                 continue;
             }
 
-            const uint16_t tile_id = get_dungeon_layout_tile(r_layout, x, y, false);
+            const uint16_t tile_id = get_dungeon_layout_cell(r_layout, x, y, false).top();
             if (tile_id == floor_tile) {
                 Vector2i cell(x, y);
                 area.floor_cells.push_back(cell);
@@ -3168,24 +3182,24 @@ DungeonLayout* WorldGenerator::get_or_create_dungeon_layout(
     return &inserted.first->second;
 }
 
-uint16_t WorldGenerator::get_dungeon_tile(int x, int y, int z, int world_seed) {
+TileCell WorldGenerator::get_dungeon_cell(int x, int y, int z, int world_seed) {
     if (!dungeon_layout_cache_seed_valid || dungeon_layout_cache_seed != world_seed) {
         dungeon_layout_cache.clear();
         dungeon_layout_cache_seed = world_seed;
         dungeon_layout_cache_seed_valid = true;
     }
 
-    auto tile_from_layout = [&](const DungeonLayout& p_layout) -> uint16_t {
+    auto cell_from_layout = [&](const DungeonLayout& p_layout) -> TileCell {
         if (p_layout.z != z || !p_layout.might_contain(x, y)) {
-            return id_void;
+            return {};
         }
-        return get_dungeon_layout_tile(p_layout, x, y, true);
+        return get_dungeon_layout_cell(p_layout, x, y, true);
     };
 
     for (const auto& pair : dungeon_layout_cache) {
-        uint16_t tile_id = tile_from_layout(pair.second);
-        if (tile_id != id_void) {
-            return tile_id;
+        const TileCell cell = cell_from_layout(pair.second);
+        if (!cell.empty()) {
+            return cell;
         }
     }
 
@@ -3195,13 +3209,13 @@ uint16_t WorldGenerator::get_dungeon_tile(int x, int y, int z, int world_seed) {
         DungeonLayout* layout = get_or_create_dungeon_layout(entrance.dungeon_type, entrance.entrance_chunk, world_seed);
         if (!layout) continue;
 
-        uint16_t tile_id = tile_from_layout(*layout);
-        if (tile_id != id_void) {
-            return tile_id;
+        const TileCell cell = cell_from_layout(*layout);
+        if (!cell.empty()) {
+            return cell;
         }
     }
 
-    return id_void;
+    return {};
 }
 
 DungeonStructureContext WorldGenerator::get_dungeon_structure_context(int x, int y, int z, int world_seed) {
@@ -3338,7 +3352,7 @@ CityStructureContext WorldGenerator::get_city_structure_context(int x, int y, in
 String WorldGenerator::get_dungeon_type_for_cell(int x, int y, int z, int world_seed) {
     setup_biome_rules();
 
-    if (z == -2 && get_sewer_tile(x, y, z, world_seed) != id_void) {
+    if (z == -2 && !get_sewer_cell(x, y, z, world_seed).empty()) {
         return "sewer";
     }
 
@@ -3352,7 +3366,7 @@ String WorldGenerator::get_dungeon_type_for_cell(int x, int y, int z, int world_
         if (p_layout.z != z || !p_layout.might_contain(x, y)) {
             return "";
         }
-        return get_dungeon_layout_tile(p_layout, x, y, true) != id_void ? p_layout.dungeon_type : String();
+        return get_dungeon_layout_cell(p_layout, x, y, true).empty() ? String() : p_layout.dungeon_type;
     };
 
     for (const auto& pair : dungeon_layout_cache) {
@@ -3379,41 +3393,37 @@ String WorldGenerator::get_dungeon_type_for_cell(int x, int y, int z, int world_
 
 bool WorldGenerator::is_stone_brick_floor_loot_candidate(int x, int y, int z, int world_seed) {
     setup_biome_rules();
-    return get_dungeon_tile(x, y, z, world_seed) == id_stone_brick_floor;
+    return get_dungeon_cell(x, y, z, world_seed).top() == id_stone_brick_floor;
 }
 
-uint16_t WorldGenerator::get_tile(int x, int y, int world_seed) {
-    uint16_t base_tile_id = get_base_surface_tile(x, y, world_seed);
-    uint16_t sewer_tile_id = get_sewer_tile(x, y, 0, world_seed);
-    if (sewer_tile_id != id_void) base_tile_id = sewer_tile_id;
-    uint16_t feature_tile_id = get_feature_tile(x, y, 0, world_seed);
-    return feature_tile_id != id_void ? feature_tile_id : base_tile_id;
+TileCell WorldGenerator::get_cell(int x, int y, int world_seed) {
+    const TileCell base = get_sewer_cell(x, y, 0, world_seed).over(get_base_surface_cell(x, y, world_seed));
+    return get_feature_cell(x, y, 0, world_seed).over(base);
 }
 
-uint16_t WorldGenerator::get_tile(int x, int y, int z, int world_seed) {
-    if (z == 0) return get_tile(x, y, world_seed);
+TileCell WorldGenerator::get_cell(int x, int y, int z, int world_seed) {
+    if (z == 0) return get_cell(x, y, world_seed);
 
+    TileCell cell;
     CityStructureContext city_structure = get_city_structure_context(x, y, z);
     if (city_structure.valid && s_db) {
-        const uint16_t structure_tile = s_db->get_tile_at(
+        cell = s_db->get_cell_at(
             city_structure.structure_id,
             city_structure.local_pos.x,
             city_structure.local_pos.y,
             z,
             get_hash(x, y, static_cast<uint32_t>(world_seed))
         );
-        if (structure_tile != id_void) return structure_tile;
-        return get_base_tile_without_features(x, y, z, world_seed);
+    } else {
+        cell = get_feature_cell(x, y, z, world_seed);
     }
-
-    uint16_t base_tile_id = get_base_tile_without_features(x, y, z, world_seed);
-    uint16_t feature_tile_id = get_feature_tile(x, y, z, world_seed);
-    return feature_tile_id != id_void ? feature_tile_id : base_tile_id;
+    return cell.ground != 0 ? cell : cell.over(get_base_cell_without_features(x, y, z, world_seed));
 }
 
-uint16_t WorldGenerator::get_base_tile_without_features(int x, int y, int z, int world_seed) {
-    if (z == 0) return get_base_surface_tile(x, y, world_seed);
+TileCell WorldGenerator::get_base_cell_without_features(int x, int y, int z, int world_seed) {
+    if (z == 0) return get_base_surface_cell(x, y, world_seed);
 
+    TileCell structure;
     uint16_t chunk_id = get_chunk_id_for_cell(x, y);
     ChunkDb* chunk_db = ChunkDb::get_singleton();
     const ChunkInfo* chunk_info = chunk_db ? chunk_db->get_chunk_info(chunk_id) : nullptr;
@@ -3432,23 +3442,20 @@ uint16_t WorldGenerator::get_base_tile_without_features(int x, int y, int z, int
 
         String structure_id = get_structure_id_for_cell(x, y, z, world_seed);
         uint32_t structure_hash = get_hash(x, y, static_cast<uint32_t>(world_seed));
-        uint16_t tile_id = s_db->get_tile_at(structure_id, rx, ry, z, structure_hash);
-        if (tile_id != id_void) return tile_id;
+        structure = s_db->get_cell_at(structure_id, rx, ry, z, structure_hash);
+        if (structure.ground != 0) return structure;
     }
 
-    uint16_t sewer_tile_id = get_sewer_tile(x, y, z, world_seed);
-    if (sewer_tile_id != id_void) return sewer_tile_id;
+    const TileCell sewer = get_sewer_cell(x, y, z, world_seed);
+    if (!sewer.empty()) return structure.over(sewer);
 
-    uint16_t dungeon_tile_id = get_dungeon_tile(x, y, z, world_seed);
-    if (dungeon_tile_id != id_void) return dungeon_tile_id;
+    const TileCell dungeon = get_dungeon_cell(x, y, z, world_seed);
+    if (!dungeon.empty()) return structure.over(dungeon);
 
+    const uint16_t ore = z < 0 && ore_generator ? ore_generator->get_ore_tile(x, y, z, world_seed) : id_void;
+    if (ore != id_void) return structure.over({ore});
     const uint16_t natural_host = z == -1 ? id_underground_earth : (z < -1 ? id_solid_rock : id_air);
-    if (z < 0 && ore_generator) {
-        const uint16_t ore_tile = ore_generator->get_ore_tile(x, y, z, world_seed);
-        if (ore_tile != id_void) return ore_tile;
-    }
-    if (z < 0) return natural_host;
-    return id_air;
+    return structure.over({natural_host});
 }
 
 Dictionary WorldGenerator::get_ore_debug_info(int x, int y, int z, int world_seed) {
@@ -3461,7 +3468,7 @@ Dictionary WorldGenerator::get_ore_debug_info(int x, int y, int z, int world_see
     Dictionary result = ore_generator->get_debug_info(x, y, z, world_seed);
     if (static_cast<bool>(result.get("present", false))) {
         IdRegistry* registry = IdRegistry::get_singleton();
-        const uint16_t final_tile = get_tile(x, y, z, world_seed);
+        const uint16_t final_tile = get_cell(x, y, z, world_seed).top();
         const String final_tile_name = registry ? registry->get_string(final_tile) : String();
         if (final_tile_name != String(result.get("mineral_tile", ""))) {
             result["present"] = false;

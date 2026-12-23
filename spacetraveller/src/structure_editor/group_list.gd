@@ -1,8 +1,14 @@
 extends VBoxContainer
 
 signal selection_changed(id: String, is_primary: bool)
+signal selected_id_changed
 
 const ROW_HEIGHT := 26
+
+var selected_id := "":
+	set(value):
+		selected_id = value
+		selected_id_changed.emit()
 var _db: Object
 var _ids: Array = []
 var _filter_query := ""
@@ -42,6 +48,7 @@ func _add_entry_button(id: String) -> void:
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.clip_text = true
+	button.add_child(PickerMark.new(self, id))
 	add_child(button)
 
 	button.gui_input.connect(func(event: InputEvent) -> void:

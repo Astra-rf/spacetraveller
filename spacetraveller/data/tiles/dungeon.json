@@ -18,7 +18,7 @@
   {
     "id": "iron_bars",
     "name": "Iron Bars",
-    "floor": "stone_brick_floor",
+    "object": true,
     "joins": "wall",
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
@@ -26,7 +26,7 @@
   {
     "id": "iron_gate",
     "name": "Iron Gate",
-    "floor": "stone_brick_floor",
+    "object": true,
     "joins": "wall",
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
@@ -34,7 +34,7 @@
   {
     "id": "coffin",
     "name": "Coffin",
-    "floor": "stone_brick_floor",
+    "object": true,
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -42,7 +42,7 @@
   {
     "id": "sarcophagus",
     "name": "Sarcophagus",
-    "floor": "stone_brick_floor",
+    "object": true,
     "solid": false,
     "tags": ["SMASHABLE"],
     "smash_loot_table": "wooden_furniture_small_smashed"
@@ -50,21 +50,21 @@
   {
     "id": "skull_pike",
     "name": "Skull Pike",
-    "floor": "stone_brick_floor",
+    "object": true,
     "solid": true,
     "tags": ["TRANSPARENT", "SMASHABLE"]
   },
   {
     "id": "dungeon_stuff",
     "name": "Dungeon Stuff",
-    "floor": "stone_brick_floor",
+    "object": true,
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "spider_eggs",
     "name": "Spider Eggs",
-    "floor": "stone_brick_floor",
+    "object": true,
     "solid": false,
     "tags": ["GROUND", "SMASHABLE"]
   },
@@ -103,14 +103,14 @@
   {
     "id": "bed_frame_iron",
     "name": "Iron Bed Frame",
-    "floor": "stone_brick_floor",
+    "object": true,
     "solid": false,
     "tags": ["SMASHABLE"]
   },
   {
     "id": "gravestone",
     "name": "Gravestone",
-    "floor": "grass",
+    "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"]
   },

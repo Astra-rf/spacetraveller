@@ -15,6 +15,7 @@ void TileDb::_bind_methods() {
     ClassDB::bind_method(D_METHOD("initialize_data"), &TileDb::initialize_data);
     ClassDB::bind_method(D_METHOD("get_atlas_coords", "id"), &TileDb::get_atlas_coords);
     ClassDB::bind_method(D_METHOD("is_solid", "id"), &TileDb::is_solid);
+    ClassDB::bind_method(D_METHOD("is_object", "id"), &TileDb::is_object);
     ClassDB::bind_method(D_METHOD("has_tag", "id", "tag"), static_cast<bool (TileDb::*)(const String&, const String&) const>(&TileDb::has_tag));
     ClassDB::bind_method(D_METHOD("get_tile_name", "id"), &TileDb::get_tile_name);
     ClassDB::bind_method(D_METHOD("get_smash_loot_table", "id"), &TileDb::get_smash_loot_table);
@@ -92,6 +93,7 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
     info.tall = SpriteList::is_tall("tiles", p_data["id"]);
     info.casts_shadow = p_data.get("casts_shadow", false);
     info.solid = p_data.get("solid", false);
+    info.is_object = p_data.get("object", false);
     info.tags = _parse_tags(p_data.get("tags", Array()));
     TagRegistry* tag_reg = TagRegistry::get_singleton();
     if (tag_reg) {
@@ -99,8 +101,7 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
         uint16_t transparent_tag = tag_reg->get_tag_id("TRANSPARENT");
         info.hides_items = TagRegistry::has_tag(hidden_items_tag, info.tags);
         info.transparent = TagRegistry::has_tag(transparent_tag, info.tags);
-        const auto has = [&](const char* p_tag) { return TagRegistry::has_tag(tag_reg->get_tag_id(p_tag), info.tags); };
-        info.is_floor = !p_data.has("floor") && !info.solid && (has("FLOOR") || has("GROUND")) && !has("SMASHABLE");
+        info.bears_objects = !info.solid && p_data["id"] != Variant("void") && !TagRegistry::has_tag(tag_reg->get_tag_id("AIR"), info.tags);
     }
     info.sleep_recovery = p_data.get("sleep_recovery", 1.0f);
     info.comfort = p_data.get("comfort", 0);
@@ -120,10 +121,6 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
         info.joins = IdRegistry::get_singleton()->register_string(joins);
     }
     info.joins_unseen = p_data.get("joins_unseen", false);
-    String floor = String(p_data.get("floor", ""));
-    if (!floor.is_empty() && IdRegistry::get_singleton()) {
-        info.floor = IdRegistry::get_singleton()->register_string(floor);
-    }
     const Array faces = p_data.get("faces", Array());
     for (int i = 0; IdRegistry::get_singleton() && i < faces.size(); ++i) {
         info.faces.push_back(IdRegistry::get_singleton()->register_string(faces[i]));
@@ -180,6 +177,11 @@ bool TileDb::is_solid(const String &p_id) const {
     const TileInfo* info = get_tile_info(p_id);
     if (info) return info->solid;
     return false;
+}
+
+bool TileDb::is_object(const String &p_id) const {
+    const TileInfo* info = get_tile_info(p_id);
+    return info && info->is_object;
 }
 
 bool TileDb::has_tag(const String &p_id, const String &p_tag) const {

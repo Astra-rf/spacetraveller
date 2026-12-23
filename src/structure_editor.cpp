@@ -37,7 +37,7 @@ void StructureEditor::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_tilemap"), &StructureEditor::get_tilemap);
 
     ClassDB::bind_method(D_METHOD("export_to_rle", "id", "offset", "z", "size"), &StructureEditor::export_to_rle, DEFVAL(Vector2i()), DEFVAL(0), DEFVAL(Vector2i()));
-    ClassDB::bind_method(D_METHOD("import_from_rle", "blueprint", "palette", "offset", "z", "size"), &StructureEditor::import_from_rle, DEFVAL(Vector2i()), DEFVAL(0), DEFVAL(Vector2i()));
+    ClassDB::bind_method(D_METHOD("import_from_rle", "level", "offset", "z", "size"), &StructureEditor::import_from_rle, DEFVAL(Vector2i()), DEFVAL(0), DEFVAL(Vector2i()));
     ClassDB::bind_method(D_METHOD("update_preview_tiles", "positions", "tile_id", "entry_type"), &StructureEditor::update_preview_tiles, DEFVAL("tile"));
     ClassDB::bind_method(D_METHOD("update_preview_tiles_with_data", "data", "entry_type"), &StructureEditor::update_preview_tiles_with_data, DEFVAL("tile"));
     ClassDB::bind_method(D_METHOD("update_preview_shape", "type", "p1", "p2", "filled", "perfect", "tile_id", "entry_type"), &StructureEditor::update_preview_shape, DEFVAL("tile"));
@@ -82,116 +82,91 @@ Dictionary StructureEditor::export_to_rle(const String &p_id, const Vector2i &p_
     if (!world) return result;
     Dictionary cache = world->get_tile_id_cache(GameWorld::LAYER_TILE);
 
-    // RLE Encoding with Numeric Indices
+    IdRegistry* id_reg = IdRegistry::get_singleton();
+    if (!id_reg) return result;
+
+    // Both texts are run-lengths of indices into one palette.
     Array palette;
-    std::unordered_map<String, int, StringHasher> id_to_index;
-    String blueprint_str = "(";
-    
-    String current_id = "";
-    int count = 0;
-
-    auto finalize_run = [&](const String &id, int run_count) {
-        if (run_count <= 0) return;
-
-        if (id_to_index.find(id) == id_to_index.end()) {
-            id_to_index[id] = palette.size();
-            palette.push_back(id);
+    std::unordered_map<uint16_t, int> index_of;
+    bool has_objects = false;
+    const auto encode = [&](bool p_objects) {
+        PackedStringArray runs;
+        int run_index = -1, count = 0;
+        const auto finish_run = [&]() {
+            if (count > 0) runs.push_back(String::num_int64(count) + "x" + String::num_int64(run_index));
+        };
+        for (int y = p_offset.y; y < p_offset.y + size.y; y++) {
+            for (int x = p_offset.x; x < p_offset.x + size.x; x++) {
+                const TileCell cell = TileCell::unpack(cache.get(WorldCoords::pack_coords_3d(x, y, p_z), 0));
+                const uint16_t tile = p_objects ? cell.object : cell.ground;
+                has_objects = has_objects || cell.object != 0;
+                const auto known = index_of.emplace(tile, static_cast<int>(palette.size()));
+                if (known.second) palette.push_back(id_reg->get_string(tile));
+                if (known.first->second != run_index) {
+                    finish_run();
+                    run_index = known.first->second;
+                    count = 0;
+                }
+                count++;
+            }
         }
-        
-        int index = id_to_index[id];
-        if (blueprint_str.length() > 1) blueprint_str += ", ";
-        blueprint_str += String::num_int64(run_count) + "x" + String::num_int64(index);
+        finish_run();
+        return "(" + String(", ").join(runs) + ")";
     };
 
-    IdRegistry* id_reg = IdRegistry::get_singleton();
-    for (int y = p_offset.y; y < p_offset.y + size.y; y++) {
-        for (int x = p_offset.x; x < p_offset.x + size.x; x++) {
-            uint64_t key = WorldCoords::pack_coords_3d(x, y, p_z);
-            String tile_id = "void";
-            
-            auto it_v = cache.get(key, Variant());
-            if (it_v.get_type() != Variant::NIL) {
-                if (id_reg) tile_id = id_reg->get_string((uint16_t)((int)it_v));
-            }
-
-            if (tile_id == current_id) {
-                count++;
-            } else {
-                finalize_run(current_id, count);
-                current_id = tile_id;
-                count = 1;
-            }
-        }
-    }
-    finalize_run(current_id, count);
-    blueprint_str += ")";
-
-    // Build Result
     result["id"] = p_id;
+    result["blueprint"] = encode(false);
+    if (has_objects) result["objects"] = encode(true);
     result["palette"] = palette;
-    result["blueprint"] = blueprint_str;
-
     return result;
 }
 
-void StructureEditor::import_from_rle(const String &p_blueprint, const Array &p_palette, const Vector2i &p_offset, int p_z, const Vector2i &p_size) {
-    if (!world) return;
+void StructureEditor::import_from_rle(const Dictionary &p_level, const Vector2i &p_offset, int p_z, const Vector2i &p_size) {
     IdRegistry* id_reg = IdRegistry::get_singleton();
-    if (!id_reg) return;
+    Vector2i size;
+    if (!world || !id_reg || !resolve_structure_editor_size(p_size, size)) return;
 
-    // Resolve Palette to IDs
-    std::vector<uint16_t> palette_ids;
-    for (int i = 0; i < p_palette.size(); i++) {
-        palette_ids.push_back(id_reg->register_string(p_palette[i]));
+    // Tile groups stay empty here: the editor draws them as markers.
+    std::vector<uint16_t> tiles;
+    const Array palette = p_level.get("palette", Array());
+    for (int i = 0; i < palette.size(); i++) {
+        const String tile = palette[i].get_type() == Variant::DICTIONARY ? String(Dictionary(palette[i]).get("tile", "void")) : String(palette[i]);
+        tiles.push_back(id_reg->register_string(tile));
     }
 
-    // Clean and Parse Blueprint
-    String rle = p_blueprint.replace("(", "").replace(")", "").replace("[", "").replace("]", "");
-    PackedStringArray parts = rle.split(",");
-
-    Vector2i size;
-    if (!resolve_structure_editor_size(p_size, size)) return;
-    int current_pos = 0;
-    int total_expected = size.x * size.y;
+    std::vector<TileCell> cells(static_cast<size_t>(size.x) * size.y);
+    const auto decode = [&](const String& p_text, uint16_t TileCell::*p_layer) {
+        const PackedStringArray parts = p_text.replace("(", "").replace(")", "").replace("[", "").replace("]", "").split(",");
+        size_t position = 0;
+        for (int i = 0; i < parts.size(); i++) {
+            const String part = parts[i].strip_edges();
+            if (part.is_empty()) continue;
+            const PackedStringArray sub = part.split("x");
+            if (sub.size() != 2 || !sub[0].is_valid_int() || !sub[1].is_valid_int()) {
+                UtilityFunctions::push_error("[StructureEditor] Malformed RLE run: ", part);
+                return false;
+            }
+            const int count = sub[0].to_int();
+            const int index = sub[1].to_int();
+            if (count <= 0 || index < 0 || index >= static_cast<int>(tiles.size()) || count > static_cast<int>(cells.size() - position)) {
+                UtilityFunctions::push_error("[StructureEditor] Invalid RLE run: ", part);
+                return false;
+            }
+            for (int j = 0; j < count; j++) cells[position++].*p_layer = tiles[index];
+        }
+        if (position != cells.size()) {
+            UtilityFunctions::push_error("[StructureEditor] RLE cell count does not match structure size.");
+            return false;
+        }
+        return true;
+    };
+    if (!decode(p_level.get("blueprint", ""), &TileCell::ground)) return;
+    if (p_level.has("objects") && !decode(p_level["objects"], &TileCell::object)) return;
 
     Dictionary new_cache;
-
-    for (int i = 0; i < parts.size(); i++) {
-        String part = parts[i].strip_edges();
-        if (part.is_empty()) continue;
-
-        PackedStringArray sub = part.split("x");
-        if (sub.size() != 2 || !sub[0].is_valid_int() || !sub[1].is_valid_int()) {
-            UtilityFunctions::push_error("[StructureEditor] Malformed RLE run: ", part);
-            return;
-        }
-
-        int count = sub[0].to_int();
-        int palette_idx = sub[1].to_int();
-
-        if (count <= 0 || palette_idx < 0 || palette_idx >= static_cast<int>(palette_ids.size()) || count > total_expected - current_pos) {
-            UtilityFunctions::push_error("[StructureEditor] Invalid RLE run: ", part);
-            return;
-        }
-
-        uint16_t tile_id = 0; // Default to void
-        if (palette_idx >= 0 && palette_idx < (int)palette_ids.size()) {
-            tile_id = palette_ids[palette_idx];
-        }
-
-        for (int j = 0; j < count; j++) {
-            int x = (current_pos % size.x) + p_offset.x;
-            int y = (current_pos / size.x) + p_offset.y;
-            
-            uint64_t key = WorldCoords::pack_coords_3d(x, y, p_z);
-            new_cache[key] = (int)tile_id;
-            
-            current_pos++;
-        }
-    }
-    if (current_pos != total_expected) {
-        UtilityFunctions::push_error("[StructureEditor] RLE cell count does not match structure size.");
-        return;
+    for (size_t i = 0; i < cells.size(); i++) {
+        const int x = static_cast<int>(i) % size.x + p_offset.x, y = static_cast<int>(i) / size.x + p_offset.y;
+        new_cache[WorldCoords::pack_coords_3d(x, y, p_z)] = cells[i].pack();
     }
     world->merge_tile_id_cache(new_cache, GameWorld::LAYER_TILE);
 }

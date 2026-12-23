@@ -441,6 +441,42 @@ static void parse_rules(
     }
 }
 
+static bool parse_blueprint(
+    const String& p_blueprint,
+    const std::vector<StructureTile>& p_palette,
+    const Vector2i& p_size,
+    const String& p_structure_id,
+    std::vector<StructureTile>& r_tiles
+) {
+    const int total_tiles = p_size.x * p_size.y;
+    r_tiles.reserve(total_tiles);
+    const String rle = p_blueprint.replace("(", "").replace(")", "").replace("[", "").replace("]", "");
+    const PackedStringArray parts = rle.split(",");
+    for (int i = 0; i < parts.size(); i++) {
+        const String part = parts[i].strip_edges();
+        if (part.is_empty()) continue;
+
+        const PackedStringArray sub = part.split("x");
+        if (sub.size() != 2 || !sub[0].is_valid_int() || !sub[1].is_valid_int()) {
+            UtilityFunctions::push_error("[StructureDb] Malformed RLE in ", p_structure_id, ": ", part);
+            return false;
+        }
+
+        const int count = sub[0].to_int();
+        const int palette_idx = sub[1].to_int();
+        if (count <= 0 || palette_idx < 0 || palette_idx >= static_cast<int>(p_palette.size()) || count > total_tiles - static_cast<int>(r_tiles.size())) {
+            UtilityFunctions::push_error("[StructureDb] Invalid RLE run in ", p_structure_id, ": ", part);
+            return false;
+        }
+        r_tiles.insert(r_tiles.end(), count, p_palette[palette_idx]);
+    }
+    if (static_cast<int>(r_tiles.size()) != total_tiles) {
+        UtilityFunctions::push_error("[StructureDb] RLE cell count does not match size for ", p_structure_id, ".");
+        return false;
+    }
+    return true;
+}
+
 static StructureLevelInfo parse_level(
     const Dictionary& p_data,
     const String& p_structure_id,
@@ -449,89 +485,43 @@ static StructureLevelInfo parse_level(
 ) {
     StructureLevelInfo level;
     level.blueprint = p_data.get("blueprint", "");
+    level.object_blueprint = p_data.get("objects", "");
     level.palette = p_data.get("palette", Array());
     level.size = p_size;
     parse_rules(p_data.get("rules", Array()), p_structure_id, level, p_id_reg, p_size);
 
-    std::vector<uint16_t> palette_ids;
-    std::vector<uint16_t> palette_tile_group_ids;
+    std::vector<StructureTile> tiles;
     TileGroupDb* tile_group_db = TileGroupDb::get_singleton();
-
     for (int i = 0; i < level.palette.size(); i++) {
-        uint16_t tile_id = 0;
-        uint16_t tile_group_id = 0;
-        bool has_tile_group = false;
-
+        StructureTile tile;
         if (level.palette[i].get_type() == Variant::DICTIONARY) {
-            Dictionary entry = level.palette[i];
-            String tile_str = entry.get("tile", "");
-            String tile_group_str = entry.get("tile_group", "");
-
+            const Dictionary entry = level.palette[i];
+            const String tile_str = entry.get("tile", "");
+            const String tile_group_str = entry.get("tile_group", "");
             if (!tile_group_str.is_empty() && p_id_reg) {
-                tile_group_id = p_id_reg->register_string(tile_group_str);
-                has_tile_group = true;
-                if (tile_group_db) {
-                    const TileGroupInfo* tg_info = tile_group_db->get_tile_group(tile_group_str);
-                    if (tg_info && !tg_info->entries.empty()) {
-                        tile_id = tg_info->entries[0].tile_id;
-                    }
-                }
+                tile.tile_group = p_id_reg->register_string(tile_group_str);
+                const TileGroupInfo* group = tile_group_db ? tile_group_db->get_tile_group(tile_group_str) : nullptr;
+                if (group && !group->entries.empty()) tile.tile = group->entries[0].tile_id;
             } else if (!tile_str.is_empty() && p_id_reg) {
-                tile_id = p_id_reg->register_string(tile_str);
+                tile.tile = p_id_reg->register_string(tile_str);
             }
         } else if (p_id_reg) {
-            tile_id = p_id_reg->register_string(level.palette[i]);
+            tile.tile = p_id_reg->register_string(level.palette[i]);
         }
-
-        palette_ids.push_back(tile_id);
-        palette_tile_group_ids.push_back(has_tile_group ? tile_group_id : 0);
+        tiles.push_back(tile);
     }
 
-    const int total_tiles = level.size.x * level.size.y;
-    level.data.reserve(total_tiles);
-    level.tile_group_ids.reserve(total_tiles);
-
-    String rle = level.blueprint;
-    rle = rle.replace("(", "").replace(")", "").replace("[", "").replace("]", "");
-    PackedStringArray parts = rle.split(",");
-
-    for (int i = 0; i < parts.size(); i++) {
-        String part = parts[i].strip_edges();
-        if (part.is_empty()) continue;
-
-        PackedStringArray sub = part.split("x");
-        if (sub.size() != 2 || !sub[0].is_valid_int() || !sub[1].is_valid_int()) {
-            UtilityFunctions::push_error("[StructureDb] Malformed RLE in ", p_structure_id, ": ", part);
-            return StructureLevelInfo();
-        }
-
-        int count = sub[0].to_int();
-        int palette_idx = sub[1].to_int();
-        if (count <= 0 || palette_idx < 0 || palette_idx >= static_cast<int>(palette_ids.size()) || count > total_tiles - static_cast<int>(level.data.size())) {
-            UtilityFunctions::push_error("[StructureDb] Invalid RLE run in ", p_structure_id, ": ", part);
-            return StructureLevelInfo();
-        }
-
-        for (int j = 0; j < count; j++) {
-            level.data.push_back(palette_ids[palette_idx]);
-            level.tile_group_ids.push_back(palette_tile_group_ids[palette_idx]);
-        }
-    }
-    if (static_cast<int>(level.data.size()) != total_tiles) {
-        UtilityFunctions::push_error("[StructureDb] RLE cell count does not match size for ", p_structure_id, ".");
+    if (!parse_blueprint(level.blueprint, tiles, p_size, p_structure_id, level.ground)) return StructureLevelInfo();
+    if (!level.object_blueprint.is_empty() && !parse_blueprint(level.object_blueprint, tiles, p_size, p_structure_id, level.objects)) {
         return StructureLevelInfo();
     }
-
     return level;
 }
 
 void StructureDb::_bind_methods() {
     ClassDB::bind_static_method("StructureDb", D_METHOD("get_singleton"), &StructureDb::get_singleton);
     ClassDB::bind_method(D_METHOD("initialize_data"), &StructureDb::initialize_data);
-    ClassDB::bind_method(D_METHOD("get_tile_at", "id", "x", "y"), static_cast<uint16_t (StructureDb::*)(const String&, int, int) const>(&StructureDb::get_tile_at));
     ClassDB::bind_method(D_METHOD("get_ids"), &StructureDb::get_ids);
-    ClassDB::bind_method(D_METHOD("get_blueprint", "id"), &StructureDb::get_blueprint);
-    ClassDB::bind_method(D_METHOD("get_palette", "id"), &StructureDb::get_palette);
     ClassDB::bind_method(D_METHOD("get_levels", "id"), &StructureDb::get_levels);
     ClassDB::bind_method(D_METHOD("get_structure_size", "id"), &StructureDb::get_structure_size);
     ClassDB::bind_method(D_METHOD("get_structure_type", "id"), &StructureDb::get_structure_type);
@@ -592,7 +582,7 @@ StructureInfo StructureDb::_parse_row(const Dictionary &p_data) {
         int z = variant_to_level(key_var);
         Dictionary level_data = value;
         StructureLevelInfo level = parse_level(level_data, structure_id, id_reg, info.size);
-        if (level.data.empty()) {
+        if (level.ground.empty()) {
             return StructureInfo();
         }
         info.levels[z] = std::move(level);
@@ -600,23 +590,10 @@ StructureInfo StructureDb::_parse_row(const Dictionary &p_data) {
 
     auto level_zero_it = info.levels.find(0);
     if (level_zero_it != info.levels.end()) {
-        info.data = level_zero_it->second.data;
-        info.blueprint = level_zero_it->second.blueprint;
-        info.palette = level_zero_it->second.palette;
         info.rules = level_zero_it->second.rules;
         info.size = level_zero_it->second.size;
     }
     return info;
-}
-
-String StructureDb::get_blueprint(const String &p_id) const {
-    const StructureInfo* info = get_info(p_id);
-    return info ? info->blueprint : "";
-}
-
-Array StructureDb::get_palette(const String &p_id) const {
-    const StructureInfo* info = get_info(p_id);
-    return info ? info->palette : Array();
 }
 
 Dictionary StructureDb::get_levels(const String &p_id) const {
@@ -630,6 +607,7 @@ Dictionary StructureDb::get_levels(const String &p_id) const {
 
         Dictionary level_data;
         level_data["blueprint"] = level.blueprint;
+        if (!level.object_blueprint.is_empty()) level_data["objects"] = level.object_blueprint;
         level_data["palette"] = level.palette;
 
         if (!level.rule_groups.is_empty()) {
@@ -701,50 +679,38 @@ Vector2i StructureDb::get_structure_size(const String &p_structure_id) const {
     return info ? info->size : Vector2i();
 }
 
-uint16_t StructureDb::get_tile_at(const String &p_structure_id, int p_x, int p_y) const {
-    return get_tile_at(p_structure_id, p_x, p_y, 0, 0);
-}
-
-uint16_t StructureDb::get_tile_at(const String &p_structure_id, int p_x, int p_y, int p_z) const {
-    return get_tile_at(p_structure_id, p_x, p_y, p_z, 0);
-}
-
-uint16_t StructureDb::get_tile_at(const String &p_structure_id, int p_x, int p_y, int p_z, uint32_t p_position_hash) const {
+TileCell StructureDb::get_cell_at(const String &p_structure_id, int p_x, int p_y, int p_z, uint32_t p_position_hash) const {
+    TileCell cell;
     const StructureInfo* info = get_info(p_structure_id);
-    if (!info) return 0;
+    if (!info) return cell;
 
     auto level_it = info->levels.find(p_z);
-    if (level_it == info->levels.end()) return 0;
+    if (level_it == info->levels.end()) return cell;
     const StructureLevelInfo& level = level_it->second;
-    if (p_x < 0 || p_x >= level.size.x || p_y < 0 || p_y >= level.size.y) return 0;
+    if (p_x < 0 || p_x >= level.size.x || p_y < 0 || p_y >= level.size.y) return cell;
 
-    int idx = p_y * level.size.x + p_x;
-    if (idx < 0 || idx >= (int)level.data.size()) return 0;
-
-    uint16_t tile_id = level.data[idx];
-
-    if (p_position_hash != 0 && idx < (int)level.tile_group_ids.size() && level.tile_group_ids[idx] != 0) {
-        IdRegistry* id_reg = IdRegistry::get_singleton();
-        TileGroupDb* tg_db = TileGroupDb::get_singleton();
-        if (id_reg && tg_db) {
-            String group_name = id_reg->get_string(level.tile_group_ids[idx]);
-            const TileGroupInfo* tg_info = tg_db->get_tile_group(group_name);
-            if (tg_info && tg_info->total_weight > 0) {
-                uint32_t roll = p_position_hash % static_cast<uint32_t>(tg_info->total_weight);
-                int cumulative = 0;
-                for (const auto& entry : tg_info->entries) {
-                    if (entry.weight <= 0) continue;
-                    cumulative += entry.weight;
-                    if (roll < static_cast<uint32_t>(cumulative)) {
-                        tile_id = entry.tile_id;
-                        break;
-                    }
-                }
+    IdRegistry* id_reg = IdRegistry::get_singleton();
+    TileGroupDb* tg_db = TileGroupDb::get_singleton();
+    const auto lay = [&](const StructureTile& p_tile) {
+        if (p_tile.tile == 0) return;
+        cell.place(p_tile.tile);
+        if (p_position_hash == 0 || p_tile.tile_group == 0 || !id_reg || !tg_db) return;
+        const TileGroupInfo* group = tg_db->get_tile_group(id_reg->get_string(p_tile.tile_group));
+        if (!group || group->total_weight <= 0) return;
+        uint32_t roll = p_position_hash % static_cast<uint32_t>(group->total_weight);
+        for (const TileGroupEntryInfo& entry : group->entries) {
+            if (entry.weight <= 0) continue;
+            if (roll < static_cast<uint32_t>(entry.weight)) {
+                cell.place(entry.tile_id);
+                return;
             }
+            roll -= entry.weight;
         }
-    }
-
-    return tile_id;
+    };
+    const int index = p_y * level.size.x + p_x;
+    lay(level.ground[index]);
+    if (!level.objects.empty()) lay(level.objects[index]);
+    return cell;
 }
 
 }

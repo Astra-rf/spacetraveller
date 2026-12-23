@@ -11,7 +11,8 @@
         "id": "sewer_room_storage",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x1, 4x0, 2x2, 1x1, 31x0, 3x2, 4x0, 1x3, 2x0)",
+                "blueprint": "(50x0)",
+                "objects": "(1x0, 1x1, 4x0, 2x2, 1x1, 31x0, 3x2, 4x0, 1x3, 2x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "shelf_small"},
@@ -45,7 +46,8 @@
         "id": "sewer_room_camp",
         "levels": {
             "0": {
-                "blueprint": "(8x0, 1x1, 5x0, 1x2, 1x0, 1x2, 4x0, 1x3, 3x0, 1x4, 4x0, 1x1, 2x0, 1x3, 4x0, 3x5, 1x1, 5x0, 1x1, 2x5)",
+                "blueprint": "(50x0)",
+                "objects": "(8x0, 1x1, 5x0, 1x2, 1x0, 1x2, 4x0, 1x3, 3x0, 1x4, 4x0, 1x1, 2x0, 1x3, 4x0, 3x5, 1x1, 5x0, 1x1, 2x5)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "barrel"},
@@ -86,10 +88,11 @@
         "id": "sewer_room_shelter",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 1x1, 3x0, 3x1, 2x0, 30x1, 1x0, 7x1, 1x2, 1x3)",
+                "blueprint": "(50x0)",
+                "objects": "(1x1, 1x0, 3x1, 3x0, 2x1, 30x0, 1x1, 7x0, 1x2, 1x3)",
                 "palette": [
-                    {"tile": "shelf_small"},
                     {"tile": "void"},
+                    {"tile": "shelf_small"},
                     {"tile": "chair"},
                     {"tile": "table"}
                 ],
@@ -122,8 +125,10 @@
         "id": "sewer_pathway_iron_gate",
         "levels": {
             "0": {
-                "blueprint": "(4x0, 2x1, 4x0)",
+                "blueprint": "(10x0)",
+                "objects": "(4x1, 2x2, 4x1)",
                 "palette": [
+                    {"tile": "void"},
                     {"tile": "iron_bars"},
                     {"tile": "iron_gate"}
                 ]
@@ -255,7 +260,8 @@
         "id": "sewer_room_crates",
         "levels": {
             "0": {
-                "blueprint": "(7x0, 1x1, 8x0, 3x1, 2x0, 1x1, 5x0, 2x1, 1x0, 2x1, 8x0, 2x1, 8x0)",
+                "blueprint": "(50x0)",
+                "objects": "(7x0, 1x1, 8x0, 3x1, 2x0, 1x1, 5x0, 2x1, 1x0, 2x1, 8x0, 2x1, 8x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_crate"}

@@ -21,6 +21,7 @@
 #include "point_of_interest_registry.h"
 #include "traveller_director.h"
 #include "entity_archive.h"
+#include "map_memory.h"
 #include "path/a_star_grid.h"
 #include "trade_system.h"
 #include "turn_scheduler.h"
@@ -67,6 +68,7 @@ private:
     EntityTracker entity_tracker;
     TradeSystem trade_system;
     SimulationDirector sim_director;
+    MapMemory map_memory;
 
     Ref<FastNoiseLite> biome_noise;
     int world_seed = 0;
@@ -177,6 +179,9 @@ public:
     Vector2i get_player_position() const;
     int get_player_z() const;
     Vector2i get_player_chunk() const;
+    PackedByteArray get_known_chunks(const Vector2i& p_region) const;
+    bool is_chunk_known(const Vector2i& p_chunk) const;
+    PackedInt32Array get_known_sites() const;
     bool teleport_player_to_cell(const Vector2i& cell_pos);
     bool teleport_player_to_chunk(const Vector2i& chunk_pos);
     bool would_player_move_fall(int target_x, int target_y);
@@ -313,6 +318,7 @@ public:
 
 private:
     Array find_path_with_flags(const Vector2i& start, const Vector2i& goal, uint32_t flags);
+    void reveal_map(const Vector2i& p_chunk);
     void place_by_schedule(uint32_t entity_id);
     Color debug_npc_mark(uint32_t entity_id);
 };

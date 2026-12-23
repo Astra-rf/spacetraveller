@@ -3,7 +3,7 @@ extends Control
 @onready var MapView :SubViewport = get_node("/root/Main/MapView")
 @onready var Camera :ViewCamera = get_node("/root/Main/MapView/Camera")
 @onready var MapRenderer :FastMapRenderer = get_node("/root/Main/MapView/MapRenderer")
-@onready var playerChunk :TextureRect = get_node("/root/Main/MapView/PlayerChunk")
+@onready var playerChunk :Node2D = get_node("/root/Main/MapView/PlayerChunk")
 @onready var Player :PlayerController = get_node("/root/Main/Player")
 @onready var World :GameWorld = get_node("/root/Main/GameWorld")
 @onready var ZLevelLabel :Label = get_node("ZLevelLabel")
@@ -13,6 +13,7 @@ const WorldMapLayer = preload("res://src/ui/world_map_layer.gd")
 const MapSitesLayer = preload("res://src/ui/map_sites_layer.gd")
 const MapRoadsLayer = preload("res://src/ui/map_roads_layer.gd")
 const MapPicture = preload("res://src/ui/map_picture.gd")
+const MapMarkers = preload("res://src/ui/map_markers.gd")
 
 const CHUNK_ZOOMS: Array[float] = [0.125, 0.25, 0.375, 0.75, 1.0, 1.5, 2.0]
 const WORLD_ZOOMS: Array[float] = [0.01, 0.02, 0.04, 0.08, 0.16]
@@ -24,11 +25,11 @@ var WorldLayer := WorldMapLayer.new()
 var SitesLayer := MapSitesLayer.new()
 var RoadsLayer := MapRoadsLayer.new()
 var Picture := MapPicture.new()
+var Markers := MapMarkers.new()
 var _drawn_seed = null
 var _world_view := false
-var _zoom_ids := {false: CHUNK_ZOOMS.find(1.0), true: 2}
+var _zoom_ids := {false: CHUNK_ZOOMS.size() - 1, true: 2}
 var _region_chunks := {}
-var _mouse_pos := Vector2.ZERO
 var _follow_view := true
 var _hover_chunk := Vector2i(1 << 30, 0)
 
@@ -45,6 +46,8 @@ func _ready():
 	InputManager.map_view_toggled.connect(_on_map_view_toggled)
 	InputManager.map_names_toggled.connect(_on_map_names_toggled)
 	InputManager.view_panned.connect(_on_view_panned)
+	InputManager.debug_toggled.connect(_on_debug_toggled)
+	World.map_revealed.connect(_on_map_revealed)
 
 	WorldLayer.visible = false
 	MapView.add_child(WorldLayer)
@@ -55,6 +58,9 @@ func _ready():
 	MapView.add_child(Picture)
 	Picture.add_layer(RoadsLayer)
 	Picture.add_layer(SitesLayer)
+	Markers.z_index = 103
+	Markers.z_as_relative = false
+	MapView.add_child(Markers)
 
 	# Configure Camera
 	Camera.centerNode = playerChunk
@@ -67,12 +73,15 @@ func _process(_delta: float) -> void:
 	if is_visible_in_tree():
 		Picture.follow(Camera.get_screen_center_position(), Vector2(MapView.size), Camera.zoom.x)
 		_update_hover()
+		var player = null if _world_view else Vector2i(Player.chunkPos())
+		if Markers.show_at(player, _hover_chunk, Camera.zoom.x):
+			MapView.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func _on_view_panned(_relative: Vector2) -> void:
 	_follow_view = not Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE)
 
 func _update_hover() -> void:
-	var chunk := _screen_pos_to_chunk(Vector2(MapView.size) * 0.5 if _follow_view else _mouse_pos)
+	var chunk := _screen_pos_to_chunk(Vector2(MapView.size) * 0.5 if _follow_view else get_local_mouse_position())
 	if chunk == _hover_chunk:
 		return
 	_hover_chunk = chunk
@@ -84,12 +93,13 @@ func _chunk_name(chunk: Vector2i) -> String:
 		return "Not generated yet"
 	if not _region_chunks.has(region):
 		_region_chunks[region] = World.get_region_chunks(region)
+	if _fogged() and not World.is_chunk_known(chunk):
+		return "Unknown"
 	var local: Vector2i = chunk - region * REGION_SIZE
 	return IdRegistry.get_string(_region_chunks[region][local.y * REGION_SIZE + local.x] & 0xFFFF).capitalize()
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		_mouse_pos = event.position
 		_follow_view = false
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and InputManager.debug_mode_enabled:
@@ -138,6 +148,8 @@ func _refresh() -> void:
 	for region in built:
 		if not MapRenderer.has_region(region):
 			MapRenderer.set_region(region, World.get_region_chunks(region))
+		MapRenderer.set_region_fog(region, World.get_known_chunks(region))
+	_update_known_sites()
 	WorldLayer.regions = built
 	RoadsLayer.player_chunk = Vector2i(Player.chunkPos())
 	_hover_chunk = Vector2i(1 << 30, 0)
@@ -162,11 +174,33 @@ func _on_map_names_toggled() -> void:
 	RoadsLayer.show_roads = SitesLayer.visible
 	Picture.invalidate()
 
+# The chunk map shows only what the player has seen, unless in debug mode; the world map shows all.
+func _fogged() -> bool:
+	return not _world_view and not InputManager.debug_mode_enabled
+
+func _on_debug_toggled(_enabled: bool) -> void:
+	_hover_chunk = Vector2i(1 << 30, 0)
+	_update_view_mode()
+
+func _on_map_revealed(regions: Array) -> void:
+	for region in regions:
+		if MapRenderer.has_region(region):
+			MapRenderer.set_region_fog(region, World.get_known_chunks(region))
+	_update_known_sites()
+	_hover_chunk = Vector2i(1 << 30, 0)
+	Picture.invalidate()
+
+func _update_known_sites() -> void:
+	SitesLayer.known.clear()
+	for site in World.get_known_sites():
+		SitesLayer.known[site] = true
+
 func _update_view_mode() -> void:
+	MapRenderer.set_fog_visible(not InputManager.debug_mode_enabled)
+	SitesLayer.fogged = _fogged()
 	WorldLayer.visible = _world_view
 	RoadsLayer.visible = _world_view
 	MapRenderer.visible = not _world_view
-	playerChunk.visible = not _world_view
 	Picture.invalidate()
 	_update_world_layer()
 
@@ -182,11 +216,7 @@ func center_view() -> void:
 	Camera._view_centered()
 
 func _on_player_moved_chunk(chunkPos: Vector2) -> void:
-	var newChunkPos = Vector2(
-		chunkPos.x * TILE_SIZE,
-		chunkPos.y * TILE_SIZE
-	)
-	playerChunk.position = newChunkPos
+	playerChunk.position = (chunkPos + Vector2(0.5, 0.5)) * TILE_SIZE
 
 func _sync_player_chunk_position() -> void:
 	_on_player_moved_chunk(Player.chunkPos())

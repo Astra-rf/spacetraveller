@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://da4617sbpgvwl"]
+[gd_scene load_steps=36 format=3 uid="uid://da4617sbpgvwl"]
 
 [ext_resource type="Script" uid="uid://d1fujuoah81jp" path="res://src/world/world.gd" id="1_0bwn5"]
 [ext_resource type="Script" path="res://src/ui/map_keys.gd" id="18_mapkeys"]
@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://dehm1c7q22sh1" path="res://src/debug/debug_info.gd" id="1_nm0yd"]
 [ext_resource type="Script" uid="uid://cuftphjy14qda" path="res://src/ui/view_camera.gd" id="4_8p67s"]
 [ext_resource type="Script" uid="uid://qoo2fyavh2vo" path="res://src/player.gd" id="4_yn2v7"]
-[ext_resource type="Texture2D" uid="uid://bqd0epcndcuen" path="res://gfx/playerChunk.png" id="7_143wy"]
 [ext_resource type="Script" uid="uid://03vwm05kyhir" path="res://src/ui/map.gd" id="7_ghimp"]
 [ext_resource type="PackedScene" uid="uid://d4kkxelc8bkwf" path="res://src/ui/button_list_container.tscn" id="10_4c57u"]
 [ext_resource type="Script" uid="uid://bm58lkag0saye" path="res://src/ui/inventory/inventory_tab.gd" id="12_invt"]
@@ -49,12 +48,7 @@ Canvas = NodePath("Canvas")
 size = Vector2i(1412, 512)
 render_target_update_mode = 0
 
-[node name="PlayerChunk" type="TextureRect" parent="MapView"]
-z_index = 101
-z_as_relative = false
-offset_right = 12.0
-offset_bottom = 12.0
-texture = ExtResource("7_143wy")
+[node name="PlayerChunk" type="Node2D" parent="MapView"]
 
 [node name="MapRenderer" type="FastMapRenderer" parent="MapView"]
 z_index = 100

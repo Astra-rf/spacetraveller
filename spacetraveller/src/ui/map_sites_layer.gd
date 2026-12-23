@@ -1,7 +1,7 @@
 extends Node2D
 
 # Settlements on the map: a dot each, and its name once zoomed in far enough. Drawn over both the
-# chunk map and the world map.
+# chunk map and the world map; while fogged, only the ones the player knows of.
 
 const OUTLINE := Color("#281f16")
 const LABEL_OUTLINE := Color("#10181ccc")
@@ -17,6 +17,8 @@ const SITE_ORDER := ["village", "barbarian", "stronghold", "town", "city"]
 
 var tile_size: int = FastMapRenderer.get_tile_size()
 var view_zoom := 1.0
+var fogged := false
+var known := {} # index in the world's site list: true
 
 var _sites: Array = []
 var _dots := {} # site type: its dot, one texture pixel per screen pixel
@@ -38,7 +40,11 @@ func _make_dot(radius: float, color: Color) -> ImageTexture:
 	return ImageTexture.create_from_image(image)
 
 func load_sites(sites: Array) -> void:
-	_sites = sites.duplicate()
+	_sites = []
+	for i in sites.size():
+		var site: Dictionary = sites[i].duplicate()
+		site["index"] = i
+		_sites.append(site)
 	_sites.sort_custom(func(a, b): return SITE_ORDER.find(a["type"]) < SITE_ORDER.find(b["type"]))
 	queue_redraw()
 
@@ -47,6 +53,8 @@ func _draw() -> void:
 	var chunks_per_pixel: float = pixel / tile_size
 	var font := ThemeDB.fallback_font
 	for site in _sites:
+		if fogged and not known.has(site["index"]):
+			continue
 		var style: Dictionary = SITE_STYLES[site["type"]]
 		var at := (Vector2(site["position"]) + Vector2(0.5, 0.5)) * tile_size
 		draw_set_transform(at, 0.0, Vector2.ONE * pixel)

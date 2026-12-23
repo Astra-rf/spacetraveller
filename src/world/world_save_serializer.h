@@ -7,6 +7,7 @@ namespace godot {
 
 class EntityArchive;
 class EntityLedger;
+class MapMemory;
 class QuestTracker;
 class WorldBubble;
 class WorldSpawnState;
@@ -18,7 +19,8 @@ namespace WorldSaveSerializer {
         const EntityLedger& entity_ledger,
         const EntityArchive& entity_archive,
         const WorldSpawnState& spawn_state,
-        const QuestTracker* quest_tracker
+        const QuestTracker* quest_tracker,
+        const MapMemory& map_memory
     );
 
     void load_save_data(
@@ -28,7 +30,8 @@ namespace WorldSaveSerializer {
         EntityLedger& entity_ledger,
         EntityArchive& entity_archive,
         WorldSpawnState& spawn_state,
-        QuestTracker* quest_tracker
+        QuestTracker* quest_tracker,
+        MapMemory& map_memory
     );
 }
 

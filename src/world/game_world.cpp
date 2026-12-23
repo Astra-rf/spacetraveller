@@ -237,6 +237,9 @@ void GameWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_player_position"), &GameWorld::get_player_position);
     ClassDB::bind_method(D_METHOD("get_player_z"), &GameWorld::get_player_z);
     ClassDB::bind_method(D_METHOD("get_player_chunk"), &GameWorld::get_player_chunk);
+    ClassDB::bind_method(D_METHOD("get_known_chunks", "region"), &GameWorld::get_known_chunks);
+    ClassDB::bind_method(D_METHOD("is_chunk_known", "chunk"), &GameWorld::is_chunk_known);
+    ClassDB::bind_method(D_METHOD("get_known_sites"), &GameWorld::get_known_sites);
     ClassDB::bind_method(D_METHOD("teleport_player_to_cell", "cell_pos"), &GameWorld::teleport_player_to_cell);
     ClassDB::bind_method(D_METHOD("teleport_player_to_chunk", "chunk_pos"), &GameWorld::teleport_player_to_chunk);
     ClassDB::bind_method(D_METHOD("would_player_move_fall", "target_x", "target_y"), &GameWorld::would_player_move_fall);
@@ -268,6 +271,8 @@ void GameWorld::_bind_methods() {
         PropertyInfo(Variant::INT, "entity_id"),
         PropertyInfo(Variant::VECTOR2I, "new_pos"),
         PropertyInfo(Variant::VECTOR2I, "new_chunk")));
+    ADD_SIGNAL(MethodInfo("map_revealed",
+        PropertyInfo(Variant::ARRAY, "regions")));
     ADD_SIGNAL(MethodInfo("entity_died",
         PropertyInfo(Variant::INT, "entity_id"),
         PropertyInfo(Variant::STRING, "cause")));
@@ -838,7 +843,9 @@ Array GameWorld::find_path(const Vector2i& start, const Vector2i& goal) {
 
 
 uint32_t GameWorld::spawn_player(int x, int y, const String& race_id) {
-    return EntityFactory::create_player(race_id, Vector2i(x, y), entity_ledger, entity_tracker, bubble, turn_scheduler);
+    const uint32_t id = EntityFactory::create_player(race_id, Vector2i(x, y), entity_ledger, entity_tracker, bubble, turn_scheduler);
+    reveal_map(Vector2i(WorldCoords::chunk_coord(x), WorldCoords::chunk_coord(y)));
+    return id;
 }
 
 uint32_t GameWorld::spawn_entity(int x, int y, const String& race_id) {
@@ -902,6 +909,28 @@ int GameWorld::get_player_z() const {
 
 Vector2i GameWorld::get_player_chunk() const {
     return get_entity_chunk(player_entity_id);
+}
+
+PackedByteArray GameWorld::get_known_chunks(const Vector2i& p_region) const {
+    return map_memory.region_mask(p_region);
+}
+
+bool GameWorld::is_chunk_known(const Vector2i& p_chunk) const {
+    return map_memory.is_known(p_chunk);
+}
+
+PackedInt32Array GameWorld::get_known_sites() const {
+    return map_memory.known_sites();
+}
+
+// The map only learns the surface; nothing is seen of it from underground.
+void GameWorld::reveal_map(const Vector2i& p_chunk) {
+    if (!generator || get_player_z() < 0) return;
+    std::vector<Vector2i> regions;
+    if (!map_memory.reveal(p_chunk, generator->get_sites(), regions)) return;
+    Array changed;
+    for (const Vector2i& region : regions) changed.push_back(region);
+    emit_signal("map_revealed", changed);
 }
 
 bool GameWorld::teleport_player_to_cell(const Vector2i& cell_pos) {
@@ -1571,6 +1600,7 @@ void GameWorld::process_game_turn(float current_time) {
 }
 
 void GameWorld::on_entity_moved(uint32_t entity_id, const Vector2i& new_pos, const Vector2i& new_chunk) {
+    if (entity_id == player_entity_id) reveal_map(new_chunk);
     emit_signal("entity_moved", entity_id, new_pos, new_chunk);
 }
 
@@ -1908,7 +1938,8 @@ Dictionary GameWorld::get_save_data() const {
         entity_ledger,
         entity_archive,
         spawn_state,
-        quest_tracker.get()
+        quest_tracker.get(),
+        map_memory
     );
 }
 
@@ -1922,7 +1953,8 @@ void GameWorld::load_save_data(const Dictionary &p_data) {
         entity_ledger,
         entity_archive,
         spawn_state,
-        quest_tracker.get()
+        quest_tracker.get(),
+        map_memory
     );
     set_world_seed(world_seed);
 

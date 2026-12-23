@@ -298,6 +298,7 @@ public:
 
     void setup_biome_rules();
     void set_world_seed(int p_world_seed);
+    const std::vector<overmap::Site>& get_sites() { return overmap().sites(); }
     Dictionary get_region_chunk_ids(const Vector2i& p_region_pos);
     // Packed chunk data of one region, row by row.
     PackedInt32Array get_region_chunks(const Vector2i& p_region_pos);

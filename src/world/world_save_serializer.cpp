@@ -1,6 +1,7 @@
 #include "world_save_serializer.h"
 
 #include "entity_archive.h"
+#include "map_memory.h"
 #include "quest_tracker.h"
 #include "world_bubble.h"
 #include "world_spawn_state.h"
@@ -17,7 +18,8 @@ Dictionary WorldSaveSerializer::build_save_data(
     const EntityLedger& entity_ledger,
     const EntityArchive& entity_archive,
     const WorldSpawnState& spawn_state,
-    const QuestTracker* quest_tracker
+    const QuestTracker* quest_tracker,
+    const MapMemory& map_memory
 ) {
     Dictionary data;
     data["seed"] = world_seed;
@@ -29,6 +31,7 @@ Dictionary WorldSaveSerializer::build_save_data(
     data["entity_ledger"] = entity_ledger.serialize();
     data["frozen_entities"] = entity_archive.serialize();
     data["world_spawn_state"] = spawn_state.serialize();
+    data["map_memory"] = map_memory.serialize();
 
     if (quest_tracker) {
         data["quest_tracker"] = quest_tracker->serialize();
@@ -44,7 +47,8 @@ void WorldSaveSerializer::load_save_data(
     EntityLedger& entity_ledger,
     EntityArchive& entity_archive,
     WorldSpawnState& spawn_state,
-    QuestTracker* quest_tracker
+    QuestTracker* quest_tracker,
+    MapMemory& map_memory
 ) {
     world_seed = data.get("seed", 0);
 
@@ -60,6 +64,7 @@ void WorldSaveSerializer::load_save_data(
         spawn_state_data = data.get("entity_spawn_tracker", Dictionary());
     }
     spawn_state.deserialize(spawn_state_data);
+    map_memory.deserialize(data["map_memory"]);
 
     if (quest_tracker) {
         quest_tracker->deserialize(data.get("quest_tracker", Dictionary()));

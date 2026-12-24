@@ -24,6 +24,7 @@
 #include "data/faction_db.h"
 #include "data/entity_group_db.h"
 #include "data/loot_db.h"
+#include "data/loot_set_db.h"
 #include "data/ore_db.h"
 #include "data/feature_db.h"
 #include "data/dungeon_db.h"
@@ -67,6 +68,7 @@ void initialize_game_world_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(FactionDb);
 	GDREGISTER_CLASS(EntityGroupDb);
 	GDREGISTER_CLASS(LootDb);
+	GDREGISTER_CLASS(LootSetDb);
 	GDREGISTER_CLASS(OreDb);
 	GDREGISTER_CLASS(FeatureDb);
 	GDREGISTER_CLASS(DungeonDb);
@@ -133,6 +135,9 @@ void initialize_game_world_module(ModuleInitializationLevel p_level) {
 
 	LootDb::create_singleton();
 	Engine::get_singleton()->register_singleton("LootDb", LootDb::get_singleton());
+
+	LootSetDb::create_singleton();
+	Engine::get_singleton()->register_singleton("LootSetDb", LootSetDb::get_singleton());
 
 	OreDb::create_singleton();
 	Engine::get_singleton()->register_singleton("OreDb", OreDb::get_singleton());
@@ -214,6 +219,9 @@ void uninitialize_game_world_module(ModuleInitializationLevel p_level) {
 
 	Engine::get_singleton()->unregister_singleton("EntityGroupDb");
 	EntityGroupDb::delete_singleton();
+
+	Engine::get_singleton()->unregister_singleton("LootSetDb");
+	LootSetDb::delete_singleton();
 
 	Engine::get_singleton()->unregister_singleton("LootDb");
 	LootDb::delete_singleton();

@@ -52,5 +52,41 @@
     "price": 200,
     "weight": 0.2,
     "tags": []
+  },
+  {
+    "id": "cabbage",
+    "name": "Cabbage",
+    "description": "A firm green head of leaves.",
+    "category": "food",
+    "price": 180,
+    "weight": 0.5,
+    "tags": []
+  },
+  {
+    "id": "beans",
+    "name": "Beans",
+    "description": "A handful of dried beans.",
+    "category": "food",
+    "price": 120,
+    "weight": 0.2,
+    "tags": []
+  },
+  {
+    "id": "garlic",
+    "name": "Garlic",
+    "description": "A pungent bulb that improves most meals.",
+    "category": "food",
+    "price": 90,
+    "weight": 0.05,
+    "tags": []
+  },
+  {
+    "id": "turnip",
+    "name": "Turnip",
+    "description": "A plain root that has fed many a hard winter.",
+    "category": "food",
+    "price": 130,
+    "weight": 0.3,
+    "tags": []
   }
 ]

@@ -32,7 +32,11 @@
       { "item_id": "potato", "weight": 16, "amount_min": 1, "amount_max": 2 },
       { "item_id": "cucumber", "weight": 12, "amount_min": 1, "amount_max": 1 },
       { "item_id": "pepper", "weight": 10, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "onion", "weight": 12, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "onion", "weight": 12, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "cabbage", "weight": 12 },
+      { "item_id": "turnip", "weight": 12 },
+      { "item_id": "beans", "weight": 8 },
+      { "item_id": "garlic", "weight": 8 }
     ]
   },
   {
@@ -45,7 +49,9 @@
       { "item_id": "sausage", "weight": 22, "amount_min": 1, "amount_max": 2 },
       { "item_id": "dried_meat", "weight": 24, "amount_min": 1, "amount_max": 2 },
       { "item_id": "cheese", "weight": 20, "amount_min": 1, "amount_max": 2 },
-      { "item_id": "honey", "weight": 8, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "honey", "weight": 8, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "smoked_fish", "weight": 14 },
+      { "item_id": "butter", "weight": 8 }
     ]
   },
   {
@@ -54,9 +60,25 @@
     "rolls_max": 1,
     "allow_duplicates": true,
     "entries": [
-      { "item_id": "water", "weight": 70, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "water", "weight": 55, "amount_min": 1, "amount_max": 2 },
       { "item_id": "milk", "weight": 20, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "wine", "weight": 10, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "wine", "weight": 10, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "ale", "weight": 20 },
+      { "item_id": "mead", "weight": 5 },
+      { "item_id": "strong_spirits", "weight": 4 }
+    ]
+  },
+  {
+    "id": "cooked_meals",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "cooked_meat", "weight": 20 },
+      { "item_id": "cooked_fish", "weight": 14 },
+      { "item_id": "vegetable_stew", "weight": 20 },
+      { "item_id": "porridge", "weight": 12 },
+      { "item_id": "meat_pie", "weight": 20 },
+      { "item_id": "fruit_pie", "weight": 14 }
     ]
   }
 ]

@@ -1,6 +1,7 @@
 [
     {
         "id": "dungeon_scavenger_1",
+        "loot_set": "crypt",
         "type": "feature",
         "size": [
             6,
@@ -31,6 +32,7 @@
     },
     {
         "id": "dungeon_scavenger_2",
+        "loot_set": "crypt",
         "type": "feature",
         "size": [
             6,
@@ -60,6 +62,7 @@
     },
     {
         "id": "dungeon_scavenger_3",
+        "loot_set": "crypt",
         "type": "feature",
         "size": [
             6,
@@ -90,6 +93,7 @@
     },
     {
         "id": "dungeon_scavenger_4",
+        "loot_set": "crypt",
         "type": "feature",
         "size": [
             6,
@@ -120,6 +124,7 @@
     },
     {
         "id": "dungeon_scavenger_6",
+        "loot_set": "crypt",
         "type": "feature",
         "size": [
             6,
@@ -149,6 +154,7 @@
     },
     {
         "id": "dungeon_scavenger_7",
+        "loot_set": "crypt",
         "type": "feature",
         "size": [
             6,
@@ -169,6 +175,7 @@
     },
     {
         "id": "dungeon_scavenger_8",
+        "loot_set": "crypt",
         "type": "feature",
         "size": [
             6,
@@ -190,6 +197,7 @@
     },
     {
         "id": "dungeon_scavenger_9",
+        "loot_set": "crypt",
         "type": "feature",
         "size": [
             6,
@@ -211,6 +219,7 @@
     },
     {
         "id": "dungeon_scavenger_10",
+        "loot_set": "crypt",
         "type": "feature",
         "size": [
             6,

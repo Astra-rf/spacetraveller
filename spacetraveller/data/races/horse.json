@@ -5,7 +5,7 @@
   "base_damage": 8,
   "base_stamina": 150,
   "anatomy_scale": 1.75,
-  "corpse_item": "",
+  "corpse_item": "corpse_horse",
   "death_loot_table": "horse_death",
   "combat_style": "default",
   "faction": "livestock",

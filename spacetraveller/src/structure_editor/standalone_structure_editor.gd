@@ -20,6 +20,7 @@ func _ready() -> void:
 	WeaponProfileDb.initialize_data()
 	ItemDb.initialize_data()
 	LootDb.initialize_data()
+	LootSetDb.initialize_data()
 	OreDb.initialize_data()
 	RaceDb.initialize_data()
 	FactionDb.initialize_data()

@@ -7,5 +7,68 @@
     "price": 10,
     "weight": 0.2,
     "tags": []
+  },
+  {
+    "id": "cookbook",
+    "name": "Cookbook",
+    "description": "Family recipes, with notes and gravy in the margins.",
+    "category": "book",
+    "price": 220,
+    "weight": 0.4,
+    "tags": []
+  },
+  {
+    "id": "herbalists_guide",
+    "name": "Herbalist's Guide",
+    "description": "Drawings of useful plants and the ones to leave alone.",
+    "category": "book",
+    "price": 350,
+    "weight": 0.4,
+    "tags": []
+  },
+  {
+    "id": "smithing_manual",
+    "name": "Smithing Manual",
+    "description": "How to heat, fold and temper metal, step by step.",
+    "category": "book",
+    "price": 400,
+    "weight": 0.5,
+    "tags": []
+  },
+  {
+    "id": "farmers_almanac",
+    "name": "Farmer's Almanac",
+    "description": "When to sow, when to reap and when to stay indoors.",
+    "category": "book",
+    "price": 200,
+    "weight": 0.4,
+    "tags": []
+  },
+  {
+    "id": "history_book",
+    "name": "History Book",
+    "description": "A long account of kings, wars and borders.",
+    "category": "book",
+    "price": 300,
+    "weight": 0.6,
+    "tags": []
+  },
+  {
+    "id": "book_of_poems",
+    "name": "Book of Poems",
+    "description": "Verses about love, loss and the weather.",
+    "category": "book",
+    "price": 180,
+    "weight": 0.3,
+    "tags": []
+  },
+  {
+    "id": "adventure_tale",
+    "name": "Adventure Tale",
+    "description": "A well-thumbed story of swords and buried gold.",
+    "category": "book",
+    "price": 150,
+    "weight": 0.3,
+    "tags": []
   }
 ]

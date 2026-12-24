@@ -5,7 +5,7 @@
   "base_damage": 3,
   "base_stamina": 80,
   "anatomy_scale": 0.8,
-  "corpse_item": "",
+  "corpse_item": "corpse_pig",
   "death_loot_table": "pig_death",
   "combat_style": "default",
   "faction": "livestock",

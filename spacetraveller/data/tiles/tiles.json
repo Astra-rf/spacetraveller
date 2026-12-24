@@ -447,13 +447,13 @@
     "id": "alley_flagstone",
     "name": "Flagstone Alley",
     "solid": false,
-    "tags": ["FLOOR", "ROAD"]
+    "tags": ["FLOOR", "ROAD", "GROUND"]
   },
   {
     "id": "alley_bricks",
     "name": "Brick Alley",
     "solid": false,
-    "tags": ["FLOOR", "ROAD"]
+    "tags": ["FLOOR", "ROAD", "GROUND"]
   },
   {
     "id": "gate_floor",

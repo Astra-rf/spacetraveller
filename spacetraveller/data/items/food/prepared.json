@@ -7,5 +7,68 @@
     "price": 1800,
     "weight": 0.8,
     "tags": ["PREPARED", "FANCY"]
+  },
+  {
+    "id": "cooked_meat",
+    "name": "Cooked Meat",
+    "description": "Meat roasted over a fire until the fat drips.",
+    "category": "food",
+    "price": 300,
+    "weight": 0.3,
+    "tags": ["PREPARED"]
+  },
+  {
+    "id": "cooked_fish",
+    "name": "Cooked Fish",
+    "description": "A whole fish, crisp from the fire.",
+    "category": "food",
+    "price": 280,
+    "weight": 0.3,
+    "tags": ["PREPARED"]
+  },
+  {
+    "id": "vegetable_stew",
+    "name": "Vegetable Stew",
+    "description": "A thick stew of whatever the garden gave.",
+    "category": "food",
+    "price": 350,
+    "weight": 0.6,
+    "tags": ["PREPARED"]
+  },
+  {
+    "id": "porridge",
+    "name": "Porridge",
+    "description": "Warm oats with a spoon of honey.",
+    "category": "food",
+    "price": 160,
+    "weight": 0.5,
+    "tags": ["PREPARED"]
+  },
+  {
+    "id": "meat_pie",
+    "name": "Meat Pie",
+    "description": "Hot gravy under a golden crust.",
+    "category": "food",
+    "price": 480,
+    "weight": 0.5,
+    "tags": ["PREPARED"]
+  },
+  {
+    "id": "fruit_pie",
+    "name": "Fruit Pie",
+    "description": "A sweet pie with a lattice top.",
+    "category": "food",
+    "price": 450,
+    "weight": 0.5,
+    "tags": ["PREPARED"]
+  },
+  {
+    "id": "herbal_tea",
+    "name": "Herbal Tea",
+    "description": "A calming cup of steeped herbs.",
+    "category": "food",
+    "price": 90,
+    "weight": 0.3,
+    "tags": ["PREPARED"]
   }
 ]

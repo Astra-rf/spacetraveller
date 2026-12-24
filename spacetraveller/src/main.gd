@@ -30,6 +30,7 @@ func _ready() -> void:
 	WeaponProfileDb.initialize_data()
 	ItemDb.initialize_data()
 	LootDb.initialize_data()
+	LootSetDb.initialize_data()
 	OreDb.initialize_data()
 	RecipeDb.initialize_data()
 	TraversalProfileDb.initialize_data()

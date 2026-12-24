@@ -554,6 +554,7 @@ StructureInfo StructureDb::_parse_row(const Dictionary &p_data) {
     info.type = String(p_data.get("type", ""));
     info.placement_rotations = parse_placement_rotations(p_data, structure_id);
     info.feature_spawns = FeatureDb::parse_spawns(p_data.get("feature_spawns", Array()));
+    info.loot_set = String(p_data.get("loot_set", ""));
     info.wild = static_cast<bool>(p_data.get("wild", false));
     info.entrances = parse_structure_entrances(p_data, structure_id);
     info.dungeon_room_entrance_mask = parse_dungeon_room_entrance_mask(p_data, structure_id);

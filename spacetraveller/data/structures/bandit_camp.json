@@ -1,6 +1,7 @@
 [
     {
         "id": "bandit_camp",
+        "loot_set": "bandit",
         "feature_spawns": [
             {
                 "pool": "bandit_camp_features",
@@ -69,6 +70,7 @@
     },
     {
         "id": "bandit_camp_stable",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(13x0, 10x1, 2x0, 1x1, 1x2, 2x3, 1x4, 4x3, 1x1, 2x0, 1x1, 1x3, 1x2, 5x3, 1x4, 1x1, 2x0, 1x1, 1x4, 7x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 1x3, 2x0, 3x3, 1x0, 1x3, 1x1, 25x0)",
@@ -122,6 +124,7 @@
     },
     {
         "id": "bandit_camp_barracks",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(3x0, 1x1, 2x0, 1x1, 2x0, 1x1, 2x0, 1x1, 12x0, 22x2, 2x0, 22x2, 2x0, 22x2, 1x1, 1x0, 22x2, 1x1, 1x0, 22x2, 1x1, 1x0, 22x2, 1x1, 1x0, 22x2, 1x1, 1x0, 22x2, 2x0, 22x2, 14x0, 3x1, 1x0, 1x3, 6x0, 16x4, 3x5, 5x4)",
@@ -196,6 +199,7 @@
     },
     {
         "id": "bandit_camp_leader",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(16x0, 5x1, 4x0, 10x2, 1x0, 11x2, 2x0, 10x2, 1x0, 11x2, 1x1, 1x0, 4x2, 3x0, 1x3, 3x0, 11x2, 1x1, 1x0, 4x2, 1x0, 17x2, 1x1, 6x0, 1x3, 4x0, 1x3, 2x0, 9x2, 2x0, 6x2, 1x0, 5x2, 1x0, 9x2, 1x0, 1x1, 4x2, 2x4, 1x0, 5x2, 6x0, 2x2, 3x0, 1x1, 4x2, 2x4, 1x0, 5x2, 1x0, 1x2, 1x0, 7x2, 2x0, 5x2, 1x4, 1x0, 5x2, 1x0, 1x2, 1x3, 7x2, 3x0, 4x1, 4x0, 2x1, 5x0, 1x3, 1x0, 3x1, 2x0, 16x5, 3x6, 5x5)",
@@ -273,6 +277,7 @@
     },
     {
         "id": "bandit_camp_prisoner",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(40x0, 2x1, 1x0, 1x1, 7x0, 5x1, 7x0, 6x1, 7x0, 5x1, 7x0, 4x1, 9x0, 2x1, 10x0, 2x1, 10x0, 3x1, 9x0, 3x1, 4x0)",
@@ -313,6 +318,7 @@
     },
     {
         "id": "bandit_camp_workshop",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(13x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 2x1, 1x2, 4x1, 1x2, 2x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 6x0, 3x3, 4x0)",

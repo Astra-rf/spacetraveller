@@ -3,10 +3,13 @@
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <algorithm>
+#include <numeric>
 
 namespace godot {
 
 template<> LootDb* DataBase<LootTableInfo, LootDb>::singleton = nullptr;
+
+static const char* NOTHING = "nothing";
 
 void LootDb::_bind_methods() {
     ClassDB::bind_static_method("LootDb", D_METHOD("get_singleton"), &LootDb::get_singleton);
@@ -51,6 +54,7 @@ LootTableInfo LootDb::_parse_row(const Dictionary &p_data) {
     info.rolls_max = clamp_non_negative_int(p_data.get("rolls_max", info.rolls_min), info.rolls_min);
     if (info.rolls_min > info.rolls_max) std::swap(info.rolls_min, info.rolls_max);
     info.allow_duplicates = bool(p_data.get("allow_duplicates", true));
+    info.collection = bool(p_data.get("collection", false));
 
     Array entries = p_data.get("entries", Array());
     for (int i = 0; i < entries.size(); i++) {
@@ -61,6 +65,7 @@ LootTableInfo LootDb::_parse_row(const Dictionary &p_data) {
         String item_id = String(entry_data.get("item_id", ""));
         String table_id = String(entry_data.get("table_id", ""));
         entry.none = bool(entry_data.get("none", false));
+        entry.full = bool(entry_data.get("full", false));
         if (entry.none && (!item_id.is_empty() || !table_id.is_empty())) {
             UtilityFunctions::push_error("[LootDb] Entry in loot table ", info.id, " cannot combine none with item_id or table_id");
             continue;
@@ -78,6 +83,7 @@ LootTableInfo LootDb::_parse_row(const Dictionary &p_data) {
         }
 
         entry.weight = int(entry_data.get("weight", 1));
+        entry.chance = float(entry_data.get("chance", 100.0)) / 100.0f;
         if (entry.weight <= 0) continue;
         entry.amount_min = int(entry_data.get("amount_min", entry_data.get("amount", 1)));
         entry.amount_max = int(entry_data.get("amount_max", entry.amount_min));
@@ -86,7 +92,6 @@ LootTableInfo LootDb::_parse_row(const Dictionary &p_data) {
         if (entry.amount_min > entry.amount_max) std::swap(entry.amount_min, entry.amount_max);
 
         info.total_weight += entry.weight;
-        entry.cumulative_weight = info.total_weight;
         info.entries.push_back(entry);
     }
 
@@ -121,29 +126,98 @@ uint16_t LootDb::get_loot_table_id(const String &p_id) const {
 }
 
 Dictionary LootDb::get_chances(const String &p_id) const {
+    return _table_chances(get_loot_table_id(p_id), 0);
+}
+
+// Goes through every way a table without repeats can roll, adding up how often each entry is among
+// the rolls, and returning how often all of them come up empty.
+static double add_picks(const LootTableInfo& p_table, const std::vector<double>& p_empty, int p_rolls, double p_share, int p_weight, std::vector<bool>& r_used, std::vector<double>& r_picks) {
+    if (p_rolls <= 0 || p_weight <= 0) return p_share;
+    double all_empty = 0.0;
+    for (size_t i = 0; i < p_table.entries.size(); i++) {
+        if (r_used[i]) continue;
+        const int weight = p_table.entries[i].weight;
+        const double share = p_share * weight / p_weight;
+        r_picks[i] += share;
+        r_used[i] = true;
+        all_empty += p_empty[i] * add_picks(p_table, p_empty, p_rolls - 1, share, p_weight - weight, r_used, r_picks);
+        r_used[i] = false;
+    }
+    return all_empty;
+}
+
+Dictionary LootDb::_entry_chances(const LootEntry &p_entry, int p_depth) const {
+    if (p_entry.table_id != 0) return _table_chances(p_entry.table_id, p_depth + 1);
     Dictionary chances;
-    _add_chances(get_loot_table(p_id), 1.0, chances, 0);
+    const double empty = p_entry.none ? 1.0 : p_entry.amount_min > 0 ? 0.0 : 1.0 / (p_entry.amount_max + 1);
+    chances[NOTHING] = empty;
+    if (!p_entry.none) chances[IdRegistry::get_singleton()->get_string(p_entry.item_id)] = 1.0 - empty;
     return chances;
 }
 
-void LootDb::_add_chances(const LootTableInfo *p_table, double p_share, Dictionary &r_chances, int p_depth) const {
-    if (!p_table || p_table->total_weight <= 0 || p_depth > MAX_NESTED_DEPTH) return;
-    for (const LootEntry& entry : p_table->entries) {
-        const double share = p_share * entry.weight / p_table->total_weight;
-        if (entry.table_id != 0) {
-            _add_chances(get_loot_table(entry.table_id), share, r_chances, p_depth + 1);
-            continue;
-        }
-        const String member = entry.none ? String("nothing") : IdRegistry::get_singleton()->get_string(entry.item_id);
-        r_chances[member] = double(r_chances.get(member, 0.0)) + share;
+Dictionary LootDb::_table_chances(uint16_t p_table_id, int p_depth) const {
+    Dictionary chances;
+    const LootTableInfo* table = get_loot_table(p_table_id);
+    if (!table || p_depth > MAX_NESTED_DEPTH) {
+        chances[NOTHING] = 1.0;
+        return chances;
     }
+
+    const size_t count = table->entries.size();
+    std::vector<Dictionary> parts;
+    std::vector<double> empty, picks(count, 0.0);
+    for (const LootEntry& entry : table->entries) {
+        parts.push_back(_entry_chances(entry, p_depth));
+        empty.push_back(parts.back()[NOTHING]);
+    }
+
+    const bool repeats = !table->collection && table->allow_duplicates;
+    const int spread = table->rolls_max - table->rolls_min + 1;
+    double nothing = table->collection ? 1.0 : 0.0;
+    if (table->collection) {
+        for (size_t i = 0; i < count; i++) {
+            picks[i] = table->entries[i].chance;
+            nothing *= 1.0 - picks[i] * (1.0 - empty[i]);
+        }
+    } else if (repeats) {
+        double empty_roll = 0.0;
+        for (size_t i = 0; i < count; i++) {
+            picks[i] = double(table->entries[i].weight) / table->total_weight;
+            empty_roll += picks[i] * empty[i];
+        }
+        for (int rolls = table->rolls_min; rolls <= table->rolls_max; rolls++) nothing += Math::pow(empty_roll, double(rolls)) / spread;
+    } else {
+        std::vector<bool> used(count, false);
+        for (int rolls = table->rolls_min; rolls <= table->rolls_max; rolls++) {
+            nothing += add_picks(*table, empty, rolls, 1.0 / spread, table->total_weight, used, picks);
+        }
+    }
+
+    for (size_t i = 0; i < count; i++) {
+        const Array members = parts[i].keys();
+        for (int k = 0; k < members.size(); k++) {
+            const double known = chances.get(members[k], 0.0), share = picks[i] * double(parts[i][members[k]]);
+            chances[members[k]] = repeats ? known + share : 1.0 - (1.0 - known) * (1.0 - share);
+        }
+    }
+    if (repeats) {
+        const Array members = chances.keys();
+        for (int k = 0; k < members.size(); k++) {
+            const double share = chances[members[k]];
+            double missing = 0.0;
+            for (int rolls = table->rolls_min; rolls <= table->rolls_max; rolls++) missing += Math::pow(1.0 - share, double(rolls)) / spread;
+            chances[members[k]] = 1.0 - missing;
+        }
+    }
+    chances[NOTHING] = nothing;
+    return chances;
 }
 
-bool LootDb::roll_table(uint16_t p_table_id, Rng::Seeded &p_rng, std::vector<LootStack> &r_out) const {
-    return _roll_table_internal(p_table_id, p_rng, r_out, 0);
+bool LootDb::roll_table(uint16_t p_table_id, Rng::Seeded &p_rng, std::vector<LootStack> &r_out, const LootFill &p_fill) const {
+    return _roll_table_internal(p_table_id, p_rng, r_out, 0, p_fill);
 }
 
-bool LootDb::_roll_table_internal(uint16_t p_table_id, Rng::Seeded &p_rng, std::vector<LootStack> &r_out, int p_depth) const {
+bool LootDb::_roll_table_internal(uint16_t p_table_id, Rng::Seeded &p_rng, std::vector<LootStack> &r_out, int p_depth, const LootFill &p_fill) const {
     if (p_depth > MAX_NESTED_DEPTH) {
         UtilityFunctions::push_error("[LootDb] Nested loot table depth exceeded; possible cycle");
         return false;
@@ -152,54 +226,45 @@ bool LootDb::_roll_table_internal(uint16_t p_table_id, Rng::Seeded &p_rng, std::
     const LootTableInfo* table = get_loot_table(p_table_id);
     if (!table || table->entries.empty() || table->total_weight <= 0) return false;
 
-    int rolls = p_rng.range(table->rolls_min, table->rolls_max);
-    std::vector<bool> used_indices(table->entries.size(), false);
-    int used_count = 0;
+    if (table->collection) {
+        bool any = false;
+        for (const LootEntry& entry : table->entries) {
+            if (p_rng.chance(entry.chance)) any = _roll_entry(entry, p_rng, r_out, p_depth) || any;
+        }
+        return any;
+    }
+
+    std::vector<float> weights;
+    for (const LootEntry& entry : table->entries) {
+        weights.push_back(entry.weight * (entry.none ? p_fill.empty : entry.full ? p_fill.full : 1.0f));
+    }
+
+    const int rolls = p_rng.range(table->rolls_min, table->rolls_max);
     bool produced = false;
-
     for (int roll_index = 0; roll_index < rolls; roll_index++) {
-        if (!table->allow_duplicates && used_count >= static_cast<int>(table->entries.size())) break;
-
-        const LootEntry* chosen = nullptr;
-        int chosen_index = -1;
-        for (int attempt = 0; attempt < 16; attempt++) {
-            int roll = p_rng.range(1, table->total_weight);
-            auto it = std::lower_bound(
-                table->entries.begin(),
-                table->entries.end(),
-                roll,
-                [](const LootEntry& entry, int value) {
-                    return entry.cumulative_weight < value;
-                }
-            );
-            if (it == table->entries.end()) continue;
-            int i = static_cast<int>(it - table->entries.begin());
-            if (!table->allow_duplicates && used_indices[i]) continue;
-            chosen = &(*it);
-            chosen_index = i;
-            if (chosen) break;
+        float left = p_rng.unit() * std::accumulate(weights.begin(), weights.end(), 0.0f);
+        int chosen = -1;
+        for (size_t i = 0; i < weights.size() && left >= 0.0f; i++) {
+            if (weights[i] <= 0.0f) continue;
+            chosen = static_cast<int>(i);
+            left -= weights[i];
         }
-
-        if (!chosen) continue;
-        if (!table->allow_duplicates) {
-            used_indices[chosen_index] = true;
-            used_count++;
-        }
-
-        if (chosen->table_id != 0) {
-            produced = _roll_table_internal(chosen->table_id, p_rng, r_out, p_depth + 1) || produced;
-        } else if (chosen->item_id != 0) {
-            int amount = p_rng.range(chosen->amount_min, chosen->amount_max);
-            if (amount > 0) {
-                r_out.push_back({chosen->item_id, amount});
-                produced = true;
-            }
-        } else if (chosen->none) {
-            continue;
-        }
+        if (chosen < 0) break;
+        if (!table->allow_duplicates) weights[chosen] = 0.0f;
+        produced = _roll_entry(table->entries[chosen], p_rng, r_out, p_depth) || produced;
     }
 
     return produced;
+}
+
+bool LootDb::_roll_entry(const LootEntry &p_entry, Rng::Seeded &p_rng, std::vector<LootStack> &r_out, int p_depth) const {
+    if (p_entry.table_id != 0) return _roll_table_internal(p_entry.table_id, p_rng, r_out, p_depth + 1, LootFill());
+    if (p_entry.item_id == 0) return false;
+
+    const int amount = p_rng.range(p_entry.amount_min, p_entry.amount_max);
+    if (amount <= 0) return false;
+    r_out.push_back({p_entry.item_id, amount});
+    return true;
 }
 
 Array LootDb::roll_table_for_position(const String &p_table_id, int p_world_seed, const Vector2i &p_pos, int p_stream) const {

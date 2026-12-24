@@ -1,6 +1,7 @@
 [
     {
         "id": "farmhouse",
+        "loot_set": "farm",
         "entrance": [
             9.0
         ],
@@ -192,6 +193,46 @@
                 ],
                 "rules": [
                     {
+                        "loot_table": "shelf_crockery",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [
+                                10,
+                                2
+                            ]
+                        ]
+                    },
+                    {
+                        "loot_table": "shelf_pans",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [
+                                11,
+                                2
+                            ]
+                        ]
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [
+                                3,
+                                10
+                            ]
+                        ]
+                    },
+                    {
+                        "loot_table": "shelf_sundries",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [
+                                3,
+                                11
+                            ]
+                        ]
+                    },
+                    {
                         "entity": "human",
                         "job": "resident",
                         "type": "spawn_entity",
@@ -324,48 +365,6 @@
                         ]
                     },
                     {
-                        "loot_table": "pantry",
-                        "type": "spawn_loot_table",
-                        "positions": [
-                            [
-                                3,
-                                7
-                            ],
-                            [
-                                3,
-                                8
-                            ],
-                            [
-                                3,
-                                10
-                            ],
-                            [
-                                3,
-                                11
-                            ],
-                            [
-                                3,
-                                12
-                            ],
-                            [
-                                3,
-                                13
-                            ],
-                            [
-                                4,
-                                8
-                            ],
-                            [
-                                10,
-                                2
-                            ],
-                            [
-                                11,
-                                2
-                            ]
-                        ]
-                    },
-                    {
                         "loot_table": "cooking_items",
                         "type": "spawn_loot_table",
                         "positions": [
@@ -450,32 +449,6 @@
                     }
                 ],
                 "rules": [
-                    {
-                        "loot_table": "storage_common",
-                        "type": "spawn_loot_table",
-                        "positions": [
-                            [
-                                13,
-                                11
-                            ],
-                            [
-                                13,
-                                12
-                            ],
-                            [
-                                14,
-                                11
-                            ],
-                            [
-                                16,
-                                13
-                            ],
-                            [
-                                18,
-                                13
-                            ]
-                        ]
-                    }
                 ]
             },
             "2": {

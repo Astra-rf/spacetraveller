@@ -16,7 +16,17 @@
       { "item_id": "iron_dagger", "weight": 12, "amount_min": 1, "amount_max": 1 },
       { "item_id": "longsword", "weight": 6, "amount_min": 1, "amount_max": 1 },
       { "item_id": "stone_knife", "weight": 8, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "stone_axe", "weight": 6, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "stone_axe", "weight": 6, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "charcoal", "weight": 18, "amount_min": 3, "amount_max": 8 },
+      { "item_id": "copper_ingot", "weight": 10 },
+      { "item_id": "steel_ingot", "weight": 5 },
+      { "item_id": "forged_chain", "weight": 8 },
+      { "item_id": "short_sword", "weight": 7 },
+      { "item_id": "mace", "weight": 4 },
+      { "item_id": "iron_hammer", "weight": 8 },
+      { "item_id": "iron_needle", "weight": 6 },
+      { "item_id": "smithing_hammer", "weight": 2 },
+      { "item_id": "smithing_manual", "weight": 2 }
     ]
   },
   {
@@ -43,7 +53,12 @@
     "rolls_max": 11,
     "allow_duplicates": true,
     "entries": [
-      { "table_id": "clothing_common", "weight": 1 }
+      { "table_id": "clothing_common", "weight": 10 },
+      { "item_id": "linen_dress", "weight": 1 },
+      { "item_id": "leather_belt", "weight": 1 },
+      { "item_id": "leather_gloves", "weight": 1 },
+      { "item_id": "straw_hat", "weight": 1 },
+      { "item_id": "apron", "weight": 1 }
     ]
   },
   {
@@ -64,7 +79,14 @@
       { "item_id": "water", "weight": 12, "amount_min": 1, "amount_max": 3 },
       { "item_id": "bucket", "weight": 6, "amount_min": 1, "amount_max": 1 },
       { "item_id": "shovel", "weight": 4, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "lockpick", "weight": 1, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "lockpick", "weight": 1, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "sack", "weight": 10 },
+      { "item_id": "basket", "weight": 6 },
+      { "item_id": "fire_drill", "weight": 5 },
+      { "item_id": "bone_needle", "weight": 5 },
+      { "item_id": "lantern", "weight": 4 },
+      { "item_id": "key", "weight": 3 },
+      { "item_id": "splint", "weight": 4 }
     ]
   },
   {
@@ -82,7 +104,9 @@
     "rolls_max": 10,
     "allow_duplicates": true,
     "entries": [
-      { "item_id": "raw_fish", "weight": 1, "amount_min": 1, "amount_max": 6 }
+      { "item_id": "raw_fish", "weight": 7, "amount_min": 1, "amount_max": 6 },
+      { "item_id": "smoked_fish", "weight": 2 },
+      { "item_id": "cooked_fish", "weight": 1 }
     ]
   },
   {
@@ -91,7 +115,9 @@
     "rolls_max": 12,
     "allow_duplicates": true,
     "entries": [
-      { "table_id": "food_preserved", "weight": 1 }
+      { "table_id": "food_preserved", "weight": 3 },
+      { "table_id": "cooked_meals", "weight": 2 },
+      { "item_id": "ale", "weight": 1 }
     ]
   },
   {
@@ -101,7 +127,10 @@
     "allow_duplicates": true,
     "entries": [
       { "table_id": "gathered_food_common", "weight": 9 },
-      { "item_id": "medical_herbs", "weight": 1, "amount_min": 1, "amount_max": 3 }
+      { "item_id": "medical_herbs", "weight": 1, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "willow_bark", "weight": 2 },
+      { "item_id": "beeswax", "weight": 1 },
+      { "item_id": "herbal_tea", "weight": 1 }
     ]
   },
   {

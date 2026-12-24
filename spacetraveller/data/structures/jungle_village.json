@@ -246,6 +246,7 @@
     },
     {
         "id": "jungle_hut_1",
+        "loot_set": "home",
         "levels": {
             "0": {
                 "blueprint": "(15x0, 6x1, 5x0, 2x1, 4x2, 2x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 2x1, 4x2, 2x1, 5x0, 2x1, 2x3, 2x1, 7x0, 4x4, 9x0, 2x4, 17x0)",
@@ -295,6 +296,7 @@
     },
     {
         "id": "jungle_hut_2",
+        "loot_set": "home",
         "levels": {
             "0": {
                 "blueprint": "(14x0, 8x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 4x1, 1x3, 3x1, 5x0, 6x4, 6x0, 2x4, 1x0, 3x4, 6x0, 6x4, 7x0, 4x4, 9x0, 2x4, 17x0)",
@@ -344,6 +346,7 @@
     },
     {
         "id": "jungle_hut_3",
+        "loot_set": "home",
         "levels": {
             "0": {
                 "blueprint": "(1x0, 5x1, 7x0, 1x1, 3x2, 1x1, 1x0, 4x1, 2x0, 1x1, 3x2, 1x1, 1x0, 1x1, 2x2, 1x1, 2x0, 1x1, 3x2, 1x1, 1x0, 1x1, 2x2, 1x1, 2x0, 2x1, 1x3, 2x1, 1x0, 1x1, 2x2, 1x1, 3x0, 3x4, 2x0, 1x1, 1x3, 2x1, 3x0, 8x4, 5x0, 2x4, 1x0, 4x4, 5x0, 6x4, 7x0, 4x4, 9x0, 2x4, 17x0)",
@@ -430,7 +433,7 @@
                         ]
                     },
                     {
-                        "loot_table": "medical_basic",
+                        "loot_table": "healer_supplies",
                         "type": "spawn_loot_table",
                         "positions": [
                             [20, 5]

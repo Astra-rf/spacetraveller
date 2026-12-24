@@ -5,7 +5,7 @@
   "base_damage": 3,
   "base_stamina": 100,
   "anatomy_scale": 0.9,
-  "corpse_item": "",
+  "corpse_item": "corpse_sheep",
   "death_loot_table": "sheep_death",
   "combat_style": "default",
   "faction": "livestock",

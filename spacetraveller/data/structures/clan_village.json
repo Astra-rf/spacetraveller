@@ -296,7 +296,7 @@
                         ]
                     },
                     {
-                        "loot_table": "drink_common",
+                        "loot_table": "feast_drink",
                         "type": "spawn_loot_table",
                         "positions": [
                             [3, 1],
@@ -384,7 +384,7 @@
                         ]
                     },
                     {
-                        "loot_table": "drink_common",
+                        "loot_table": "feast_drink",
                         "type": "spawn_loot_table",
                         "positions": [
                             [25, 1],
@@ -433,6 +433,7 @@
     },
     {
         "id": "clan_longhouse_1",
+        "loot_set": "home",
         "levels": {
             "0": {
                 "blueprint": "(18x0, 15x1, 2x0, 15x1, 2x0, 15x1, 2x0, 15x1, 2x0, 15x1, 4x0, 1x2, 4x0, 1x3, 4x0, 1x2, 3x0)",
@@ -494,6 +495,7 @@
     },
     {
         "id": "clan_longhouse_2",
+        "loot_set": "home",
         "levels": {
             "0": {
                 "blueprint": "(18x0, 5x1, 1x0, 9x1, 2x0, 5x1, 1x0, 9x1, 2x0, 5x1, 1x2, 9x1, 2x0, 5x1, 1x0, 9x1, 2x0, 5x1, 1x0, 9x1, 4x0, 1x3, 4x0, 1x2, 4x0, 1x3, 3x0)",
@@ -564,6 +566,7 @@
     },
     {
         "id": "clan_longhouse_3",
+        "loot_set": "home",
         "levels": {
             "0": {
                 "blueprint": "(18x0, 6x1, 1x0, 8x1, 2x0, 6x1, 1x0, 8x1, 2x0, 6x1, 1x2, 8x1, 2x0, 6x1, 1x0, 6x1, 2x3, 2x0, 6x1, 1x0, 4x1, 4x3, 4x0, 1x4, 2x0, 1x2, 4x0, 1x2, 5x0)",
@@ -714,7 +717,7 @@
                 ],
                 "rules": [
                     {
-                        "loot_table": "food_preserved",
+                        "loot_table": "smoked_food",
                         "type": "spawn_loot_table",
                         "positions": [
                             [2, 1],

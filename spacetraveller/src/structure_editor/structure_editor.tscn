@@ -618,16 +618,17 @@ text = "Save"
 layout_mode = 2
 text = "Cancel"
 
-[node name="SetTypeWindow" type="Window" parent="." node_paths=PackedStringArray("structureEditor", "TypePicker", "SizeLabel", "WidthText", "HeightText")]
+[node name="SetTypeWindow" type="Window" parent="." node_paths=PackedStringArray("structureEditor", "TypePicker", "LootSetPicker", "SizeLabel", "WidthText", "HeightText")]
 oversampling_override = 1.0
 title = "Set Type"
 initial_position = 1
-size = Vector2i(320, 250)
+size = Vector2i(320, 300)
 visible = false
 popup_window = true
 script = ExtResource("7_settype")
 structureEditor = NodePath("..")
 TypePicker = NodePath("MarginContainer/VBoxContainer/TypeContainer/TypePicker")
+LootSetPicker = NodePath("MarginContainer/VBoxContainer/LootSetContainer/LootSetPicker")
 SizeLabel = NodePath("MarginContainer/VBoxContainer/SizeLabel")
 WidthText = NodePath("MarginContainer/VBoxContainer/SizeContainer/WidthText")
 HeightText = NodePath("MarginContainer/VBoxContainer/SizeContainer/HeightText")
@@ -656,6 +657,18 @@ layout_mode = 2
 text = "Type: "
 
 [node name="TypePicker" type="OptionButton" parent="SetTypeWindow/MarginContainer/VBoxContainer/TypeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LootSetContainer" type="HBoxContainer" parent="SetTypeWindow/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="LootSet" type="Label" parent="SetTypeWindow/MarginContainer/VBoxContainer/LootSetContainer"]
+modulate = Color(0.67069, 0.67069, 0.67069, 1)
+layout_mode = 2
+text = "Loot set: "
+
+[node name="LootSetPicker" type="OptionButton" parent="SetTypeWindow/MarginContainer/VBoxContainer/LootSetContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 

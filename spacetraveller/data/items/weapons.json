@@ -127,5 +127,69 @@
       "manipulation_load": 1.0,
       "reach": 1
     }
+  },
+  {
+    "id": "short_sword",
+    "name": "Short Sword",
+    "description": "A quick, light blade for close fighting.",
+    "category": "weapon",
+    "price": 1500,
+    "weight": 1.0,
+    "tags": [],
+    "rarity": "rare",
+    "tool": { "qualities": ["cutting"] },
+    "weapon": {
+      "attack_profile": "sword",
+      "damage": 13.0,
+      "manipulation_load": 1.0,
+      "reach": 1
+    }
+  },
+  {
+    "id": "mace",
+    "name": "Mace",
+    "description": "A spiked iron head on a stout handle.",
+    "category": "weapon",
+    "price": 1300,
+    "weight": 1.6,
+    "tags": [],
+    "rarity": "rare",
+    "weapon": {
+      "attack_profile": "blunt",
+      "damage": 15.0,
+      "manipulation_load": 1.0,
+      "reach": 1
+    }
+  },
+  {
+    "id": "war_hammer",
+    "name": "War Hammer",
+    "description": "A great steel hammer made to break armor.",
+    "category": "weapon",
+    "price": 3600,
+    "weight": 3.0,
+    "tags": [],
+    "rarity": "epic",
+    "weapon": {
+      "attack_profile": "blunt",
+      "damage": 21.0,
+      "manipulation_load": 2.0,
+      "reach": 1
+    }
+  },
+  {
+    "id": "quarterstaff",
+    "name": "Quarterstaff",
+    "description": "A long staff, as useful on the road as in a fight.",
+    "category": "weapon",
+    "price": 180,
+    "weight": 1.0,
+    "tags": [],
+    "weapon": {
+      "attack_profile": "blunt",
+      "damage": 10.0,
+      "manipulation_load": 2.0,
+      "reach": 2
+    }
   }
 ]

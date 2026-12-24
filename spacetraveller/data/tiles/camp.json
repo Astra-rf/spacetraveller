@@ -77,7 +77,8 @@
     "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "drying_rack_common"
   },
   {
     "id": "weapon_rack",
@@ -85,6 +86,7 @@
     "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "weapon_rack_common"
   }
 ]

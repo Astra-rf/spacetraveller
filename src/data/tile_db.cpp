@@ -19,7 +19,6 @@ void TileDb::_bind_methods() {
     ClassDB::bind_method(D_METHOD("has_tag", "id", "tag"), static_cast<bool (TileDb::*)(const String&, const String&) const>(&TileDb::has_tag));
     ClassDB::bind_method(D_METHOD("get_tile_name", "id"), &TileDb::get_tile_name);
     ClassDB::bind_method(D_METHOD("get_smash_loot_table", "id"), &TileDb::get_smash_loot_table);
-    ClassDB::bind_method(D_METHOD("get_spawn_loot_table", "id"), &TileDb::get_spawn_loot_table);
     ClassDB::bind_method(D_METHOD("get_tool_data", "id"), &TileDb::get_tool_data);
     ClassDB::bind_method(D_METHOD("has_tool_quality", "id", "quality"), &TileDb::has_tool_quality);
     ClassDB::bind_method(D_METHOD("get_tile_rarity", "id"), &TileDb::get_tile_rarity);
@@ -214,12 +213,6 @@ String TileDb::get_smash_loot_table(const String &p_id) const {
     const TileInfo* info = get_tile_info(p_id);
     IdRegistry* reg = IdRegistry::get_singleton();
     return (info && reg && info->smash_loot_table != 0) ? reg->get_string(info->smash_loot_table) : String();
-}
-
-String TileDb::get_spawn_loot_table(const String &p_id) const {
-    const TileInfo* info = get_tile_info(p_id);
-    IdRegistry* reg = IdRegistry::get_singleton();
-    return (info && reg && info->spawn_loot_table != 0) ? reg->get_string(info->spawn_loot_table) : String();
 }
 
 Dictionary TileDb::get_tool_data(const String& p_id) const {

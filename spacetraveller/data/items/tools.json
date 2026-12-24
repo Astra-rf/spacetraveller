@@ -176,5 +176,37 @@
 	"tags": [],
 	"rarity": "epic",
 	"tool": { "qualities": ["hammering"] }
+	},
+	{
+	"id": "sickle",
+	"name": "Sickle",
+	"description": "A curved blade for cutting grain and herbs.",
+	"category": "tool",
+	"price": 380,
+	"weight": 0.6,
+	"tags": [],
+	"tool": { "qualities": ["cutting"] },
+	"weapon": {
+		"attack_profile": "short_blade",
+		"damage": 7.0,
+		"manipulation_load": 1.0,
+		"reach": 1
+	}
+	},
+	{
+	"id": "kitchen_knife",
+	"name": "Kitchen Knife",
+	"description": "A broad knife for the chopping board.",
+	"category": "tool",
+	"price": 260,
+	"weight": 0.3,
+	"tags": [],
+	"tool": { "qualities": ["cutting"] },
+	"weapon": {
+		"attack_profile": "short_blade",
+		"damage": 6.0,
+		"manipulation_load": 1.0,
+		"reach": 1
+	}
 	}
 ]

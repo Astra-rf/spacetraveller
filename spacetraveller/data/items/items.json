@@ -210,7 +210,7 @@
   {
     "id": "tattered_book",
     "name": "Tattered Book",
-    "description": "PLACEHOLDER",
+    "description": "A worn book with half its pages missing.",
     "category": "material",
     "price": 1,
     "weight": 0.4,
@@ -219,7 +219,7 @@
   {
     "id": "candle",
     "name": "Candle",
-    "description": "PLACEHOLDER",
+    "description": "A stub of wax with a small, steady flame.",
     "category": "material",
     "price": 20,
     "weight": 0.1,
@@ -229,7 +229,7 @@
   {
     "id": "human_skull",
     "name": "Human Skull",
-    "description": "PLACEHOLDER",
+    "description": "The skull of someone long dead.",
     "category": "material",
     "price": 40,
     "weight": 0.5,
@@ -238,7 +238,7 @@
   {
     "id": "bronze_coin",
     "name": "Bronze Coin",
-    "description": "PLACEHOLDER",
+    "description": "A small bronze coin for everyday trade.",
     "category": "material",
     "price": 200,
     "weight": 0.01,
@@ -247,7 +247,7 @@
   {
     "id": "silver_coin",
     "name": "Silver Coin",
-    "description": "PLACEHOLDER",
+    "description": "A silver coin stamped with the crown.",
     "category": "material",
     "price": 2000,
     "weight": 0.01,
@@ -256,7 +256,7 @@
   {
     "id": "golden_coin",
     "name": "Golden Coin",
-    "description": "PLACEHOLDER",
+    "description": "A gold coin worth more than most people ever hold.",
     "category": "material",
     "price": 20000,
     "weight": 0.01,
@@ -265,7 +265,7 @@
   {
     "id": "rusty_sword",
     "name": "Rusty Sword",
-    "description": "PLACEHOLDER",
+    "description": "An old blade eaten by rust.",
     "category": "material",
     "price": 200,
     "weight": 1.2,
@@ -513,6 +513,236 @@
     "id": "salt",
     "name": "Salt",
     "description": "Crystals of mineral salt broken from a halite deposit.",
+    "category": "material",
+    "price": 20,
+    "weight": 0.2,
+    "tags": []
+  },
+  {
+    "id": "frying_pan",
+    "name": "Frying Pan",
+    "description": "A black iron pan, seasoned by years of use.",
+    "category": "material",
+    "price": 300,
+    "weight": 1.2,
+    "tags": []
+  },
+  {
+    "id": "small_pot",
+    "name": "Small Pot",
+    "description": "A copper pot with a lid, enough for a family.",
+    "category": "material",
+    "price": 350,
+    "weight": 1.0,
+    "tags": []
+  },
+  {
+    "id": "wooden_spoon",
+    "name": "Wooden Spoon",
+    "description": "A spoon carved from a single piece of wood.",
+    "category": "material",
+    "price": 25,
+    "weight": 0.05,
+    "tags": []
+  },
+  {
+    "id": "jug",
+    "name": "Jug",
+    "description": "A painted clay jug for milk, water or wine.",
+    "category": "material",
+    "price": 90,
+    "weight": 0.6,
+    "tags": []
+  },
+  {
+    "id": "tankard",
+    "name": "Tankard",
+    "description": "A lidded pewter mug that has seen many toasts.",
+    "category": "material",
+    "price": 140,
+    "weight": 0.4,
+    "tags": []
+  },
+  {
+    "id": "healing_salve",
+    "name": "Healing Salve",
+    "description": "A green paste that helps wounds close.",
+    "category": "material",
+    "price": 900,
+    "weight": 0.2,
+    "tags": [],
+    "rarity": "rare"
+  },
+  {
+    "id": "splint",
+    "name": "Splint",
+    "description": "Two boards and cloth to hold a broken limb straight.",
+    "category": "material",
+    "price": 200,
+    "weight": 0.5,
+    "tags": []
+  },
+  {
+    "id": "willow_bark",
+    "name": "Willow Bark",
+    "description": "Strips of bark, chewed or brewed to dull pain.",
+    "category": "material",
+    "price": 120,
+    "weight": 0.1,
+    "tags": []
+  },
+  {
+    "id": "antidote",
+    "name": "Antidote",
+    "description": "A bright green draught against venom.",
+    "category": "material",
+    "price": 1100,
+    "weight": 0.2,
+    "tags": [],
+    "rarity": "rare"
+  },
+  {
+    "id": "lantern",
+    "name": "Lantern",
+    "description": "An iron lantern that burns brighter than a torch.",
+    "category": "consumable",
+    "price": 650,
+    "weight": 0.9,
+    "tags": [],
+    "light": { "strength": 13 }
+  },
+  {
+    "id": "soap",
+    "name": "Soap",
+    "description": "A scented bar of soap.",
+    "category": "material",
+    "price": 70,
+    "weight": 0.1,
+    "tags": []
+  },
+  {
+    "id": "comb",
+    "name": "Comb",
+    "description": "A wooden comb with a carved back.",
+    "category": "material",
+    "price": 60,
+    "weight": 0.05,
+    "tags": []
+  },
+  {
+    "id": "hand_mirror",
+    "name": "Hand Mirror",
+    "description": "A small polished mirror in a brass frame.",
+    "category": "material",
+    "price": 600,
+    "weight": 0.3,
+    "tags": []
+  },
+  {
+    "id": "sack",
+    "name": "Sack",
+    "description": "An empty cloth sack tied with string.",
+    "category": "material",
+    "price": 40,
+    "weight": 0.2,
+    "tags": []
+  },
+  {
+    "id": "basket",
+    "name": "Basket",
+    "description": "A woven basket with a sturdy handle.",
+    "category": "material",
+    "price": 80,
+    "weight": 0.4,
+    "tags": []
+  },
+  {
+    "id": "thread",
+    "name": "Thread",
+    "description": "A wooden spool wound with blue thread.",
+    "category": "material",
+    "price": 60,
+    "weight": 0.05,
+    "tags": []
+  },
+  {
+    "id": "wool",
+    "name": "Wool",
+    "description": "A soft bundle of freshly shorn wool.",
+    "category": "material",
+    "price": 70,
+    "weight": 0.2,
+    "tags": []
+  },
+  {
+    "id": "key",
+    "name": "Key",
+    "description": "An old iron key. Whatever it opened is long forgotten.",
+    "category": "misc",
+    "price": 30,
+    "weight": 0.05,
+    "tags": []
+  },
+  {
+    "id": "toy_horse",
+    "name": "Toy Horse",
+    "description": "A painted wooden horse on wheels.",
+    "category": "misc",
+    "price": 110,
+    "weight": 0.3,
+    "tags": []
+  },
+  {
+    "id": "silver_goblet",
+    "name": "Silver Goblet",
+    "description": "A silver cup set with small stones.",
+    "category": "material",
+    "price": 2600,
+    "weight": 0.4,
+    "tags": [],
+    "rarity": "rare"
+  },
+  {
+    "id": "ruby",
+    "name": "Ruby",
+    "description": "A deep red gemstone that glows in the light.",
+    "category": "material",
+    "price": 7000,
+    "weight": 0.1,
+    "tags": [],
+    "rarity": "epic"
+  },
+  {
+    "id": "raw_hide",
+    "name": "Raw Hide",
+    "description": "An untreated animal skin, ready for tanning.",
+    "category": "material",
+    "price": 90,
+    "weight": 0.8,
+    "tags": []
+  },
+  {
+    "id": "tallow",
+    "name": "Tallow",
+    "description": "Rendered animal fat for candles and soap.",
+    "category": "material",
+    "price": 40,
+    "weight": 0.3,
+    "tags": []
+  },
+  {
+    "id": "beeswax",
+    "name": "Beeswax",
+    "description": "A piece of honeycomb wax that smells of summer.",
+    "category": "material",
+    "price": 90,
+    "weight": 0.1,
+    "tags": []
+  },
+  {
+    "id": "charcoal",
+    "name": "Charcoal",
+    "description": "Charred wood that burns hot and clean.",
     "category": "material",
     "price": 20,
     "weight": 0.2,

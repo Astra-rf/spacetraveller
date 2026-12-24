@@ -1,0 +1,95 @@
+[
+  {
+    "id": "home",
+    "characters": { "poor": 30, "ordinary": 43, "messy": 15, "well_off": 12 }
+  },
+  {
+    "id": "poor",
+    "empty": 4.0,
+    "full": 0.2
+  },
+  {
+    "id": "ordinary"
+  },
+  {
+    "id": "messy",
+    "tiles": {
+      "table": "messy_table",
+      "bar": "messy_table",
+      "w_floor": "messy_floor",
+      "carpet_blue": "messy_floor",
+      "carpet_red": "messy_floor",
+      "carpet_green": "messy_floor",
+      "carpet_yellow": "messy_floor"
+    }
+  },
+  {
+    "id": "well_off",
+    "empty": 0.4,
+    "full": 3.0
+  },
+  {
+    "id": "farm",
+    "characters": { "poor": 30, "ordinary": 43, "messy": 15, "well_off": 12 },
+    "tiles": {
+      "barrel": "farm_barrel",
+      "w_crate": "farm_crate",
+      "shelf_small": "farm_shelf",
+      "bookcase": "farm_bookcase",
+      "coat_rack": "farm_coat_rack"
+    }
+  },
+  {
+    "id": "tavern",
+    "tiles": {
+      "barrel": "tavern_barrel",
+      "bar": "tavern_counter",
+      "table": "tavern_table",
+      "shelf_small": "tavern_shelf"
+    }
+  },
+  {
+    "id": "noble",
+    "tiles": {
+      "wardrobe": "noble_wardrobe",
+      "dresser": "noble_dresser",
+      "chest": "noble_chest",
+      "bookcase": "noble_bookcase",
+      "table": "noble_table",
+      "cooking_pot": "noble_cooking_pot",
+      "barrel": "barrel_wine_common"
+    }
+  },
+  {
+    "id": "bandit",
+    "tiles": {
+      "w_crate": "bandit_crate",
+      "barrel": "bandit_barrel",
+      "chest": "bandit_chest",
+      "dresser": "bandit_dresser",
+      "wardrobe": "bandit_dresser",
+      "bookcase": "bandit_bookcase",
+      "shelf_small": "bandit_shelf",
+      "weapon_rack": "bandit_weapon_rack"
+    }
+  },
+  {
+    "id": "crypt",
+    "tiles": {
+      "barrel": "crypt_barrel",
+      "barrel_wine": "crypt_barrel",
+      "w_crate": "crypt_crate",
+      "bookcase": "crypt_bookcase",
+      "wardrobe": "crypt_wardrobe",
+      "dresser": "crypt_wardrobe",
+      "table": "crypt_table",
+      "bar": "crypt_table",
+      "chest": "crypt_chest",
+      "shelf_small": "crypt_shelf",
+      "coat_rack": "",
+      "cooking_pot": "",
+      "fireplace": "",
+      "pot": "crypt_barrel"
+    }
+  }
+]

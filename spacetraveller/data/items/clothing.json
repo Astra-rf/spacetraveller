@@ -218,5 +218,361 @@
         "bash_transmission": 0.6
       }
     ]
+  },
+  {
+    "id": "cloth_shoes",
+    "name": "Cloth Shoes",
+    "description": "Soft shoes with a stitched sole. Better than bare feet.",
+    "category": "clothing",
+    "price": 120,
+    "weight": 0.4,
+    "tags": [],
+    "clothing": [
+      {
+        "part": "foot",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "wool_socks",
+    "name": "Wool Socks",
+    "description": "A thick, warm pair of knitted socks.",
+    "category": "clothing",
+    "price": 80,
+    "weight": 0.1,
+    "tags": [],
+    "clothing": [
+      {
+        "part": "foot",
+        "layer": "under",
+        "coverage": 0.9,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "wool_cloak",
+    "name": "Wool Cloak",
+    "description": "A heavy cloak that keeps off the wind and rain.",
+    "category": "clothing",
+    "price": 420,
+    "weight": 1.2,
+    "tags": [],
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "outer",
+        "coverage": 0.7,
+        "bash": 0.3,
+        "cut": 0.5,
+        "pierce": 0.2,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "arm",
+        "layer": "outer",
+        "coverage": 0.5,
+        "bash": 0.3,
+        "cut": 0.5,
+        "pierce": 0.2,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "wool_hood",
+    "name": "Wool Hood",
+    "description": "A deep hood that hides the face and warms the ears.",
+    "category": "clothing",
+    "price": 160,
+    "weight": 0.3,
+    "tags": [],
+    "clothing": [
+      {
+        "part": "head",
+        "layer": "middle",
+        "coverage": 0.8,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "leather_belt",
+    "name": "Leather Belt",
+    "description": "A wide belt with a brass buckle.",
+    "category": "clothing",
+    "price": 180,
+    "weight": 0.3,
+    "tags": [],
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "outer",
+        "coverage": 0.1,
+        "bash": 0.2,
+        "cut": 0.5,
+        "pierce": 0.2,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "leather_gloves",
+    "name": "Leather Gloves",
+    "description": "Supple gloves that spare the hands from hard work.",
+    "category": "clothing",
+    "price": 320,
+    "weight": 0.2,
+    "tags": [],
+    "clothing": [
+      {
+        "part": "hand",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.4,
+        "cut": 0.9,
+        "pierce": 0.5,
+        "bash_transmission": 0.5
+      }
+    ]
+  },
+  {
+    "id": "linen_dress",
+    "name": "Linen Dress",
+    "description": "A simple dress of dyed linen.",
+    "category": "clothing",
+    "price": 260,
+    "weight": 0.5,
+    "tags": [],
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "leg",
+        "layer": "middle",
+        "coverage": 0.8,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "straw_hat",
+    "name": "Straw Hat",
+    "description": "A wide hat that keeps the sun off during the harvest.",
+    "category": "clothing",
+    "price": 70,
+    "weight": 0.1,
+    "tags": [],
+    "clothing": [
+      {
+        "part": "head",
+        "layer": "outer",
+        "coverage": 0.6,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "apron",
+    "name": "Apron",
+    "description": "A linen apron, never quite free of stains.",
+    "category": "clothing",
+    "price": 90,
+    "weight": 0.2,
+    "tags": [],
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "outer",
+        "coverage": 0.5,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "leg",
+        "layer": "outer",
+        "coverage": 0.4,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "robe",
+    "name": "Robe",
+    "description": "A long, plain robe tied with a cord.",
+    "category": "clothing",
+    "price": 300,
+    "weight": 0.9,
+    "tags": [],
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "outer",
+        "coverage": 0.9,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "arm",
+        "layer": "outer",
+        "coverage": 0.9,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "leg",
+        "layer": "outer",
+        "coverage": 0.8,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "fine_doublet",
+    "name": "Fine Doublet",
+    "description": "A fitted red jacket with gold trim, cut for a noble.",
+    "category": "clothing",
+    "price": 2200,
+    "weight": 0.8,
+    "tags": [],
+    "rarity": "rare",
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.3,
+        "cut": 0.4,
+        "pierce": 0.2,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "arm",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.3,
+        "cut": 0.4,
+        "pierce": 0.2,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "fine_gown",
+    "name": "Fine Gown",
+    "description": "A flowing gown of purple silk and gold thread.",
+    "category": "clothing",
+    "price": 2600,
+    "weight": 1.0,
+    "tags": [],
+    "rarity": "rare",
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "arm",
+        "layer": "middle",
+        "coverage": 0.7,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "leg",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "silver_necklace",
+    "name": "Silver Necklace",
+    "description": "A silver chain holding a pale blue stone.",
+    "category": "clothing",
+    "price": 2400,
+    "weight": 0.05,
+    "tags": [],
+    "rarity": "rare",
+    "clothing": [
+      {
+        "part": "neck",
+        "layer": "outer",
+        "coverage": 0.9,
+        "bash": 0.0,
+        "cut": 0.0,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "gold_necklace",
+    "name": "Gold Necklace",
+    "description": "A heavy gold chain set with a red stone.",
+    "category": "clothing",
+    "price": 9000,
+    "weight": 0.08,
+    "tags": [],
+    "rarity": "epic",
+    "clothing": [
+      {
+        "part": "neck",
+        "layer": "outer",
+        "coverage": 0.9,
+        "bash": 0.0,
+        "cut": 0.0,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      }
+    ]
   }
 ]

@@ -1,0 +1,777 @@
+[
+  {
+    "id": "farm_barrel",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 40 },
+      { "table_id": "produce_pile", "weight": 20 },
+      { "item_id": "water", "weight": 12 },
+      { "item_id": "milk", "weight": 6, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "ale", "weight": 8, "amount_min": 1, "amount_max": 2 },
+      { "table_id": "barrel_full", "weight": 14, "full": true }
+    ]
+  },
+  {
+    "id": "farm_crate",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 40 },
+      { "table_id": "produce_pile", "weight": 17 },
+      { "table_id": "tools_common", "weight": 13 },
+      { "item_id": "hay", "weight": 8, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "sack", "weight": 5, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "basket", "weight": 4 },
+      { "item_id": "hay", "weight": 3, "amount_min": 8, "amount_max": 20, "full": true },
+      { "table_id": "crate_produce_full", "weight": 7, "full": true },
+      { "table_id": "tools_full", "weight": 3, "full": true }
+    ]
+  },
+  {
+    "id": "farm_shelf",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 25 },
+      { "table_id": "farm_shelf_few", "weight": 43 },
+      { "table_id": "kitchen_full", "weight": 14, "full": true },
+      { "table_id": "pantry_full", "weight": 18, "full": true }
+    ]
+  },
+  {
+    "id": "farm_bookcase",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 22 },
+      { "table_id": "farm_bookcase_clutter", "weight": 28 },
+      { "table_id": "bookcase_full", "weight": 50, "full": true }
+    ]
+  },
+  {
+    "id": "farm_bookcase_clutter",
+    "collection": true,
+    "entries": [
+      { "item_id": "tattered_book", "chance": 20 },
+      { "item_id": "paper", "chance": 15, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "candle", "chance": 20, "amount_min": 1, "amount_max": 2 },
+      { "table_id": "tools_common", "chance": 15 },
+      { "item_id": "rope", "chance": 12 },
+      { "item_id": "medical_herbs", "chance": 12, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "farmers_almanac", "chance": 30 },
+      { "item_id": "cookbook", "chance": 12 }
+    ]
+  },
+  {
+    "id": "tavern_barrel",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 30 },
+      { "item_id": "wine", "weight": 18, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "ale", "weight": 18, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "water", "weight": 12, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "mead", "weight": 4 },
+      { "item_id": "milk", "weight": 2 },
+      { "item_id": "ale", "weight": 8, "amount_min": 8, "amount_max": 18, "full": true },
+      { "item_id": "wine", "weight": 6, "amount_min": 6, "amount_max": 14, "full": true },
+      { "item_id": "mead", "weight": 2, "amount_min": 6, "amount_max": 12, "full": true }
+    ]
+  },
+  {
+    "id": "tavern_counter",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 45 },
+      { "table_id": "tavern_counter_few", "weight": 37 },
+      { "table_id": "tavern_full", "weight": 18, "full": true }
+    ]
+  },
+  {
+    "id": "tavern_table",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 58 },
+      { "table_id": "tableware", "weight": 25 },
+      { "table_id": "food_preserved", "weight": 7 },
+      { "item_id": "wine", "weight": 4 },
+      { "item_id": "playing_cards", "weight": 3 },
+      { "item_id": "dice", "weight": 3 },
+      { "item_id": "tankard", "weight": 14 },
+      { "item_id": "ale", "weight": 8 },
+      { "item_id": "meat_pie", "weight": 3 },
+      { "item_id": "fruit_pie", "weight": 2 },
+      { "item_id": "vegetable_stew", "weight": 4 }
+    ]
+  },
+  {
+    "id": "tavern_shelf",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 25 },
+      { "table_id": "tavern_counter_few", "weight": 43 },
+      { "table_id": "tavern_full", "weight": 22, "full": true },
+      { "table_id": "kitchen_full", "weight": 10, "full": true }
+    ]
+  },
+  {
+    "id": "noble_wardrobe",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 20 },
+      { "table_id": "noble_wardrobe_few", "weight": 45 },
+      { "table_id": "noble_wardrobe_full", "weight": 35, "full": true }
+    ]
+  },
+  {
+    "id": "noble_dresser",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 28 },
+      { "table_id": "noble_dresser_few", "weight": 47 },
+      { "table_id": "noble_vanity_full", "weight": 25, "full": true }
+    ]
+  },
+  {
+    "id": "noble_chest",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 25 },
+      { "table_id": "noble_chest_few", "weight": 50 },
+      { "table_id": "noble_chest_full", "weight": 25, "full": true }
+    ]
+  },
+  {
+    "id": "noble_bookcase",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 8 },
+      { "table_id": "noble_bookcase_clutter", "weight": 12 },
+      { "table_id": "bookcase_full", "weight": 80, "full": true }
+    ]
+  },
+  {
+    "id": "noble_bookcase_clutter",
+    "collection": true,
+    "entries": [
+      { "item_id": "tattered_book", "chance": 60, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "paper", "chance": 50, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "ink", "chance": 25 },
+      { "item_id": "pen", "chance": 25 },
+      { "item_id": "candle", "chance": 20, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "faith_book", "chance": 15 },
+      { "item_id": "map", "chance": 12 },
+      { "item_id": "history_book", "chance": 45 },
+      { "item_id": "book_of_poems", "chance": 35 },
+      { "item_id": "adventure_tale", "chance": 30 },
+      { "item_id": "brush", "chance": 8 },
+      { "item_id": "palette", "chance": 6 }
+    ]
+  },
+  {
+    "id": "noble_table",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 75 },
+      { "table_id": "tableware", "weight": 10 },
+      { "item_id": "candle", "weight": 6 },
+      { "item_id": "wine", "weight": 4 },
+      { "item_id": "paper", "weight": 4, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "chess_set", "weight": 1 },
+      { "item_id": "herbal_tea", "weight": 2 },
+      { "item_id": "fruit_pie", "weight": 1 },
+      { "item_id": "silver_goblet", "weight": 2 }
+    ]
+  },
+  {
+    "id": "bandit_crate",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 35 },
+      { "table_id": "storage_common", "weight": 25 },
+      { "table_id": "camp_supplies", "weight": 12 },
+      { "table_id": "food_preserved", "weight": 10 },
+      { "table_id": "stolen_goods", "weight": 6 },
+      { "table_id": "crate_building_full", "weight": 4, "full": true },
+      { "table_id": "bandit_haul_full", "weight": 8, "full": true }
+    ]
+  },
+  {
+    "id": "bandit_barrel",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 43 },
+      { "table_id": "drink_common", "weight": 24 },
+      { "table_id": "food_preserved", "weight": 15 },
+      { "table_id": "repair_materials", "weight": 6 },
+      { "table_id": "barrel_full", "weight": 12, "full": true }
+    ]
+  },
+  {
+    "id": "bandit_chest",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 22 },
+      { "table_id": "bandit_chest_few", "weight": 53 },
+      { "table_id": "bandit_haul_full", "weight": 22, "full": true },
+      { "table_id": "medicine_full", "weight": 3, "full": true }
+    ]
+  },
+  {
+    "id": "bandit_dresser",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 42 },
+      { "table_id": "bandit_dresser_few", "weight": 44 },
+      { "table_id": "wardrobe_full", "weight": 7, "full": true },
+      { "table_id": "bandit_haul_full", "weight": 7, "full": true }
+    ]
+  },
+  {
+    "id": "bandit_bookcase",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 58 },
+      { "table_id": "storage_common", "weight": 20 },
+      { "item_id": "tattered_book", "weight": 7 },
+      { "item_id": "bronze_coin", "weight": 7, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "playing_cards", "weight": 3 },
+      { "item_id": "map", "weight": 2 },
+      { "table_id": "bandit_haul_full", "weight": 3, "full": true }
+    ]
+  },
+  {
+    "id": "bandit_shelf",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 40 },
+      { "table_id": "bandit_shelf_few", "weight": 45 },
+      { "table_id": "pantry_full", "weight": 12, "full": true },
+      { "table_id": "medicine_full", "weight": 3, "full": true }
+    ]
+  },
+  {
+    "id": "bandit_weapon_rack",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 28 },
+      { "table_id": "weapons_common", "weight": 50 },
+      { "table_id": "weapon_rack_full", "weight": 22, "full": true }
+    ]
+  },
+  {
+    "id": "crypt_barrel",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 80 },
+      { "table_id": "dungeon_remains", "weight": 20 }
+    ]
+  },
+  {
+    "id": "crypt_crate",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 66 },
+      { "table_id": "dungeon_remains", "weight": 28 },
+      { "table_id": "repair_materials", "weight": 3 },
+      { "table_id": "crypt_cache_full", "weight": 3, "full": true }
+    ]
+  },
+  {
+    "id": "crypt_bookcase",
+    "collection": true,
+    "entries": [
+      { "item_id": "tattered_book", "chance": 30, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "paper", "chance": 15, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "candle", "chance": 12 },
+      { "item_id": "faith_book", "chance": 10 },
+      { "item_id": "bone", "chance": 8 }
+    ]
+  },
+  {
+    "id": "crypt_wardrobe",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 52 },
+      { "item_id": "cloth_scrap", "weight": 28, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "robe", "weight": 9 },
+      { "table_id": "clothing_common", "weight": 6 },
+      { "table_id": "crypt_cache_full", "weight": 5, "full": true }
+    ]
+  },
+  {
+    "id": "crypt_table",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 85 },
+      { "item_id": "candle", "weight": 8 },
+      { "item_id": "bone", "weight": 5 },
+      { "item_id": "human_skull", "weight": 2 }
+    ]
+  },
+  {
+    "id": "crypt_chest",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 22 },
+      { "table_id": "crypt_chest_few", "weight": 50 },
+      { "table_id": "crypt_cache_full", "weight": 28, "full": true }
+    ]
+  },
+  {
+    "id": "crypt_shelf",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 65 },
+      { "item_id": "candle", "weight": 15 },
+      { "item_id": "bone", "weight": 12 },
+      { "item_id": "tattered_book", "weight": 8 }
+    ]
+  },
+  {
+    "id": "farm_coat_rack",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 40 },
+      { "item_id": "straw_hat", "weight": 20 },
+      { "item_id": "apron", "weight": 15 },
+      { "item_id": "wool_cloak", "weight": 8 },
+      { "item_id": "wool_hood", "weight": 7 },
+      { "table_id": "coat_rack_full", "weight": 10, "full": true }
+    ]
+  },
+  {
+    "id": "tavern_meal",
+    "collection": true,
+    "entries": [
+      { "item_id": "tankard", "chance": 70 },
+      { "item_id": "ale", "chance": 55, "amount_min": 1, "amount_max": 2 },
+      { "table_id": "cooked_meals", "chance": 75 },
+      { "item_id": "playing_cards", "chance": 12 },
+      { "item_id": "dice", "chance": 12 },
+      { "item_id": "bronze_coin", "chance": 15, "amount_min": 1, "amount_max": 3 }
+    ]
+  },
+  {
+    "id": "inn_room_table",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 40 },
+      { "table_id": "inn_room_few", "weight": 45 },
+      { "table_id": "inn_room_full", "weight": 15, "full": true }
+    ]
+  },
+  {
+    "id": "guild_map_table",
+    "collection": true,
+    "entries": [
+      { "item_id": "map", "chance": 75 },
+      { "item_id": "paper", "chance": 60, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "tankard", "chance": 30 },
+      { "item_id": "candle", "chance": 40 },
+      { "item_id": "bronze_coin", "chance": 20, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "adventure_tale", "chance": 10 }
+    ]
+  },
+  {
+    "id": "guild_office",
+    "collection": true,
+    "entries": [
+      { "item_id": "paper", "chance": 80, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "ink", "chance": 70 },
+      { "item_id": "pen", "chance": 70 },
+      { "item_id": "silver_coin", "chance": 20, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "key", "chance": 25 },
+      { "item_id": "map", "chance": 30 }
+    ]
+  },
+  {
+    "id": "noble_cooking_pot",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 40 },
+      { "item_id": "royal_stew", "weight": 40 },
+      { "item_id": "vegetable_stew", "weight": 20 }
+    ]
+  },
+  {
+    "id": "painters_corner",
+    "collection": true,
+    "entries": [
+      { "item_id": "palette", "chance": 80 },
+      { "item_id": "brush", "chance": 90, "amount_min": 1, "amount_max": 3 }
+    ]
+  },
+  {
+    "id": "crypt_tomb",
+    "collection": true,
+    "entries": [
+      { "item_id": "bone", "chance": 100, "amount_min": 2, "amount_max": 4 },
+      { "item_id": "human_skull", "chance": 90 },
+      { "item_id": "silver_coin", "chance": 80, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "silver_goblet", "chance": 45 },
+      { "item_id": "silver_necklace", "chance": 35 },
+      { "item_id": "gold_necklace", "chance": 20 },
+      { "item_id": "ruby", "chance": 12 },
+      { "item_id": "robe", "chance": 40 },
+      { "item_id": "rusty_sword", "chance": 40 }
+    ]
+  },
+  {
+    "id": "crypt_ritual",
+    "collection": true,
+    "entries": [
+      { "item_id": "candle", "chance": 100, "amount_min": 2, "amount_max": 4 },
+      { "item_id": "human_skull", "chance": 75 },
+      { "item_id": "bone", "chance": 60, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "robe", "chance": 20 },
+      { "item_id": "silver_goblet", "chance": 12 }
+    ]
+  },
+  {
+    "id": "grave_offering",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 50 },
+      { "item_id": "candle", "weight": 22, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "bronze_coin", "weight": 10, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "bread", "weight": 6 },
+      { "item_id": "toy_horse", "weight": 4 },
+      { "item_id": "faith_necklace", "weight": 3 },
+      { "item_id": "book_of_poems", "weight": 2 }
+    ]
+  },
+  {
+    "id": "church_altar_items",
+    "collection": true,
+    "entries": [
+      { "item_id": "candle", "chance": 100, "amount_min": 2, "amount_max": 4 },
+      { "item_id": "faith_book", "chance": 80 }
+    ]
+  },
+  {
+    "id": "church_vestry",
+    "collection": true,
+    "entries": [
+      { "item_id": "robe", "chance": 55 },
+      { "item_id": "beeswax", "chance": 55, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "candle", "chance": 60, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "faith_book", "chance": 35 }
+    ]
+  },
+  {
+    "id": "feast_drink",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 20 },
+      { "item_id": "mead", "weight": 45, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "ale", "weight": 35, "amount_min": 1, "amount_max": 3 }
+    ]
+  },
+  {
+    "id": "smoked_food",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "smoked_fish", "weight": 45, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "dried_meat", "weight": 35, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "sausage", "weight": 20, "amount_min": 1, "amount_max": 2 }
+    ]
+  },
+  {
+    "id": "healer_supplies",
+    "collection": true,
+    "entries": [
+      { "table_id": "medical_basic", "chance": 80 },
+      { "item_id": "willow_bark", "chance": 50, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "antidote", "chance": 35 },
+      { "item_id": "healing_salve", "chance": 20 },
+      { "item_id": "herbalists_guide", "chance": 12 }
+    ]
+  },
+  {
+    "id": "farm_shelf_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "table_id": "ingredients", "weight": 28 },
+      { "table_id": "kitchenware", "weight": 20 },
+      { "table_id": "tableware", "weight": 18 },
+      { "table_id": "produce_common", "weight": 12 },
+      { "item_id": "butter", "weight": 8 },
+      { "table_id": "tools_common", "weight": 8 },
+      { "item_id": "rope", "weight": 6 }
+    ]
+  },
+  {
+    "id": "tavern_counter_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "item_id": "tankard", "weight": 32 },
+      { "table_id": "tableware", "weight": 22 },
+      { "item_id": "ale", "weight": 18 },
+      { "item_id": "wine", "weight": 9 },
+      { "item_id": "bread", "weight": 7 },
+      { "item_id": "mead", "weight": 4 },
+      { "item_id": "strong_spirits", "weight": 4 },
+      { "item_id": "meat_pie", "weight": 4 }
+    ]
+  },
+  {
+    "id": "tavern_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "tankard", "chance": 100, "amount_min": 3, "amount_max": 8 },
+      { "item_id": "ale", "chance": 85, "amount_min": 3, "amount_max": 8 },
+      { "item_id": "cup", "chance": 70, "amount_min": 2, "amount_max": 5 },
+      { "item_id": "wine", "chance": 65, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "strong_spirits", "chance": 50, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "mead", "chance": 50, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "bread", "chance": 45, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "meat_pie", "chance": 40, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "bronze_coin", "chance": 35, "amount_min": 3, "amount_max": 12 }
+    ]
+  },
+  {
+    "id": "inn_room_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "item_id": "candle", "weight": 35 },
+      { "item_id": "cup", "weight": 16 },
+      { "item_id": "jug", "weight": 14 },
+      { "item_id": "key", "weight": 8 },
+      { "table_id": "books_common", "weight": 7 },
+      { "item_id": "comb", "weight": 6 },
+      { "item_id": "bronze_coin", "weight": 6, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "herbal_tea", "weight": 4 },
+      { "item_id": "paper", "weight": 4 }
+    ]
+  },
+  {
+    "id": "inn_room_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "candle", "chance": 90, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "cup", "chance": 80 },
+      { "item_id": "jug", "chance": 70 },
+      { "item_id": "bronze_coin", "chance": 60, "amount_min": 3, "amount_max": 12 },
+      { "item_id": "key", "chance": 60 },
+      { "table_id": "books_common", "chance": 55 },
+      { "item_id": "comb", "chance": 50 },
+      { "item_id": "paper", "chance": 45, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "map", "chance": 40 },
+      { "table_id": "cooked_meals", "chance": 40 },
+      { "item_id": "soap", "chance": 30 },
+      { "item_id": "lantern", "chance": 20 },
+      { "item_id": "silver_coin", "chance": 10, "amount_min": 1, "amount_max": 2 }
+    ]
+  },
+  {
+    "id": "noble_wardrobe_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "item_id": "linen_shirt", "weight": 26 },
+      { "item_id": "linen_trousers", "weight": 24 },
+      { "item_id": "tunic_wool", "weight": 12 },
+      { "item_id": "pants_wool", "weight": 10 },
+      { "table_id": "clothing_accessories", "weight": 10 },
+      { "item_id": "fine_doublet", "weight": 7 },
+      { "item_id": "fine_gown", "weight": 7 },
+      { "table_id": "clothing_footwear", "weight": 4 }
+    ]
+  },
+  {
+    "id": "noble_wardrobe_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "linen_shirt", "chance": 100, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "linen_trousers", "chance": 95, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "fine_doublet", "chance": 75 },
+      { "item_id": "fine_gown", "chance": 75 },
+      { "item_id": "tunic_wool", "chance": 60 },
+      { "item_id": "pants_wool", "chance": 55 },
+      { "table_id": "clothing_accessories", "chance": 70 },
+      { "table_id": "clothing_outerwear", "chance": 65 },
+      { "table_id": "clothing_footwear", "chance": 60 },
+      { "item_id": "silver_earrings", "chance": 15 },
+      { "item_id": "gold_ring", "chance": 5 }
+    ]
+  },
+  {
+    "id": "noble_dresser_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "table_id": "clothing_underwear", "weight": 28 },
+      { "item_id": "linen_shirt", "weight": 18 },
+      { "item_id": "linen_trousers", "weight": 16 },
+      { "table_id": "toiletries", "weight": 24 },
+      { "item_id": "silver_coin", "weight": 7, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "silver_earrings", "weight": 5 },
+      { "item_id": "silver_necklace", "weight": 2 }
+    ]
+  },
+  {
+    "id": "noble_vanity_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "hand_mirror", "chance": 95 },
+      { "item_id": "comb", "chance": 90 },
+      { "item_id": "soap", "chance": 85, "amount_min": 1, "amount_max": 3 },
+      { "table_id": "clothing_underwear", "chance": 75 },
+      { "item_id": "candle", "chance": 55, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "silver_coin", "chance": 50, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "book_of_poems", "chance": 45 },
+      { "item_id": "silver_earrings", "chance": 35 },
+      { "item_id": "silver_necklace", "chance": 25 },
+      { "item_id": "gold_ring", "chance": 12 },
+      { "item_id": "gold_necklace", "chance": 4 }
+    ]
+  },
+  {
+    "id": "noble_chest_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "item_id": "silver_coin", "weight": 26, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "candle", "weight": 20, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "linen_shirt", "weight": 15 },
+      { "item_id": "linen_trousers", "weight": 13 },
+      { "table_id": "valuables_common", "weight": 18 },
+      { "item_id": "paper", "weight": 8, "amount_min": 1, "amount_max": 3 }
+    ]
+  },
+  {
+    "id": "noble_chest_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "silver_coin", "chance": 95, "amount_min": 4, "amount_max": 15 },
+      { "item_id": "silver_goblet", "chance": 60, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "fine_gown", "chance": 50 },
+      { "item_id": "fine_doublet", "chance": 50 },
+      { "table_id": "valuables_common", "chance": 70 },
+      { "item_id": "candle", "chance": 45, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "silver_necklace", "chance": 35 },
+      { "item_id": "history_book", "chance": 30 },
+      { "item_id": "golden_coin", "chance": 20 },
+      { "item_id": "gold_necklace", "chance": 12 },
+      { "item_id": "ruby", "chance": 8 }
+    ]
+  },
+  {
+    "id": "bandit_chest_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "table_id": "personal_effects_common", "weight": 52 },
+      { "table_id": "valuables_common", "weight": 16 },
+      { "item_id": "bandage", "weight": 13, "amount_min": 1, "amount_max": 2 },
+      { "table_id": "weapons_common", "weight": 8 },
+      { "item_id": "lockpick", "weight": 6 },
+      { "item_id": "key", "weight": 5 }
+    ]
+  },
+  {
+    "id": "bandit_haul_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "bronze_coin", "chance": 95, "amount_min": 5, "amount_max": 25 },
+      { "table_id": "valuables_common", "chance": 85 },
+      { "table_id": "valuables_common", "chance": 55 },
+      { "item_id": "silver_coin", "chance": 60, "amount_min": 1, "amount_max": 6 },
+      { "table_id": "clothing_common", "chance": 60 },
+      { "item_id": "wine", "chance": 50, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "lockpick", "chance": 45, "amount_min": 1, "amount_max": 3 },
+      { "table_id": "weapons_common", "chance": 40 },
+      { "item_id": "silver_goblet", "chance": 30 },
+      { "item_id": "key", "chance": 30 },
+      { "item_id": "gold_ring", "chance": 12 }
+    ]
+  },
+  {
+    "id": "bandit_dresser_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "table_id": "personal_effects_common", "weight": 42 },
+      { "table_id": "clothing_common", "weight": 36 },
+      { "item_id": "bronze_coin", "weight": 18, "amount_min": 1, "amount_max": 5 },
+      { "item_id": "lockpick", "weight": 4 }
+    ]
+  },
+  {
+    "id": "bandit_shelf_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "table_id": "food_preserved", "weight": 34 },
+      { "table_id": "tableware", "weight": 26 },
+      { "table_id": "tools_common", "weight": 12 },
+      { "item_id": "strong_spirits", "weight": 9 },
+      { "item_id": "bandage", "weight": 8 },
+      { "item_id": "kitchen_knife", "weight": 7 },
+      { "item_id": "splint", "weight": 4 }
+    ]
+  },
+  {
+    "id": "crypt_chest_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "table_id": "valuables_common", "weight": 30 },
+      { "item_id": "candle", "weight": 22, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "silver_coin", "weight": 16, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "rusty_sword", "weight": 16 },
+      { "table_id": "weapons_common", "weight": 9 },
+      { "table_id": "armor_common", "weight": 5 },
+      { "item_id": "antidote", "weight": 2 }
+    ]
+  },
+  {
+    "id": "crypt_cache_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "silver_coin", "chance": 95, "amount_min": 3, "amount_max": 14 },
+      { "table_id": "valuables_common", "chance": 75 },
+      { "item_id": "candle", "chance": 55, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "silver_goblet", "chance": 50 },
+      { "table_id": "weapons_common", "chance": 50 },
+      { "table_id": "armor_common", "chance": 40 },
+      { "item_id": "healing_salve", "chance": 35 },
+      { "item_id": "antidote", "chance": 30 },
+      { "item_id": "gold_necklace", "chance": 14 },
+      { "item_id": "ruby", "chance": 9 },
+      { "item_id": "diamond", "chance": 8 }
+    ]
+  }
+]

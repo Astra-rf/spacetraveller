@@ -5,7 +5,7 @@
     "object": true,
     "solid": true,
     "tags": ["HIDDEN_ITEMS", "CONTAINER"],
-    "spawn_loot_table": "house_chest_basic"
+    "spawn_loot_table": "chest_common"
   },
   {
     "id": "toilet",
@@ -38,8 +38,9 @@
     "name": "Bookcase",
     "object": true,
     "solid": true,
-    "tags": ["SMASHABLE"],
-    "smash_loot_table": "wooden_furniture_large_smashed"
+    "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
+    "smash_loot_table": "wooden_furniture_large_smashed",
+    "spawn_loot_table": "bookcase_common"
   },
   {
     "id": "shelf_small",
@@ -47,23 +48,26 @@
     "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT", "HIDDEN_ITEMS"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "shelf_common"
   },
   {
     "id": "w_crate",
     "name": "Wooden Crate",
     "object": true,
     "solid": true,
-    "tags": ["SMASHABLE"],
-    "smash_loot_table": "wooden_furniture_large_smashed"
+    "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
+    "smash_loot_table": "wooden_furniture_large_smashed",
+    "spawn_loot_table": "crate_common"
   },
   {
     "id": "coat_rack",
     "name": "Coat Rack",
     "object": true,
     "solid": true,
-    "tags": ["SMASHABLE", "TRANSPARENT"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "tags": ["SMASHABLE", "TRANSPARENT", "HIDDEN_ITEMS"],
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "coat_rack_common"
   },
   {
     "id": "dresser",
@@ -71,7 +75,8 @@
     "object": true,
     "solid": false,
     "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "dresser_common"
   },
   {
     "id": "chair",
@@ -98,7 +103,8 @@
     "joins": "table",
     "solid": false,
     "tags": ["SMASHABLE"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "table_common"
   },
   {
     "id": "bar",
@@ -107,7 +113,8 @@
     "joins": "bar",
     "solid": false,
     "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "counter_common"
   },
   {
     "id": "barrel",
@@ -115,7 +122,8 @@
     "object": true,
     "solid": false,
     "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "barrel_common"
   },
   {
     "id": "barrel_wine",
@@ -123,7 +131,8 @@
     "object": true,
     "solid": false,
     "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "barrel_wine_common"
   },
   {
     "id": "wardrobe",
@@ -131,7 +140,7 @@
     "object": true,
     "solid": true,
     "tags": ["HIDDEN_ITEMS", "CONTAINER", "SMASHABLE"],
-    "spawn_loot_table": "wardrobe_basic",
+    "spawn_loot_table": "wardrobe_common",
     "smash_loot_table": "wooden_furniture_large_smashed"
   },
   {
@@ -139,8 +148,9 @@
     "name": "Pot",
     "object": true,
     "solid": false,
-    "tags": ["SMASHABLE"],
-    "smash_loot_table": "ceramic_smashed"
+    "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
+    "smash_loot_table": "ceramic_smashed",
+    "spawn_loot_table": "pot_common"
   },
   {
     "id": "anvil",
@@ -149,7 +159,8 @@
     "solid": false,
     "rarity": "epic",
     "tool": { "qualities": ["forging"] },
-    "tags": []
+    "tags": [],
+    "spawn_loot_table": "anvil_common"
   },
   {
     "id": "furnace",
@@ -166,8 +177,9 @@
     "name": "Fireplace",
     "object": true,
     "solid": false,
-    "tags": ["SMASHABLE"],
-    "smash_loot_table": "brick_smashed"
+    "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
+    "smash_loot_table": "brick_smashed",
+    "spawn_loot_table": "fireplace_common"
   },
   {
     "id": "hanging_sign",
@@ -197,7 +209,8 @@
     "name": "Cooking Pot",
     "object": true,
     "solid": false,
-    "tags": ["SMASHABLE"]
+    "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
+    "spawn_loot_table": "cooking_pot_common"
   },
   {
     "id": "mannequin",

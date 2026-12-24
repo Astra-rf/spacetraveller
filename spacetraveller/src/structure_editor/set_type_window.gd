@@ -2,6 +2,7 @@ extends Window
 
 @export var structureEditor :Node2D
 @export var TypePicker :OptionButton
+@export var LootSetPicker :OptionButton
 @export var SizeLabel :Label
 @export var WidthText :SpinBox
 @export var HeightText :SpinBox
@@ -21,8 +22,17 @@ func _ready() -> void:
 func open() -> void:
 	var feature_selected = structureEditor.is_feature_structure()
 	TypePicker.select(1 if feature_selected else 0)
+	_fill_loot_sets()
 	_set_mode(feature_selected, false)
 	show()
+
+func _fill_loot_sets() -> void:
+	LootSetPicker.clear()
+	LootSetPicker.add_item("home (default)")
+	for id in LootSetDb.get_ids():
+		LootSetPicker.add_item(id)
+		if id == structureEditor.get_loot_set():
+			LootSetPicker.select(LootSetPicker.item_count - 1)
 
 func _configure_inputs() -> void:
 	for input in [WidthText, HeightText]:
@@ -63,6 +73,7 @@ func _on_apply_pressed() -> void:
 	if !feature_selected:
 		_size *= CHUNK_SIZE
 	structureEditor.set_structure_type_mode(feature_selected, _size)
+	structureEditor.set_loot_set(LootSetPicker.get_item_text(LootSetPicker.selected) if LootSetPicker.selected > 0 else "")
 	hide()
 
 func _on_cancel_pressed() -> void:

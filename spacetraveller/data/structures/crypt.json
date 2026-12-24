@@ -1,6 +1,7 @@
 [
     {
         "id": "crypt_entrance",
+        "loot_set": "crypt",
         "wild": true,
         "levels": {
             "-1": {
@@ -54,6 +55,7 @@
             ]
         },
         "id": "crypt_table",
+        "loot_set": "crypt",
         "levels": {
             "0": {
                 "blueprint": "(9x0, 6x1, 2x0, 6x1, 2x0, 6x1, 2x0, 6x1, 2x0, 6x1, 9x0)",
@@ -65,7 +67,9 @@
                     {"tile": "chair"},
                     {"tile": "table"}
                 ],
-                "rules": []
+                "rules": [
+                    {"loot_table": "crypt_ritual", "positions": [[3, 3]], "type": "spawn_loot_table"}
+                ]
             }
         },
         "size": [
@@ -82,6 +86,7 @@
             ]
         },
         "id": "crypt_books",
+        "loot_set": "crypt",
         "levels": {
             "0": {
                 "blueprint": "(12x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 12x0)",
@@ -111,6 +116,7 @@
             ]
         },
         "id": "crypt_prison",
+        "loot_set": "crypt",
         "levels": {
             "0": {
                 "blueprint": "(12x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 2x0, 9x1, 12x0)",
@@ -144,6 +150,7 @@
             ]
         },
         "id": "crypt_coffin",
+        "loot_set": "crypt",
         "levels": {
             "0": {
                 "blueprint": "(8x0, 5x1, 2x0, 5x1, 2x0, 5x1, 2x0, 5x1, 2x0, 4x1, 8x0, 1x2)",
@@ -170,6 +177,7 @@
             ]
         },
         "id": "crypt_sarc",
+        "loot_set": "crypt",
         "levels": {
             "0": {
                 "blueprint": "(4x0, 13x1, 8x0, 1x1, 11x2, 1x1, 8x0, 1x1, 4x2, 3x3, 4x2, 1x1, 8x0, 1x1, 4x2, 3x3, 4x2, 1x1, 8x0, 1x1, 4x2, 3x3, 4x2, 1x1, 8x0, 1x1, 5x2, 1x3, 5x2, 1x1, 8x0, 1x1, 5x2, 1x3, 5x2, 1x1, 8x0, 1x1, 5x2, 1x3, 5x2, 1x1, 8x0, 1x1, 5x2, 1x3, 5x2, 1x1, 4x0, 5x1, 1x2, 1x1, 3x2, 1x3, 3x2, 1x1, 1x2, 3x1, 2x0, 1x1, 1x2, 1x1, 3x2, 1x1, 3x2, 1x3, 3x2, 1x1, 3x2, 1x1, 2x0, 1x1, 1x2, 1x4, 1x2, 3x1, 3x2, 1x3, 3x2, 3x1, 1x2, 1x1, 2x0, 1x1, 1x2, 1x1, 7x2, 1x3, 7x2, 1x1, 2x0, 3x1, 1x2, 1x1, 5x2, 1x5, 5x2, 1x1, 1x2, 3x1, 2x0, 1x1, 7x2, 1x5, 7x2, 1x1, 1x2, 1x1, 2x0, 1x1, 1x2, 1x1, 5x2, 1x5, 5x2, 1x1, 1x2, 1x4, 1x2, 1x1, 2x0, 1x1, 7x2, 1x5, 7x2, 1x1, 1x2, 1x1, 2x0, 19x1)",
@@ -186,7 +194,9 @@
                     {"tile": "skull_pike"},
                     {"tile": "dungeon_stuff"}
                 ],
-                "rules": []
+                "rules": [
+                    {"loot_table": "crypt_tomb", "positions": [[10, 3]], "type": "spawn_loot_table"}
+                ]
             }
         },
         "size": [
@@ -205,6 +215,7 @@
             ]
         },
         "id": "crypt_star",
+        "loot_set": "crypt",
         "levels": {
             "0": {
                 "blueprint": "(5x0, 5x1, 10x0, 1x1, 3x2, 1x1, 10x0, 1x1, 3x2, 1x1, 8x0, 3x1, 3x2, 3x1, 6x0, 1x1, 7x2, 1x1, 3x0, 4x1, 7x2, 5x1, 13x2, 2x1, 13x2, 2x1, 13x2, 5x1, 7x2, 4x1, 3x0, 1x1, 7x2, 1x1, 6x0, 3x1, 3x2, 3x1, 8x0, 1x1, 3x2, 1x1, 10x0, 1x1, 3x2, 1x1, 10x0, 5x1, 5x0)",
@@ -213,7 +224,9 @@
                     {"tile": "stone_brick_wall"},
                     {"tile": "stone_brick_floor"}
                 ],
-                "rules": []
+                "rules": [
+                    {"loot_table": "crypt_ritual", "positions": [[7, 7]], "type": "spawn_loot_table"}
+                ]
             }
         },
         "size": [
@@ -232,6 +245,7 @@
             ]
         },
         "id": "crypt_ellipsis",
+        "loot_set": "crypt",
         "levels": {
             "0": {
                 "blueprint": "(3x0, 7x1, 4x0, 3x1, 5x2, 3x1, 2x0, 1x1, 9x2, 1x1, 1x0, 2x1, 9x2, 3x1, 11x2, 2x1, 11x2, 2x1, 11x2, 2x1, 11x2, 2x1, 11x2, 3x1, 9x2, 2x1, 1x0, 1x1, 9x2, 1x1, 2x0, 3x1, 5x2, 3x1, 4x0, 7x1, 3x0)",
@@ -240,7 +254,9 @@
                     {"tile": "stone_brick_wall"},
                     {"tile": "stone_brick_floor"}
                 ],
-                "rules": []
+                "rules": [
+                    {"loot_table": "crypt_ritual", "positions": [[6, 6]], "type": "spawn_loot_table"}
+                ]
             }
         },
         "size": [
@@ -259,6 +275,7 @@
             ]
         },
         "id": "crypt_chest",
+        "loot_set": "crypt",
         "levels": {
             "0": {
                 "blueprint": "(10x0, 7x1, 2x0, 7x1, 2x0, 7x1, 2x0, 2x1, 3x2, 2x1, 2x0, 2x1, 3x2, 2x1, 2x0, 2x1, 3x2, 2x1, 2x0, 7x1, 2x0, 7x1, 2x0, 7x1, 10x0)",
@@ -287,6 +304,7 @@
             ]
         },
         "id": "crypt_locked",
+        "loot_set": "crypt",
         "levels": {
             "0": {
                 "blueprint": "(10x0, 7x1, 2x0, 7x1, 2x0, 7x1, 2x0, 7x1, 2x0, 7x1, 2x0, 7x1, 2x0, 7x1, 2x0, 7x1, 2x0, 7x1, 10x0)",
@@ -317,6 +335,7 @@
             ]
         },
         "id": "crypt_hidden",
+        "loot_set": "crypt",
         "levels": {
             "0": {
                 "blueprint": "(9x0, 6x1, 2x0, 6x1, 2x0, 6x1, 2x0, 6x1, 2x0, 6x1, 2x0, 6x1, 9x0, 1x2, 6x3, 2x2, 6x3, 2x2, 5x3, 1x4, 1x2, 16x4)",

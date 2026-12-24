@@ -5,7 +5,7 @@
   "base_damage": 2,
   "base_stamina": 40,
   "anatomy_scale": 0.2,
-  "corpse_item": "",
+  "corpse_item": "corpse_chicken",
   "death_loot_table": "chicken_death",
   "combat_style": "skitter",
   "faction": "livestock",

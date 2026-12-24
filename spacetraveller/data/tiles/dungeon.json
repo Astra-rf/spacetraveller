@@ -36,16 +36,18 @@
     "name": "Coffin",
     "object": true,
     "solid": false,
-    "tags": ["SMASHABLE"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "coffin_common"
   },
   {
     "id": "sarcophagus",
     "name": "Sarcophagus",
     "object": true,
     "solid": false,
-    "tags": ["SMASHABLE"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "tags": ["SMASHABLE", "HIDDEN_ITEMS"],
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "sarcophagus_common"
   },
   {
     "id": "skull_pike",
@@ -59,7 +61,8 @@
     "name": "Dungeon Stuff",
     "object": true,
     "solid": false,
-    "tags": ["SMASHABLE"]
+    "tags": ["SMASHABLE"],
+    "spawn_loot_table": "dungeon_remains"
   },
   {
     "id": "spider_eggs",

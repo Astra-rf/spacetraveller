@@ -1,6 +1,7 @@
 [
     {
         "id": "bandit_store",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(1x0, 10x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 4x1, 2x3, 4x1, 4x0, 1x4, 1x0, 2x4, 9x0, 4x4, 4x0)",
@@ -22,28 +23,6 @@
                         "type": "spawn_loot_table",
                         "positions": [
                             [2, 1]
-                        ]
-                    },
-                    {
-                        "loot_table": "storage_common",
-                        "type": "spawn_loot_table",
-                        "positions": [
-                            [2, 7],
-                            [3, 1],
-                            [3, 3],
-                            [3, 5],
-                            [4, 1],
-                            [4, 3],
-                            [4, 5],
-                            [7, 3],
-                            [7, 5],
-                            [8, 3],
-                            [8, 8],
-                            [8, 10],
-                            [8, 11],
-                            [9, 7],
-                            [9, 8],
-                            [9, 11]
                         ]
                     },
                     {
@@ -72,6 +51,7 @@
     },
     {
         "id": "bandit_armoury",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(1x0, 10x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 3x1, 1x3, 2x4, 1x3, 3x1, 4x0, 6x5, 6x0, 6x5, 6x0, 6x5, 15x0)",
@@ -129,6 +109,7 @@
     },
     {
         "id": "bandit_cookhouse",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(1x0, 10x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x3, 8x2, 1x3, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x3, 8x2, 1x3, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 4x1, 2x4, 4x1, 5x0, 4x5, 9x0, 3x5, 4x0)",
@@ -191,6 +172,7 @@
     },
     {
         "id": "bandit_training",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(1x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 5x0, 4x1, 9x0, 2x1, 5x0)",
@@ -229,6 +211,7 @@
     },
     {
         "id": "bandit_kennel",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(1x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 5x0, 3x1, 7x0, 1x1, 2x0, 2x1, 7x0, 2x1, 2x0, 1x1, 17x0)",
@@ -267,6 +250,7 @@
     },
     {
         "id": "bandit_gallows",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(28x0, 4x1, 7x0, 6x1, 5x0, 3x1, 2x0, 3x1, 4x0, 8x1, 4x0, 8x1, 5x0, 7x1, 5x0, 6x1, 7x0, 4x1, 9x0, 2x1, 10x0, 2x1, 5x0)",
@@ -303,6 +287,7 @@
     },
     {
         "id": "bandit_shack_1",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(14x0, 8x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x3, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 3x1, 1x4, 4x1, 6x0, 2x5, 9x0, 3x5, 9x0, 2x5, 19x0)",
@@ -323,15 +308,6 @@
                     {"tile": "barrel"}
                 ],
                 "rules": [
-                    {
-                        "loot_table": "camp_supplies",
-                        "type": "spawn_loot_table",
-                        "positions": [
-                            [6, 2],
-                            [8, 9],
-                            [8, 10]
-                        ]
-                    },
                     {
                         "entity": "human",
                         "job": "bandit",
@@ -355,6 +331,7 @@
     },
     {
         "id": "bandit_shack_2",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(13x0, 6x1, 6x0, 1x1, 4x2, 1x1, 6x0, 1x1, 4x2, 5x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x3, 8x2, 1x3, 2x0, 1x1, 8x2, 1x1, 2x0, 5x1, 1x4, 4x1, 5x0, 3x5, 9x0, 2x5, 18x0)",
@@ -376,14 +353,6 @@
                 ],
                 "rules": [
                     {
-                        "loot_table": "storage_common",
-                        "type": "spawn_loot_table",
-                        "positions": [
-                            [5, 2],
-                            [9, 4]
-                        ]
-                    },
-                    {
                         "entity": "human",
                         "job": "bandit",
                         "type": "spawn_entity",
@@ -399,6 +368,7 @@
     },
     {
         "id": "bandit_tent_1",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(15x0, 6x1, 5x0, 2x1, 4x2, 2x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 2x1, 4x2, 2x1, 5x0, 2x1, 2x3, 2x1, 7x0, 4x4, 8x0, 4x4, 9x0, 2x4, 17x0)",
@@ -416,13 +386,6 @@
                     {"tile": "barrel"}
                 ],
                 "rules": [
-                    {
-                        "loot_table": "camp_supplies",
-                        "type": "spawn_loot_table",
-                        "positions": [
-                            [8, 3]
-                        ]
-                    },
                     {
                         "entity": "human",
                         "job": "bandit",
@@ -446,6 +409,7 @@
     },
     {
         "id": "bandit_tent_2",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(13x0, 5x1, 7x0, 1x1, 3x2, 1x1, 7x0, 1x1, 3x2, 1x1, 1x0, 4x1, 2x0, 1x1, 3x2, 1x1, 1x0, 1x1, 2x2, 1x1, 2x0, 2x1, 1x3, 2x1, 1x0, 1x1, 2x2, 1x1, 3x0, 3x4, 2x0, 1x1, 2x2, 1x1, 3x0, 4x4, 1x0, 1x1, 1x3, 2x1, 4x0, 1x4, 1x0, 5x4, 5x0, 6x4, 7x0, 3x4, 17x0)",
@@ -464,14 +428,6 @@
                 ],
                 "rules": [
                     {
-                        "loot_table": "camp_supplies",
-                        "type": "spawn_loot_table",
-                        "positions": [
-                            [4, 2],
-                            [8, 6]
-                        ]
-                    },
-                    {
                         "entity": "human",
                         "job": "bandit",
                         "type": "spawn_entity",
@@ -487,6 +443,7 @@
     },
     {
         "id": "bandit_lean_to",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(27x0, 1x1, 1x0, 1x1, 1x0, 1x1, 7x0, 6x1, 6x0, 6x1, 6x0, 6x1, 6x0, 2x1, 1x0, 3x1, 6x0, 5x1, 8x0, 4x1, 9x0, 2x1, 29x0)",
@@ -503,14 +460,6 @@
                 ],
                 "rules": [
                     {
-                        "loot_table": "camp_supplies",
-                        "type": "spawn_loot_table",
-                        "positions": [
-                            [2, 9],
-                            [8, 2]
-                        ]
-                    },
-                    {
                         "entity": "human",
                         "job": "bandit",
                         "type": "spawn_entity",
@@ -526,6 +475,7 @@
     },
     {
         "id": "bandit_tent_store",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(14x0, 8x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 3x1, 2x3, 3x1, 5x0, 6x4, 7x0, 4x4, 9x0, 2x4, 17x0)",
@@ -549,22 +499,6 @@
                         ]
                     },
                     {
-                        "loot_table": "storage_common",
-                        "type": "spawn_loot_table",
-                        "positions": [
-                            [2, 9],
-                            [3, 6],
-                            [4, 2],
-                            [4, 6],
-                            [5, 2],
-                            [7, 2],
-                            [8, 2],
-                            [8, 4],
-                            [9, 9],
-                            [9, 10]
-                        ]
-                    },
-                    {
                         "entity": "human",
                         "job": "bandit",
                         "type": "spawn_entity",
@@ -580,6 +514,7 @@
     },
     {
         "id": "bandit_tent_leader",
+        "loot_set": "bandit",
         "levels": {
             "0": {
                 "blueprint": "(3x0, 6x1, 5x0, 2x1, 4x2, 2x1, 3x0, 2x1, 1x3, 4x2, 1x3, 2x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 2x1, 6x3, 2x1, 3x0, 2x1, 1x3, 2x2, 1x3, 2x1, 5x0, 2x1, 2x4, 2x1, 7x0, 4x5, 9x0, 2x5, 5x0)",

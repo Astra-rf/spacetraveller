@@ -66,7 +66,6 @@ public:
     bool hides_items_at(uint16_t p_id) const;
     String get_tile_name(const String &p_id) const;
     String get_smash_loot_table(const String &p_id) const;
-    String get_spawn_loot_table(const String &p_id) const;
     Dictionary get_tool_data(const String& p_id) const;
     const ToolProviderInfo* get_tool_info(const String& p_id) const;
     const ToolProviderInfo* get_tool_info(uint16_t p_id) const;

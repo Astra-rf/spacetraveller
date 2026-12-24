@@ -115,5 +115,68 @@
     "price": 10,
     "weight": 0.3,
     "tags": []
+  },
+  {
+    "id": "wheat",
+    "name": "Wheat",
+    "description": "A sheaf of ripe wheat, ready to be milled.",
+    "category": "food",
+    "price": 60,
+    "weight": 0.2,
+    "tags": []
+  },
+  {
+    "id": "barley",
+    "name": "Barley",
+    "description": "A bundle of barley, good for bread and better for ale.",
+    "category": "food",
+    "price": 55,
+    "weight": 0.2,
+    "tags": []
+  },
+  {
+    "id": "flour",
+    "name": "Flour",
+    "description": "A small sack of ground wheat.",
+    "category": "food",
+    "price": 120,
+    "weight": 0.5,
+    "tags": []
+  },
+  {
+    "id": "smoked_fish",
+    "name": "Smoked Fish",
+    "description": "Fish hung over a slow fire. It keeps for weeks.",
+    "category": "food",
+    "price": 240,
+    "weight": 0.2,
+    "tags": []
+  },
+  {
+    "id": "ale",
+    "name": "Ale",
+    "description": "A mug of dark, frothy ale.",
+    "category": "food",
+    "price": 120,
+    "weight": 0.4,
+    "tags": []
+  },
+  {
+    "id": "mead",
+    "name": "Mead",
+    "description": "A sweet, strong drink made from honey.",
+    "category": "food",
+    "price": 320,
+    "weight": 0.4,
+    "tags": []
+  },
+  {
+    "id": "strong_spirits",
+    "name": "Strong Spirits",
+    "description": "It burns going down, and it cleans a wound just as well.",
+    "category": "food",
+    "price": 380,
+    "weight": 0.3,
+    "tags": []
   }
 ]

@@ -9,7 +9,9 @@
       { "item_id": "silver_coin", "weight": 25, "amount_min": 1, "amount_max": 4 },
       { "item_id": "silver_earrings", "weight": 10, "amount_min": 1, "amount_max": 1 },
       { "item_id": "gold_ring", "weight": 1, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "diamond", "weight": 2, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "diamond", "weight": 2, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "silver_necklace", "weight": 5 },
+      { "item_id": "silver_goblet", "weight": 5 }
     ]
   },
   {
@@ -18,8 +20,10 @@
     "rolls_max": 1,
     "allow_duplicates": false,
     "entries": [
-      { "item_id": "gold_ingot", "weight": 67, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "diamond", "weight": 33, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "gold_ingot", "weight": 50, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "diamond", "weight": 20, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "ruby", "weight": 15 },
+      { "item_id": "gold_necklace", "weight": 15 }
     ]
   },
   {

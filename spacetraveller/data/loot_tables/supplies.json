@@ -9,7 +9,12 @@
       { "item_id": "medical_herbs", "weight": 25, "amount_min": 1, "amount_max": 3 },
       { "item_id": "cloth_scrap", "weight": 18, "amount_min": 1, "amount_max": 3 },
       { "item_id": "honey", "weight": 5, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "bonesaw", "weight": 2, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "bonesaw", "weight": 2, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "splint", "weight": 16 },
+      { "item_id": "willow_bark", "weight": 12 },
+      { "item_id": "strong_spirits", "weight": 8 },
+      { "item_id": "healing_salve", "weight": 4 },
+      { "item_id": "antidote", "weight": 2 }
     ]
   },
   {
@@ -30,7 +35,14 @@
       { "item_id": "watering_can", "weight": 3, "amount_min": 1, "amount_max": 1 },
       { "item_id": "broom", "weight": 3, "amount_min": 1, "amount_max": 1 },
       { "item_id": "flint_and_steel", "weight": 4, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "lockpick", "weight": 1, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "lockpick", "weight": 1, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "sickle", "weight": 5 },
+      { "item_id": "kitchen_knife", "weight": 5 },
+      { "item_id": "iron_hammer", "weight": 3 },
+      { "item_id": "bone_needle", "weight": 4 },
+      { "item_id": "iron_needle", "weight": 2 },
+      { "item_id": "lantern", "weight": 3 },
+      { "item_id": "fire_drill", "weight": 2 }
     ]
   },
   {
@@ -45,7 +57,14 @@
       { "item_id": "nails", "weight": 25, "amount_min": 4, "amount_max": 12 },
       { "item_id": "saw", "weight": 8, "amount_min": 1, "amount_max": 1 },
       { "item_id": "leather_scrap", "weight": 5, "amount_min": 1, "amount_max": 3 },
-      { "item_id": "cloth_scrap", "weight": 5, "amount_min": 1, "amount_max": 3 }
+      { "item_id": "cloth_scrap", "weight": 5, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "charcoal", "weight": 30, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "copper_ingot", "weight": 10 },
+      { "item_id": "steel_ingot", "weight": 5 },
+      { "item_id": "forged_chain", "weight": 8 },
+      { "item_id": "iron_hammer", "weight": 7 },
+      { "item_id": "smithing_hammer", "weight": 2 },
+      { "item_id": "smithing_manual", "weight": 4 }
     ]
   },
   {
@@ -60,7 +79,9 @@
       { "item_id": "cloth_scrap", "weight": 13, "amount_min": 1, "amount_max": 4 },
       { "item_id": "leather_scrap", "weight": 10, "amount_min": 1, "amount_max": 3 },
       { "item_id": "iron_ingot", "weight": 7, "amount_min": 1, "amount_max": 2 },
-      { "item_id": "iron_ore", "weight": 5, "amount_min": 1, "amount_max": 3 }
+      { "item_id": "iron_ore", "weight": 5, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "forged_chain", "weight": 4 },
+      { "item_id": "thread", "weight": 5 }
     ]
   },
   {
@@ -79,7 +100,13 @@
       { "item_id": "bowl", "weight": 6, "amount_min": 1, "amount_max": 1 },
       { "table_id": "food_preserved", "weight": 15 },
       { "table_id": "tools_common", "weight": 5 },
-      { "item_id": "candle", "weight": 2, "amount_min": 1, "amount_max": 2 }
+      { "item_id": "candle", "weight": 2, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "cooked_meat", "weight": 7 },
+      { "item_id": "cooked_fish", "weight": 5 },
+      { "item_id": "fire_drill", "weight": 5 },
+      { "item_id": "lantern", "weight": 4 },
+      { "item_id": "splint", "weight": 4 },
+      { "item_id": "quarterstaff", "weight": 3 }
     ]
   },
   {
@@ -94,7 +121,8 @@
       { "item_id": "watering_can", "weight": 5, "amount_min": 1, "amount_max": 1 },
       { "item_id": "rope", "weight": 10, "amount_min": 1, "amount_max": 2 },
       { "item_id": "nails", "weight": 5, "amount_min": 3, "amount_max": 10 },
-      { "item_id": "broom", "weight": 3, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "broom", "weight": 3, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "sack", "weight": 4 }
     ]
   },
   {

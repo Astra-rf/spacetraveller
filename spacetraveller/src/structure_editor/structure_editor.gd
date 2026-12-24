@@ -93,8 +93,8 @@ var editor_area_origin :Vector2i = Vector2i(-12, -12)
 var current_structure_id :String = ""
 var current_structure_type :String = "building"
 var is_feature_selected :bool = false
-# Parts of the structure file that the editor keeps but does not edit.
-const KEPT_FIELDS :Array[String] = ["placement", "feature_spawns", "wild"]
+# Parts of the structure file that the editor keeps; it only edits the loot set.
+const KEPT_FIELDS :Array[String] = ["placement", "feature_spawns", "wild", "loot_set"]
 var current_kept_fields :Dictionary = {}
 var current_structure_path :String = "res://data/structures/structures.json"
 var current_dungeon_room_entrances :Array = ["north", "east", "south", "west"]
@@ -1561,15 +1561,15 @@ func get_visible_group_rules() -> Dictionary:
 		shown["entity_group"] = editor_entity_group_rules_by_level.get(key, {})
 	return shown
 
-# Containers such as chests come with their own loot, unless the square has loot or items placed on it.
+# Furniture comes with its own loot, unless the square has loot or items placed on it.
 func _default_loot_rules() -> Dictionary:
 	var rules := {}
 	for y in editor_area_size.y:
 		for x in editor_area_size.x:
 			var pos := Vector2i(x, y)
-			var loot := TileDb.get_spawn_loot_table(_tile_of_layer(_world_pos_from_local(pos), true))
+			var loot := LootSetDb.get_loot_table(get_loot_set(), _tile_of_layer(_world_pos_from_local(pos), true))
 			if !loot.is_empty():
-				rules[_pos_key(pos)] = {"loot_table": loot, "pos": _rule_pos_array(pos)}
+				rules[_pos_key(pos)] = {"loot_table": loot, "pos": _rule_pos_array(pos), "default": true}
 	for rule in editor_item_rules_by_level.get(_active_level_key(), {}).values():
 		rules.erase(_pos_key(_rule_pos_from_variant(rule.pos)))
 	return rules
@@ -1694,6 +1694,16 @@ func _on_chunk_index_pressed(index: int) -> void:
 			_on_mode_changed("pencil")
 	elif index == 1:
 		SetTypeWindow.call("open")
+
+func get_loot_set() -> String:
+	return current_kept_fields.get("loot_set", "")
+
+func set_loot_set(id: String) -> void:
+	if id.is_empty():
+		current_kept_fields.erase("loot_set")
+	else:
+		current_kept_fields["loot_set"] = id
+	GroupMarks.queue_redraw()
 
 func is_feature_structure() -> bool:
 	return is_feature_selected

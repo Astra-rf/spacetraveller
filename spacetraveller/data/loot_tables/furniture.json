@@ -1,0 +1,988 @@
+[
+  {
+    "id": "clothing_tops",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "fiber_tunic", "weight": 18 },
+      { "item_id": "linen_shirt", "weight": 16 },
+      { "item_id": "tunic_wool", "weight": 12 },
+      { "item_id": "linen_dress", "weight": 8 }
+    ]
+  },
+  {
+    "id": "clothing_legs",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "fiber_pants", "weight": 18 },
+      { "item_id": "linen_trousers", "weight": 16 },
+      { "item_id": "pants_wool", "weight": 12 }
+    ]
+  },
+  {
+    "id": "clothing_underwear",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "bra_wool", "weight": 1 },
+      { "item_id": "panties_wool", "weight": 1 }
+    ]
+  },
+  {
+    "id": "tableware",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "plate", "weight": 25 },
+      { "item_id": "bowl", "weight": 25 },
+      { "item_id": "cup", "weight": 20 }
+    ]
+  },
+  {
+    "id": "produce_pile",
+    "rolls_min": 2,
+    "rolls_max": 5,
+    "entries": [
+      { "table_id": "produce_common", "weight": 1 }
+    ]
+  },
+  {
+    "id": "chest_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 30 },
+      { "table_id": "chest_few", "weight": 46 },
+      { "table_id": "wardrobe_full", "weight": 5, "full": true },
+      { "table_id": "chest_travel_full", "weight": 8, "full": true },
+      { "table_id": "chest_keepsakes_full", "weight": 5, "full": true },
+      { "table_id": "tools_full", "weight": 3, "full": true },
+      { "table_id": "medicine_full", "weight": 3, "full": true }
+    ]
+  },
+  {
+    "id": "wardrobe_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 12 },
+      { "table_id": "wardrobe_few", "weight": 58 },
+      { "table_id": "wardrobe_full", "weight": 30, "full": true }
+    ]
+  },
+  {
+    "id": "dresser_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 13 },
+      { "table_id": "dresser_few", "weight": 57 },
+      { "table_id": "dresser_clothes_full", "weight": 18, "full": true },
+      { "table_id": "dresser_vanity_full", "weight": 12, "full": true }
+    ]
+  },
+  {
+    "id": "bookcase_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "adventure_tale", "chance": 60 },
+      { "item_id": "book_of_poems", "chance": 55 },
+      { "item_id": "history_book", "chance": 55 },
+      { "item_id": "cookbook", "chance": 45 },
+      { "item_id": "faith_book", "chance": 45 },
+      { "item_id": "farmers_almanac", "chance": 35 },
+      { "item_id": "herbalists_guide", "chance": 35 },
+      { "item_id": "smithing_manual", "chance": 30 }
+    ]
+  },
+  {
+    "id": "bookcase_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 18 },
+      { "table_id": "bookcase_common_clutter", "weight": 22 },
+      { "table_id": "bookcase_full", "weight": 60, "full": true }
+    ]
+  },
+  {
+    "id": "bookcase_common_clutter",
+    "collection": true,
+    "entries": [
+      { "item_id": "tattered_book", "chance": 35, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "paper", "chance": 30, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "candle", "chance": 12 },
+      { "item_id": "ink", "chance": 8 },
+      { "item_id": "pen", "chance": 8 },
+      { "item_id": "faith_book", "chance": 5 },
+      { "item_id": "map", "chance": 3 },
+      { "table_id": "books_common", "chance": 35 },
+      { "table_id": "books_common", "chance": 12 }
+    ]
+  },
+  {
+    "id": "shelf_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 30 },
+      { "table_id": "shelf_few", "weight": 48 },
+      { "table_id": "kitchen_full", "weight": 12, "full": true },
+      { "table_id": "pantry_full", "weight": 10, "full": true }
+    ]
+  },
+  {
+    "id": "counter_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 90 },
+      { "table_id": "tableware", "weight": 4 },
+      { "table_id": "kitchenware", "weight": 3 },
+      { "table_id": "food_preserved", "weight": 3 }
+    ]
+  },
+  {
+    "id": "table_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 80 },
+      { "table_id": "tableware", "weight": 6 },
+      { "table_id": "food_preserved", "weight": 3 },
+      { "item_id": "candle", "weight": 2 },
+      { "item_id": "dice", "weight": 1 },
+      { "item_id": "wooden_spoon", "weight": 1 },
+      { "item_id": "jug", "weight": 1 },
+      { "table_id": "cooked_meals", "weight": 2 },
+      { "item_id": "herbal_tea", "weight": 1 },
+      { "table_id": "table_meal_full", "weight": 3, "full": true }
+    ]
+  },
+  {
+    "id": "barrel_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 52 },
+      { "item_id": "water", "weight": 14 },
+      { "table_id": "produce_pile", "weight": 9 },
+      { "table_id": "food_preserved", "weight": 9 },
+      { "item_id": "ale", "weight": 6, "amount_min": 1, "amount_max": 2 },
+      { "table_id": "barrel_full", "weight": 10, "full": true }
+    ]
+  },
+  {
+    "id": "barrel_wine_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 42 },
+      { "item_id": "wine", "weight": 43, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "wine", "weight": 15, "amount_min": 6, "amount_max": 14, "full": true }
+    ]
+  },
+  {
+    "id": "crate_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 45 },
+      { "table_id": "storage_common", "weight": 16 },
+      { "table_id": "repair_materials", "weight": 7 },
+      { "table_id": "produce_pile", "weight": 5 },
+      { "table_id": "tools_common", "weight": 5 },
+      { "item_id": "sack", "weight": 3, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "basket", "weight": 2 },
+      { "item_id": "charcoal", "weight": 3, "amount_min": 2, "amount_max": 5 },
+      { "item_id": "lantern", "weight": 1 },
+      { "table_id": "crate_produce_full", "weight": 5, "full": true },
+      { "table_id": "crate_building_full", "weight": 5, "full": true },
+      { "table_id": "tools_full", "weight": 3, "full": true }
+    ]
+  },
+  {
+    "id": "coat_rack_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 50 },
+      { "table_id": "clothing_outerwear", "weight": 32 },
+      { "table_id": "clothing_tops", "weight": 8 },
+      { "table_id": "coat_rack_full", "weight": 10, "full": true }
+    ]
+  },
+  {
+    "id": "cooking_pot_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 65 },
+      { "table_id": "produce_common", "weight": 9 },
+      { "item_id": "raw_meat", "weight": 5 },
+      { "item_id": "vegetable_stew", "weight": 6 },
+      { "item_id": "porridge", "weight": 4 },
+      { "item_id": "cooked_meat", "weight": 3 },
+      { "item_id": "vegetable_stew", "weight": 5, "amount_min": 3, "amount_max": 6, "full": true },
+      { "item_id": "porridge", "weight": 3, "amount_min": 3, "amount_max": 6, "full": true }
+    ]
+  },
+  {
+    "id": "fireplace_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 52 },
+      { "table_id": "firewood", "weight": 27 },
+      { "item_id": "charcoal", "weight": 13, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "wooden_log", "weight": 5, "amount_min": 4, "amount_max": 10, "full": true },
+      { "item_id": "charcoal", "weight": 3, "amount_min": 8, "amount_max": 16, "full": true }
+    ]
+  },
+  {
+    "id": "pot_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 77 },
+      { "table_id": "produce_common", "weight": 8 },
+      { "item_id": "bronze_coin", "weight": 7, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "salt", "weight": 4 },
+      { "item_id": "beans", "weight": 2, "amount_min": 8, "amount_max": 20, "full": true },
+      { "item_id": "salt", "weight": 1, "amount_min": 5, "amount_max": 10, "full": true },
+      { "item_id": "bronze_coin", "weight": 1, "amount_min": 15, "amount_max": 40, "full": true }
+    ]
+  },
+  {
+    "id": "weapon_rack_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 58 },
+      { "table_id": "weapons_common", "weight": 34 },
+      { "table_id": "weapon_rack_full", "weight": 8, "full": true }
+    ]
+  },
+  {
+    "id": "drying_rack_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 50 },
+      { "item_id": "dried_meat", "weight": 12, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "smoked_fish", "weight": 8 },
+      { "item_id": "leather_scrap", "weight": 6, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "medical_herbs", "weight": 5, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "raw_hide", "weight": 4 },
+      { "item_id": "willow_bark", "weight": 3 },
+      { "item_id": "dried_meat", "weight": 5, "amount_min": 6, "amount_max": 12, "full": true },
+      { "item_id": "smoked_fish", "weight": 4, "amount_min": 6, "amount_max": 12, "full": true },
+      { "item_id": "medical_herbs", "weight": 3, "amount_min": 6, "amount_max": 12, "full": true }
+    ]
+  },
+  {
+    "id": "coffin_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 18 },
+      { "table_id": "coffin_few", "weight": 67 },
+      { "table_id": "coffin_full", "weight": 15, "full": true }
+    ]
+  },
+  {
+    "id": "sarcophagus_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 15 },
+      { "table_id": "sarcophagus_few", "weight": 65 },
+      { "table_id": "crypt_tomb", "weight": 20 }
+    ]
+  },
+  {
+    "id": "clothing_footwear",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "cloth_shoes", "weight": 45 },
+      { "item_id": "wool_socks", "weight": 55 }
+    ]
+  },
+  {
+    "id": "clothing_outerwear",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "wool_cloak", "weight": 50 },
+      { "item_id": "wool_hood", "weight": 50 }
+    ]
+  },
+  {
+    "id": "clothing_accessories",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "leather_belt", "weight": 60 },
+      { "item_id": "leather_gloves", "weight": 40 }
+    ]
+  },
+  {
+    "id": "toiletries",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "soap", "weight": 42 },
+      { "item_id": "comb", "weight": 46 },
+      { "item_id": "hand_mirror", "weight": 12 }
+    ]
+  },
+  {
+    "id": "kitchenware",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "wooden_spoon", "weight": 30 },
+      { "item_id": "kitchen_knife", "weight": 18 },
+      { "item_id": "frying_pan", "weight": 18 },
+      { "item_id": "small_pot", "weight": 16 },
+      { "item_id": "jug", "weight": 18 }
+    ]
+  },
+  {
+    "id": "ingredients",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "flour", "weight": 25 },
+      { "item_id": "beans", "weight": 22, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "garlic", "weight": 20, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "turnip", "weight": 15, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "cabbage", "weight": 15 },
+      { "item_id": "butter", "weight": 12 }
+    ]
+  },
+  {
+    "id": "books_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "adventure_tale", "weight": 30 },
+      { "item_id": "book_of_poems", "weight": 25 },
+      { "item_id": "history_book", "weight": 16 },
+      { "item_id": "cookbook", "weight": 14 },
+      { "item_id": "farmers_almanac", "weight": 9 },
+      { "item_id": "herbalists_guide", "weight": 6 }
+    ]
+  },
+  {
+    "id": "grain_sack_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 35 },
+      { "item_id": "wheat", "weight": 16, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "barley", "weight": 14, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "flour", "weight": 12 },
+      { "item_id": "beans", "weight": 8, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "wheat", "weight": 5, "amount_min": 12, "amount_max": 30, "full": true },
+      { "item_id": "barley", "weight": 4, "amount_min": 12, "amount_max": 30, "full": true },
+      { "item_id": "flour", "weight": 4, "amount_min": 6, "amount_max": 14, "full": true },
+      { "item_id": "beans", "weight": 2, "amount_min": 12, "amount_max": 30, "full": true }
+    ]
+  },
+  {
+    "id": "spinning_wheel_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 50 },
+      { "item_id": "wool", "weight": 22, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "thread", "weight": 18 },
+      { "table_id": "spinning_full", "weight": 10, "full": true }
+    ]
+  },
+  {
+    "id": "anvil_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 70 },
+      { "item_id": "iron_ingot", "weight": 14 },
+      { "item_id": "iron_hammer", "weight": 7 },
+      { "item_id": "copper_ingot", "weight": 5 },
+      { "item_id": "steel_ingot", "weight": 3 },
+      { "item_id": "smithing_hammer", "weight": 1 }
+    ]
+  },
+  {
+    "id": "wardrobe_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "table_id": "clothing_tops", "weight": 35 },
+      { "table_id": "clothing_legs", "weight": 30 },
+      { "table_id": "clothing_underwear", "weight": 10 },
+      { "table_id": "clothing_footwear", "weight": 10 },
+      { "table_id": "clothing_outerwear", "weight": 8 },
+      { "table_id": "clothing_accessories", "weight": 7 }
+    ]
+  },
+  {
+    "id": "wardrobe_full",
+    "collection": true,
+    "entries": [
+      { "table_id": "outfit", "chance": 100 },
+      { "table_id": "outfit", "chance": 60 },
+      { "table_id": "clothing_tops", "chance": 50 },
+      { "table_id": "clothing_legs", "chance": 35 },
+      { "table_id": "clothing_underwear", "chance": 70 },
+      { "table_id": "clothing_footwear", "chance": 60 },
+      { "table_id": "clothing_outerwear", "chance": 75 },
+      { "table_id": "clothing_accessories", "chance": 40 },
+      { "table_id": "valuables_common", "chance": 6 }
+    ]
+  },
+  {
+    "id": "dresser_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "table_id": "clothing_underwear", "weight": 24 },
+      { "item_id": "wool_socks", "weight": 18 },
+      { "table_id": "clothing_tops", "weight": 14 },
+      { "table_id": "clothing_legs", "weight": 12 },
+      { "table_id": "toiletries", "weight": 16 },
+      { "item_id": "cloth_scrap", "weight": 6, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "thread", "weight": 4 },
+      { "item_id": "bronze_coin", "weight": 4, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "candle", "weight": 4 },
+      { "item_id": "key", "weight": 2 }
+    ]
+  },
+  {
+    "id": "dresser_clothes_full",
+    "collection": true,
+    "entries": [
+      { "table_id": "outfit", "chance": 100 },
+      { "table_id": "clothing_tops", "chance": 50 },
+      { "table_id": "clothing_legs", "chance": 40 },
+      { "item_id": "bra_wool", "chance": 70, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "panties_wool", "chance": 75, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "wool_socks", "chance": 80, "amount_min": 1, "amount_max": 4 },
+      { "table_id": "clothing_accessories", "chance": 30 },
+      { "item_id": "cloth_scrap", "chance": 35, "amount_min": 1, "amount_max": 3 }
+    ]
+  },
+  {
+    "id": "dresser_vanity_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "soap", "chance": 90, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "comb", "chance": 90 },
+      { "item_id": "hand_mirror", "chance": 60 },
+      { "item_id": "thread", "chance": 60, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "candle", "chance": 55, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "bronze_coin", "chance": 60, "amount_min": 3, "amount_max": 10 },
+      { "item_id": "book_of_poems", "chance": 35 },
+      { "item_id": "herbal_tea", "chance": 20 },
+      { "item_id": "key", "chance": 25 },
+      { "item_id": "silver_earrings", "chance": 12 },
+      { "item_id": "silver_necklace", "chance": 5 }
+    ]
+  },
+  {
+    "id": "coat_rack_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "wool_cloak", "chance": 100, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "wool_hood", "chance": 90, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "leather_belt", "chance": 60 },
+      { "item_id": "leather_gloves", "chance": 50 },
+      { "table_id": "clothing_tops", "chance": 50 },
+      { "item_id": "straw_hat", "chance": 45 },
+      { "item_id": "apron", "chance": 30 }
+    ]
+  },
+  {
+    "id": "chest_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "item_id": "cloth_scrap", "weight": 18, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "candle", "weight": 14, "amount_min": 1, "amount_max": 2 },
+      { "table_id": "clothing_tops", "weight": 10 },
+      { "table_id": "clothing_legs", "weight": 9 },
+      { "item_id": "bedroll", "weight": 10 },
+      { "item_id": "bandage", "weight": 9, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "rope", "weight": 9 },
+      { "table_id": "personal_effects_common", "weight": 8 },
+      { "item_id": "thread", "weight": 5, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "flint_and_steel", "weight": 4 },
+      { "item_id": "sack", "weight": 4 },
+      { "table_id": "valuables_common", "weight": 3 },
+      { "item_id": "toy_horse", "weight": 2 },
+      { "item_id": "key", "weight": 2 }
+    ]
+  },
+  {
+    "id": "chest_travel_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "bedroll", "chance": 95 },
+      { "item_id": "rope", "chance": 85, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "torch", "chance": 75, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "flint_and_steel", "chance": 70 },
+      { "item_id": "dried_meat", "chance": 65, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "bandage", "chance": 60, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "water", "chance": 55, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "wool_cloak", "chance": 50 },
+      { "item_id": "lantern", "chance": 35 },
+      { "item_id": "map", "chance": 35 },
+      { "item_id": "quarterstaff", "chance": 15 }
+    ]
+  },
+  {
+    "id": "chest_keepsakes_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "bronze_coin", "chance": 85, "amount_min": 4, "amount_max": 15 },
+      { "item_id": "candle", "chance": 70, "amount_min": 2, "amount_max": 5 },
+      { "item_id": "toy_horse", "chance": 65 },
+      { "item_id": "adventure_tale", "chance": 50 },
+      { "item_id": "book_of_poems", "chance": 50 },
+      { "item_id": "playing_cards", "chance": 50 },
+      { "item_id": "key", "chance": 45 },
+      { "item_id": "dice", "chance": 40 },
+      { "item_id": "hand_mirror", "chance": 30 },
+      { "item_id": "silver_coin", "chance": 30, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "faith_necklace", "chance": 20 },
+      { "item_id": "silver_earrings", "chance": 12 },
+      { "item_id": "gold_ring", "chance": 4 }
+    ]
+  },
+  {
+    "id": "tools_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "crude_hammer", "chance": 85 },
+      { "item_id": "nails", "chance": 90, "amount_min": 5, "amount_max": 20 },
+      { "item_id": "saw", "chance": 70 },
+      { "item_id": "rope", "chance": 60, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "shovel", "chance": 45 },
+      { "item_id": "iron_hatchet", "chance": 40 },
+      { "item_id": "iron_hammer", "chance": 30 },
+      { "item_id": "bucket", "chance": 40 },
+      { "item_id": "leather_gloves", "chance": 35 },
+      { "item_id": "iron_needle", "chance": 20 },
+      { "item_id": "pickaxe", "chance": 20 }
+    ]
+  },
+  {
+    "id": "medicine_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "bandage", "chance": 100, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "medical_herbs", "chance": 90, "amount_min": 2, "amount_max": 5 },
+      { "item_id": "willow_bark", "chance": 75, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "splint", "chance": 65, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "strong_spirits", "chance": 60 },
+      { "item_id": "herbalists_guide", "chance": 35 },
+      { "item_id": "healing_salve", "chance": 35 },
+      { "item_id": "antidote", "chance": 20 },
+      { "item_id": "bonesaw", "chance": 12 }
+    ]
+  },
+  {
+    "id": "shelf_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "table_id": "tableware", "weight": 30 },
+      { "table_id": "kitchenware", "weight": 20 },
+      { "table_id": "food_preserved", "weight": 15 },
+      { "table_id": "ingredients", "weight": 12 },
+      { "table_id": "produce_common", "weight": 8 },
+      { "item_id": "candle", "weight": 8 },
+      { "table_id": "storage_common", "weight": 4 },
+      { "item_id": "soap", "weight": 2 },
+      { "item_id": "lantern", "weight": 1 }
+    ]
+  },
+  {
+    "id": "kitchen_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "plate", "chance": 100, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "bowl", "chance": 95, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "cup", "chance": 95, "amount_min": 2, "amount_max": 5 },
+      { "item_id": "wooden_spoon", "chance": 85, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "kitchen_knife", "chance": 75 },
+      { "item_id": "frying_pan", "chance": 70 },
+      { "item_id": "small_pot", "chance": 70 },
+      { "item_id": "jug", "chance": 65, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "candle", "chance": 30, "amount_min": 1, "amount_max": 2 }
+    ]
+  },
+  {
+    "id": "pantry_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "flour", "chance": 80, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "beans", "chance": 75, "amount_min": 3, "amount_max": 8 },
+      { "item_id": "salt", "chance": 70, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "garlic", "chance": 70, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "bread", "chance": 70, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "cheese", "chance": 60, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "dried_meat", "chance": 60, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "honey", "chance": 45 },
+      { "item_id": "butter", "chance": 45 },
+      { "item_id": "smoked_fish", "chance": 40, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "egg", "chance": 40, "amount_min": 2, "amount_max": 8 }
+    ]
+  },
+  {
+    "id": "table_meal_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "plate", "chance": 100, "amount_min": 2, "amount_max": 4 },
+      { "item_id": "cup", "chance": 95, "amount_min": 2, "amount_max": 4 },
+      { "item_id": "bread", "chance": 85, "amount_min": 1, "amount_max": 2 },
+      { "table_id": "cooked_meals", "chance": 80 },
+      { "table_id": "cooked_meals", "chance": 50 },
+      { "item_id": "jug", "chance": 60 },
+      { "item_id": "cheese", "chance": 55 },
+      { "item_id": "candle", "chance": 55, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "bowl", "chance": 50, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "wine", "chance": 25 }
+    ]
+  },
+  {
+    "id": "barrel_full",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "apple", "weight": 18, "amount_min": 10, "amount_max": 24 },
+      { "item_id": "potato", "weight": 18, "amount_min": 10, "amount_max": 24 },
+      { "item_id": "onion", "weight": 10, "amount_min": 8, "amount_max": 20 },
+      { "item_id": "carrot", "weight": 10, "amount_min": 8, "amount_max": 20 },
+      { "item_id": "water", "weight": 14, "amount_min": 8, "amount_max": 16 },
+      { "item_id": "ale", "weight": 12, "amount_min": 6, "amount_max": 14 },
+      { "item_id": "dried_meat", "weight": 9, "amount_min": 6, "amount_max": 14 },
+      { "item_id": "smoked_fish", "weight": 9, "amount_min": 6, "amount_max": 14 }
+    ]
+  },
+  {
+    "id": "crate_produce_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "potato", "chance": 75, "amount_min": 4, "amount_max": 10 },
+      { "item_id": "carrot", "chance": 70, "amount_min": 4, "amount_max": 10 },
+      { "item_id": "onion", "chance": 65, "amount_min": 3, "amount_max": 8 },
+      { "item_id": "cabbage", "chance": 60, "amount_min": 2, "amount_max": 5 },
+      { "item_id": "turnip", "chance": 55, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "apple", "chance": 55, "amount_min": 4, "amount_max": 10 },
+      { "item_id": "pear", "chance": 40, "amount_min": 3, "amount_max": 8 },
+      { "item_id": "corn", "chance": 40, "amount_min": 3, "amount_max": 8 },
+      { "item_id": "pumpkin", "chance": 25, "amount_min": 1, "amount_max": 2 }
+    ]
+  },
+  {
+    "id": "crate_building_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "nails", "chance": 95, "amount_min": 15, "amount_max": 40 },
+      { "item_id": "wooden_plank", "chance": 90, "amount_min": 4, "amount_max": 10 },
+      { "item_id": "rope", "chance": 70, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "brick", "chance": 45, "amount_min": 4, "amount_max": 12 },
+      { "item_id": "crude_hammer", "chance": 45 },
+      { "item_id": "saw", "chance": 35 },
+      { "item_id": "charcoal", "chance": 30, "amount_min": 3, "amount_max": 8 },
+      { "item_id": "iron_ingot", "chance": 30, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "forged_chain", "chance": 12 }
+    ]
+  },
+  {
+    "id": "spinning_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "wool", "chance": 100, "amount_min": 5, "amount_max": 12 },
+      { "item_id": "thread", "chance": 100, "amount_min": 3, "amount_max": 8 },
+      { "item_id": "wool_socks", "chance": 45, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "tunic_wool", "chance": 35 },
+      { "item_id": "wool_hood", "chance": 25 },
+      { "item_id": "iron_needle", "chance": 20 }
+    ]
+  },
+  {
+    "id": "weapon_rack_full",
+    "collection": true,
+    "entries": [
+      { "table_id": "weapons_common", "chance": 100 },
+      { "table_id": "weapons_common", "chance": 95 },
+      { "table_id": "weapons_common", "chance": 80 },
+      { "table_id": "weapons_common", "chance": 55 },
+      { "table_id": "armor_common", "chance": 30 }
+    ]
+  },
+  {
+    "id": "coffin_few",
+    "collection": true,
+    "entries": [
+      { "item_id": "bone", "chance": 80, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "human_skull", "chance": 45 },
+      { "item_id": "cloth_scrap", "chance": 35, "amount_min": 1, "amount_max": 2 }
+    ]
+  },
+  {
+    "id": "coffin_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "bone", "chance": 100, "amount_min": 2, "amount_max": 4 },
+      { "item_id": "human_skull", "chance": 95 },
+      { "item_id": "robe", "chance": 70 },
+      { "item_id": "bronze_coin", "chance": 70, "amount_min": 2, "amount_max": 10 },
+      { "item_id": "candle", "chance": 50, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "faith_necklace", "chance": 35 },
+      { "item_id": "silver_earrings", "chance": 25 },
+      { "item_id": "book_of_poems", "chance": 25 },
+      { "item_id": "silver_necklace", "chance": 15 },
+      { "item_id": "gold_ring", "chance": 12 },
+      { "item_id": "toy_horse", "chance": 10 }
+    ]
+  },
+  {
+    "id": "sarcophagus_few",
+    "collection": true,
+    "entries": [
+      { "item_id": "bone", "chance": 85, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "human_skull", "chance": 70 },
+      { "item_id": "rusty_sword", "chance": 22 },
+      { "item_id": "silver_coin", "chance": 18, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "silver_earrings", "chance": 6 },
+      { "item_id": "gold_ring", "chance": 4 }
+    ]
+  },
+  {
+    "id": "outfit",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "table_id": "outfit_plain", "weight": 40 },
+      { "table_id": "outfit_linen", "weight": 25 },
+      { "table_id": "outfit_wool", "weight": 20 },
+      { "table_id": "outfit_dress", "weight": 15 }
+    ]
+  },
+  {
+    "id": "outfit_plain",
+    "collection": true,
+    "entries": [
+      { "item_id": "fiber_tunic", "chance": 100 },
+      { "item_id": "fiber_pants", "chance": 100 },
+      { "item_id": "wool_socks", "chance": 90 },
+      { "item_id": "leather_belt", "chance": 55 }
+    ]
+  },
+  {
+    "id": "outfit_linen",
+    "collection": true,
+    "entries": [
+      { "item_id": "linen_shirt", "chance": 100 },
+      { "item_id": "linen_trousers", "chance": 100 },
+      { "item_id": "wool_socks", "chance": 90 },
+      { "item_id": "leather_belt", "chance": 75 }
+    ]
+  },
+  {
+    "id": "outfit_wool",
+    "collection": true,
+    "entries": [
+      { "item_id": "tunic_wool", "chance": 100 },
+      { "item_id": "pants_wool", "chance": 100 },
+      { "item_id": "wool_socks", "chance": 90 },
+      { "item_id": "leather_belt", "chance": 60 },
+      { "item_id": "wool_hood", "chance": 35 }
+    ]
+  },
+  {
+    "id": "outfit_dress",
+    "collection": true,
+    "entries": [
+      { "item_id": "linen_dress", "chance": 100 },
+      { "item_id": "wool_socks", "chance": 90 },
+      { "item_id": "leather_belt", "chance": 35 }
+    ]
+  },
+  {
+    "id": "shelf_crockery",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 12 },
+      { "table_id": "tableware_few", "weight": 48 },
+      { "table_id": "crockery_full", "weight": 40, "full": true }
+    ]
+  },
+  {
+    "id": "shelf_pans",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 12 },
+      { "table_id": "kitchenware_few", "weight": 48 },
+      { "table_id": "pans_full", "weight": 40, "full": true }
+    ]
+  },
+  {
+    "id": "shelf_pantry",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 12 },
+      { "table_id": "pantry_few", "weight": 48 },
+      { "table_id": "pantry_full", "weight": 40, "full": true }
+    ]
+  },
+  {
+    "id": "shelf_sundries",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 12 },
+      { "table_id": "sundries_few", "weight": 48 },
+      { "table_id": "sundries_full", "weight": 40, "full": true }
+    ]
+  },
+  {
+    "id": "tableware_few",
+    "rolls_min": 1,
+    "rolls_max": 3,
+    "entries": [
+      { "table_id": "tableware", "weight": 1 }
+    ]
+  },
+  {
+    "id": "kitchenware_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "table_id": "kitchenware", "weight": 1 }
+    ]
+  },
+  {
+    "id": "pantry_few",
+    "rolls_min": 1,
+    "rolls_max": 3,
+    "entries": [
+      { "table_id": "ingredients", "weight": 45 },
+      { "table_id": "food_preserved", "weight": 35 },
+      { "table_id": "produce_common", "weight": 20 }
+    ]
+  },
+  {
+    "id": "sundries_few",
+    "rolls_min": 1,
+    "rolls_max": 2,
+    "entries": [
+      { "item_id": "candle", "weight": 24, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "soap", "weight": 10 },
+      { "item_id": "thread", "weight": 10 },
+      { "item_id": "cloth_scrap", "weight": 12, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "rope", "weight": 8 },
+      { "item_id": "sack", "weight": 8 },
+      { "item_id": "key", "weight": 7 },
+      { "item_id": "basket", "weight": 6 },
+      { "item_id": "nails", "weight": 6, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "flint_and_steel", "weight": 5 },
+      { "item_id": "playing_cards", "weight": 2 },
+      { "item_id": "dice", "weight": 2 }
+    ]
+  },
+  {
+    "id": "crockery_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "plate", "chance": 100, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "bowl", "chance": 95, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "cup", "chance": 95, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "jug", "chance": 75, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "wooden_spoon", "chance": 60, "amount_min": 1, "amount_max": 3 }
+    ]
+  },
+  {
+    "id": "pans_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "frying_pan", "chance": 90, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "small_pot", "chance": 90, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "wooden_spoon", "chance": 90, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "kitchen_knife", "chance": 80, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "jug", "chance": 40 },
+      { "item_id": "salt", "chance": 35, "amount_min": 1, "amount_max": 2 }
+    ]
+  },
+  {
+    "id": "sundries_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "candle", "chance": 90, "amount_min": 2, "amount_max": 6 },
+      { "item_id": "soap", "chance": 65, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "thread", "chance": 60, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "cloth_scrap", "chance": 60, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "rope", "chance": 45 },
+      { "item_id": "key", "chance": 45 },
+      { "item_id": "nails", "chance": 45, "amount_min": 2, "amount_max": 8 },
+      { "item_id": "sack", "chance": 45, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "flint_and_steel", "chance": 40 },
+      { "item_id": "basket", "chance": 35 },
+      { "item_id": "playing_cards", "chance": 25 },
+      { "item_id": "lantern", "chance": 25 },
+      { "item_id": "dice", "chance": 20 },
+      { "item_id": "iron_needle", "chance": 20 }
+    ]
+  },
+  {
+    "id": "messy_table",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 45 },
+      { "table_id": "messy_table_clutter", "weight": 55 }
+    ]
+  },
+  {
+    "id": "messy_table_clutter",
+    "collection": true,
+    "entries": [
+      { "item_id": "plate", "chance": 60, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "cup", "chance": 55, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "bowl", "chance": 45, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "wooden_spoon", "chance": 30 },
+      { "item_id": "bone", "chance": 25, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "bread", "chance": 20 },
+      { "item_id": "candle", "chance": 20 },
+      { "item_id": "tattered_book", "chance": 12 },
+      { "item_id": "playing_cards", "chance": 10 }
+    ]
+  },
+  {
+    "id": "messy_floor",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 960 },
+      { "item_id": "cloth_scrap", "weight": 10, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "wool_socks", "weight": 6 },
+      { "item_id": "bone", "weight": 5 },
+      { "item_id": "paper", "weight": 5 },
+      { "item_id": "plate", "weight": 3 },
+      { "item_id": "cup", "weight": 3 },
+      { "item_id": "fiber_tunic", "weight": 2 },
+      { "item_id": "fiber_pants", "weight": 2 },
+      { "item_id": "bowl", "weight": 2 },
+      { "item_id": "candle", "weight": 2 }
+    ]
+  }
+]

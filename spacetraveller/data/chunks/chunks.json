@@ -541,6 +541,8 @@
     "id": "alley",
     "map_color": "#9c8a6c",
     "tile_group": "garden",
+    "ambient_loot_table": "alley_litter",
+    "ambient_loot_chance": 0.006,
     "tags": ["ROAD", "ROUTE"],
     "feature_spawns": [
       {
@@ -598,6 +600,8 @@
     "id": "bandit_ruin",
     "map_color": "#ff2e93",
     "tile_group": "grass_dirt",
+    "ambient_loot_table": "ruin_litter",
+    "ambient_loot_chance": 0.005,
     "structure_type": "bandit_ruin",
     "tags": ["CAMP"]
   },

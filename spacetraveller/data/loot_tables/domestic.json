@@ -18,26 +18,12 @@
       { "item_id": "cloth_scrap", "weight": 12, "amount_min": 1, "amount_max": 4 },
       { "item_id": "candle", "weight": 10, "amount_min": 1, "amount_max": 2 },
       { "item_id": "flint_and_steel", "weight": 4, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "dice", "weight": 2, "amount_min": 1, "amount_max": 1 }
-    ]
-  },
-  {
-    "id": "house_chest_basic",
-    "rolls_min": 2,
-    "rolls_max": 4,
-    "allow_duplicates": true,
-    "entries": [
-      { "table_id": "storage_common", "weight": 1 }
-    ]
-  },
-  {
-    "id": "wardrobe_basic",
-    "rolls_min": 1,
-    "rolls_max": 3,
-    "allow_duplicates": true,
-    "entries": [
-      { "table_id": "clothing_common", "weight": 95 },
-      { "table_id": "valuables_common", "weight": 5 }
+      { "item_id": "dice", "weight": 2, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "sack", "weight": 6 },
+      { "item_id": "basket", "weight": 5 },
+      { "item_id": "lantern", "weight": 4 },
+      { "item_id": "soap", "weight": 4 },
+      { "item_id": "thread", "weight": 4 }
     ]
   },
   {
@@ -50,7 +36,8 @@
       { "table_id": "food_preserved", "weight": 40 },
       { "table_id": "produce_common", "weight": 30 },
       { "table_id": "gathered_food_common", "weight": 20 },
-      { "table_id": "drink_common", "weight": 10 }
+      { "table_id": "drink_common", "weight": 10 },
+      { "table_id": "ingredients", "weight": 45 }
     ]
   },
   {
@@ -66,7 +53,9 @@
       { "item_id": "tattered_book", "weight": 8, "amount_min": 1, "amount_max": 1 },
       { "item_id": "bronze_coin", "weight": 6, "amount_min": 1, "amount_max": 4 },
       { "item_id": "silver_coin", "weight": 2, "amount_min": 1, "amount_max": 2 },
-      { "item_id": "candle", "weight": 4, "amount_min": 1, "amount_max": 2 }
+      { "item_id": "candle", "weight": 4, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "key", "weight": 3 },
+      { "table_id": "books_common", "weight": 4 }
     ]
   },
   {
@@ -88,9 +77,8 @@
     "allow_duplicates": true,
     "entries": [
       { "none": true, "weight": 30 },
-      { "item_id": "plate", "weight": 25, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "bowl", "weight": 25, "amount_min": 1, "amount_max": 2 },
-      { "item_id": "cup", "weight": 20, "amount_min": 1, "amount_max": 2 }
+      { "table_id": "tableware", "weight": 70 },
+      { "table_id": "kitchenware", "weight": 50 }
     ]
   },
   {
@@ -100,7 +88,10 @@
     "entries": [
       { "none": true, "weight": 50 },
       { "item_id": "faith_book", "weight": 50, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "faith_necklace", "weight": 1, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "faith_necklace", "weight": 1, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "robe", "weight": 10 },
+      { "item_id": "beeswax", "weight": 12, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "candle", "weight": 10 }
     ]
   },
   {
@@ -113,7 +104,8 @@
       { "item_id": "wine", "weight": 5, "amount_min": 1, "amount_max": 1 },
       { "item_id": "playing_cards", "weight": 2, "amount_min": 1, "amount_max": 1 },
       { "item_id": "dice", "weight": 3, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "chess_set", "weight": 1, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "chess_set", "weight": 1, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "toy_horse", "weight": 1 }
     ]
   },
   {
@@ -142,7 +134,11 @@
       { "item_id": "playing_cards", "weight": 5, "amount_min": 1, "amount_max": 1 },
       { "item_id": "dice", "weight": 5, "amount_min": 1, "amount_max": 1 },
       { "item_id": "bedroll", "weight": 5, "amount_min": 1, "amount_max": 1 },
-      { "table_id": "valuables_common", "weight": 7 }
+      { "table_id": "valuables_common", "weight": 7 },
+      { "table_id": "toiletries", "weight": 6 },
+      { "item_id": "key", "weight": 3 },
+      { "item_id": "adventure_tale", "weight": 2 },
+      { "table_id": "clothing_accessories", "weight": 5 }
     ]
   }
 ]

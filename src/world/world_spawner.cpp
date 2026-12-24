@@ -8,6 +8,7 @@
 #include "data/chunk_db.h"
 #include "data/dungeon_db.h"
 #include "data/loot_db.h"
+#include "data/loot_set_db.h"
 #include "data/entity_group_db.h"
 #include "data/structure_db.h"
 #include "data/tile_db.h"
@@ -173,7 +174,8 @@ static void roll_loot_table_at(
     uint16_t p_loot_table,
     uint64_t p_salt,
     const Vector2i& p_pos,
-    WorldBubble& p_bubble
+    WorldBubble& p_bubble,
+    const LootFill& p_fill = LootFill()
 ) {
     if (p_loot_table == 0) return;
 
@@ -188,7 +190,7 @@ static void roll_loot_table_at(
     );
 
     std::vector<LootStack> stacks;
-    if (!loot_db->roll_table(p_loot_table, loot_rng, stacks)) return;
+    if (!loot_db->roll_table(p_loot_table, loot_rng, stacks, p_fill)) return;
 
     for (const LootStack& stack : stacks) {
         if (stack.item_id != 0 && stack.amount > 0) {
@@ -197,14 +199,22 @@ static void roll_loot_table_at(
     }
 }
 
+// Every square of a building gives the same character, on all of its levels.
+static String get_building_character(uint32_t p_world_seed, const PointOfInterestScope& p_scope, const String& p_loot_set) {
+    Rng::Seeded rng = Rng::at(p_world_seed, Vector2i(p_scope.origin.x, p_scope.origin.y), Rng::BUILDING_CHARACTER);
+    return LootSetDb::get_singleton()->pick_character(p_loot_set, rng);
+}
+
 static void apply_structure_loot_rule(
     uint32_t p_world_seed,
-    const String& p_structure_id,
+    const PointOfInterestScope& p_scope,
+    const String& p_loot_set,
     const StructureRuleInfo& p_rule,
     const Vector2i& p_pos,
     WorldBubble& p_bubble
 ) {
-    roll_loot_table_at(p_world_seed, p_rule.loot_table, get_structure_rule_salt(p_structure_id, p_rule), p_pos, p_bubble);
+    const LootFill fill = LootSetDb::get_singleton()->get_fill(get_building_character(p_world_seed, p_scope, p_loot_set));
+    roll_loot_table_at(p_world_seed, p_rule.loot_table, get_structure_rule_salt(p_scope.structure_id, p_rule), p_pos, p_bubble, fill);
 }
 
 static void apply_structure_spawn_item(
@@ -218,15 +228,16 @@ static void apply_structure_spawn_item(
 
 static void apply_tile_spawn_loot(
     uint32_t p_world_seed,
-    const String& p_structure_id,
+    const PointOfInterestScope& p_scope,
+    const String& p_loot_set,
     uint16_t p_tile_id,
     const Vector2i& p_pos,
     WorldBubble& p_bubble
 ) {
-    TileDb* tile_db = TileDb::get_singleton();
-    const TileInfo* tile = tile_db ? tile_db->get_tile_info(p_tile_id) : nullptr;
-    if (!tile || tile->spawn_loot_table == 0) return;
-    roll_loot_table_at(p_world_seed, tile->spawn_loot_table, get_tile_spawn_loot_salt(p_structure_id, p_tile_id), p_pos, p_bubble);
+    const LootSetDb* loot_sets = LootSetDb::get_singleton();
+    const String character = get_building_character(p_world_seed, p_scope, p_loot_set);
+    const uint16_t loot_table = loot_sets->get_loot_table(character, p_loot_set, p_tile_id);
+    roll_loot_table_at(p_world_seed, loot_table, get_tile_spawn_loot_salt(p_scope.structure_id, p_tile_id), p_pos, p_bubble, loot_sets->get_fill(character));
 }
 
 static uint64_t get_ambient_loot_salt(uint16_t p_biome_id, uint16_t p_loot_table, int p_z) {
@@ -611,7 +622,7 @@ std::vector<uint32_t> WorldSpawner::spawn_for_active_cells(
                         switch (rule.type) {
                             case RuleType::SPAWN_LOOT_TABLE:
                                 custom_loot_rule_matched = true;
-                                apply_structure_loot_rule(p_world_seed, dungeon_structure.structure_id, rule, pos, p_bubble);
+                                apply_structure_loot_rule(p_world_seed, scope, structure->loot_set, rule, pos, p_bubble);
                                 break;
                             case RuleType::SPAWN_ITEM:
                                 custom_loot_rule_matched = true;
@@ -638,7 +649,7 @@ std::vector<uint32_t> WorldSpawner::spawn_for_active_cells(
                     const uint16_t tile_id = p_bubble.query_tile_id_at_z(pos.x, pos.y, pos3.z);
                     const DungeonInfo* dungeon_info = get_dungeon_info_for_cell(p_generator, pos3, p_world_seed);
                     if (!custom_loot_rule_matched) {
-                        apply_tile_spawn_loot(p_world_seed, dungeon_structure.structure_id, tile_id, pos, p_bubble);
+                        apply_tile_spawn_loot(p_world_seed, scope, structure->loot_set, tile_id, pos, p_bubble);
 
                         if (dungeon_info) {
                             apply_dungeon_ambient_loot(p_world_seed, *dungeon_info, pos3, tile_id, pos, p_bubble);
@@ -687,7 +698,7 @@ std::vector<uint32_t> WorldSpawner::spawn_for_active_cells(
                         switch (rule.type) {
                             case RuleType::SPAWN_LOOT_TABLE:
                                 custom_loot_rule_matched = true;
-                                apply_structure_loot_rule(p_world_seed, city_structure.structure_id, rule, pos, p_bubble);
+                                apply_structure_loot_rule(p_world_seed, scope, structure->loot_set, rule, pos, p_bubble);
                                 break;
                             case RuleType::SPAWN_ITEM:
                                 custom_loot_rule_matched = true;
@@ -713,7 +724,7 @@ std::vector<uint32_t> WorldSpawner::spawn_for_active_cells(
 
                     if (!custom_loot_rule_matched) {
                         const uint16_t tile_id = p_bubble.query_tile_id_at_z(pos.x, pos.y, pos3.z);
-                        apply_tile_spawn_loot(p_world_seed, city_structure.structure_id, tile_id, pos, p_bubble);
+                        apply_tile_spawn_loot(p_world_seed, scope, structure->loot_set, tile_id, pos, p_bubble);
                     }
                 }
                 p_spawn_state.mark_attempted(packed);
@@ -742,7 +753,7 @@ std::vector<uint32_t> WorldSpawner::spawn_for_active_cells(
                         switch (rule.type) {
                             case RuleType::SPAWN_LOOT_TABLE:
                                 custom_loot_rule_matched = true;
-                                apply_structure_loot_rule(p_world_seed, surface_feature.structure_id, rule, pos, p_bubble);
+                                apply_structure_loot_rule(p_world_seed, scope, structure->loot_set, rule, pos, p_bubble);
                                 break;
                             case RuleType::SPAWN_ITEM:
                                 custom_loot_rule_matched = true;
@@ -768,7 +779,7 @@ std::vector<uint32_t> WorldSpawner::spawn_for_active_cells(
 
                     if (!custom_loot_rule_matched) {
                         uint16_t tile_id = p_bubble.query_tile_id_at_z(pos.x, pos.y, pos3.z);
-                        apply_tile_spawn_loot(p_world_seed, surface_feature.structure_id, tile_id, pos, p_bubble);
+                        apply_tile_spawn_loot(p_world_seed, scope, structure->loot_set, tile_id, pos, p_bubble);
                     }
                 }
 
@@ -814,7 +825,7 @@ std::vector<uint32_t> WorldSpawner::spawn_for_active_cells(
                     switch (rule.type) {
                         case RuleType::SPAWN_LOOT_TABLE:
                             custom_loot_rule_matched = true;
-                            apply_structure_loot_rule(p_world_seed, structure_id, rule, pos, p_bubble);
+                            apply_structure_loot_rule(p_world_seed, scope, structure->loot_set, rule, pos, p_bubble);
                             break;
                         case RuleType::SPAWN_ITEM:
                             custom_loot_rule_matched = true;
@@ -840,7 +851,7 @@ std::vector<uint32_t> WorldSpawner::spawn_for_active_cells(
 
                 if (!custom_loot_rule_matched) {
                     uint16_t tile_id = p_bubble.query_tile_id(pos.x, pos.y);
-                    apply_tile_spawn_loot(p_world_seed, structure_id, tile_id, pos, p_bubble);
+                    apply_tile_spawn_loot(p_world_seed, scope, structure->loot_set, tile_id, pos, p_bubble);
                 }
 
                 p_spawn_state.mark_attempted(packed);

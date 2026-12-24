@@ -5,7 +5,7 @@
   "base_damage": 5,
   "base_stamina": 150,
   "anatomy_scale": 2.0,
-  "corpse_item": "",
+  "corpse_item": "corpse_cow",
   "death_loot_table": "cow_death",
   "combat_style": "default",
   "faction": "livestock",

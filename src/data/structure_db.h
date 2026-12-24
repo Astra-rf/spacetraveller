@@ -82,6 +82,7 @@ struct StructureInfo {
     Vector2i size = Vector2i(24, 24);
     std::vector<uint8_t> placement_rotations;
     std::vector<FeatureSpawnInfo> feature_spawns;
+    String loot_set; // What its furniture holds, where not the usual
     bool wild = false; // Trees keep growing where the structure leaves the land free
     std::vector<int> entrances;
     uint8_t dungeon_room_entrance_mask = DUNGEON_ROOM_ENTRANCE_ALL;

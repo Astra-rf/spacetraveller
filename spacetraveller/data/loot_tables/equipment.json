@@ -12,7 +12,11 @@
       { "item_id": "steel_flail", "weight": 10, "amount_min": 1, "amount_max": 1 },
       { "item_id": "iron_spear", "weight": 8, "amount_min": 1, "amount_max": 1 },
       { "item_id": "longsword", "weight": 6, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "steel_battleaxe", "weight": 4, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "steel_battleaxe", "weight": 4, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "quarterstaff", "weight": 14 },
+      { "item_id": "short_sword", "weight": 10 },
+      { "item_id": "mace", "weight": 8 },
+      { "item_id": "war_hammer", "weight": 1 }
     ]
   },
   {
@@ -37,16 +41,14 @@
     "rolls_max": 1,
     "allow_duplicates": true,
     "entries": [
-      { "item_id": "fiber_tunic", "weight": 18, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "fiber_pants", "weight": 18, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "linen_shirt", "weight": 16, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "linen_trousers", "weight": 16, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "tunic_wool", "weight": 12, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "pants_wool", "weight": 12, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "bra_wool", "weight": 10, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "panties_wool", "weight": 10, "amount_min": 1, "amount_max": 1 },
+      { "table_id": "clothing_tops", "weight": 46 },
+      { "table_id": "clothing_legs", "weight": 46 },
+      { "table_id": "clothing_underwear", "weight": 20 },
       { "item_id": "silver_earrings", "weight": 4, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "gold_ring", "weight": 2, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "gold_ring", "weight": 2, "amount_min": 1, "amount_max": 1 },
+      { "table_id": "clothing_footwear", "weight": 18 },
+      { "table_id": "clothing_outerwear", "weight": 10 },
+      { "table_id": "clothing_accessories", "weight": 8 }
     ]
   },
   {
@@ -64,7 +66,9 @@
       { "item_id": "leather_boots", "weight": 8, "amount_min": 1, "amount_max": 1 },
       { "item_id": "leather_arm_guards", "weight": 6, "amount_min": 1, "amount_max": 1 },
       { "item_id": "crude_hammer", "weight": 6, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "iron_ingot", "weight": 6, "amount_min": 1, "amount_max": 2 }
+      { "item_id": "iron_ingot", "weight": 6, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "short_sword", "weight": 12 },
+      { "item_id": "mace", "weight": 6 }
     ]
   },
   {
@@ -80,7 +84,9 @@
       { "item_id": "steel_arm_guards", "weight": 10, "amount_min": 1, "amount_max": 1 },
       { "item_id": "steel_flail", "weight": 12, "amount_min": 1, "amount_max": 1 },
       { "item_id": "steel_battleaxe", "weight": 10, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "longsword", "weight": 8, "amount_min": 1, "amount_max": 1 }
+      { "item_id": "longsword", "weight": 8, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "war_hammer", "weight": 9 },
+      { "item_id": "mace", "weight": 10 }
     ]
   }
 ]

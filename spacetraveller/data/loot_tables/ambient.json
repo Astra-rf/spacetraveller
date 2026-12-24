@@ -44,5 +44,47 @@
       { "item_id": "bronze_coin", "weight": 5, "amount_min": 1, "amount_max": 3 },
       { "item_id": "rusty_sword", "weight": 2, "amount_min": 1, "amount_max": 1 }
     ]
+  },
+  {
+    "id": "alley_litter",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "cloth_scrap", "weight": 22 },
+      { "item_id": "stick", "weight": 12 },
+      { "item_id": "bone_animal", "weight": 10 },
+      { "item_id": "bronze_coin", "weight": 8 },
+      { "item_id": "paper", "weight": 8 },
+      { "item_id": "ceramic_shard", "weight": 10 },
+      { "item_id": "glass_shard", "weight": 8 },
+      { "item_id": "bowl", "weight": 4 },
+      { "item_id": "cup", "weight": 4 },
+      { "item_id": "rope", "weight": 4 },
+      { "item_id": "sack", "weight": 4 },
+      { "item_id": "key", "weight": 2 },
+      { "item_id": "comb", "weight": 2 },
+      { "item_id": "toy_horse", "weight": 1 },
+      { "item_id": "dice", "weight": 1 }
+    ]
+  },
+  {
+    "id": "ruin_litter",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "stone", "weight": 24 },
+      { "item_id": "brick", "weight": 14 },
+      { "item_id": "bone", "weight": 14 },
+      { "item_id": "cloth_scrap", "weight": 12 },
+      { "item_id": "ceramic_shard", "weight": 10 },
+      { "item_id": "wooden_plank", "weight": 8 },
+      { "item_id": "rusty_sword", "weight": 5 },
+      { "item_id": "bronze_coin", "weight": 5 },
+      { "item_id": "human_skull", "weight": 4 },
+      { "item_id": "tattered_book", "weight": 3 },
+      { "item_id": "torch", "weight": 3 },
+      { "item_id": "key", "weight": 2 },
+      { "item_id": "silver_goblet", "weight": 1 }
+    ]
   }
 ]

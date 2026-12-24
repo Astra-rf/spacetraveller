@@ -27,7 +27,7 @@ func _add_group(type: String, id: String) -> void:
 	_text.add_text(id)
 	_text.pop()
 	var chances := _chances(type, id)
-	var members := chances.keys()
+	var members := chances.keys().filter(func(member): return chances[member] > 0.0005)
 	members.sort_custom(func(a, b): return chances[a] > chances[b])
 	for member in members.slice(0, MAX_LINES):
 		_text.add_text("\n%d%% %s" % [maxi(1, roundi(chances[member] * 100)), member])

@@ -15,7 +15,9 @@
     "entries": [
       { "item_id": "raw_meat", "weight": 55, "amount_min": 2, "amount_max": 5 },
       { "item_id": "bone_animal", "weight": 30, "amount_min": 1, "amount_max": 4 },
-      { "item_id": "leather_scrap", "weight": 15, "amount_min": 1, "amount_max": 3 }
+      { "item_id": "leather_scrap", "weight": 15, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "raw_hide", "weight": 25 },
+      { "item_id": "tallow", "weight": 20 }
     ]
   },
   {
@@ -25,7 +27,9 @@
     "entries": [
       { "item_id": "raw_meat", "weight": 50, "amount_min": 1, "amount_max": 3 },
       { "item_id": "bone_animal", "weight": 35, "amount_min": 1, "amount_max": 3 },
-      { "item_id": "leather_scrap", "weight": 15, "amount_min": 1, "amount_max": 2 }
+      { "item_id": "leather_scrap", "weight": 15, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "raw_hide", "weight": 25 },
+      { "item_id": "tallow", "weight": 12 }
     ]
   },
   {
@@ -35,7 +39,9 @@
     "entries": [
       { "item_id": "raw_meat", "weight": 50, "amount_min": 2, "amount_max": 4 },
       { "item_id": "bone_animal", "weight": 30, "amount_min": 1, "amount_max": 4 },
-      { "item_id": "leather_scrap", "weight": 20, "amount_min": 1, "amount_max": 3 }
+      { "item_id": "leather_scrap", "weight": 20, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "raw_hide", "weight": 30 },
+      { "item_id": "tallow", "weight": 20 }
     ]
   },
   {
@@ -45,7 +51,10 @@
     "entries": [
       { "item_id": "raw_meat", "weight": 40, "amount_min": 1, "amount_max": 2 },
       { "item_id": "bone_animal", "weight": 30, "amount_min": 1, "amount_max": 2 },
-      { "item_id": "cloth_scrap", "weight": 30, "amount_min": 1, "amount_max": 2 }
+      { "item_id": "cloth_scrap", "weight": 30, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "wool", "weight": 50, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "raw_hide", "weight": 12 },
+      { "item_id": "tallow", "weight": 8 }
     ]
   },
   {
@@ -55,7 +64,9 @@
     "entries": [
       { "item_id": "raw_meat", "weight": 50, "amount_min": 1, "amount_max": 3 },
       { "item_id": "bone_animal", "weight": 30, "amount_min": 1, "amount_max": 2 },
-      { "item_id": "leather_scrap", "weight": 20, "amount_min": 1, "amount_max": 2 }
+      { "item_id": "leather_scrap", "weight": 20, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "tallow", "weight": 30, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "raw_hide", "weight": 15 }
     ]
   },
   {

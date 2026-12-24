@@ -9,6 +9,7 @@ const COLORS := {
 	"entity_group": Color("ff6262")
 }
 const TAB_SIZE := 0.36
+const DEFAULT_TAB_SIZE := 0.3 # For what furniture holds without anything placed on it
 
 @onready var _editor := get_parent()
 var shown := {}
@@ -24,7 +25,7 @@ func _draw() -> void:
 			var corner: Vector2 = (Vector2(world_pos) - _editor.playerOffset) * _editor.FastTilemap.get_cell_size()
 			if type == "entity_group":
 				_draw_creature(corner, str(rule.entity_group))
-			_draw_tab(corner, COLORS[type], tabs_on.get(world_pos, 0))
+			_draw_tab(corner, COLORS[type], tabs_on.get(world_pos, 0), DEFAULT_TAB_SIZE if rule.has("default") else TAB_SIZE)
 			tabs_on[world_pos] = tabs_on.get(world_pos, 0) + 1
 
 func _draw_creature(corner: Vector2, group: String) -> void:
@@ -32,10 +33,11 @@ func _draw_creature(corner: Vector2, group: String) -> void:
 	draw_texture_rect_region(_editor.FastTilemap.get_tilesheet(), Rect2(corner, Vector2.ONE * _editor.TILE_SIZE), region)
 
 # Further groups on the same square put their tab to the left of the first.
-func _draw_tab(corner: Vector2, color: Color, index: int) -> void:
-	var tab: float = _editor.TILE_SIZE * TAB_SIZE
-	var right: float = corner.x + _editor.TILE_SIZE - index * tab
+func _draw_tab(corner: Vector2, color: Color, index: int, tab_size: float) -> void:
+	var tab: float = _editor.TILE_SIZE * tab_size
+	var right: float = corner.x + _editor.TILE_SIZE * (1 - index * TAB_SIZE)
 	var left_point := Vector2(right - tab, corner.y)
 	var low_point := Vector2(right, corner.y + tab)
 	draw_colored_polygon(PackedVector2Array([left_point, Vector2(right, corner.y), low_point]), color)
-	draw_line(left_point, low_point, Color.BLACK, 1.0)
+	if tab_size == TAB_SIZE:
+		draw_line(left_point, low_point, Color.BLACK, 1.0)

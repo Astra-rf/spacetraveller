@@ -62,7 +62,7 @@
     "object": true,
     "solid": false,
     "tags": ["SMASHABLE", "HIDDEN_ITEMS", "CONTAINER"],
-    "spawn_loot_table": "produce_common"
+    "spawn_loot_table": "grain_sack_common"
   },
   {
     "id": "plough",
@@ -101,6 +101,7 @@
     "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"],
-    "smash_loot_table": "wooden_furniture_small_smashed"
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "spinning_wheel_common"
   }
 ]

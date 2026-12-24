@@ -127,5 +127,12 @@
       { "none": true, "weight": 1 },
       { "entity": "chicken", "weight": 1, "job": "animal" }
     ]
+  },
+  {
+    "id": "noble_family_extra",
+    "entries": [
+      { "none": true, "weight": 1 },
+      { "entity": "human", "weight": 1, "job": "noble" }
+    ]
   }
 ]

@@ -248,6 +248,32 @@
       {"hours": [0, 24], "tags": ["home"]}
     ]
   },
+  "noble": {
+    "display_name": "Noble",
+    "dialogues": ["noble"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "wander",
+    "traits": [],
+    "context_tags": ["noble"],
+    "schedule": [
+      {"hours": [23, 8], "tags": ["sleep"], "jitter_minutes": 45},
+      {"hours": [0, 24], "tags": ["home"]}
+    ]
+  },
+  "servant": {
+    "display_name": "Servant",
+    "dialogues": ["servant"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "wander",
+    "traits": [],
+    "context_tags": ["worker", "servant"],
+    "schedule": [
+      {"hours": [22, 6], "tags": ["sleep"], "jitter_minutes": 45},
+      {"hours": [0, 24], "tags": ["work"]}
+    ]
+  },
   "traveller": {
     "display_name": "Traveller",
     "dialogues": ["villager_tavern", "villager_market", "villager_outside"],

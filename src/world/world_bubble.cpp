@@ -196,9 +196,7 @@ void WorldBubble::place_tile(int x, int y, const String& tile_id, Layer p_layer)
 }
 
 void WorldBubble::place_tile_id(int x, int y, uint16_t tile_id, Layer p_layer) {
-    TileCell cell;
-    if (tile_id != 0) cell = resolve_cell(p_layer, make_cell_key(x, y), x, y, active_z).place(tile_id);
-    set_cell(x, y, cell, p_layer);
+    set_cell(x, y, resolve_cell(p_layer, make_cell_key(x, y), x, y, active_z).place(tile_id), p_layer);
 }
 
 void WorldBubble::set_cell(int x, int y, const TileCell& cell, Layer p_layer) {

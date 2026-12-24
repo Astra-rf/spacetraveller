@@ -1,0 +1,2014 @@
+[
+    {
+        "dungeon_room": {
+            "entrances": [
+                "north",
+                "east",
+                "south",
+                "west"
+            ]
+        },
+        "id": "noble_house",
+        "levels": {
+            "-1": {
+                "blueprint": "(49x0, 8x1, 2x0, 12x1, 2x0, 1x1, 6x2, 1x1, 2x0, 5x2, 1x1, 5x3, 1x1, 2x0, 1x1, 6x2, 3x1, 5x2, 1x1, 2x3, 2x4, 1x3, 1x1, 2x0, 1x1, 6x2, 1x5, 7x2, 1x6, 2x3, 2x4, 1x3, 1x1, 2x0, 1x1, 6x2, 3x1, 5x2, 1x1, 2x3, 2x4, 1x3, 1x1, 2x0, 1x1, 6x2, 1x1, 2x0, 5x2, 2x1, 3x3, 2x1, 2x0, 2x1, 4x2, 2x1, 2x0, 1x1, 3x2, 7x1, 4x0, 1x1, 4x2, 1x1, 3x0, 2x1, 1x2, 2x1, 10x0, 2x1, 2x2, 2x1, 4x0, 1x1, 1x2, 1x1, 12x0, 4x1, 5x0, 1x1, 1x2, 1x1, 11x0, 11x1, 1x2, 1x1, 11x0, 1x1, 11x2, 1x1, 11x0, 3x1, 1x2, 9x1, 11x0, 2x1, 3x2, 2x1, 16x0, 2x1, 1x2, 3x7, 1x2, 2x1, 15x0, 1x1, 1x2, 5x7, 1x2, 1x1, 15x0, 1x1, 1x2, 5x7, 1x2, 1x1, 15x0, 1x1, 1x2, 5x7, 1x2, 1x1, 15x0, 2x1, 1x2, 3x7, 1x2, 2x1, 16x0, 2x1, 3x2, 2x1, 18x0, 5x1, 40x0)",
+                "objects": "(74x0, 1x8, 1x0, 4x9, 3x0, 1x10, 3x0, 1x10, 1x0, 1x11, 1x12, 3x11, 6x0, 1x9, 1x0, 2x9, 9x0, 1x13, 3x0, 1x13, 30x0, 1x9, 1x0, 2x9, 5x0, 1x14, 1x15, 1x14, 12x0, 1x9, 1x0, 2x9, 3x0, 1x16, 3x0, 1x16, 2x0, 1x17, 8x0, 1x18, 2x0, 1x18, 5x0, 3x19, 12x0, 1x18, 2x0, 1x20, 21x0, 1x21, 1x20, 69x0, 1x22, 71x0, 1x13, 3x0, 1x13, 18x0, 1x23, 5x0, 1x23, 23x0, 1x24, 17x0, 1x23, 5x0, 1x23, 19x0, 1x24, 23x0, 1x22, 1x25, 1x22, 65x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "stone_brick_wall"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "palace_floor"},
+                    {"tile": "carpet_red"},
+                    {"tile": "w_door_c"},
+                    {"tile": "fine_door_c"},
+                    {"tile": "carpet_purple"},
+                    {"tile": "stairs_up"},
+                    {"tile": "barrel_wine"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "chest"},
+                    {"tile": "display_case"},
+                    {"tile": "candelabra"},
+                    {"tile": "dining_chair"},
+                    {"tile": "table"},
+                    {"tile": "brazier"},
+                    {"tile": "mannequin"},
+                    {"tile": "shelf_small"},
+                    {"tile": "bookcase"},
+                    {"tile": "barrel"},
+                    {"tile": "grain_sack"},
+                    {"tile": "skull_pike"},
+                    {"tile": "sarcophagus"},
+                    {"tile": "dungeon_stuff"},
+                    {"tile": "church_altar"}
+                ],
+                "rules": [
+                    {
+                        "dialogue_id": "guard",
+                        "entity": "human",
+                        "job": "guard",
+                        "positions": [ [ 13, 5 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "command_table",
+                        "positions": [ [ 14, 6 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 3, 8 ], [ 3, 9 ], [ 6, 8 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "crypt_ritual",
+                        "positions": [ [ 5, 21 ] ],
+                        "type": "spawn_loot_table"
+                    }
+                ]
+            },
+            "0": {
+                "blueprint": "(33x0, 2x1, 3x2, 2x1, 9x0, 2x1, 2x2, 5x1, 5x3, 3x1, 2x2, 2x1, 3x0, 1x1, 6x4, 1x1, 7x3, 1x1, 1x3, 3x5, 1x1, 3x0, 1x1, 6x4, 1x1, 1x3, 5x6, 1x3, 1x1, 1x3, 3x5, 1x1, 3x0, 1x2, 6x4, 1x7, 1x3, 5x6, 1x3, 1x1, 1x3, 3x5, 1x2, 3x0, 1x1, 6x4, 1x1, 7x3, 1x1, 1x3, 3x5, 1x1, 3x0, 1x1, 6x4, 1x1, 7x3, 1x1, 4x3, 1x1, 3x0, 2x1, 1x7, 2x1, 1x7, 3x1, 1x7, 3x1, 1x7, 4x1, 1x7, 3x1, 2x0, 1x1, 2x4, 1x1, 17x8, 1x2, 2x0, 1x2, 2x4, 1x1, 17x8, 1x2, 2x0, 5x1, 1x7, 2x1, 2x8, 2x6, 3x8, 3x1, 1x7, 3x1, 2x0, 1x2, 4x9, 1x10, 1x9, 1x1, 2x8, 2x6, 3x8, 1x1, 5x3, 1x1, 2x0, 1x2, 1x9, 2x11, 1x9, 1x10, 1x9, 1x1, 2x8, 2x6, 3x8, 1x1, 1x3, 3x12, 1x3, 1x2, 2x0, 1x2, 1x9, 3x11, 2x10, 1x7, 2x8, 2x6, 3x8, 1x7, 1x3, 3x12, 1x3, 1x2, 2x0, 1x2, 1x9, 4x10, 1x9, 1x1, 2x8, 2x6, 3x8, 1x1, 1x3, 3x12, 1x3, 1x2, 2x0, 1x2, 2x9, 1x10, 3x9, 1x1, 2x8, 2x6, 3x8, 1x1, 1x3, 3x12, 1x3, 1x1, 2x0, 3x1, 1x7, 4x1, 2x8, 2x6, 3x8, 1x1, 5x3, 1x1, 2x0, 2x1, 3x3, 3x1, 2x8, 2x6, 3x8, 2x1, 1x7, 4x1, 2x0, 1x2, 1x3, 3x13, 1x3, 3x1, 1x2, 2x7, 2x2, 2x1, 5x3, 1x2, 2x0, 1x2, 1x3, 3x13, 1x3, 1x1, 2x0, 5x10, 1x0, 1x1, 1x3, 3x5, 1x3, 1x2, 2x0, 2x1, 3x3, 2x1, 2x0, 5x10, 1x0, 2x1, 3x3, 2x1, 3x0, 2x1, 1x2, 2x1, 4x0, 3x10, 3x0, 2x1, 2x2, 1x1, 13x0, 3x10, 10x0)",
+                "objects": "(3x0, 1x14, 1x15, 1x16, 1x14, 1x16, 1x0, 1x16, 1x17, 1x14, 1x15, 1x0, 1x15, 1x0, 1x18, 1x0, 2x15, 1x17, 1x0, 1x15, 1x17, 2x0, 1x16, 1x17, 2x15, 2x0, 1x15, 7x0, 3x15, 2x0, 1x17, 1x18, 11x0, 1x19, 3x0, 1x19, 7x0, 1x16, 1x0, 1x15, 1x0, 1x20, 1x21, 2x22, 1x23, 1x24, 1x0, 1x25, 1x0, 3x26, 1x0, 1x25, 1x0, 1x27, 1x28, 1x29, 1x27, 1x0, 1x17, 1x0, 1x15, 6x0, 1x22, 2x0, 5x30, 2x0, 1x27, 1x31, 3x0, 1x32, 1x0, 1x16, 2x0, 2x30, 5x0, 5x30, 9x0, 1x18, 6x0, 1x21, 3x0, 3x26, 3x0, 1x27, 2x0, 1x31, 2x0, 1x18, 2x0, 1x33, 2x0, 1x34, 1x0, 1x21, 1x0, 1x35, 5x0, 1x36, 1x0, 1x27, 2x0, 1x30, 29x0, 1x21, 2x0, 1x37, 1x0, 1x38, 1x0, 1x39, 1x0, 2x40, 1x19, 1x0, 1x39, 1x0, 1x38, 1x37, 1x0, 1x37, 1x25, 1x0, 1x18, 1x16, 1x0, 1x34, 1x41, 17x0, 1x25, 26x0, 1x15, 1x0, 1x42, 1x15, 1x17, 1x15, 1x0, 1x42, 2x0, 1x37, 3x0, 1x37, 2x0, 1x19, 3x0, 1x19, 4x0, 1x17, 2x0, 1x15, 1x0, 1x15, 9x0, 1x36, 2x0, 2x31, 1x0, 1x16, 1x14, 1x0, 1x15, 20x0, 1x17, 1x16, 1x0, 1x17, 4x0, 1x15, 10x0, 1x31, 2x30, 2x0, 1x14, 2x0, 1x42, 1x15, 1x0, 1x15, 1x17, 1x42, 2x0, 1x43, 3x0, 1x43, 2x0, 1x38, 3x0, 1x38, 2x0, 1x17, 8x0, 1x19, 5x0, 1x19, 1x0, 1x27, 3x0, 1x27, 1x0, 1x16, 3x0, 1x27, 1x0, 1x27, 3x0, 1x25, 5x0, 1x25, 8x0, 1x15, 1x0, 1x29, 3x0, 1x27, 10x0, 1x19, 1x0, 2x27, 1x35, 1x0, 1x18, 4x0, 1x31, 4x0, 1x17, 5x0, 1x17, 1x0, 1x35, 3x0, 1x35, 5x0, 1x25, 1x0, 1x25, 3x0, 1x15, 1x25, 3x0, 1x25, 1x15, 2x0, 1x19, 4x0, 2x15, 1x44, 5x0, 1x15, 1x0, 1x17, 1x15, 3x0, 1x15, 1x17, 1x15, 5x0, 1x44, 2x0, 9x44, 1x43, 3x0, 1x43, 8x44, 1x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "palace_wall"},
+                    {"tile_group": "fine_window"},
+                    {"tile": "w_floor"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "carpet_green"},
+                    {"tile": "carpet_red"},
+                    {"tile": "fine_door_c"},
+                    {"tile": "palace_floor"},
+                    {"tile": "grass"},
+                    {"tile": "road_flagstone"},
+                    {"tile": "shallow_water"},
+                    {"tile": "carpet_purple"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "tree_birch"},
+                    {"tile": "flower"},
+                    {"tile": "fern"},
+                    {"tile": "bush"},
+                    {"tile": "tree_oak"},
+                    {"tile": "candelabra"},
+                    {"tile": "stairs_down"},
+                    {"tile": "shelf_small"},
+                    {"tile": "bar"},
+                    {"tile": "fireplace"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "topiary"},
+                    {"tile": "dining_chair"},
+                    {"tile": "bookcase"},
+                    {"tile": "writing_desk"},
+                    {"tile": "globe"},
+                    {"tile": "table"},
+                    {"tile": "armchair"},
+                    {"tile": "tree_poplar"},
+                    {"tile": "bed"},
+                    {"tile": "barrel"},
+                    {"tile": "display_case"},
+                    {"tile": "grandfather_clock"},
+                    {"tile": "statue_bust"},
+                    {"tile": "art_canvas"},
+                    {"tile": "mannequin"},
+                    {"tile": "stairs_up"},
+                    {"tile": "grain_sack"},
+                    {"tile": "tree_palm"},
+                    {"tile": "pillar"},
+                    {"tile": "hedge"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 12, 10 ], [ 4, 6 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "dialogue_id": "guard",
+                        "entity": "human",
+                        "job": "guard",
+                        "positions": [ [ 13, 20 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 20, 14 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "feast_table",
+                        "positions": [ [ 10, 4 ], [ 10, 5 ], [ 11, 4 ], [ 11, 5 ], [ 12, 4 ], [ 12, 5 ], [ 13, 4 ], [ 13, 5 ], [ 14, 4 ], [ 14, 5 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "armor_common",
+                        "positions": [ [ 15, 9 ], [ 9, 9 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 2, 9 ], [ 7, 7 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_crockery",
+                        "positions": [ [ 3, 3 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pans",
+                        "positions": [ [ 7, 6 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 10 ], [ 13, 14 ], [ 15, 5 ], [ 17, 10 ], [ 18, 13 ], [ 19, 20 ], [ 3, 15 ], [ 3, 6 ], [ 3, 9 ], [ 4, 4 ], [ 5, 4 ], [ 6, 4 ], [ 6, 5 ], [ 9, 4 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 11, 13 ], [ 11, 20 ], [ 12, 15 ], [ 18, 20 ], [ 18, 4 ], [ 19, 5 ], [ 20, 13 ], [ 20, 20 ], [ 20, 6 ], [ 4, 19 ], [ 4, 20 ], [ 5, 15 ], [ 6, 13 ], [ 9, 5 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 18, 15 ], [ 21, 15 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 2, 7 ], [ 4, 7 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(33x0, 2x1, 3x2, 2x1, 9x0, 2x1, 2x2, 5x1, 5x3, 4x1, 2x2, 1x1, 3x0, 1x1, 6x4, 1x1, 1x3, 5x5, 1x3, 1x1, 1x3, 3x6, 1x1, 3x0, 1x1, 6x4, 1x1, 1x3, 5x5, 1x3, 1x1, 1x3, 3x6, 1x1, 3x0, 1x2, 6x4, 1x7, 1x3, 5x5, 1x3, 1x1, 1x3, 3x6, 1x2, 3x0, 4x1, 1x7, 3x1, 1x3, 5x5, 1x3, 1x1, 1x3, 3x6, 1x1, 3x0, 1x1, 6x3, 1x1, 7x3, 1x1, 4x3, 1x1, 3x0, 1x1, 6x3, 2x1, 1x7, 9x1, 1x7, 2x1, 2x0, 1x2, 6x3, 1x1, 13x3, 1x2, 2x0, 1x2, 6x3, 1x7, 13x3, 1x2, 2x0, 3x1, 1x7, 4x1, 7x3, 3x1, 1x7, 3x1, 2x0, 7x8, 1x1, 2x3, 3x0, 2x3, 1x1, 5x3, 1x1, 2x0, 7x8, 1x1, 2x3, 3x0, 2x3, 1x1, 1x3, 3x9, 1x3, 1x2, 2x0, 7x8, 1x1, 2x3, 3x0, 2x3, 1x1, 1x3, 3x9, 1x3, 1x2, 2x0, 7x8, 1x1, 2x3, 3x0, 2x3, 1x1, 5x3, 1x1, 2x0, 7x8, 1x1, 2x3, 3x0, 2x3, 7x1, 2x0, 3x1, 1x7, 4x1, 7x3, 1x1, 2x4, 2x10, 1x4, 1x1, 2x0, 2x1, 3x3, 3x1, 7x3, 1x7, 2x4, 2x10, 1x4, 1x2, 2x0, 1x2, 1x3, 3x10, 1x3, 3x1, 1x2, 3x11, 1x2, 2x1, 2x4, 2x10, 1x4, 1x2, 2x0, 1x2, 1x3, 3x10, 1x3, 1x1, 8x0, 1x1, 2x4, 2x10, 1x4, 1x1, 2x0, 2x1, 3x3, 2x1, 8x0, 2x1, 1x4, 2x10, 2x1, 3x0, 2x1, 1x2, 2x1, 10x0, 2x1, 2x11, 1x1, 26x0)",
+                "objects": "(58x0, 1x12, 3x0, 1x12, 11x0, 2x13, 1x14, 1x12, 2x15, 3x0, 2x16, 1x14, 3x0, 2x17, 1x0, 1x18, 5x0, 1x19, 3x0, 2x15, 3x0, 2x16, 4x0, 1x17, 2x0, 1x20, 5x0, 1x21, 6x0, 1x21, 1x0, 2x22, 2x0, 1x21, 17x0, 1x20, 5x0, 1x13, 1x0, 1x23, 8x0, 1x13, 1x12, 3x0, 1x18, 1x0, 1x24, 1x0, 1x20, 1x25, 1x20, 1x24, 1x26, 1x0, 2x17, 12x0, 1x20, 18x0, 1x16, 1x14, 5x0, 1x12, 1x0, 2x27, 2x0, 1x28, 1x0, 1x29, 1x0, 1x30, 1x0, 1x21, 4x0, 1x16, 18x0, 1x21, 12x0, 5x31, 10x0, 1x31, 1x21, 4x0, 1x21, 2x0, 1x31, 3x0, 1x31, 2x0, 1x16, 1x14, 2x0, 1x16, 3x0, 1x31, 8x0, 1x31, 3x0, 1x31, 2x0, 1x16, 3x0, 1x16, 3x0, 1x31, 1x0, 1x20, 1x25, 1x20, 4x0, 1x31, 3x0, 1x31, 10x0, 1x31, 8x0, 1x31, 3x0, 1x31, 2x0, 1x17, 1x13, 1x0, 1x23, 1x21, 3x0, 1x31, 1x21, 4x0, 1x21, 2x0, 1x31, 3x0, 1x31, 19x0, 5x31, 2x0, 1x12, 1x32, 2x33, 1x12, 5x0, 1x29, 1x0, 1x29, 20x0, 1x28, 3x0, 1x34, 10x0, 2x35, 2x0, 1x35, 6x0, 1x36, 12x0, 2x35, 2x0, 1x35, 5x0, 1x17, 1x0, 1x17, 12x0, 1x29, 53x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "palace_wall"},
+                    {"tile_group": "fine_window"},
+                    {"tile": "w_floor"},
+                    {"tile": "palace_floor"},
+                    {"tile": "carpet_purple"},
+                    {"tile": "carpet_green"},
+                    {"tile": "fine_door_c"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "carpet_red"},
+                    {"tile": "stained_window"},
+                    {"tile": "candelabra"},
+                    {"tile": "wardrobe"},
+                    {"tile": "dresser"},
+                    {"tile": "bathtub"},
+                    {"tile": "noble_bed"},
+                    {"tile": "bookcase"},
+                    {"tile": "writing_desk"},
+                    {"tile": "toilet"},
+                    {"tile": "armchair"},
+                    {"tile": "topiary"},
+                    {"tile": "chest"},
+                    {"tile": "globe"},
+                    {"tile": "display_case"},
+                    {"tile": "table"},
+                    {"tile": "grandfather_clock"},
+                    {"tile": "stairs_down"},
+                    {"tile": "stairs_up"},
+                    {"tile": "statue_bust"},
+                    {"tile": "art_canvas"},
+                    {"tile": "balustrade"},
+                    {"tile": "church_cross"},
+                    {"tile": "church_altar"},
+                    {"tile": "harp"},
+                    {"tile": "pew"},
+                    {"tile": "dining_chair"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 10, 5 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 14, 10 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "church_altar_items",
+                        "positions": [ [ 19, 17 ], [ 20, 17 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "entity_group": "noble_family_extra",
+                        "positions": [ [ 18, 5 ], [ 19, 14 ], [ 4, 14 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 18 ], [ 11, 4 ], [ 18, 10 ], [ 18, 14 ], [ 18, 18 ], [ 19, 4 ], [ 4, 15 ], [ 4, 4 ], [ 4, 8 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 11, 3 ], [ 12, 3 ], [ 17, 12 ], [ 2, 9 ], [ 21, 12 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 11, 7 ], [ 12, 18 ], [ 13, 6 ], [ 13, 7 ], [ 15, 15 ], [ 18, 6 ], [ 19, 14 ], [ 19, 19 ], [ 19, 6 ], [ 20, 20 ], [ 20, 4 ], [ 3, 14 ], [ 4, 13 ], [ 4, 20 ], [ 5, 14 ], [ 5, 19 ], [ 5, 5 ], [ 7, 8 ], [ 9, 13 ], [ 9, 6 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 14, 10 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "2": {
+                "blueprint": "(33x0, 7x1, 9x0, 2x2, 2x3, 5x2, 3x3, 5x2, 2x3, 2x2, 3x0, 1x2, 6x4, 1x5, 7x4, 1x5, 4x4, 1x2, 3x0, 1x2, 6x4, 1x5, 7x4, 1x5, 4x4, 1x2, 3x0, 1x3, 6x4, 1x5, 7x4, 1x6, 4x4, 1x3, 3x0, 1x2, 6x4, 1x6, 7x4, 1x5, 4x4, 1x2, 3x0, 1x2, 6x4, 1x5, 7x4, 5x5, 1x2, 3x0, 1x2, 4x5, 1x6, 2x5, 7x4, 1x5, 4x4, 2x2, 2x0, 1x2, 6x4, 1x5, 7x4, 1x5, 5x4, 1x3, 2x0, 1x3, 6x4, 1x6, 7x4, 1x6, 5x4, 1x3, 2x0, 4x2, 2x3, 4x2, 4x3, 5x2, 1x3, 2x2, 9x0, 15x1, 9x0, 15x1, 9x0, 15x1, 9x0, 15x1, 9x0, 15x1, 2x0, 7x2, 15x1, 2x0, 2x2, 3x4, 2x2, 15x1, 2x0, 1x3, 1x4, 3x7, 1x4, 1x3, 15x1, 2x0, 1x3, 1x4, 3x7, 1x4, 1x3, 8x0, 7x1, 2x0, 2x2, 3x4, 2x2, 8x0, 7x1, 3x0, 2x2, 1x3, 2x2, 10x0, 5x1, 26x0)",
+                "objects": "(74x0, 1x8, 1x9, 2x0, 1x9, 1x8, 1x0, 2x10, 1x11, 2x0, 1x12, 1x10, 1x0, 1x8, 1x9, 1x0, 1x13, 12x0, 1x10, 5x0, 1x10, 4x0, 1x14, 5x0, 1x8, 1x9, 2x0, 1x9, 1x8, 35x0, 1x15, 1x16, 5x0, 2x15, 3x0, 1x17, 1x0, 1x10, 1x0, 1x16, 1x12, 2x0, 1x18, 17x0, 1x19, 5x0, 1x10, 1x0, 1x20, 2x0, 1x17, 5x0, 1x8, 1x9, 3x0, 1x8, 7x0, 1x21, 1x0, 1x22, 2x23, 199x0, 1x24, 1x0, 1x24, 20x0, 1x21, 3x0, 1x25, 44x0, 1x14, 1x0, 1x16, 66x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"},
+                    {"tile": "palace_wall"},
+                    {"tile_group": "fine_window"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_door_c"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "bed"},
+                    {"tile": "dresser"},
+                    {"tile": "w_crate"},
+                    {"tile": "mannequin"},
+                    {"tile": "barrel"},
+                    {"tile": "writing_desk"},
+                    {"tile": "armchair"},
+                    {"tile": "wardrobe"},
+                    {"tile": "chest"},
+                    {"tile": "coat_rack"},
+                    {"tile": "art_canvas"},
+                    {"tile": "statue_bust"},
+                    {"tile": "shelf_small"},
+                    {"tile": "stairs_down"},
+                    {"tile": "dining_chair"},
+                    {"tile": "table"},
+                    {"tile": "bookcase"},
+                    {"tile": "globe"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 19, 10 ], [ 19, 5 ], [ 5, 10 ], [ 5, 4 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "storage_common",
+                        "positions": [ [ 10, 3 ], [ 15, 3 ], [ 15, 4 ], [ 15, 8 ], [ 9, 3 ], [ 9, 4 ], [ 9, 7 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_sundries",
+                        "positions": [ [ 17, 8 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 11, 4 ], [ 11, 9 ], [ 12, 8 ], [ 17, 9 ], [ 19, 4 ], [ 19, 5 ], [ 20, 10 ], [ 20, 9 ], [ 4, 10 ], [ 4, 6 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 17, 3 ], [ 2, 3 ], [ 2, 5 ], [ 2, 9 ], [ 7, 3 ], [ 7, 5 ], [ 7, 9 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "3": {
+                "blueprint": "(49x0, 21x1, 3x0, 21x1, 3x0, 21x1, 3x0, 21x1, 3x0, 21x1, 3x0, 21x1, 3x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 122x0, 7x1, 17x0, 7x1, 17x0, 7x1, 17x0, 7x1, 17x0, 7x1, 18x0, 5x1, 41x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"}
+                ]
+            }
+        },
+        "loot_set": "noble",
+        "size": [
+            24.0,
+            24.0
+        ],
+        "type": "noble_house"
+    },
+    {
+        "dungeon_room": {
+            "entrances": [
+                "north",
+                "east",
+                "south",
+                "west"
+            ]
+        },
+        "id": "noble_house_2",
+        "levels": {
+            "-1": {
+                "blueprint": "(145x0, 14x1, 10x0, 1x1, 7x2, 1x1, 4x2, 1x1, 10x0, 1x1, 7x2, 1x1, 4x2, 1x1, 10x0, 1x1, 7x2, 1x3, 4x2, 1x1, 10x0, 1x1, 7x2, 1x1, 4x2, 1x1, 10x0, 1x1, 7x2, 1x1, 4x2, 1x1, 10x0, 5x1, 1x3, 8x1, 10x0, 1x1, 7x4, 1x1, 4x4, 1x1, 10x0, 1x1, 7x4, 1x1, 4x4, 1x1, 10x0, 1x1, 7x4, 1x3, 4x4, 1x1, 10x0, 1x1, 7x4, 1x1, 4x4, 1x1, 10x0, 1x1, 7x4, 6x1, 10x0, 9x1, 134x0)",
+                "objects": "(170x0, 1x5, 2x0, 1x6, 2x0, 1x7, 1x0, 4x8, 20x0, 1x8, 2x0, 1x8, 14x0, 1x9, 2x10, 43x0, 1x11, 1x0, 1x12, 3x0, 1x13, 1x0, 1x13, 1x12, 1x14, 1x11, 36x0, 1x15, 1x16, 1x0, 1x6, 1x0, 1x16, 1x15, 1x0, 1x15, 1x16, 1x0, 1x17, 60x0, 1x15, 1x16, 3x0, 1x16, 1x15, 3x0, 1x18, 16x0, 2x19, 161x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "stone_brick_wall"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "w_floor"},
+                    {"tile": "stairs_up"},
+                    {"tile": "coat_rack"},
+                    {"tile": "spinning_wheel"},
+                    {"tile": "barrel_wine"},
+                    {"tile": "dining_chair"},
+                    {"tile": "table"},
+                    {"tile": "shelf_small"},
+                    {"tile": "barrel"},
+                    {"tile": "grain_sack"},
+                    {"tile": "w_crate"},
+                    {"tile": "bed"},
+                    {"tile": "dresser"},
+                    {"tile": "bookcase"},
+                    {"tile": "writing_desk"},
+                    {"tile": "wardrobe"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 11, 15 ], [ 3, 9 ], [ 5, 15 ], [ 7, 9 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "storage_common",
+                        "positions": [ [ 12, 11 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 13, 11 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_crockery",
+                        "positions": [ [ 2, 11 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "tableware",
+                        "positions": [ [ 5, 9 ], [ 6, 9 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 10, 13 ], [ 2, 13 ], [ 2, 16 ], [ 8, 13 ], [ 8, 16 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 11, 8 ], [ 12, 10 ], [ 12, 14 ], [ 12, 9 ], [ 3, 11 ], [ 4, 8 ], [ 6, 16 ], [ 7, 10 ], [ 7, 7 ], [ 7, 8 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "0": {
+                "blueprint": "(25x0, 2x1, 3x2, 3x1, 16x0, 1x1, 6x3, 2x1, 5x2, 3x1, 7x0, 1x1, 6x3, 1x1, 8x4, 2x1, 2x2, 2x1, 2x0, 1x2, 6x3, 1x5, 1x4, 5x6, 2x4, 1x1, 4x4, 1x1, 2x0, 1x1, 6x3, 1x1, 8x4, 1x5, 4x4, 1x2, 2x0, 3x1, 1x5, 4x1, 8x4, 1x1, 4x4, 1x1, 2x0, 1x1, 6x3, 3x1, 1x5, 6x1, 1x5, 4x1, 2x0, 1x1, 6x3, 1x5, 13x7, 1x2, 2x0, 8x1, 13x7, 1x2, 2x0, 1x1, 6x4, 1x1, 5x8, 2x7, 7x1, 2x0, 1x2, 1x4, 4x9, 1x4, 1x2, 1x10, 2x11, 1x10, 1x8, 2x7, 1x1, 5x4, 1x2, 2x0, 1x2, 1x4, 4x9, 1x4, 1x2, 1x8, 1x10, 1x11, 2x8, 2x7, 1x1, 1x4, 3x12, 1x4, 1x2, 2x0, 1x2, 1x4, 4x9, 1x4, 1x2, 3x8, 1x13, 1x8, 2x7, 1x1, 1x4, 3x12, 1x4, 1x2, 2x0, 1x1, 1x4, 4x9, 1x4, 1x1, 5x10, 2x7, 1x1, 5x4, 1x1, 2x0, 1x1, 1x4, 4x9, 1x4, 3x1, 1x2, 2x1, 2x7, 3x1, 1x5, 3x1, 2x0, 1x1, 1x4, 4x9, 1x4, 1x5, 3x4, 1x1, 4x7, 2x6, 3x7, 1x2, 2x0, 1x2, 1x4, 4x9, 1x4, 1x1, 3x4, 1x5, 4x7, 2x6, 3x7, 1x2, 2x0, 1x2, 1x4, 4x9, 1x4, 1x1, 3x4, 1x1, 4x7, 2x6, 3x7, 1x1, 2x0, 1x2, 1x4, 4x9, 1x4, 1x1, 3x4, 2x1, 2x2, 1x1, 2x5, 1x1, 1x2, 2x1, 2x0, 1x1, 6x4, 2x1, 2x2, 1x1, 4x0, 2x8, 6x0, 2x1, 4x4, 2x1, 8x0, 2x8, 7x0, 2x1, 3x2, 1x1, 9x0, 2x8, 22x0, 2x8, 5x0)",
+                "objects": "(2x0, 1x14, 1x15, 1x0, 1x16, 1x0, 2x15, 1x0, 1x15, 2x0, 1x17, 3x18, 1x14, 1x0, 1x18, 1x15, 2x0, 1x17, 10x0, 1x16, 1x17, 1x15, 2x0, 1x16, 2x0, 1x17, 7x0, 1x19, 3x20, 1x21, 1x22, 10x0, 1x18, 1x14, 1x15, 1x17, 2x0, 1x23, 6x0, 1x19, 1x0, 1x24, 1x0, 3x25, 2x0, 1x26, 6x0, 1x16, 4x0, 2x27, 4x0, 5x27, 3x0, 1x28, 1x29, 1x30, 1x28, 1x0, 1x17, 1x18, 1x0, 1x31, 3x0, 1x32, 1x19, 3x0, 3x25, 7x0, 1x27, 1x0, 1x18, 9x0, 1x33, 3x0, 1x33, 2x0, 1x34, 3x0, 1x28, 2x0, 1x18, 2x0, 1x35, 2x0, 1x19, 1x32, 19x0, 1x36, 6x0, 1x37, 4x0, 1x24, 5x0, 1x38, 1x26, 1x0, 1x17, 21x0, 1x26, 2x0, 1x23, 1x0, 1x24, 1x0, 1x39, 1x0, 1x40, 1x24, 1x0, 1x41, 1x0, 1x41, 1x0, 1x41, 9x0, 1x14, 4x0, 1x25, 4x0, 1x15, 2x0, 1x17, 4x0, 1x24, 1x28, 1x21, 1x28, 1x24, 2x0, 1x17, 9x0, 1x17, 2x0, 1x41, 4x0, 1x42, 1x27, 1x42, 3x0, 1x15, 25x0, 1x26, 6x0, 1x43, 1x17, 1x26, 1x15, 1x41, 3x0, 1x44, 3x0, 1x34, 1x0, 1x23, 1x18, 22x0, 1x17, 1x18, 1x0, 1x42, 7x0, 1x38, 1x45, 1x0, 1x36, 2x0, 1x37, 3x0, 2x46, 2x0, 1x23, 1x0, 1x27, 20x0, 1x15, 2x0, 1x42, 6x0, 1x33, 3x0, 1x24, 2x0, 1x26, 2x0, 1x26, 1x0, 1x24, 4x0, 1x26, 4x0, 1x26, 1x0, 1x45, 14x0, 1x14, 6x0, 1x37, 5x0, 1x15, 1x17, 1x0, 1x26, 2x0, 1x26, 1x17, 1x15, 1x47, 1x17, 3x0, 1x24, 5x0, 1x17, 1x0, 1x15, 1x0, 1x15, 2x0, 1x37, 2x0, 1x15, 1x17, 1x0, 1x47, 2x0, 1x47, 6x0, 1x17, 1x0, 1x26, 2x0, 1x26, 1x17, 5x0, 1x17, 1x0, 1x47, 1x14, 1x18, 15x47, 1x41, 2x0, 1x41, 3x47, 1x17)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "palace_wall"},
+                    {"tile_group": "fine_window"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "w_floor"},
+                    {"tile": "fine_door_c"},
+                    {"tile": "carpet_red"},
+                    {"tile": "palace_floor"},
+                    {"tile": "road_flagstone"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "grass"},
+                    {"tile": "shallow_water"},
+                    {"tile": "carpet_purple"},
+                    {"tile": "fountain"},
+                    {"tile": "tree_birch"},
+                    {"tile": "bush"},
+                    {"tile": "tree_poplar"},
+                    {"tile": "flower"},
+                    {"tile": "fern"},
+                    {"tile": "shelf_small"},
+                    {"tile": "bar"},
+                    {"tile": "fireplace"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "tree_oak"},
+                    {"tile": "candelabra"},
+                    {"tile": "dining_chair"},
+                    {"tile": "topiary"},
+                    {"tile": "table"},
+                    {"tile": "bookcase"},
+                    {"tile": "writing_desk"},
+                    {"tile": "globe"},
+                    {"tile": "bed"},
+                    {"tile": "barrel"},
+                    {"tile": "display_case"},
+                    {"tile": "grandfather_clock"},
+                    {"tile": "stairs_down"},
+                    {"tile": "coat_rack"},
+                    {"tile": "statue_bust"},
+                    {"tile": "mannequin"},
+                    {"tile": "harpsichord"},
+                    {"tile": "harp"},
+                    {"tile": "pillar"},
+                    {"tile": "armchair"},
+                    {"tile": "tree_palm"},
+                    {"tile": "art_canvas"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "stairs_up"},
+                    {"tile": "hedge"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 12, 9 ], [ 4, 5 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "dialogue_id": "guard",
+                        "entity": "human",
+                        "job": "guard",
+                        "positions": [ [ 15, 20 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 19, 13 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "armor_common",
+                        "positions": [ [ 10, 16 ], [ 20, 8 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "feast_table",
+                        "positions": [ [ 10, 4 ], [ 11, 4 ], [ 12, 4 ], [ 13, 4 ], [ 14, 4 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_crockery",
+                        "positions": [ [ 2, 2 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 5, 7 ], [ 7, 3 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pans",
+                        "positions": [ [ 7, 2 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_sundries",
+                        "positions": [ [ 7, 5 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 17 ], [ 11, 13 ], [ 12, 10 ], [ 15, 5 ], [ 17, 18 ], [ 17, 22 ], [ 17, 9 ], [ 19, 14 ], [ 19, 5 ], [ 20, 5 ], [ 3, 17 ], [ 5, 12 ], [ 5, 19 ], [ 6, 16 ], [ 9, 5 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 5 ], [ 11, 18 ], [ 12, 11 ], [ 12, 6 ], [ 13, 9 ], [ 15, 13 ], [ 16, 17 ], [ 20, 9 ], [ 4, 20 ], [ 4, 3 ], [ 4, 5 ], [ 6, 3 ], [ 6, 5 ], [ 7, 14 ], [ 7, 8 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 18, 12 ], [ 20, 13 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 2, 5 ], [ 4, 8 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(25x0, 2x1, 3x2, 3x1, 16x0, 1x1, 6x3, 2x1, 2x2, 1x1, 2x2, 3x1, 7x0, 1x1, 6x3, 1x1, 3x4, 1x1, 4x4, 1x1, 5x5, 2x0, 1x2, 6x3, 1x1, 1x4, 2x6, 1x1, 1x4, 2x7, 1x4, 1x1, 5x5, 2x0, 1x1, 6x3, 1x1, 3x4, 1x1, 4x4, 1x8, 5x5, 2x0, 4x1, 1x8, 3x1, 3x4, 1x1, 4x4, 1x1, 5x5, 2x0, 1x1, 6x4, 2x1, 1x8, 3x1, 1x8, 5x1, 1x8, 2x1, 2x0, 1x2, 6x4, 1x8, 13x4, 1x2, 2x0, 1x1, 6x4, 1x1, 13x4, 1x2, 2x0, 3x1, 1x8, 4x1, 4x2, 1x1, 2x4, 3x1, 1x8, 3x1, 2x0, 1x1, 6x4, 1x1, 4x0, 1x2, 2x4, 1x1, 5x4, 1x1, 2x0, 1x2, 6x4, 1x2, 4x0, 1x2, 2x4, 1x1, 1x4, 3x6, 1x4, 1x2, 2x0, 2x1, 1x8, 5x1, 4x0, 1x2, 2x4, 1x1, 1x4, 3x6, 1x4, 1x2, 2x0, 1x1, 6x4, 1x1, 4x0, 1x2, 2x4, 1x8, 5x4, 1x1, 2x0, 1x2, 1x4, 4x9, 1x4, 2x1, 2x2, 2x1, 2x4, 7x1, 2x0, 1x1, 1x4, 4x9, 1x4, 1x1, 3x4, 1x1, 9x4, 1x2, 2x0, 1x2, 1x4, 4x9, 5x4, 1x1, 2x4, 4x10, 3x4, 1x2, 2x0, 1x1, 1x4, 4x9, 1x4, 1x1, 3x4, 1x1, 2x4, 4x10, 3x4, 1x1, 2x0, 1x2, 1x4, 4x9, 1x4, 1x1, 3x4, 2x1, 7x2, 2x1, 2x0, 1x1, 6x4, 5x1, 12x0, 2x1, 4x4, 2x1, 17x0, 2x1, 3x2, 1x1, 40x0)",
+                "objects": "(50x0, 1x11, 4x0, 1x11, 18x0, 1x12, 1x0, 3x13, 2x0, 1x14, 2x15, 1x0, 1x15, 1x14, 1x0, 1x16, 1x0, 5x17, 5x0, 3x13, 3x0, 2x15, 1x0, 1x15, 8x0, 1x17, 3x0, 1x16, 4x0, 1x18, 1x0, 1x19, 3x0, 1x20, 8x0, 1x17, 10x0, 1x21, 3x0, 1x21, 2x0, 1x20, 1x0, 1x12, 2x0, 1x12, 1x17, 5x0, 1x20, 2x0, 1x20, 25x0, 1x11, 7x0, 1x22, 1x23, 2x0, 1x12, 4x0, 1x11, 18x0, 1x12, 28x0, 1x16, 3x0, 1x14, 1x16, 9x0, 2x20, 1x0, 2x20, 9x0, 1x24, 9x0, 1x20, 3x0, 1x25, 22x0, 1x19, 7x0, 1x14, 2x15, 13x0, 1x26, 1x20, 7x0, 2x15, 19x0, 1x21, 2x0, 2x27, 2x0, 1x27, 2x21, 1x0, 1x23, 6x0, 2x28, 10x0, 1x20, 2x0, 1x19, 14x0, 1x19, 4x0, 1x12, 3x0, 1x26, 1x0, 1x11, 2x0, 1x19, 1x29, 1x19, 2x0, 1x30, 4x0, 1x29, 4x0, 1x16, 1x0, 1x31, 16x0, 1x19, 4x0, 1x16, 19x0, 1x11, 1x0, 1x23, 66x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "palace_wall"},
+                    {"tile_group": "fine_window"},
+                    {"tile": "palace_floor"},
+                    {"tile": "w_floor"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "carpet_green"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "fine_door_c"},
+                    {"tile": "carpet_purple"},
+                    {"tile": "carpet_red"},
+                    {"tile": "candelabra"},
+                    {"tile": "topiary"},
+                    {"tile": "bathtub"},
+                    {"tile": "dresser"},
+                    {"tile": "noble_bed"},
+                    {"tile": "wardrobe"},
+                    {"tile": "balustrade"},
+                    {"tile": "coat_rack"},
+                    {"tile": "armchair"},
+                    {"tile": "bookcase"},
+                    {"tile": "display_case"},
+                    {"tile": "art_canvas"},
+                    {"tile": "statue_bust"},
+                    {"tile": "mannequin"},
+                    {"tile": "telescope"},
+                    {"tile": "writing_desk"},
+                    {"tile": "chest"},
+                    {"tile": "stairs_down"},
+                    {"tile": "table"},
+                    {"tile": "harp"},
+                    {"tile": "globe"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 13, 9 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 6, 18 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity_group": "noble_family_extra",
+                        "positions": [ [ 11, 5 ], [ 15, 5 ], [ 18, 13 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 10, 3 ], [ 11, 3 ], [ 13, 3 ], [ 5, 14 ], [ 6, 14 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 5 ], [ 12, 9 ], [ 14, 12 ], [ 14, 17 ], [ 14, 5 ], [ 16, 18 ], [ 18, 13 ], [ 18, 18 ], [ 19, 12 ], [ 19, 5 ], [ 2, 18 ], [ 20, 13 ], [ 20, 4 ], [ 3, 5 ], [ 4, 17 ], [ 5, 20 ], [ 5, 5 ], [ 6, 12 ], [ 7, 8 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 11, 5 ], [ 15, 14 ], [ 16, 5 ], [ 17, 9 ], [ 18, 12 ], [ 19, 17 ], [ 3, 15 ], [ 3, 4 ], [ 4, 8 ], [ 5, 12 ], [ 6, 5 ], [ 7, 17 ], [ 7, 9 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 11, 9 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "2": {
+                "blueprint": "(25x0, 8x1, 16x0, 17x1, 7x0, 17x1, 7x0, 17x1, 7x0, 17x1, 7x0, 17x1, 7x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 8x1, 4x0, 10x1, 2x0, 8x1, 4x0, 10x1, 2x0, 8x1, 4x0, 10x1, 2x0, 8x1, 4x0, 10x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 12x1, 12x0, 8x1, 17x0, 6x1, 40x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"}
+                ]
+            }
+        },
+        "loot_set": "noble",
+        "size": [
+            24.0,
+            24.0
+        ],
+        "type": "noble_house"
+    },
+    {
+        "dungeon_room": {
+            "entrances": [
+                "north",
+                "east",
+                "south",
+                "west"
+            ]
+        },
+        "id": "noble_house_3",
+        "levels": {
+            "-1": {
+                "blueprint": "(169x0, 14x1, 10x0, 1x1, 4x2, 1x1, 7x3, 1x1, 10x0, 1x1, 4x2, 1x1, 7x3, 1x1, 10x0, 1x1, 4x2, 1x4, 7x3, 1x1, 10x0, 1x1, 4x2, 1x1, 7x3, 1x1, 10x0, 1x1, 4x2, 1x1, 7x3, 1x1, 10x0, 1x1, 4x2, 9x1, 10x0, 3x1, 1x4, 3x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 7x1, 136x0)",
+                "objects": "(194x0, 1x5, 1x0, 1x6, 1x7, 1x0, 1x8, 1x9, 1x0, 1x8, 1x0, 1x9, 1x8, 37x0, 1x10, 1x11, 21x0, 1x12, 4x0, 1x8, 1x9, 4x0, 1x8, 12x0, 1x13, 2x0, 1x14, 4x0, 2x15, 1x16, 13x0, 1x17, 2x0, 1x12, 44x0, 2x18, 1x0, 2x18, 43x0, 1x14, 1x12, 1x19, 1x12, 1x7, 161x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "stone_brick_wall"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "stairs_up"},
+                    {"tile": "fireplace"},
+                    {"tile": "shelf_small"},
+                    {"tile": "bed"},
+                    {"tile": "dresser"},
+                    {"tile": "dining_chair"},
+                    {"tile": "table"},
+                    {"tile": "barrel"},
+                    {"tile": "spinning_wheel"},
+                    {"tile": "grain_sack"},
+                    {"tile": "wardrobe"},
+                    {"tile": "chest"},
+                    {"tile": "coat_rack"},
+                    {"tile": "barrel_wine"},
+                    {"tile": "w_crate"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 10, 10 ], [ 3, 9 ], [ 5, 11 ], [ 5, 16 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "tableware",
+                        "positions": [ [ 4, 10 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "storage_common",
+                        "positions": [ [ 4, 17 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_crockery",
+                        "positions": [ [ 5, 8 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 6, 17 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 11 ], [ 3, 12 ], [ 3, 16 ], [ 4, 16 ], [ 4, 9 ], [ 5, 12 ], [ 5, 16 ], [ 5, 9 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 10, 8 ], [ 13, 11 ], [ 13, 8 ], [ 7, 11 ], [ 7, 8 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "0": {
+                "blueprint": "(25x0, 2x1, 2x2, 2x1, 3x2, 2x1, 13x0, 1x1, 4x3, 1x1, 4x4, 1x1, 2x0, 6x5, 5x0, 1x2, 4x3, 1x1, 4x4, 1x2, 2x0, 1x5, 1x0, 2x6, 1x0, 1x5, 5x0, 1x2, 4x3, 1x7, 1x4, 2x8, 1x4, 1x2, 2x0, 1x5, 1x0, 3x6, 1x0, 2x5, 3x0, 1x2, 4x3, 1x1, 1x4, 2x8, 1x4, 1x2, 2x0, 2x5, 1x0, 2x6, 6x0, 1x1, 4x3, 1x1, 4x4, 1x1, 3x0, 1x5, 9x0, 2x1, 1x7, 3x1, 4x4, 1x7, 8x5, 5x0, 1x1, 4x3, 2x1, 1x7, 7x1, 9x0, 1x1, 4x3, 1x7, 4x9, 2x1, 2x9, 1x1, 5x2, 2x1, 2x0, 6x1, 8x9, 1x7, 6x4, 1x1, 2x0, 6x1, 8x9, 1x1, 1x4, 4x10, 1x4, 1x1, 2x0, 1x1, 2x9, 1x1, 1x9, 1x1, 2x7, 4x1, 2x9, 1x1, 1x4, 4x10, 1x4, 1x1, 2x0, 1x1, 7x9, 4x1, 2x9, 1x1, 1x4, 4x10, 1x4, 1x1, 2x0, 1x1, 10x9, 1x1, 2x9, 1x1, 1x4, 4x10, 1x4, 1x1, 2x0, 1x2, 2x9, 1x1, 1x9, 3x11, 3x9, 1x1, 2x9, 1x1, 6x4, 1x2, 2x0, 1x2, 2x9, 1x1, 1x9, 3x11, 3x9, 1x1, 2x9, 8x1, 2x0, 1x2, 2x9, 1x1, 1x9, 3x11, 3x9, 1x7, 6x8, 3x9, 1x2, 2x0, 1x1, 10x9, 1x1, 6x8, 3x9, 1x2, 2x0, 1x1, 8x9, 3x1, 4x9, 2x8, 3x9, 1x1, 2x0, 4x1, 4x2, 4x1, 4x9, 2x8, 3x9, 1x1, 6x0, 3x5, 4x0, 3x1, 2x9, 2x8, 1x9, 3x1, 6x0, 4x5, 5x0, 2x1, 1x2, 2x7, 1x2, 1x1, 20x0, 2x5, 5x0)",
+                "objects": "(3x0, 1x12, 1x0, 1x13, 2x0, 1x14, 1x0, 1x14, 2x0, 1x13, 1x14, 3x12, 1x13, 1x15, 2x0, 1x15, 18x0, 1x15, 1x0, 1x14, 1x12, 3x0, 1x16, 1x0, 1x17, 1x18, 1x19, 1x18, 1x0, 1x20, 2x0, 1x21, 1x0, 1x15, 1x14, 6x0, 1x22, 1x14, 1x0, 1x16, 1x12, 1x0, 1x18, 2x0, 1x17, 7x0, 1x22, 1x0, 1x14, 2x0, 1x14, 1x0, 1x14, 1x15, 1x12, 1x0, 1x15, 2x0, 2x23, 16x0, 1x24, 1x15, 2x12, 6x0, 1x25, 2x23, 1x25, 1x0, 1x14, 1x15, 2x0, 1x14, 2x0, 1x26, 1x15, 1x22, 1x15, 1x0, 1x16, 1x0, 1x27, 2x0, 1x28, 6x0, 1x26, 1x0, 1x14, 1x0, 1x14, 2x29, 2x14, 1x0, 1x15, 8x0, 1x26, 12x0, 1x14, 1x15, 4x0, 1x30, 2x0, 1x31, 11x0, 1x14, 1x15, 1x14, 1x26, 2x14, 3x0, 1x17, 1x0, 1x31, 2x0, 1x32, 1x0, 1x33, 1x34, 2x0, 2x35, 8x0, 1x36, 1x14, 17x0, 1x37, 1x0, 1x26, 20x0, 1x25, 1x0, 2x25, 5x0, 2x20, 1x0, 1x20, 11x0, 4x23, 2x0, 1x12, 6x0, 1x38, 7x0, 1x32, 2x0, 4x23, 2x0, 1x12, 1x16, 9x0, 2x26, 6x0, 1x25, 5x0, 1x14, 2x0, 1x39, 12x0, 1x34, 4x0, 1x21, 1x0, 1x13, 1x14, 2x0, 1x39, 20x0, 1x36, 2x0, 1x39, 15x0, 1x34, 1x19, 2x0, 1x15, 20x0, 1x23, 1x39, 1x0, 1x14, 2x0, 1x32, 2x23, 4x0, 1x32, 3x0, 1x38, 2x0, 1x26, 4x0, 1x40, 1x0, 1x12, 1x13, 12x0, 1x38, 7x0, 1x26, 3x0, 1x41, 1x14, 1x15, 4x0, 1x26, 1x0, 2x29, 3x0, 1x32, 9x0, 1x41, 1x14, 1x0, 1x15, 4x0, 1x15, 1x0, 1x14, 1x26, 8x0, 1x14, 1x41, 2x0, 15x41, 1x42, 2x0, 1x42, 3x41, 1x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "palace_wall"},
+                    {"tile_group": "fine_window"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "w_floor"},
+                    {"tile": "road_flagstone"},
+                    {"tile": "shallow_water"},
+                    {"tile": "fine_door_c"},
+                    {"tile": "carpet_red"},
+                    {"tile": "palace_floor"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "carpet_green"},
+                    {"tile": "fern"},
+                    {"tile": "tree_oak"},
+                    {"tile": "flower"},
+                    {"tile": "bush"},
+                    {"tile": "tree_birch"},
+                    {"tile": "shelf_small"},
+                    {"tile": "bar"},
+                    {"tile": "fireplace"},
+                    {"tile": "bookcase"},
+                    {"tile": "display_case"},
+                    {"tile": "tree_palm"},
+                    {"tile": "table"},
+                    {"tile": "statue_body"},
+                    {"tile": "dining_chair"},
+                    {"tile": "topiary"},
+                    {"tile": "bed"},
+                    {"tile": "barrel"},
+                    {"tile": "pew"},
+                    {"tile": "stairs_down"},
+                    {"tile": "grain_sack"},
+                    {"tile": "statue_bust"},
+                    {"tile": "art_canvas"},
+                    {"tile": "candelabra"},
+                    {"tile": "stairs_up"},
+                    {"tile": "tree_poplar"},
+                    {"tile": "grandfather_clock"},
+                    {"tile": "mannequin"},
+                    {"tile": "armchair"},
+                    {"tile": "coat_rack"},
+                    {"tile": "hedge"},
+                    {"tile": "pillar"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 10, 10 ], [ 4, 3 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "dialogue_id": "guard",
+                        "entity": "human",
+                        "job": "guard",
+                        "positions": [ [ 19, 21 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 20, 19 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "armor_common",
+                        "positions": [ [ 13, 19 ], [ 13, 20 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "feast_table",
+                        "positions": [ [ 17, 12 ], [ 17, 13 ], [ 18, 12 ], [ 18, 13 ], [ 19, 12 ], [ 19, 13 ], [ 20, 12 ], [ 20, 13 ], [ 8, 5 ], [ 9, 5 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_crockery",
+                        "positions": [ [ 2, 2 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 2, 9 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pans",
+                        "positions": [ [ 5, 3 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 5 ], [ 11, 10 ], [ 14, 4 ], [ 15, 19 ], [ 16, 7 ], [ 17, 6 ], [ 19, 11 ], [ 20, 18 ], [ 20, 4 ], [ 20, 5 ], [ 4, 19 ], [ 5, 18 ], [ 6, 17 ], [ 7, 16 ], [ 7, 18 ], [ 7, 5 ], [ 9, 16 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 12, 10 ], [ 13, 13 ], [ 14, 19 ], [ 15, 6 ], [ 17, 14 ], [ 20, 19 ], [ 21, 13 ], [ 3, 15 ], [ 3, 5 ], [ 4, 3 ], [ 5, 13 ], [ 5, 2 ], [ 5, 4 ], [ 9, 3 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 2, 6 ], [ 3, 9 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 21, 18 ], [ 3, 18 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(25x0, 2x1, 2x2, 2x1, 5x3, 13x0, 1x1, 4x4, 1x1, 5x3, 13x0, 1x2, 4x4, 1x1, 5x3, 13x0, 1x2, 4x4, 1x1, 5x3, 13x0, 1x2, 4x4, 1x1, 5x3, 13x0, 1x1, 4x4, 1x1, 5x3, 13x0, 2x1, 1x5, 3x1, 5x3, 13x0, 1x1, 4x6, 3x1, 1x5, 6x1, 9x0, 1x1, 4x6, 1x5, 8x6, 2x1, 2x2, 1x1, 1x2, 2x1, 2x0, 1x2, 4x6, 1x1, 7x6, 1x1, 7x6, 1x1, 2x0, 6x1, 1x5, 4x1, 2x6, 1x1, 7x6, 1x1, 2x0, 4x1, 4x6, 3x1, 2x6, 1x1, 1x6, 2x7, 1x6, 2x8, 1x6, 1x1, 2x0, 3x1, 6x6, 2x1, 2x6, 1x1, 1x6, 2x7, 1x6, 2x8, 1x6, 1x2, 2x0, 2x1, 2x6, 3x7, 3x6, 1x1, 2x6, 2x1, 1x5, 3x1, 1x5, 2x1, 2x0, 1x2, 3x6, 4x7, 2x6, 1x1, 10x6, 1x2, 2x0, 1x2, 3x6, 4x7, 2x6, 5x1, 1x5, 3x1, 1x5, 2x1, 2x0, 1x2, 3x6, 4x7, 2x6, 2x1, 6x6, 1x1, 2x4, 1x2, 2x0, 1x1, 3x6, 3x7, 3x6, 2x1, 6x6, 1x1, 2x4, 1x2, 2x0, 3x1, 6x6, 3x1, 1x6, 4x9, 1x6, 4x1, 2x0, 4x1, 3x2, 5x1, 1x6, 4x9, 4x6, 1x1, 13x0, 3x1, 5x6, 3x1, 15x0, 2x1, 4x2, 1x1, 27x0)",
+                "objects": "(31x0, 5x10, 14x0, 1x11, 1x0, 1x12, 1x13, 2x0, 2x14, 1x0, 1x10, 15x0, 2x15, 6x0, 1x10, 15x0, 2x15, 6x0, 1x10, 15x0, 2x15, 6x0, 1x10, 14x0, 1x16, 8x0, 1x10, 19x0, 1x11, 2x0, 1x11, 1x10, 14x0, 1x17, 2x0, 1x17, 26x0, 1x18, 1x0, 1x13, 2x0, 2x19, 11x0, 1x20, 1x13, 11x0, 2x21, 1x20, 1x13, 1x0, 1x22, 1x23, 17x0, 2x21, 4x0, 1x24, 7x0, 2x17, 1x0, 1x17, 19x0, 1x17, 4x0, 1x17, 5x0, 1x12, 3x0, 1x25, 7x0, 1x17, 6x0, 1x17, 34x0, 1x11, 7x0, 1x22, 1x26, 1x13, 29x0, 2x21, 1x20, 2x0, 1x27, 2x0, 1x28, 4x0, 1x17, 4x0, 1x29, 5x0, 2x21, 13x0, 1x17, 4x0, 1x17, 3x0, 1x18, 4x0, 1x25, 18x0, 1x13, 6x0, 1x22, 1x26, 18x0, 1x22, 1x23, 54x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "palace_wall"},
+                    {"tile_group": "fine_window"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "palace_floor"},
+                    {"tile": "fine_door_c"},
+                    {"tile": "w_floor"},
+                    {"tile": "carpet_green"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "carpet_purple"},
+                    {"tile": "balustrade"},
+                    {"tile": "topiary"},
+                    {"tile": "wardrobe"},
+                    {"tile": "candelabra"},
+                    {"tile": "pew"},
+                    {"tile": "bathtub"},
+                    {"tile": "coat_rack"},
+                    {"tile": "bookcase"},
+                    {"tile": "statue_bust"},
+                    {"tile": "stairs_down"},
+                    {"tile": "dresser"},
+                    {"tile": "noble_bed"},
+                    {"tile": "armchair"},
+                    {"tile": "table"},
+                    {"tile": "globe"},
+                    {"tile": "grandfather_clock"},
+                    {"tile": "writing_desk"},
+                    {"tile": "display_case"},
+                    {"tile": "toilet"},
+                    {"tile": "telescope"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 16, 19 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 9, 10 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity_group": "noble_family_extra",
+                        "positions": [ [ 17, 12 ], [ 20, 11 ], [ 8, 16 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 10 ], [ 15, 12 ], [ 15, 21 ], [ 16, 15 ], [ 17, 18 ], [ 19, 21 ], [ 21, 13 ], [ 21, 20 ], [ 4, 16 ], [ 4, 6 ], [ 5, 16 ], [ 5, 9 ], [ 6, 15 ], [ 6, 19 ], [ 8, 13 ], [ 8, 3 ], [ 8, 5 ], [ 9, 7 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 12, 12 ], [ 15, 17 ], [ 17, 13 ], [ 17, 15 ], [ 2, 4 ], [ 20, 13 ], [ 20, 18 ], [ 4, 10 ], [ 4, 8 ], [ 7, 14 ], [ 9, 6 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 13, 17 ], [ 14, 17 ], [ 15, 10 ], [ 16, 10 ], [ 21, 10 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 9, 10 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "2": {
+                "blueprint": "(25x0, 6x1, 18x0, 6x1, 18x0, 6x1, 18x0, 6x1, 18x0, 6x1, 18x0, 6x1, 18x0, 6x1, 18x0, 15x1, 9x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 13x0, 11x1, 15x0, 7x1, 27x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"}
+                ]
+            }
+        },
+        "loot_set": "noble",
+        "size": [
+            24.0,
+            24.0
+        ],
+        "type": "noble_house"
+    },
+    {
+        "dungeon_room": {
+            "entrances": [
+                "north",
+                "east",
+                "south",
+                "west"
+            ]
+        },
+        "id": "noble_house_4",
+        "levels": {
+            "-1": {
+                "blueprint": "(60x0, 11x1, 8x0, 6x1, 9x2, 1x1, 8x0, 1x1, 4x2, 1x1, 9x2, 1x1, 8x0, 1x1, 4x2, 1x3, 9x2, 1x1, 8x0, 1x1, 4x2, 1x1, 9x2, 1x1, 8x0, 8x1, 1x3, 7x1, 13x0, 1x1, 7x4, 1x1, 15x0, 1x1, 7x4, 1x1, 15x0, 1x1, 7x4, 1x1, 15x0, 1x1, 7x4, 1x1, 15x0, 9x1, 267x0)",
+                "objects": "(85x0, 1x5, 1x6, 1x0, 1x7, 1x0, 1x8, 1x0, 1x9, 11x0, 2x10, 1x0, 1x10, 27x0, 1x11, 2x12, 3x0, 1x13, 10x0, 1x7, 1x14, 1x5, 1x13, 1x0, 1x7, 7x0, 1x15, 39x0, 1x16, 1x17, 2x0, 1x16, 1x0, 1x16, 65x0, 1x16, 1x17, 1x0, 1x16, 1x0, 2x18, 292x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "stone_brick_wall"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "w_floor"},
+                    {"tile": "shelf_small"},
+                    {"tile": "fireplace"},
+                    {"tile": "barrel"},
+                    {"tile": "spinning_wheel"},
+                    {"tile": "stairs_up"},
+                    {"tile": "barrel_wine"},
+                    {"tile": "dining_chair"},
+                    {"tile": "table"},
+                    {"tile": "grain_sack"},
+                    {"tile": "w_crate"},
+                    {"tile": "coat_rack"},
+                    {"tile": "bed"},
+                    {"tile": "dresser"},
+                    {"tile": "wardrobe"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 10, 5 ], [ 15, 10 ], [ 16, 4 ], [ 18, 6 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 10, 6 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_crockery",
+                        "positions": [ [ 13, 3 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "tableware",
+                        "positions": [ [ 16, 5 ], [ 17, 5 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "storage_common",
+                        "positions": [ [ 9, 6 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 4 ], [ 11, 5 ], [ 14, 4 ], [ 15, 6 ], [ 17, 10 ], [ 17, 4 ], [ 17, 6 ], [ 18, 4 ], [ 9, 5 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 13, 11 ], [ 13, 8 ], [ 16, 11 ], [ 17, 8 ], [ 19, 8 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "0": {
+                "blueprint": "(28x0, 2x1, 4x2, 2x1, 15x0, 2x1, 1x3, 2x4, 3x3, 4x1, 3x2, 3x1, 1x2, 1x1, 3x0, 2x1, 1x3, 6x4, 1x3, 2x1, 5x4, 1x1, 2x4, 1x1, 2x0, 2x1, 1x3, 2x4, 2x5, 2x4, 2x3, 1x1, 6x4, 1x1, 2x4, 1x1, 2x0, 1x2, 1x3, 2x4, 4x5, 2x4, 1x3, 1x1, 6x4, 1x6, 2x4, 1x1, 2x0, 1x2, 1x3, 3x4, 4x5, 2x4, 1x1, 6x4, 1x1, 2x4, 1x1, 2x0, 2x1, 3x3, 6x4, 4x1, 1x6, 6x1, 2x0, 4x1, 2x2, 3x1, 2x6, 3x1, 7x7, 1x2, 2x0, 1x1, 1x7, 4x8, 1x7, 1x1, 5x9, 1x1, 1x7, 5x8, 1x7, 1x2, 2x0, 1x2, 1x7, 4x8, 1x7, 1x1, 5x9, 1x6, 1x7, 5x8, 1x7, 1x2, 2x0, 1x2, 6x7, 1x6, 5x9, 1x1, 1x7, 5x8, 1x7, 1x2, 2x0, 1x2, 6x7, 1x1, 5x9, 1x1, 1x7, 5x8, 1x7, 1x1, 2x0, 1x1, 6x7, 1x1, 5x9, 9x1, 2x0, 3x1, 1x6, 4x1, 5x9, 1x6, 4x8, 3x9, 1x1, 2x0, 1x1, 4x7, 4x1, 3x2, 2x1, 2x9, 2x8, 3x9, 1x2, 2x0, 1x2, 1x7, 2x10, 1x7, 1x1, 7x0, 1x1, 2x9, 2x8, 3x9, 1x2, 2x0, 1x2, 1x7, 2x10, 1x7, 1x2, 7x0, 1x2, 2x9, 2x8, 3x9, 1x2, 2x0, 1x2, 1x7, 2x10, 1x7, 1x2, 1x0, 6x11, 1x6, 4x8, 3x9, 1x1, 2x0, 1x1, 1x7, 2x10, 1x7, 1x1, 1x0, 6x11, 1x6, 4x8, 3x9, 1x1, 2x0, 1x1, 4x7, 1x1, 1x0, 2x11, 4x0, 2x1, 5x9, 2x1, 2x0, 2x1, 2x7, 2x1, 1x0, 2x11, 5x0, 2x1, 3x2, 2x1, 4x0, 2x1, 1x2, 1x1, 2x0, 2x11, 22x0, 2x11, 14x0)",
+                "objects": "(1x12, 1x13, 2x0, 1x14, 1x0, 1x15, 1x12, 1x0, 1x16, 1x14, 2x0, 1x15, 1x16, 1x12, 1x0, 1x14, 2x0, 1x14, 1x16, 3x0, 1x16, 1x12, 12x0, 1x16, 1x12, 2x0, 1x16, 2x0, 1x12, 2x0, 1x12, 3x0, 1x17, 2x0, 1x16, 1x12, 1x17, 12x0, 1x12, 1x16, 3x0, 1x18, 6x0, 1x16, 2x0, 1x19, 1x20, 1x21, 1x22, 1x20, 1x0, 1x23, 1x19, 2x0, 1x14, 2x0, 1x12, 6x0, 1x24, 1x12, 1x0, 1x19, 7x0, 1x25, 4x0, 1x17, 8x0, 1x16, 3x0, 2x26, 4x0, 1x19, 2x0, 1x12, 1x0, 1x16, 10x0, 1x27, 4x0, 1x25, 1x0, 1x28, 1x29, 1x0, 1x12, 3x0, 2x30, 1x12, 33x0, 1x31, 2x0, 1x32, 1x0, 1x33, 3x0, 1x13, 1x0, 1x31, 1x0, 1x34, 1x35, 1x0, 1x31, 1x0, 1x36, 2x0, 2x37, 4x0, 1x35, 4x0, 1x12, 2x0, 1x36, 2x0, 1x38, 10x0, 1x35, 3x26, 3x0, 1x14, 17x0, 3x26, 1x35, 2x0, 1x12, 3x0, 3x30, 9x0, 1x24, 1x35, 3x26, 3x0, 1x16, 2x0, 1x39, 4x0, 1x39, 25x0, 1x36, 9x0, 1x31, 1x0, 1x40, 2x0, 1x12, 1x0, 1x39, 1x21, 1x0, 1x41, 9x0, 1x24, 4x0, 1x26, 2x0, 1x16, 1x13, 6x0, 1x24, 1x12, 1x16, 1x0, 1x12, 1x16, 1x24, 1x0, 1x42, 4x0, 1x26, 1x43, 2x0, 1x14, 2x0, 1x43, 1x26, 1x43, 1x0, 1x16, 2x0, 1x12, 1x0, 1x24, 7x0, 1x26, 3x0, 1x14, 6x0, 1x12, 16x0, 1x12, 6x0, 1x16, 11x0, 1x44, 1x0, 1x45, 1x0, 1x16, 2x0, 1x32, 2x0, 1x26, 1x0, 1x24, 2x0, 1x36, 1x12, 1x16, 1x24, 2x0, 1x46, 2x0, 1x36, 1x24, 2x0, 1x15, 1x12, 6x0, 1x12, 2x0, 1x12, 1x16, 1x0, 1x12, 1x36, 10x0, 1x47, 4x0, 1x16, 1x12, 2x0, 1x24, 1x0, 1x16, 1x0, 1x12, 2x0, 1x16, 1x0, 1x12, 1x0, 1x16, 1x47, 2x0, 6x47, 1x46, 2x0, 1x46, 12x47, 1x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "palace_wall"},
+                    {"tile_group": "fine_window"},
+                    {"tile": "grass"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "shallow_water"},
+                    {"tile": "fine_door_c"},
+                    {"tile": "w_floor"},
+                    {"tile": "carpet_red"},
+                    {"tile": "palace_floor"},
+                    {"tile": "carpet_green"},
+                    {"tile": "road_flagstone"},
+                    {"tile": "flower"},
+                    {"tile": "tree_oak"},
+                    {"tile": "fern"},
+                    {"tile": "tree_poplar"},
+                    {"tile": "bush"},
+                    {"tile": "tree_palm"},
+                    {"tile": "bamboo"},
+                    {"tile": "shelf_small"},
+                    {"tile": "bar"},
+                    {"tile": "fireplace"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "stairs_down"},
+                    {"tile": "topiary"},
+                    {"tile": "barrel"},
+                    {"tile": "table"},
+                    {"tile": "bed"},
+                    {"tile": "grain_sack"},
+                    {"tile": "barrel_wine"},
+                    {"tile": "pew"},
+                    {"tile": "candelabra"},
+                    {"tile": "grandfather_clock"},
+                    {"tile": "art_canvas"},
+                    {"tile": "harp"},
+                    {"tile": "dining_chair"},
+                    {"tile": "statue_bust"},
+                    {"tile": "stairs_up"},
+                    {"tile": "harpsichord"},
+                    {"tile": "bookcase"},
+                    {"tile": "mannequin"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "statue_body"},
+                    {"tile": "armchair"},
+                    {"tile": "display_case"},
+                    {"tile": "coat_rack"},
+                    {"tile": "pillar"},
+                    {"tile": "hedge"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 12, 11 ], [ 15, 5 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "dialogue_id": "guard",
+                        "entity": "human",
+                        "job": "guard",
+                        "positions": [ [ 13, 17 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 17, 17 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "shelf_pans",
+                        "positions": [ [ 13, 4 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_crockery",
+                        "positions": [ [ 14, 3 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "feast_table",
+                        "positions": [ [ 17, 10 ], [ 17, 11 ], [ 17, 12 ], [ 18, 10 ], [ 18, 11 ], [ 18, 12 ], [ 19, 10 ], [ 19, 11 ], [ 19, 12 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "armor_common",
+                        "positions": [ [ 21, 14 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 21, 3 ], [ 21, 5 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 10 ], [ 11, 7 ], [ 12, 13 ], [ 14, 5 ], [ 15, 6 ], [ 15, 9 ], [ 16, 15 ], [ 16, 4 ], [ 17, 4 ], [ 19, 12 ], [ 21, 10 ], [ 4, 20 ], [ 5, 16 ], [ 6, 11 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 17 ], [ 10, 5 ], [ 11, 12 ], [ 16, 11 ], [ 19, 15 ], [ 19, 9 ], [ 21, 17 ], [ 4, 11 ], [ 5, 17 ], [ 5, 20 ], [ 5, 6 ], [ 5, 9 ], [ 6, 10 ], [ 7, 3 ], [ 8, 7 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 13, 6 ], [ 20, 5 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 21, 16 ], [ 3, 17 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(28x0, 2x1, 4x2, 2x1, 15x0, 2x1, 6x0, 4x1, 3x2, 3x1, 1x2, 1x1, 3x0, 2x1, 8x0, 2x1, 5x3, 1x1, 2x4, 1x1, 2x0, 2x1, 7x0, 2x3, 1x1, 6x3, 1x1, 2x4, 1x1, 2x0, 1x2, 8x0, 2x3, 1x1, 6x3, 1x1, 2x4, 1x1, 2x0, 1x2, 10x3, 1x5, 6x3, 1x1, 2x4, 1x1, 2x0, 2x1, 9x3, 4x1, 1x5, 3x1, 1x5, 2x1, 2x0, 4x1, 2x2, 3x1, 1x5, 4x1, 7x4, 1x2, 2x0, 1x1, 6x3, 1x1, 5x4, 1x1, 7x4, 1x2, 2x0, 1x2, 6x3, 1x1, 1x4, 2x6, 2x4, 1x5, 1x4, 4x7, 2x4, 1x2, 2x0, 1x2, 6x3, 1x5, 1x4, 2x6, 2x4, 1x1, 1x4, 4x7, 2x4, 1x2, 2x0, 1x2, 6x3, 1x1, 1x4, 2x6, 2x4, 1x1, 1x4, 4x7, 2x4, 1x1, 2x0, 1x1, 6x3, 1x1, 5x4, 9x1, 2x0, 3x1, 1x5, 4x1, 5x4, 1x5, 1x4, 1x1, 5x4, 1x1, 2x0, 1x1, 4x4, 4x1, 3x2, 2x1, 1x4, 1x5, 1x4, 2x8, 2x4, 1x2, 2x0, 1x2, 1x4, 3x9, 1x1, 7x0, 1x1, 1x4, 1x1, 1x4, 2x8, 2x4, 1x2, 2x0, 1x2, 1x4, 3x9, 1x2, 7x0, 1x1, 1x5, 7x1, 2x0, 1x2, 1x4, 3x9, 1x2, 7x0, 1x2, 1x4, 3x9, 3x4, 1x2, 2x0, 1x1, 1x4, 3x9, 1x1, 7x0, 1x1, 1x4, 3x9, 3x4, 1x1, 2x0, 1x1, 4x4, 1x1, 7x0, 2x1, 5x4, 2x1, 2x0, 2x1, 3x4, 1x1, 8x0, 2x1, 3x2, 2x1, 4x0, 2x1, 1x2, 1x1, 42x0)",
+                "objects": "(86x0, 1x10, 1x0, 3x11, 1x0, 2x12, 12x0, 2x13, 1x0, 1x14, 2x0, 3x11, 2x0, 1x15, 12x0, 1x13, 1x14, 1x0, 1x12, 7x0, 1x16, 4x0, 9x13, 6x0, 1x17, 1x18, 8x0, 1x19, 1x20, 1x19, 33x0, 1x21, 1x0, 1x16, 2x22, 6x0, 2x23, 1x0, 1x24, 1x0, 1x21, 1x0, 1x14, 2x0, 2x25, 4x0, 2x22, 1x0, 1x14, 20x0, 2x26, 1x0, 1x19, 4x0, 1x15, 1x0, 1x27, 8x0, 1x21, 1x0, 1x28, 4x0, 1x20, 1x19, 11x0, 1x19, 5x0, 1x29, 5x0, 1x23, 4x0, 1x14, 4x0, 1x21, 1x0, 1x19, 3x0, 1x30, 19x0, 1x14, 1x0, 1x30, 5x0, 1x30, 1x0, 1x16, 2x22, 4x0, 2x30, 16x0, 2x22, 19x0, 1x12, 1x19, 2x0, 1x14, 6x0, 1x31, 21x0, 1x32, 14x0, 1x16, 2x22, 1x0, 1x12, 7x0, 1x19, 9x0, 1x15, 2x0, 2x22, 1x0, 1x14, 4x0, 1x14, 2x0, 1x33, 10x0, 1x19, 1x0, 1x20, 1x0, 1x30, 6x0, 1x30, 1x0, 1x21, 66x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "palace_wall"},
+                    {"tile_group": "fine_window"},
+                    {"tile": "palace_floor"},
+                    {"tile": "w_floor"},
+                    {"tile": "fine_door_c"},
+                    {"tile": "carpet_red"},
+                    {"tile": "carpet_purple"},
+                    {"tile": "carpet_green"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "candelabra"},
+                    {"tile": "bathtub"},
+                    {"tile": "wardrobe"},
+                    {"tile": "balustrade"},
+                    {"tile": "topiary"},
+                    {"tile": "mannequin"},
+                    {"tile": "dresser"},
+                    {"tile": "coat_rack"},
+                    {"tile": "toilet"},
+                    {"tile": "armchair"},
+                    {"tile": "table"},
+                    {"tile": "statue_bust"},
+                    {"tile": "noble_bed"},
+                    {"tile": "display_case"},
+                    {"tile": "statue_body"},
+                    {"tile": "stairs_down"},
+                    {"tile": "chest"},
+                    {"tile": "sarcophagus"},
+                    {"tile": "grandfather_clock"},
+                    {"tile": "art_canvas"},
+                    {"tile": "bookcase"},
+                    {"tile": "telescope"},
+                    {"tile": "globe"},
+                    {"tile": "writing_desk"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "servant",
+                        "positions": [ [ 12, 12 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 17, 11 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity_group": "noble_family_extra",
+                        "positions": [ [ 17, 19 ], [ 18, 15 ], [ 4, 18 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 12, 10 ], [ 12, 13 ], [ 14, 5 ], [ 15, 4 ], [ 19, 16 ], [ 20, 19 ], [ 20, 5 ], [ 20, 9 ], [ 3, 10 ], [ 3, 19 ], [ 6, 13 ], [ 6, 7 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "servant"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 12, 11 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 12, 6 ], [ 15, 5 ], [ 16, 20 ], [ 16, 9 ], [ 17, 12 ], [ 18, 16 ], [ 21, 10 ], [ 21, 11 ], [ 3, 13 ], [ 3, 17 ], [ 3, 7 ], [ 4, 10 ], [ 4, 16 ], [ 5, 12 ], [ 5, 19 ], [ 5, 7 ], [ 6, 12 ], [ 8, 7 ], [ 9, 12 ], [ 9, 13 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 18, 18 ], [ 18, 8 ], [ 19, 18 ], [ 19, 8 ], [ 20, 14 ], [ 21, 14 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "2": {
+                "blueprint": "(28x0, 8x1, 15x0, 20x1, 3x0, 21x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 6x1, 7x0, 9x1, 2x0, 6x1, 7x0, 9x1, 2x0, 6x1, 7x0, 9x1, 2x0, 6x1, 7x0, 9x1, 2x0, 6x1, 7x0, 9x1, 2x0, 6x1, 8x0, 7x1, 4x0, 4x1, 42x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"}
+                ]
+            }
+        },
+        "loot_set": "noble",
+        "size": [
+            24.0,
+            24.0
+        ],
+        "type": "noble_house"
+    },
+    {
+        "dungeon_room": {
+            "entrances": [
+                "north",
+                "east",
+                "south",
+                "west"
+            ]
+        },
+        "id": "noble_house_5",
+        "levels": {
+            "0": {
+                "blueprint": "(25x0, 2x1, 2x2, 3x1, 2x2, 1x1, 1x2, 2x1, 1x0, 2x1, 2x2, 3x1, 3x0, 1x1, 4x3, 1x1, 6x4, 1x1, 1x0, 1x1, 5x4, 1x1, 3x0, 1x2, 4x3, 1x1, 6x4, 1x1, 1x0, 1x1, 5x4, 1x1, 3x0, 1x2, 4x3, 1x5, 6x4, 1x1, 1x0, 1x1, 5x4, 1x1, 3x0, 1x1, 4x3, 1x1, 6x4, 1x5, 1x6, 1x5, 5x4, 1x1, 3x0, 6x1, 6x4, 1x1, 1x6, 3x1, 1x2, 3x1, 5x0, 4x7, 2x1, 2x5, 3x1, 1x6, 12x0, 6x7, 2x3, 2x0, 2x8, 1x6, 1x0, 6x1, 3x0, 7x7, 2x3, 1x0, 4x8, 1x6, 1x1, 4x4, 1x1, 3x0, 7x7, 8x3, 1x5, 4x4, 1x2, 3x0, 7x7, 2x3, 5x8, 1x0, 1x1, 4x4, 1x2, 3x0, 7x7, 2x3, 1x0, 3x8, 2x0, 3x1, 1x5, 2x1, 4x0, 6x7, 2x3, 2x0, 1x8, 3x0, 1x1, 4x4, 1x1, 2x0, 2x1, 3x2, 3x1, 2x5, 1x1, 5x0, 1x1, 4x4, 1x2, 2x0, 1x1, 4x4, 1x1, 4x3, 1x1, 5x0, 1x1, 4x4, 1x2, 2x0, 1x2, 4x4, 1x1, 4x3, 3x1, 2x2, 3x1, 1x5, 3x1, 2x0, 1x2, 4x4, 1x5, 4x3, 1x1, 5x9, 1x1, 4x3, 1x1, 2x0, 1x1, 4x4, 1x1, 4x3, 1x5, 5x9, 1x5, 4x3, 1x2, 2x0, 1x1, 4x4, 1x1, 4x3, 1x1, 5x9, 1x1, 4x3, 1x2, 2x0, 1x1, 2x2, 3x1, 4x3, 1x1, 5x9, 2x1, 2x3, 2x1, 7x0, 2x1, 2x5, 2x1, 2x2, 5x1, 2x2, 1x1, 10x0, 2x6, 22x0, 2x6, 14x0)",
+                "objects": "(2x10, 1x11, 1x0, 1x12, 1x10, 1x12, 1x13, 1x11, 1x12, 1x13, 1x0, 1x10, 8x0, 1x13, 1x0, 1x11, 14x0, 1x14, 7x0, 2x13, 2x0, 1x15, 1x16, 1x17, 1x15, 1x0, 1x18, 1x0, 1x19, 2x0, 1x20, 1x0, 1x14, 1x0, 1x18, 2x0, 1x15, 1x19, 1x0, 1x12, 1x0, 1x10, 4x0, 1x15, 3x0, 1x21, 4x0, 1x13, 3x0, 1x21, 3x0, 1x13, 1x10, 2x0, 2x22, 4x0, 1x21, 1x23, 1x21, 6x0, 1x21, 1x23, 1x21, 2x0, 1x10, 3x0, 1x24, 1x25, 1x0, 1x24, 3x0, 1x21, 1x0, 1x23, 1x21, 5x0, 1x21, 1x0, 1x18, 1x0, 2x13, 7x0, 1x18, 4x0, 1x19, 9x0, 1x12, 1x10, 1x11, 1x0, 1x10, 12x0, 1x11, 1x0, 1x10, 1x0, 1x13, 1x26, 1x27, 4x0, 1x10, 8x0, 1x10, 1x28, 1x0, 1x29, 8x0, 1x13, 4x0, 1x26, 1x30, 3x0, 1x18, 1x0, 1x13, 2x0, 1x29, 4x0, 2x31, 1x18, 6x0, 1x26, 14x0, 2x31, 3x0, 1x28, 6x0, 1x26, 4x0, 1x29, 3x0, 1x12, 1x0, 1x32, 1x33, 1x0, 1x19, 1x0, 1x11, 6x0, 2x26, 3x0, 1x10, 4x0, 1x13, 6x0, 1x13, 1x12, 1x0, 1x10, 8x0, 1x27, 1x0, 1x29, 2x0, 1x11, 1x0, 1x18, 2x0, 1x31, 1x0, 1x12, 1x10, 11x0, 1x12, 1x0, 1x13, 1x10, 2x0, 1x31, 2x0, 1x31, 2x0, 1x28, 1x0, 1x34, 4x0, 1x19, 1x18, 3x0, 1x13, 1x0, 1x26, 1x10, 2x0, 1x31, 2x0, 1x32, 7x0, 1x35, 17x0, 1x13, 3x0, 1x36, 8x0, 1x18, 3x37, 2x0, 1x18, 1x0, 2x18, 5x0, 1x21, 9x0, 3x37, 5x0, 1x18, 1x0, 1x10, 1x12, 1x0, 1x18, 1x0, 2x34, 1x0, 1x38, 4x0, 1x27, 5x0, 1x18, 2x0, 1x18, 2x0, 1x14, 6x0, 1x39, 2x0, 1x20, 1x0, 1x40, 1x0, 1x18, 1x0, 1x39, 2x0, 1x18, 4x0, 1x10, 1x13, 1x0, 1x12, 1x10, 1x27, 16x0, 1x13, 1x0, 1x12, 1x11, 1x0, 1x13, 1x0, 1x10, 5x0, 1x12, 1x13, 1x0, 1x28, 2x0, 1x13, 1x10, 1x12, 1x0, 1x11, 1x0, 1x13, 1x0, 6x41, 1x27, 2x0, 1x27, 12x41, 1x14)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "paper_wall"},
+                    {"tile": "moon_window"},
+                    {"tile": "w_floor"},
+                    {"tile": "tatami"},
+                    {"tile": "paper_door_c"},
+                    {"tile": "road_flagstone"},
+                    {"tile": "raked_sand"},
+                    {"tile": "shallow_water"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "fern"},
+                    {"tile": "tree_cherry"},
+                    {"tile": "bush"},
+                    {"tile": "flower"},
+                    {"tile": "bamboo"},
+                    {"tile": "shelf_small"},
+                    {"tile": "fireplace"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "bonsai"},
+                    {"tile": "folding_screen"},
+                    {"tile": "candelabra"},
+                    {"tile": "floor_cushion"},
+                    {"tile": "table"},
+                    {"tile": "tea_table"},
+                    {"tile": "barrel"},
+                    {"tile": "grain_sack"},
+                    {"tile": "boulder"},
+                    {"tile": "stone_lantern"},
+                    {"tile": "tree_maple"},
+                    {"tile": "water_lily"},
+                    {"tile": "standing_stone"},
+                    {"tile": "futon"},
+                    {"tile": "wardrobe"},
+                    {"tile": "dresser"},
+                    {"tile": "bookcase"},
+                    {"tile": "harp"},
+                    {"tile": "writing_desk"},
+                    {"tile": "bathtub"},
+                    {"tile": "art_canvas"},
+                    {"tile": "coat_rack"},
+                    {"tile": "toilet"},
+                    {"tile": "hedge"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 10, 11 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "tableware_few",
+                        "positions": [ [ 11, 5 ], [ 18, 4 ], [ 2, 4 ], [ 3, 4 ], [ 9, 4 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_crockery",
+                        "positions": [ [ 19, 2 ], [ 2, 2 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 5, 2 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pans",
+                        "positions": [ [ 5, 3 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "entity_group": "noble_family_extra",
+                        "positions": [ [ 18, 3 ], [ 19, 18 ], [ 9, 4 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 12 ], [ 10, 4 ], [ 10, 9 ], [ 12, 5 ], [ 13, 10 ], [ 14, 19 ], [ 14, 6 ], [ 15, 13 ], [ 15, 20 ], [ 15, 8 ], [ 16, 15 ], [ 17, 4 ], [ 18, 3 ], [ 18, 5 ], [ 19, 19 ], [ 19, 4 ], [ 20, 10 ], [ 20, 14 ], [ 20, 18 ], [ 3, 12 ], [ 3, 18 ], [ 4, 3 ], [ 6, 13 ], [ 8, 4 ], [ 9, 17 ], [ 9, 3 ], [ 9, 5 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 18, 14 ], [ 19, 9 ], [ 20, 9 ], [ 21, 13 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(25x0, 13x1, 1x0, 7x1, 3x0, 13x1, 1x0, 7x1, 3x0, 13x1, 1x0, 7x1, 3x0, 13x1, 1x0, 7x1, 3x0, 13x1, 1x0, 7x1, 3x0, 13x1, 1x0, 7x1, 9x0, 7x1, 19x0, 2x1, 6x0, 6x1, 10x0, 2x1, 6x0, 6x1, 10x0, 2x1, 6x0, 6x1, 10x0, 2x1, 6x0, 6x1, 10x0, 2x1, 6x0, 6x1, 10x0, 2x1, 6x0, 6x1, 2x0, 11x1, 5x0, 6x1, 2x0, 11x1, 5x0, 6x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 2x0, 22x1, 7x0, 16x1, 50x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"}
+                ]
+            }
+        },
+        "loot_set": "noble",
+        "size": [
+            24.0,
+            24.0
+        ],
+        "style": "zen",
+        "type": "noble_house"
+    },
+    {
+        "dungeon_room": {
+            "entrances": [
+                "north",
+                "east",
+                "south",
+                "west"
+            ]
+        },
+        "id": "noble_house_6",
+        "levels": {
+            "0": {
+                "blueprint": "(29x0, 2x1, 3x2, 1x1, 2x0, 2x1, 2x2, 3x1, 2x2, 1x1, 3x0, 3x3, 1x1, 4x4, 1x1, 2x3, 1x1, 4x4, 1x1, 3x4, 1x1, 3x0, 3x3, 1x2, 4x4, 1x1, 2x3, 1x1, 4x4, 1x1, 3x4, 1x2, 3x0, 3x3, 1x2, 4x4, 1x5, 2x6, 1x5, 4x4, 1x1, 3x4, 1x2, 3x0, 3x3, 1x1, 4x4, 1x1, 2x3, 1x2, 4x4, 1x5, 3x4, 1x1, 4x0, 2x3, 3x1, 1x5, 2x1, 2x3, 1x1, 2x2, 1x1, 1x5, 2x1, 2x2, 1x1, 4x0, 5x3, 1x6, 8x3, 1x6, 4x3, 1x7, 2x0, 7x3, 1x6, 8x3, 3x6, 2x3, 1x7, 2x0, 1x1, 2x2, 1x1, 2x2, 1x1, 1x5, 1x1, 1x3, 4x6, 1x3, 3x1, 1x5, 1x2, 2x1, 2x0, 1x1, 7x4, 1x1, 1x3, 4x6, 1x3, 1x1, 5x8, 1x1, 2x0, 1x2, 7x4, 1x5, 6x6, 1x5, 5x8, 1x2, 2x0, 1x2, 7x4, 1x1, 1x3, 4x6, 1x3, 1x1, 5x8, 1x2, 2x0, 1x1, 7x4, 1x1, 1x3, 1x6, 4x3, 1x2, 5x8, 1x1, 2x0, 1x1, 7x4, 1x1, 1x3, 1x6, 4x3, 2x1, 3x2, 2x1, 2x0, 4x1, 1x5, 4x1, 1x3, 1x6, 7x3, 6x0, 1x1, 7x6, 1x1, 1x3, 4x6, 4x3, 6x0, 1x2, 7x6, 1x2, 2x3, 2x1, 1x5, 1x1, 2x2, 2x1, 5x0, 1x2, 7x6, 1x2, 1x0, 1x3, 1x1, 6x6, 1x1, 5x0, 1x1, 7x6, 1x1, 1x0, 1x3, 1x2, 6x6, 1x2, 5x0, 2x1, 5x2, 2x1, 2x0, 1x1, 6x6, 1x1, 16x0, 3x1, 1x2, 2x5, 2x1, 20x0, 2x9, 22x0, 2x9, 6x0)",
+                "objects": "(1x10, 2x0, 1x11, 1x12, 1x0, 1x11, 1x0, 1x10, 1x0, 1x12, 2x0, 1x10, 1x0, 1x12, 1x0, 1x12, 1x13, 1x0, 1x14, 2x13, 1x10, 1x13, 1x14, 2x0, 1x13, 6x0, 1x13, 1x12, 10x0, 1x14, 1x0, 1x14, 1x0, 1x15, 2x0, 2x16, 1x17, 3x0, 1x15, 1x0, 2x18, 1x19, 2x0, 1x18, 1x19, 1x18, 2x0, 1x12, 1x14, 6x0, 1x20, 5x0, 2x18, 3x0, 1x18, 1x0, 1x18, 3x0, 1x14, 1x15, 5x0, 1x21, 6x0, 1x21, 1x22, 6x0, 1x23, 1x12, 5x0, 1x19, 2x0, 1x24, 1x0, 1x15, 2x0, 1x25, 1x26, 5x0, 1x25, 1x0, 1x13, 1x0, 1x11, 1x12, 20x0, 1x10, 1x12, 4x0, 1x15, 5x0, 1x15, 8x0, 1x15, 1x0, 1x23, 4x0, 1x15, 6x0, 1x15, 3x0, 1x15, 5x0, 1x15, 1x0, 1x27, 1x12, 11x0, 1x27, 2x0, 1x19, 8x0, 1x12, 1x10, 1x0, 1x19, 1x17, 2x0, 1x28, 5x0, 1x29, 4x0, 1x19, 3x0, 1x30, 1x0, 1x13, 1x10, 3x0, 1x21, 16x0, 1x31, 1x0, 1x13, 3x0, 1x21, 1x22, 1x21, 1x0, 1x21, 3x0, 1x21, 1x0, 1x21, 5x0, 3x32, 6x0, 1x21, 1x0, 1x21, 1x22, 1x21, 3x0, 1x15, 2x0, 1x15, 1x0, 1x27, 1x0, 3x32, 4x0, 1x19, 4x0, 1x17, 1x19, 5x0, 1x15, 9x0, 1x12, 15x0, 1x15, 2x0, 1x33, 1x0, 1x11, 2x0, 1x12, 1x0, 1x34, 1x35, 1x36, 2x0, 1x34, 1x37, 7x0, 1x15, 2x0, 1x33, 1x10, 1x0, 1x23, 1x10, 1x12, 9x0, 1x15, 9x0, 1x13, 1x0, 1x27, 1x10, 4x0, 2x38, 2x0, 1x39, 1x0, 1x27, 2x0, 1x19, 2x0, 1x17, 1x28, 2x0, 1x12, 1x0, 1x10, 1x13, 2x0, 1x34, 5x0, 1x39, 1x0, 1x40, 9x0, 1x11, 1x12, 2x0, 1x10, 9x0, 1x12, 1x23, 1x0, 1x31, 1x41, 3x0, 1x19, 2x0, 1x10, 1x12, 1x0, 1x11, 1x33, 1x0, 1x13, 1x0, 1x10, 1x0, 1x12, 1x0, 1x23, 1x0, 1x27, 9x0, 1x13, 1x12, 2x0, 1x33, 1x23, 1x0, 1x12, 1x0, 1x10, 1x0, 1x13, 1x0, 1x11, 1x0, 1x10, 1x13, 5x0, 1x12, 1x0, 1x10, 1x23, 2x0, 14x33, 1x27, 2x0, 1x27, 5x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "paper_wall"},
+                    {"tile": "moon_window"},
+                    {"tile": "deep_water"},
+                    {"tile": "tatami"},
+                    {"tile": "paper_door_c"},
+                    {"tile": "w_floor"},
+                    {"tile": "moss"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "road_flagstone"},
+                    {"tile": "fern"},
+                    {"tile": "tree_maple"},
+                    {"tile": "flower"},
+                    {"tile": "bush"},
+                    {"tile": "bamboo"},
+                    {"tile": "water_lily"},
+                    {"tile": "bookcase"},
+                    {"tile": "folding_screen"},
+                    {"tile": "futon"},
+                    {"tile": "bonsai"},
+                    {"tile": "writing_desk"},
+                    {"tile": "floor_cushion"},
+                    {"tile": "tea_table"},
+                    {"tile": "tree_cherry"},
+                    {"tile": "harp"},
+                    {"tile": "wardrobe"},
+                    {"tile": "dresser"},
+                    {"tile": "stone_lantern"},
+                    {"tile": "candelabra"},
+                    {"tile": "brazier"},
+                    {"tile": "toilet"},
+                    {"tile": "coat_rack"},
+                    {"tile": "bathtub"},
+                    {"tile": "hedge"},
+                    {"tile": "shelf_small"},
+                    {"tile": "fireplace"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "barrel"},
+                    {"tile": "table"},
+                    {"tile": "grain_sack"},
+                    {"tile": "boulder"},
+                    {"tile": "art_canvas"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 12, 11 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "tableware_few",
+                        "positions": [ [ 16, 4 ], [ 4, 12 ], [ 4, 18 ], [ 5, 18 ], [ 7, 13 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 2, 16 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_crockery",
+                        "positions": [ [ 2, 19 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pans",
+                        "positions": [ [ 7, 16 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "entity_group": "noble_family_extra",
+                        "positions": [ [ 17, 4 ], [ 18, 11 ], [ 7, 11 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 11, 12 ], [ 11, 14 ], [ 12, 16 ], [ 13, 11 ], [ 13, 12 ], [ 15, 18 ], [ 15, 4 ], [ 16, 19 ], [ 17, 7 ], [ 18, 11 ], [ 18, 12 ], [ 20, 4 ], [ 3, 12 ], [ 4, 11 ], [ 4, 13 ], [ 4, 19 ], [ 5, 12 ], [ 6, 13 ], [ 6, 17 ], [ 7, 12 ], [ 7, 4 ], [ 8, 13 ], [ 8, 4 ], [ 8, 8 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 14, 2 ], [ 15, 2 ], [ 19, 2 ], [ 21, 2 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(29x0, 6x1, 2x0, 10x1, 6x0, 6x1, 2x0, 10x1, 6x0, 6x1, 2x0, 10x1, 6x0, 6x1, 2x0, 10x1, 6x0, 6x1, 2x0, 10x1, 6x0, 6x1, 2x0, 10x1, 50x0, 9x1, 6x0, 7x1, 2x0, 9x1, 6x0, 7x1, 2x0, 9x1, 6x0, 7x1, 2x0, 9x1, 6x0, 7x1, 2x0, 9x1, 6x0, 7x1, 2x0, 9x1, 6x0, 7x1, 2x0, 9x1, 15x0, 9x1, 15x0, 9x1, 2x0, 8x1, 5x0, 9x1, 2x0, 8x1, 5x0, 9x1, 2x0, 8x1, 5x0, 9x1, 2x0, 8x1, 16x0, 8x1, 52x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"}
+                ]
+            }
+        },
+        "loot_set": "noble",
+        "size": [
+            24.0,
+            24.0
+        ],
+        "style": "zen",
+        "type": "noble_house"
+    },
+    {
+        "dungeon_room": {
+            "entrances": [
+                "north",
+                "east",
+                "south",
+                "west"
+            ]
+        },
+        "id": "noble_house_7",
+        "levels": {
+            "0": {
+                "blueprint": "(37x0, 2x1, 3x2, 2x1, 2x2, 1x1, 14x0, 1x1, 4x3, 1x1, 3x3, 1x1, 4x0, 1x4, 3x5, 6x0, 1x1, 4x3, 1x1, 3x3, 1x2, 4x0, 4x5, 1x4, 5x0, 1x1, 4x3, 1x6, 3x3, 1x2, 4x0, 4x5, 1x4, 2x1, 2x2, 2x1, 4x3, 1x1, 3x3, 1x1, 4x0, 1x4, 3x5, 1x4, 1x1, 4x3, 1x6, 4x3, 1x1, 3x3, 1x1, 5x0, 4x4, 1x6, 4x3, 3x1, 2x2, 2x1, 2x2, 1x1, 6x0, 2x4, 1x0, 1x1, 4x3, 1x2, 15x0, 2x1, 1x2, 3x1, 1x6, 2x1, 11x0, 1x1, 2x2, 2x1, 6x3, 1x1, 12x0, 1x1, 3x7, 1x1, 6x3, 1x2, 2x0, 4x8, 6x0, 1x2, 3x7, 1x6, 6x3, 1x6, 2x9, 5x8, 5x0, 1x2, 3x7, 1x1, 6x3, 1x2, 1x0, 2x9, 5x8, 4x0, 1x1, 3x7, 1x1, 6x3, 1x1, 2x0, 2x9, 3x8, 5x0, 5x1, 1x6, 3x2, 3x1, 3x0, 3x9, 6x0, 1x1, 5x7, 1x1, 8x0, 2x1, 1x6, 1x1, 1x2, 2x1, 2x0, 1x2, 5x7, 1x1, 2x0, 2x5, 4x0, 1x1, 5x3, 1x1, 2x0, 1x2, 5x7, 1x2, 1x0, 4x5, 3x0, 1x2, 5x3, 1x2, 2x0, 1x1, 5x7, 1x2, 2x0, 3x5, 3x0, 1x1, 5x3, 1x2, 2x0, 1x1, 5x7, 1x1, 3x0, 1x5, 4x0, 1x1, 5x3, 1x1, 2x0, 3x1, 1x2, 2x6, 1x1, 8x0, 2x1, 3x2, 2x1, 6x0, 2x9, 22x0, 2x9, 17x0)",
+                "objects": "(2x0, 1x10, 1x11, 1x12, 2x0, 1x13, 1x0, 1x14, 2x13, 2x0, 1x13, 1x0, 1x13, 1x14, 1x0, 1x12, 1x13, 1x12, 3x0, 2x15, 1x12, 2x15, 1x0, 1x12, 1x13, 1x0, 1x11, 1x12, 1x15, 11x0, 2x15, 1x12, 1x0, 1x16, 1x0, 1x13, 1x0, 1x15, 1x0, 1x12, 1x14, 2x0, 2x17, 1x0, 1x18, 1x0, 1x17, 1x0, 1x18, 1x0, 1x12, 1x0, 1x15, 1x16, 4x0, 1x16, 1x0, 1x12, 1x0, 1x11, 2x0, 2x17, 3x0, 1x17, 3x0, 2x11, 1x15, 1x16, 4x0, 1x19, 1x0, 1x10, 1x0, 1x15, 11x0, 1x13, 1x12, 1x13, 12x0, 1x20, 1x0, 1x21, 1x22, 2x0, 1x17, 1x20, 2x0, 1x14, 1x15, 1x16, 6x0, 2x23, 5x0, 1x21, 3x0, 1x17, 1x24, 2x0, 1x11, 1x12, 1x0, 1x13, 1x19, 6x0, 1x25, 12x0, 1x11, 1x0, 1x14, 1x0, 1x26, 1x0, 1x13, 2x0, 1x18, 1x0, 1x21, 2x0, 1x13, 1x0, 1x10, 1x12, 1x0, 1x14, 1x0, 1x11, 1x27, 1x0, 1x13, 1x15, 1x13, 1x12, 10x0, 1x11, 2x0, 1x12, 1x0, 1x13, 1x0, 1x10, 1x27, 7x0, 1x18, 1x24, 1x0, 1x28, 3x0, 1x13, 1x0, 1x12, 2x0, 1x11, 1x0, 1x12, 1x0, 1x14, 1x0, 1x12, 1x0, 1x29, 1x30, 1x31, 3x0, 1x21, 4x0, 1x19, 1x12, 1x16, 4x0, 1x13, 1x12, 1x15, 1x10, 7x0, 1x21, 1x22, 1x21, 8x0, 1x16, 3x0, 1x15, 1x13, 1x12, 1x0, 2x32, 4x0, 1x21, 1x0, 1x22, 1x21, 1x0, 1x13, 6x0, 1x33, 1x0, 1x15, 1x12, 2x0, 1x34, 1x35, 1x31, 6x0, 1x18, 1x0, 1x12, 1x10, 3x0, 1x16, 2x0, 1x12, 1x14, 2x13, 12x0, 1x11, 1x13, 5x0, 1x19, 1x0, 3x12, 1x0, 1x18, 1x24, 1x0, 1x36, 2x0, 1x13, 1x12, 1x11, 2x0, 1x19, 9x0, 1x12, 8x0, 1x14, 4x0, 1x12, 1x0, 1x13, 1x0, 1x18, 2x0, 1x31, 1x24, 12x0, 1x37, 2x0, 1x11, 1x0, 1x10, 3x0, 1x21, 3x0, 1x15, 1x10, 1x0, 1x28, 3x0, 1x18, 1x0, 1x12, 2x0, 1x37, 1x0, 1x13, 1x0, 1x12, 2x0, 1x21, 1x22, 1x21, 3x0, 1x13, 1x0, 1x38, 1x36, 4x0, 1x13, 1x12, 2x0, 1x16, 1x11, 5x0, 1x21, 1x0, 1x18, 2x0, 1x13, 8x0, 1x12, 1x13, 1x14, 1x0, 1x12, 1x11, 10x0, 1x27, 1x14, 1x13, 5x0, 1x11, 1x0, 1x12, 1x10, 1x0, 1x13, 1x0, 1x12, 1x0, 1x11, 1x0, 1x14, 1x13, 1x27, 1x11, 1x15, 3x27, 1x19, 2x0, 1x19, 15x27, 1x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "paper_wall"},
+                    {"tile": "moon_window"},
+                    {"tile": "tatami"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "shallow_water"},
+                    {"tile": "paper_door_c"},
+                    {"tile": "w_floor"},
+                    {"tile": "raked_sand"},
+                    {"tile": "road_flagstone"},
+                    {"tile": "tree_maple"},
+                    {"tile": "bush"},
+                    {"tile": "flower"},
+                    {"tile": "fern"},
+                    {"tile": "tree_cherry"},
+                    {"tile": "bamboo"},
+                    {"tile": "boulder"},
+                    {"tile": "futon"},
+                    {"tile": "bonsai"},
+                    {"tile": "stone_lantern"},
+                    {"tile": "wardrobe"},
+                    {"tile": "floor_cushion"},
+                    {"tile": "tea_table"},
+                    {"tile": "bookcase"},
+                    {"tile": "folding_screen"},
+                    {"tile": "writing_desk"},
+                    {"tile": "pew"},
+                    {"tile": "hedge"},
+                    {"tile": "art_canvas"},
+                    {"tile": "fireplace"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "shelf_small"},
+                    {"tile": "table"},
+                    {"tile": "standing_stone"},
+                    {"tile": "barrel"},
+                    {"tile": "grain_sack"},
+                    {"tile": "candelabra"},
+                    {"tile": "water_lily"},
+                    {"tile": "coat_rack"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "noble",
+                        "positions": [ [ 10, 12 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "tableware_few",
+                        "positions": [ [ 10, 13 ], [ 17, 5 ], [ 19, 19 ], [ 2, 13 ], [ 3, 13 ], [ 8, 12 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_crockery",
+                        "positions": [ [ 20, 17 ], [ 4, 11 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "positions": [ [ 4, 14 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "entity_group": "noble_family_extra",
+                        "positions": [ [ 19, 18 ], [ 5, 7 ], [ 8, 11 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 10, 8 ], [ 11, 13 ], [ 11, 8 ], [ 14, 10 ], [ 15, 13 ], [ 15, 4 ], [ 16, 6 ], [ 17, 14 ], [ 18, 19 ], [ 19, 18 ], [ 19, 20 ], [ 19, 4 ], [ 20, 19 ], [ 3, 12 ], [ 4, 18 ], [ 4, 6 ], [ 5, 4 ], [ 5, 8 ], [ 6, 4 ], [ 6, 7 ], [ 7, 12 ], [ 8, 11 ], [ 8, 13 ], [ 9, 12 ] ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "noble"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 14, 2 ], [ 15, 2 ], [ 19, 2 ], [ 20, 5 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(37x0, 10x1, 14x0, 10x1, 14x0, 10x1, 14x0, 10x1, 9x0, 15x1, 9x0, 15x1, 9x0, 15x1, 9x0, 6x1, 15x0, 9x1, 11x0, 12x1, 12x0, 12x1, 12x0, 12x1, 12x0, 12x1, 12x0, 12x1, 12x0, 12x1, 12x0, 7x1, 8x0, 7x1, 2x0, 7x1, 8x0, 7x1, 2x0, 7x1, 8x0, 7x1, 2x0, 7x1, 8x0, 7x1, 2x0, 7x1, 8x0, 7x1, 2x0, 7x1, 8x0, 7x1, 49x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"}
+                ]
+            }
+        },
+        "loot_set": "noble",
+        "size": [
+            24,
+            24
+        ],
+        "style": "zen",
+        "type": "noble_house"
+    }
+]

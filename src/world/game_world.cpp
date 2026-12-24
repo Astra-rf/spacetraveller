@@ -37,6 +37,7 @@ void GameWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_world_seed", "seed"), &GameWorld::set_world_seed);
     ClassDB::bind_method(D_METHOD("get_world_seed"), &GameWorld::get_world_seed);
     ADD_PROPERTY(PropertyInfo(Variant::INT, "world_seed"), "set_world_seed", "get_world_seed");
+    ClassDB::bind_method(D_METHOD("set_blank", "blank"), &GameWorld::set_blank);
 
     ClassDB::bind_static_method("GameWorld", D_METHOD("get_region_size"), &GameWorld::get_region_size);
     ClassDB::bind_static_method("GameWorld", D_METHOD("get_chunk_size"), &GameWorld::get_chunk_size);
@@ -376,7 +377,7 @@ void GameWorld::setup_renderer() {
     add_child(renderer);
 
     bubble.set_tile_source([this](int x, int y, int z) {
-        return generator->get_cell(x, y, z, world_seed);
+        return blank ? TileCell{} : generator->get_cell(x, y, z, world_seed);
     });
     bubble.set_entity_mark_source([this](uint32_t entity_id) {
         return debug_npc_mark(entity_id);
@@ -1800,8 +1801,8 @@ Color GameWorld::debug_npc_mark(uint32_t entity_id) {
     const String& job = profile->job;
     if (job == "guard" || job == "watchman") return GUARD;
     if (const Traveller* traveller = travellers.get(entity_id)) return traveller->passing ? PASSER : VISITOR;
-    if (job == "resident" || job == "villager") return RESIDENT;
-    if (job.begins_with("merchant_") || job == "tavern_worker") return WORKER;
+    if (job == "resident" || job == "villager" || job == "noble") return RESIDENT;
+    if (job.begins_with("merchant_") || job == "tavern_worker" || job == "servant") return WORKER;
     return OTHER;
 }
 
@@ -1921,6 +1922,7 @@ void GameWorld::sync_entity_streaming(const Vector2i& player_pos) {
 
     bubble.consume_newly_seen_cells();
     std::vector<uint64_t> newly_active_cells = bubble.consume_newly_active_cells();
+    if (blank) return;
     poi_registry.prune_to_area(active_area);
     poi_registry.register_for_active_cells(newly_active_cells, *generator, world_seed);
     const std::vector<uint32_t> spawned = WorldSpawner::spawn_for_active_cells(

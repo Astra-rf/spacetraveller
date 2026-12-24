@@ -773,5 +773,23 @@
       { "item_id": "ruby", "chance": 9 },
       { "item_id": "diamond", "chance": 8 }
     ]
+  },
+  {
+    "id": "feast_table",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 42 },
+      { "item_id": "plate", "weight": 12 },
+      { "item_id": "silver_goblet", "weight": 5 },
+      { "item_id": "candle", "weight": 10 },
+      { "item_id": "bread", "weight": 8 },
+      { "item_id": "cheese", "weight": 6 },
+      { "item_id": "wine", "weight": 6 },
+      { "item_id": "meat_pie", "weight": 4 },
+      { "item_id": "fruit_pie", "weight": 4 },
+      { "item_id": "royal_stew", "weight": 2 },
+      { "item_id": "honey", "weight": 1 }
+    ]
   }
 ]

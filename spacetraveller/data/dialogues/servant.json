@@ -1,0 +1,19 @@
+{
+  "id": "servant",
+  "priority": 100,
+  "start": "start",
+  "nodes": {
+    "start": {
+      "npc": [
+        "The household is not receiving visitors today.",
+        "Forty windows, and I clean every one.",
+        "Please wipe your boots.",
+        "The bell never stops ringing in this house.",
+        "I only dust the shelves in the cellar. I do not ask why one of them has nothing behind it.",
+        "Dinner is served at eight, not a minute later.",
+        "The master is in a good mood. Best not to test it."
+      ],
+      "options": []
+    }
+  }
+}

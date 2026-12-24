@@ -1482,10 +1482,8 @@ void WorldGenerator::generate_region(const Vector2i& regionPos, Region& r_region
                 const ChunkInfo* chunk_info = city_chunk_db->get_chunk_info(chunk_id);
                 if (!chunk_info || chunk_info->structure_type.is_empty()) continue;
 
-                const std::vector<String>* structures = s_db->get_structure_ids_by_type(chunk_info->structure_type);
-                if (!structures || structures->empty()) continue;
                 const uint64_t structure_hash = Rng::hash_pos(static_cast<uint32_t>(world_seed), Vector2i(gx, gy), Rng::BIOME);
-                const String structure_id = (*structures)[structure_hash % structures->size()];
+                const String structure_id = s_db->pick_structure_of_type(chunk_info->structure_type, structure_hash);
                 const StructureInfo* structure = s_db->get_structure_info(structure_id);
                 if (!structure || structure->size.x <= 0 || structure->size.y <= 0) continue;
                 uint8_t rotation = camp ? camp_rotation(x, y, overmap::camp_size(type)) : lot_rotation(x, y);
@@ -1996,14 +1994,9 @@ String WorldGenerator::get_structure_id_for_cell(int x, int y, int z, int world_
     int cy = (y >= 0) ? (y / WorldCoords::CHUNK_SIZE) : ((y - (WorldCoords::CHUNK_SIZE - 1)) / WorldCoords::CHUNK_SIZE);
 
     StructureDb* structure_db = StructureDb::get_singleton();
-    const std::vector<String>* structures = structure_db ? structure_db->get_structure_ids_by_type(chunk_info->structure_type) : nullptr;
-    String structure_id;
-    if (!structures || structures->empty()) {
-        structure_id = "house01";
-    } else {
-        uint64_t h = Rng::hash_pos(static_cast<uint32_t>(world_seed), Vector2i(cx, cy), Rng::BIOME);
-        structure_id = (*structures)[h % structures->size()];
-    }
+    const uint64_t h = Rng::hash_pos(static_cast<uint32_t>(world_seed), Vector2i(cx, cy), Rng::BIOME);
+    String structure_id = structure_db ? structure_db->pick_structure_of_type(chunk_info->structure_type, h) : String();
+    if (structure_id.is_empty()) structure_id = "house01";
 
     const StructureInfo* structure = structure_db ? structure_db->get_structure_info(structure_id) : nullptr;
     if (!structure || structure->levels.find(z) == structure->levels.end()) return "";

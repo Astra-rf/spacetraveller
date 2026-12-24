@@ -82,6 +82,7 @@ struct StructureInfo {
     Vector2i size = Vector2i(24, 24);
     std::vector<uint8_t> placement_rotations;
     std::vector<FeatureSpawnInfo> feature_spawns;
+    String style; // Structures of one type and style share a single chance of being picked
     String loot_set; // What its furniture holds, where not the usual
     bool wild = false; // Trees keep growing where the structure leaves the land free
     std::vector<int> entrances;
@@ -94,6 +95,7 @@ class StructureDb : public Object, public DataBase<StructureInfo, StructureDb> {
 private:
     static const int CHUNK_SIZE;
     std::unordered_map<String, std::vector<String>, StringHasher> structures_by_type;
+    std::unordered_map<String, std::vector<std::vector<String>>, StringHasher> styles_by_type;
 
 protected:
     static void _bind_methods();
@@ -114,6 +116,7 @@ public:
     // Fast C++ access
     const StructureInfo* get_structure_info(const String &p_id) const;
     const std::vector<String>* get_structure_ids_by_type(const String& p_type) const;
+    String pick_structure_of_type(const String& p_type, uint64_t p_hash) const;
     uint8_t get_dungeon_room_entrance_mask(const String& p_structure_id) const;
     Vector2i get_structure_size(const String &p_structure_id) const;
     TileCell get_cell_at(const String &p_structure_id, int p_x, int p_y, int p_z, uint32_t p_position_hash = 0) const;

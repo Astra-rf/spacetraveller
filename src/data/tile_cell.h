@@ -13,8 +13,8 @@ struct TileCell {
     uint16_t top() const { return object != 0 ? object : ground; }
     bool empty() const { return top() == 0; }
 
-    // Objects go on top of the ground, and ground goes underneath the object. Walls, air and
-    // nothing at all leave no room for one.
+    // Objects go on top of the ground, and ground goes underneath the object. Walls and
+    // air leave no room for one. Placing nothing takes the ground away and leaves the object.
     TileCell& place(uint16_t p_tile_id);
 
     // This square laid over another, which shows through wherever this one has nothing. An object

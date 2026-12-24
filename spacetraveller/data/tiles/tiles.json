@@ -342,7 +342,7 @@
     "joins": "hedge",
     "object": true,
     "solid": true,
-    "tags": ["SMASHABLE", "VEGETATION"],
+    "tags": ["SMASHABLE", "TRANSPARENT", "VEGETATION"],
     "smash_loot_table": "bush_smashed"
   },
   {

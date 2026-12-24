@@ -331,5 +331,12 @@
       { "tile": "w_window_c", "weight": 1 },
       { "tile": "w_window_curtain", "weight": 1 }
     ]
+  },
+  {
+    "id": "fine_window",
+    "entries": [
+      { "tile": "fine_window_c", "weight": 2 },
+      { "tile": "fine_window_curtain", "weight": 1 }
+    ]
   }
 ]

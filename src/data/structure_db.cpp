@@ -534,6 +534,7 @@ StructureDb::~StructureDb() {}
 
 void StructureDb::initialize_data() {
     structures_by_type.clear();
+    styles_by_type.clear();
     DataBase::initialize_data("res://data/structures");
 
     for (const auto& pair : cache) {
@@ -544,6 +545,19 @@ void StructureDb::initialize_data() {
 
     for (auto& pair : structures_by_type) {
         std::sort(pair.second.begin(), pair.second.end());
+
+        std::vector<std::vector<String>>& styles = styles_by_type[pair.first];
+        std::unordered_map<String, size_t, StringHasher> style_index;
+        for (const String& id : pair.second) {
+            const String& style = cache.at(id).style;
+            const auto known = style_index.find(style);
+            if (!style.is_empty() && known != style_index.end()) {
+                styles[known->second].push_back(id);
+                continue;
+            }
+            style_index[style] = styles.size();
+            styles.push_back({id});
+        }
     }
 }
 
@@ -554,6 +568,7 @@ StructureInfo StructureDb::_parse_row(const Dictionary &p_data) {
     info.type = String(p_data.get("type", ""));
     info.placement_rotations = parse_placement_rotations(p_data, structure_id);
     info.feature_spawns = FeatureDb::parse_spawns(p_data.get("feature_spawns", Array()));
+    info.style = String(p_data.get("style", ""));
     info.loot_set = String(p_data.get("loot_set", ""));
     info.wild = static_cast<bool>(p_data.get("wild", false));
     info.entrances = parse_structure_entrances(p_data, structure_id);
@@ -670,6 +685,13 @@ const StructureInfo* StructureDb::get_structure_info(const String &p_id) const {
 const std::vector<String>* StructureDb::get_structure_ids_by_type(const String& p_type) const {
     auto it = structures_by_type.find(p_type);
     return it != structures_by_type.end() ? &it->second : nullptr;
+}
+
+String StructureDb::pick_structure_of_type(const String& p_type, uint64_t p_hash) const {
+    auto it = styles_by_type.find(p_type);
+    if (it == styles_by_type.end()) return "";
+    const std::vector<String>& style = it->second[p_hash % it->second.size()];
+    return style[p_hash / it->second.size() % style.size()];
 }
 
 uint8_t StructureDb::get_dungeon_room_entrance_mask(const String& p_structure_id) const {

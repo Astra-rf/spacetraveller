@@ -58,6 +58,7 @@ private:
     FastTileMap* renderer = nullptr;
     WorldBubble bubble;
     std::unique_ptr<WorldGenerator> generator;
+    bool blank = false;
     std::unique_ptr<AStarGridPathfinder> pathfinder;
     std::unique_ptr<QuestTracker> quest_tracker;
     WorldSpawnState spawn_state;
@@ -104,6 +105,8 @@ public:
     Ref<FastNoiseLite> get_biome_noise() const;
     void set_world_seed(int seed);
     int get_world_seed() const;
+    // A blank world holds only what is placed in it: nothing is generated and nobody spawns.
+    void set_blank(bool p_blank) { blank = p_blank; }
 
     void init_world_bubble(const Vector2i& player_pos, bool is_square = true);
     void update_world_bubble(const Vector2i& playerPos);

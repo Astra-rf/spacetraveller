@@ -1,0 +1,127 @@
+[
+  {
+    "id": "paper_wall",
+    "name": "Paper Wall",
+    "joins": "wall",
+    "joins_unseen": true,
+    "casts_shadow": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "WALL"],
+    "smash_loot_table": "w_smashed"
+  },
+  {
+    "id": "paper_door_c",
+    "name": "Paper Door",
+    "joins": "wall",
+    "casts_shadow": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "CAN_OPEN"],
+    "opens_to": "paper_door_o",
+    "smash_loot_table": "w_smashed"
+  },
+  {
+    "id": "paper_door_o",
+    "name": "Open Paper Door",
+    "joins": "wall",
+    "casts_shadow": true,
+    "solid": false,
+    "tags": ["SMASHABLE", "CAN_CLOSE"],
+    "closes_to": "paper_door_c",
+    "smash_loot_table": "w_smashed"
+  },
+  {
+    "id": "moon_window",
+    "name": "Moon Window",
+    "joins": "wall",
+    "casts_shadow": true,
+    "solid": true,
+    "tags": ["TRANSPARENT", "SMASHABLE"],
+    "smash_loot_table": "glass_smashed"
+  },
+  {
+    "id": "raked_sand",
+    "name": "Raked Sand",
+    "solid": false,
+    "tags": ["FLOOR"]
+  },
+  {
+    "id": "tatami",
+    "name": "Straw Mat Floor",
+    "solid": false,
+    "tags": ["FLOOR"]
+  },
+  {
+    "id": "stone_lantern",
+    "name": "Stone Lantern",
+    "object": true,
+    "solid": true,
+    "light": { "strength": 12 },
+    "tags": ["TRANSPARENT", "SMASHABLE"],
+    "smash_loot_table": "rock_smashed"
+  },
+  {
+    "id": "bonsai",
+    "name": "Bonsai",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT", "VEGETATION"],
+    "smash_loot_table": "bush_smashed"
+  },
+  {
+    "id": "floor_cushion",
+    "name": "Floor Cushion",
+    "object": true,
+    "comfort": 1,
+    "solid": false,
+    "tags": ["SMASHABLE"]
+  },
+  {
+    "id": "tea_table",
+    "name": "Tea Table",
+    "object": true,
+    "solid": false,
+    "tags": ["SMASHABLE"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "folding_screen",
+    "name": "Folding Screen",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "water_lily",
+    "name": "Water Lily",
+    "object": true,
+    "solid": false,
+    "tags": ["VEGETATION"]
+  },
+  {
+    "id": "tree_cherry",
+    "name": "Cherry Tree",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "tree_smashed"
+  },
+  {
+    "id": "tree_maple",
+    "name": "Red Maple",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "VEGETATION"],
+    "smash_loot_table": "tree_smashed"
+  },
+  {
+    "id": "futon",
+    "name": "Futon",
+    "object": true,
+    "joins": "futon",
+    "sleep_recovery": 1.25,
+    "comfort": 6,
+    "solid": false,
+    "tags": ["SMASHABLE"]
+  }
+]

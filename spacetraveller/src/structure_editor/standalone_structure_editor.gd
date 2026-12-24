@@ -27,6 +27,7 @@ func _ready() -> void:
 	JobDb.initialize_data()
 	EntityGroupDb.initialize_data()
 
+	World.set_blank(true)
 	World.setup_renderer()
 	renderer = World.get_renderer()
 	renderer.tilesheet = Tilesets.texture
@@ -71,7 +72,7 @@ func _configure_editor_area(size: Vector2i) -> void:
 	World.init_world_bubble(editor_offset, true)
 	for x in range(0, bubble_size):
 		for y in range(0, bubble_size):
-			World.place_tile(x, y, "void")
+			World.set_cell(x, y, 0)
 	World.update_world_bubble(editor_offset)
 
 	BG.size = Vector2(size * cell_size)

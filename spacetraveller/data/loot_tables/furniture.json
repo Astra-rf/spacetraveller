@@ -984,5 +984,67 @@
       { "item_id": "bowl", "weight": 2 },
       { "item_id": "candle", "weight": 2 }
     ]
+  },
+  {
+    "id": "writing_desk_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 25 },
+      { "table_id": "writing_desk_few", "weight": 45 },
+      { "table_id": "writing_desk_full", "weight": 30, "full": true }
+    ]
+  },
+  {
+    "id": "writing_desk_few",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "paper", "weight": 35, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "ink", "weight": 20 },
+      { "item_id": "pen", "weight": 20 },
+      { "item_id": "candle", "weight": 15 },
+      { "table_id": "books_common", "weight": 10 }
+    ]
+  },
+  {
+    "id": "writing_desk_full",
+    "collection": true,
+    "entries": [
+      { "item_id": "paper", "chance": 100, "amount_min": 3, "amount_max": 10 },
+      { "item_id": "ink", "chance": 85 },
+      { "item_id": "pen", "chance": 85 },
+      { "item_id": "candle", "chance": 60, "amount_min": 1, "amount_max": 2 },
+      { "table_id": "books_common", "chance": 55 },
+      { "item_id": "silver_coin", "chance": 35, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "key", "chance": 35 },
+      { "item_id": "map", "chance": 20 }
+    ]
+  },
+  {
+    "id": "bathtub_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 65 },
+      { "item_id": "soap", "weight": 35 }
+    ]
+  },
+  {
+    "id": "display_case_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "none": true, "weight": 25 },
+      { "item_id": "silver_goblet", "weight": 22 },
+      { "item_id": "silver_necklace", "weight": 14 },
+      { "item_id": "silver_earrings", "weight": 12 },
+      { "item_id": "history_book", "weight": 8 },
+      { "item_id": "gold_ring", "weight": 7 },
+      { "item_id": "toy_horse", "weight": 4 },
+      { "item_id": "gold_necklace", "weight": 4 },
+      { "item_id": "ruby", "weight": 2 },
+      { "item_id": "golden_coin", "weight": 2 }
+    ]
   }
 ]

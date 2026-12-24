@@ -94,7 +94,7 @@ var current_structure_id :String = ""
 var current_structure_type :String = "building"
 var is_feature_selected :bool = false
 # Parts of the structure file that the editor keeps; it only edits the loot set.
-const KEPT_FIELDS :Array[String] = ["placement", "feature_spawns", "wild", "loot_set"]
+const KEPT_FIELDS :Array[String] = ["placement", "feature_spawns", "wild", "style", "loot_set"]
 var current_kept_fields :Dictionary = {}
 var current_structure_path :String = "res://data/structures/structures.json"
 var current_dungeon_room_entrances :Array = ["north", "east", "south", "west"]
@@ -781,7 +781,7 @@ func place_entry(world_pos: Vector2i, id: String, type: String = "tile", amount:
 	type = PLACED_AS.get(type, type)
 	if type == "tile":
 		var group := _has_group_rule_at(world_pos, "tile_group")
-		if id == "void" or TileDb.is_object(id) == TileGroupDb.is_object(group):
+		if TileDb.is_object(id) == TileGroupDb.is_object(group):
 			_remove_tile_group_rule(world_pos)
 	elif type == "tile_group":
 		if TileGroupDb.is_object(_has_group_rule_at(world_pos, "tile_group")):
@@ -1327,7 +1327,7 @@ func _erase_rule_at(store: Dictionary, world_pos: Vector2i) -> void:
 func _clear_content_type_at(type: String, world_pos: Vector2i) -> void:
 	match type:
 		"tile":
-			World.place_tile(world_pos.x, world_pos.y, "void")
+			World.set_cell(world_pos.x, world_pos.y, 0)
 		"item":
 			_remove_all_items_at(world_pos)
 		"npc":
@@ -1804,7 +1804,7 @@ func _clear_current_chunk(clear_rules: bool = false) -> void:
 	var area_world_origin := _editor_world_origin()
 	for x in range(area_world_origin.x, area_world_origin.x + editor_area_size.x):
 		for y in range(area_world_origin.y, area_world_origin.y + editor_area_size.y):
-			World.place_tile(x, y, "void")
+			World.set_cell(x, y, 0)
 
 func _palette_tile(entry: Dictionary) -> String:
 	if entry.has("tile_group"):

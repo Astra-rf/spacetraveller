@@ -1,0 +1,20 @@
+{
+  "id": "noble",
+  "priority": 100,
+  "start": "start",
+  "nodes": {
+    "start": {
+      "npc": [
+        "Did someone announce you, or did you simply walk in?",
+        "Mind the carpets. They are older than either of us.",
+        "The gardens are at their best this time of year.",
+        "My family has lived in the old town for nine generations.",
+        "Do admire the paintings. Please do not touch them.",
+        "We never use the far end of the cellar. It is damp, that is all.",
+        "One tires of banquets, though never of the wine.",
+        "If you need something, ask a servant."
+      ],
+      "options": []
+    }
+  }
+}

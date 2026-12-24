@@ -132,5 +132,145 @@
     "object": true,
     "solid": true,
     "tags": ["SMASHABLE", "TRANSPARENT"]
+  },
+  {
+    "id": "fine_door_c",
+    "name": "Fine Door",
+    "joins": "wall",
+    "casts_shadow": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "CAN_OPEN"],
+    "opens_to": "fine_door_o",
+    "smash_loot_table": "w_smashed"
+  },
+  {
+    "id": "fine_door_o",
+    "name": "Open Fine Door",
+    "joins": "wall",
+    "casts_shadow": true,
+    "solid": false,
+    "tags": ["SMASHABLE", "CAN_CLOSE"],
+    "closes_to": "fine_door_c",
+    "smash_loot_table": "w_smashed"
+  },
+  {
+    "id": "fine_window_c",
+    "name": "Fine Window",
+    "joins": "wall",
+    "casts_shadow": true,
+    "solid": true,
+    "tags": ["WINDOW", "TRANSPARENT", "CAN_OPEN", "CAN_CLOSE", "SMASHABLE"],
+    "opens_to": "fine_window_o",
+    "closes_to": "fine_window_curtain",
+    "smash_loot_table": "glass_smashed"
+  },
+  {
+    "id": "fine_window_o",
+    "name": "Open Fine Window",
+    "joins": "wall",
+    "casts_shadow": true,
+    "solid": false,
+    "tags": ["WINDOW", "TRANSPARENT", "CAN_CLOSE", "SMASHABLE"],
+    "closes_to": "fine_window_c",
+    "smash_loot_table": "glass_smashed"
+  },
+  {
+    "id": "fine_window_curtain",
+    "name": "Curtained Fine Window",
+    "joins": "wall",
+    "casts_shadow": true,
+    "solid": true,
+    "tags": ["WINDOW", "CAN_OPEN", "SMASHABLE"],
+    "opens_to": "fine_window_c",
+    "smash_loot_table": "glass_smashed"
+  },
+  {
+    "id": "grandfather_clock",
+    "name": "Grandfather Clock",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "armchair",
+    "name": "Armchair",
+    "object": true,
+    "solid": false,
+    "tags": ["SMASHABLE"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "writing_desk",
+    "name": "Writing Desk",
+    "object": true,
+    "solid": false,
+    "tags": ["SMASHABLE"],
+    "spawn_loot_table": "writing_desk_common",
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "bathtub",
+    "name": "Bathtub",
+    "object": true,
+    "joins": "bathtub",
+    "solid": false,
+    "tags": ["SMASHABLE"],
+    "spawn_loot_table": "bathtub_common",
+    "smash_loot_table": "ceramic_smashed"
+  },
+  {
+    "id": "harpsichord",
+    "name": "Harpsichord",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "display_case",
+    "name": "Display Case",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "spawn_loot_table": "display_case_common",
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "topiary",
+    "name": "Topiary",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT", "VEGETATION"],
+    "smash_loot_table": "bush_smashed"
+  },
+  {
+    "id": "balustrade",
+    "name": "Balustrade",
+    "object": true,
+    "joins": "balustrade",
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "rock_smashed"
+  },
+  {
+    "id": "pew",
+    "name": "Pew",
+    "object": true,
+    "comfort": 2,
+    "solid": false,
+    "tags": ["SMASHABLE"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "noble_bed",
+    "name": "Noble Bed",
+    "object": true,
+    "joins": "bed",
+    "sleep_recovery": 1.25,
+    "comfort": 7,
+    "solid": false,
+    "tags": ["SMASHABLE"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
   }
 ]

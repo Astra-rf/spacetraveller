@@ -3,6 +3,8 @@ extends FlowContainer
 signal selection_changed(id: String, is_primary: bool)
 signal selected_id_changed
 
+const COLUMNS := 8
+
 var selected_id := "":
 	set(value):
 		selected_id = value
@@ -11,6 +13,9 @@ var spacing = 1
 var _db: Object
 var _ids: Array = []
 var _filter_query := ""
+
+func _ready() -> void:
+	resized.connect(_resize_buttons)
 
 func start(_spacing :int, db: Object, filter_query: String = "", keep: Callable = Callable()) -> void:
 	_db = db
@@ -33,6 +38,13 @@ func _rebuild() -> void:
 		var id := str(raw_id)
 		if _matches_filter(id):
 			add_entry_button(id, _db)
+
+func _button_size() -> Vector2:
+	return Vector2.ONE * floorf(size.x / COLUMNS)
+
+func _resize_buttons() -> void:
+	for button in get_children():
+		button.custom_minimum_size = _button_size()
 
 func _matches_filter(id: String) -> bool:
 	var query := _normalize_search(_filter_query)
@@ -62,6 +74,7 @@ func add_entry_button(id: String, db: Object) -> void:
 	
 	button.texture_normal = new_atlas
 	button.tooltip_text = id
+	button.custom_minimum_size = _button_size()
 	
 	button.add_child(PickerMark.new(self, id))
 	add_child(button)

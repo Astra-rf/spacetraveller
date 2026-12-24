@@ -258,7 +258,8 @@
   {
     "id": "noble_house",
     "map_color": "#8154b4",
-    "tile_group": "grass_dirt"
+    "tile_group": "grass_dirt",
+    "structure_type": "noble_house"
   },
   {
     "id": "market_hall",
@@ -541,8 +542,6 @@
     "id": "alley",
     "map_color": "#9c8a6c",
     "tile_group": "garden",
-    "ambient_loot_table": "alley_litter",
-    "ambient_loot_chance": 0.006,
     "tags": ["ROAD", "ROUTE"],
     "feature_spawns": [
       {

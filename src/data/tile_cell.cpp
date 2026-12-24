@@ -19,7 +19,7 @@ TileCell& TileCell::place(uint16_t p_tile_id) {
         return *this;
     }
     ground = p_tile_id;
-    if (!bears_objects(ground)) object = 0;
+    if (ground != 0 && !bears_objects(ground)) object = 0;
     return *this;
 }
 

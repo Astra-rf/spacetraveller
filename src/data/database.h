@@ -157,7 +157,7 @@ public:
         return tag_ids;
     }
 
-    Vector2i variant_to_vector2i(const Variant &p_var, const Vector2i &p_default = Vector2i(-1, -1)) const {
+    static Vector2i variant_to_vector2i(const Variant &p_var, const Vector2i &p_default = Vector2i(-1, -1)) {
         if (p_var.get_type() == Variant::ARRAY) {
             Array arr = p_var;
             if (arr.size() >= 2) return Vector2i(arr[0], arr[1]);

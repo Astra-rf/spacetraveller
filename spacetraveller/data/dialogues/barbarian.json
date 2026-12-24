@@ -1,0 +1,20 @@
+{
+  "id": "barbarian",
+  "priority": 100,
+  "start": "start",
+  "nodes": {
+    "start": {
+      "npc": [
+        "You are a long way from your stone houses.",
+        "Keep your blade down and you may walk here.",
+        "Our fathers held this ground before there were roads.",
+        "The bandits do not come here twice.",
+        "Sit by the fire if you are cold. Touch nothing.",
+        "The beasts are restless. It will be a hard season.",
+        "We trade with those who come openly.",
+        "Speak plainly, stranger."
+      ],
+      "options": []
+    }
+  }
+}

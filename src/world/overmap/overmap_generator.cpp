@@ -30,11 +30,17 @@ double beach_width(uint32_t seed, double x, double y, double slope) {
         BEACH::rough * simplex2(seed, x / 6, y / 6, 142) - slope / BEACH::max_slope;
 }
 
-// Rivers, bridges, country paths and farmland are drawn over the wild land they lie on.
+// Whether the wild land shows through what is drawn over it: rivers, paths, farmland, buildings.
 bool keeps_land(Type p_type) {
-    return (p_type >= Type::RIVER && p_type <= Type::OXBOW_LAKE) || p_type == Type::BRIDGE ||
-        p_type == Type::STONE_ROAD || p_type == Type::DIRT_ROAD || p_type == Type::TRAIL ||
-        (p_type >= Type::WHEAT_FIELD && p_type <= Type::HEDGEROW);
+    switch (p_type) {
+        case Type::ROAD:
+        case Type::ALLEY:
+        case Type::WALL:
+        case Type::GATE:
+        case Type::PLAZA:
+        case Type::PARK: return false; // Cover the whole chunk themselves
+        default: return (p_type >= Type::RIVER && p_type <= Type::OXBOW_LAKE) || p_type > Type::SNOWFIELD;
+    }
 }
 
 Type river_type(uint8_t p_feature, float p_width) {
@@ -59,7 +65,7 @@ OvermapGenerator::OvermapGenerator(uint32_t p_seed) :
         cell_biomes(hydrology.cell_biomes(p_seed)),
         settlements(p_seed, hydrology, rivers, ground, cell_biomes),
         roads(p_seed, hydrology, rivers, ground, settlements.sites(), cell_biomes),
-        towns(p_seed, ground, hydrology, roads.roads()),
+        towns(p_seed, ground, roads.roads()),
         places(p_seed, ground, settlements.sites(), roads, towns),
         wild(p_seed, ground, settlements.sites(), roads, towns) {
 }
@@ -132,7 +138,6 @@ std::vector<Type> OvermapGenerator::generate_region(int p_region_x, int p_region
 
             if (river) {
                 type = river_type(cells.feature[i], cells.width[i]);
-                if (r_land) land[i] = wild_land();
             } else if (wetland == Wetland::MUDFLAT) {
                 type = Type::MUDFLAT;
             } else if (water == Water::SEA) {
@@ -141,7 +146,6 @@ std::vector<Type> OvermapGenerator::generate_region(int p_region_x, int p_region
                 type = Type::LAKE;
             } else if (oxbow) {
                 type = Type::OXBOW_LAKE;
-                if (r_land) land[i] = wild_land();
             } else if (wetland == Wetland::SALT_MARSH) {
                 type = temperature() > TROPIC ? Type::MANGROVE : Type::SALT_MARSH;
             } else if (wetland == Wetland::MARSH) {
@@ -149,7 +153,11 @@ std::vector<Type> OvermapGenerator::generate_region(int p_region_x, int p_region
             } else if (coastal && static_cast<float>(std::sqrt(static_cast<double>(near))) <= PAD &&
                     static_cast<float>(std::sqrt(static_cast<double>(near))) <= beach_width(seed, wx, wy, slope)) {
                 type = Type::BEACH;
-            } else {
+            }
+
+            if (type == Type::BEACH) {
+                land[i] = Type::BEACH;
+            } else if (type == Type::NONE || (r_land && type != Type::OCEAN && type != Type::LAKE)) {
                 land[i] = wild_land();
             }
         }

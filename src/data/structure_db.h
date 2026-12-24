@@ -7,6 +7,7 @@
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
 #include "database.h"
+#include "feature_db.h"
 #include "tile_cell.h"
 #include <vector>
 #include <unordered_map>
@@ -80,6 +81,8 @@ struct StructureInfo {
     String type = "";
     Vector2i size = Vector2i(24, 24);
     std::vector<uint8_t> placement_rotations;
+    std::vector<FeatureSpawnInfo> feature_spawns;
+    bool wild = false; // Trees keep growing where the structure leaves the land free
     std::vector<int> entrances;
     uint8_t dungeon_room_entrance_mask = DUNGEON_ROOM_ENTRANCE_ALL;
 };

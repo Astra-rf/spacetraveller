@@ -44,7 +44,10 @@ public:
 
     void initialize_data() { DataBase<EntityGroupInfo, EntityGroupDb>::initialize_data("res://data/entity_groups"); }
     Array get_ids() const { return DataBase<EntityGroupInfo, EntityGroupDb>::get_ids(); }
+    // The picture of the first creature in the group.
     Vector2i get_atlas_coords(const String &p_id) const;
+    // Each member and its share of the rolls, from 0 to 1.
+    Dictionary get_chances(const String &p_id) const;
 
     const EntityGroupInfo* get_entity_group(const String &p_id) const;
     const EntityGroupEntry* pick_weighted_entry(const String &p_id, Rng::Seeded &p_rng) const;

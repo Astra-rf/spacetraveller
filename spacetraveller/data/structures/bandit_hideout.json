@@ -1,0 +1,184 @@
+[
+    {
+        "id": "bandit_hideout_1",
+        "levels": {
+            "0": {
+                "blueprint": "(639x0, 1x1, 47x0, 2x1, 15x0, 1x1, 30x0, 3x1, 5x0, 3x1, 6x0, 1x1, 31x0, 3x1, 5x0, 1x1, 5x0, 3x1, 31x0, 3x1, 5x0, 2x1, 5x0, 1x1, 33x0, 2x1, 5x0, 2x1, 3x0, 2x1, 36x0, 2x1, 1x0, 4x1, 2x0, 3x1, 35x0, 12x1, 38x0, 9x1, 37x0, 12x1, 37x0, 11x1, 37x0, 12x1, 36x0, 10x1, 2x0, 1x1, 34x0, 12x1, 36x0, 13x1, 36x0, 10x1, 37x0, 13x1, 33x0, 11x1, 1x0, 4x1, 32x0, 3x1, 3x0, 4x1, 4x0, 3x1, 31x0, 1x1, 5x0, 1x1, 8x0, 1x1, 37x0, 3x1, 45x0, 3x1, 45x0, 2x1, 47x0, 3x1, 46x0, 3x1, 45x0, 3x1, 47x0, 2x1, 45x0, 3x1, 45x0, 3x1, 45x0, 3x1, 45x0, 2x1, 46x0, 2x1, 46x0, 2x1, 46x0, 2x1, 45x0, 2x1, 23x0)",
+                "objects": "(1075x0, 1x2, 3x0, 1x3, 2x0, 1x3, 48x0, 1x3, 1x0, 1x2, 39x0, 1x4, 50x0, 1x5, 50x0, 1x4, 41x0, 1x4, 48x0, 1x3, 2x0, 1x3, 2x0, 1x6, 767x0, 1x7, 40x0, 1x7, 122x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "w_crate"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "campfire"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "skull_pike"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [22, 25],
+                            [24, 23],
+                            [24, 42],
+                            [25, 37],
+                            [26, 26]
+                        ]
+                    },
+                    {
+                        "loot_table": "stolen_goods",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [19, 22]
+                        ]
+                    },
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [29, 23]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [48, 48],
+        "type": "bandit_hideout",
+        "wild": true,
+        "feature_spawns": [
+            {
+                "pool": "bandit_tent_leaders",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [18, 3],
+                        "size": [12, 12],
+                        "facing": "south"
+                    }
+                ]
+            },
+            {
+                "pool": "bandit_shelters",
+                "chance": 0.9,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [3, 8],
+                        "size": [12, 12],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [33, 9],
+                        "size": [12, 12],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [4, 25],
+                        "size": [12, 12],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [33, 25],
+                        "size": [12, 12],
+                        "facing": "west"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "bandit_hideout_2",
+        "levels": {
+            "0": {
+                "blueprint": "(694x0, 2x1, 1x0, 1x1, 38x0, 2x1, 5x0, 3x1, 1x0, 2x1, 35x0, 3x1, 2x0, 8x1, 7x0, 1x1, 1x0, 1x1, 26x0, 14x1, 2x0, 7x1, 26x0, 21x1, 29x0, 15x1, 34x0, 11x1, 36x0, 11x1, 36x0, 13x1, 32x0, 15x1, 33x0, 2x1, 3x0, 11x1, 38x0, 6x1, 1x0, 4x1, 39x0, 4x1, 2x0, 4x1, 40x0, 2x1, 5x0, 1x1, 39x0, 3x1, 45x0, 2x1, 47x0, 2x1, 47x0, 2x1, 45x0, 3x1, 43x0, 5x1, 43x0, 5x1, 41x0, 3x1, 1x0, 2x1, 41x0, 3x1, 1x0, 3x1, 40x0, 7x1, 41x0, 6x1, 42x0, 1x1, 2x0, 3x1, 44x0, 3x1, 46x0, 1x1, 46x0, 3x1, 45x0, 3x1, 46x0, 3x1, 46x0, 1x1, 46x0, 3x1, 45x0, 3x1, 22x0)",
+                "objects": "(836x0, 1x2, 3x0, 1x3, 2x0, 1x3, 48x0, 1x3, 1x0, 1x2, 39x0, 1x4, 50x0, 1x5, 50x0, 1x4, 41x0, 1x4, 48x0, 1x3, 2x0, 1x3, 2x0, 1x6, 1006x0, 1x7, 40x0, 1x7, 122x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "w_crate"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "campfire"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "skull_pike"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [23, 20],
+                            [24, 42],
+                            [25, 18],
+                            [25, 37],
+                            [27, 21]
+                        ]
+                    },
+                    {
+                        "loot_table": "stolen_goods",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [20, 17]
+                        ]
+                    },
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [30, 18]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [48, 48],
+        "type": "bandit_hideout",
+        "wild": true,
+        "feature_spawns": [
+            {
+                "pool": "bandit_tent_leaders",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [33, 4],
+                        "size": [12, 12],
+                        "facing": "south"
+                    }
+                ]
+            },
+            {
+                "pool": "bandit_shelters",
+                "chance": 0.9,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [10, 3],
+                        "size": [12, 12],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [4, 18],
+                        "size": [12, 12],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [34, 21],
+                        "size": [12, 12],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [8, 33],
+                        "size": [12, 12],
+                        "facing": "east"
+                    }
+                ]
+            }
+        ]
+    }
+]

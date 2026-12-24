@@ -71,6 +71,15 @@
     ]
   },
   {
+    "id": "hay_smashed",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "allow_duplicates": false,
+    "entries": [
+      { "item_id": "hay", "weight": 1, "amount_min": 2, "amount_max": 6 }
+    ]
+  },
+  {
     "id": "glass_smashed",
     "rolls_min": 1,
     "rolls_max": 1,

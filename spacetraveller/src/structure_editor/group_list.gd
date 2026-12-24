@@ -13,10 +13,10 @@ var _db: Object
 var _ids: Array = []
 var _filter_query := ""
 
-func start(db: Object, filter_query: String = "") -> void:
+func start(db: Object, filter_query: String = "", keep: Callable = Callable()) -> void:
 	_db = db
 	_filter_query = filter_query
-	_ids = db.get_ids()
+	_ids = db.get_ids().filter(keep) if keep.is_valid() else db.get_ids()
 	_ids.sort()
 	_rebuild()
 

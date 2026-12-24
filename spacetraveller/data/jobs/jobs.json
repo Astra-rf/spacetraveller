@@ -33,6 +33,22 @@
     "faction": "bandit",
     "traits": []
   },
+  "barbarian": {
+    "display_name": "Tribesfolk",
+    "dialogues": ["barbarian"],
+    "reaction_policy": "defensive",
+    "default_ai_state": "wander",
+    "faction": "barbarian",
+    "traits": []
+  },
+  "barbarian_warrior": {
+    "display_name": "Tribe Warrior",
+    "dialogues": ["barbarian"],
+    "reaction_policy": "aggressive",
+    "default_ai_state": "idle",
+    "faction": "barbarian",
+    "traits": []
+  },
   "adventurer": {
     "display_name": "Adventurer",
     "dialogues": ["adventurer"],

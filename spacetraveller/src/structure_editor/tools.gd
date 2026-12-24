@@ -219,14 +219,14 @@ class FillTool extends Tool:
 	func on_press(btn: String, pos: Vector2i):
 		if !editor.is_inside_bubble(pos): return
 		var entry = editor.get_tool_entry_for_button(btn)
-		if entry.type != "tile" or str(entry.id).is_empty(): return
+		if !entry.type in ["tile", "object"] or str(entry.id).is_empty(): return
 		editor.save_undo_state()
 		
 		if editor.active_selection.size != Vector2i.ZERO:
 			editor.World.fill_tiles(pos.x + editor.playerOffset.x, pos.y + editor.playerOffset.y, entry.id, editor.playerOffset, editor.active_selection, false, get_effective_option(0))
 		else:
 			editor.World.fill_tiles(pos.x + editor.playerOffset.x, pos.y + editor.playerOffset.y, entry.id, editor.playerOffset, Rect2i(editor.editor_area_origin, editor.editor_area_size), false, get_effective_option(0))
-			
+		editor.drop_replaced_tile_groups()
 		editor.update_editor_visuals()
 	func on_hover(_pos: Vector2i):
 		editor.Editor.clear_preview_tiles()

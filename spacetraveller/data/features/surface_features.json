@@ -126,7 +126,137 @@
       { "structure": "bandit_camp_leader", "weight": 2 },
       { "structure": "bandit_camp_prisoner", "weight": 1 },
       { "structure": "bandit_camp_stable", "weight": 1 },
-      { "structure": "bandit_camp_workshop", "weight": 1 }
+      { "structure": "bandit_camp_workshop", "weight": 1 },
+      { "structure": "bandit_store", "weight": 1 },
+      { "structure": "bandit_cookhouse", "weight": 1 },
+      { "structure": "bandit_shack_1", "weight": 1 },
+      { "structure": "bandit_shack_2", "weight": 1 }
+    ]
+  },
+  {
+    "id": "bandit_leaders",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "bandit_camp_leader", "weight": 1 }
+    ]
+  },
+  {
+    "id": "bandit_quarters",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "bandit_camp_barracks", "weight": 1 }
+    ]
+  },
+  {
+    "id": "bandit_buildings",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "bandit_store", "weight": 3 },
+      { "structure": "bandit_camp_stable", "weight": 2 },
+      { "structure": "bandit_camp_workshop", "weight": 2 },
+      { "structure": "bandit_camp_prisoner", "weight": 2 },
+      { "structure": "bandit_training", "weight": 2 },
+      { "structure": "bandit_cookhouse", "weight": 2 },
+      { "structure": "bandit_armoury", "weight": 2 },
+      { "structure": "bandit_gallows", "weight": 1 },
+      { "structure": "bandit_kennel", "weight": 1 },
+      { "structure": "bandit_shack_1", "weight": 2 },
+      { "structure": "bandit_shack_2", "weight": 2 }
+    ]
+  },
+  {
+    "id": "bandit_shelters",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "bandit_tent_1", "weight": 3 },
+      { "structure": "bandit_tent_2", "weight": 3 },
+      { "structure": "bandit_lean_to", "weight": 3 },
+      { "structure": "bandit_tent_store", "weight": 3 },
+      { "structure": "bandit_shack_1", "weight": 1 },
+      { "structure": "bandit_camp_prisoner", "weight": 1 }
+    ]
+  },
+  {
+    "id": "bandit_tent_leaders",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "bandit_tent_leader", "weight": 1 }
+    ]
+  },
+  {
+    "id": "clan_halls",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "clan_hall_1", "weight": 1 },
+      { "structure": "clan_hall_2", "weight": 1 }
+    ]
+  },
+  {
+    "id": "clan_longhouses",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "clan_longhouse_1", "weight": 2 },
+      { "structure": "clan_longhouse_2", "weight": 2 },
+      { "structure": "clan_longhouse_3", "weight": 1 }
+    ]
+  },
+  {
+    "id": "clan_yards",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "clan_smithy", "weight": 2 },
+      { "structure": "clan_pen", "weight": 2 },
+      { "structure": "clan_smokehouse", "weight": 2 },
+      { "structure": "clan_ring", "weight": 1 },
+      { "structure": "clan_plots", "weight": 2 }
+    ]
+  },
+  {
+    "id": "steppe_chiefs",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "steppe_chief", "weight": 1 }
+    ]
+  },
+  {
+    "id": "steppe_tents",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "steppe_tent_1", "weight": 3 },
+      { "structure": "steppe_tent_2", "weight": 3 },
+      { "structure": "steppe_tent_3", "weight": 3 },
+      { "structure": "steppe_store", "weight": 2 },
+      { "structure": "steppe_smith", "weight": 1 }
+    ]
+  },
+  {
+    "id": "jungle_chiefs",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "jungle_chief", "weight": 1 }
+    ]
+  },
+  {
+    "id": "jungle_huts",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "jungle_hut_1", "weight": 1 },
+      { "structure": "jungle_hut_2", "weight": 1 },
+      { "structure": "jungle_hut_3", "weight": 1 }
+    ]
+  },
+  {
+    "id": "jungle_shrines",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "jungle_shrine", "weight": 1 }
+    ]
+  },
+  {
+    "id": "jungle_gardens",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "jungle_garden", "weight": 1 }
     ]
   }
 ]

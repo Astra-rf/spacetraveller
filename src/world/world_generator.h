@@ -47,7 +47,7 @@ struct BiomeLayer {
 
 struct Region {
     std::vector<uint32_t> chunks;
-    // The wild land's chunk id under rivers, oxbows, bridges, country paths and farmland; 0 elsewhere.
+    // The wild land's chunk id under rivers, country paths, farmland and anything built; 0 elsewhere.
     std::vector<uint16_t> land;
 };
 
@@ -189,6 +189,7 @@ private:
     uint16_t tag_wetland = 0;
     uint16_t tag_crop = 0;
     uint16_t tag_route = 0;
+    uint16_t tag_camp = 0;
 
     std::unordered_map<uint64_t, SewerChunkDescriptor> sewer_chunk_cache;
     struct SewerFeatureInstance {
@@ -227,6 +228,7 @@ private:
         Vector2i source_size;
         Vector2i placed_size;
         uint8_t rotation = WorldCoords::ROT_SOUTH;
+        std::vector<SurfaceFeatureInstance> features;
     };
     std::vector<CityStructureInstance> city_structure_instances;
     std::unordered_map<uint64_t, size_t> city_structure_by_chunk;
@@ -266,6 +268,7 @@ private:
     TileCell clear_land_cell(int p_x, int p_y);
     overmap::Type route_kind(uint16_t p_chunk_id) const;
     double route_crossing(int p_chunk_x, int p_chunk_y, int p_side);
+    double gate_crossing(int p_chunk_x, int p_chunk_y, int p_side);
     const RoutePath& route_path(int p_chunk_x, int p_chunk_y);
     TileCell route_cell(int p_x, int p_y, int p_local_x, int p_local_y);
     int get_dungeon_reach_chunks();
@@ -273,6 +276,7 @@ private:
     void set_biome_chunk_data(int p_chunk_x, int p_chunk_y, int p_z, uint32_t p_data);
     void stamp_dungeon_layout_biomes(const DungeonLayout& p_layout);
     TileCell get_base_surface_cell(int x, int y, int world_seed);
+    TileCell structure_on_land(const String& p_structure_id, TileCell p_cell, int p_x, int p_y);
     TileCell get_natural_cell(int x, int y);
     TileCell get_alley_surface_cell(int p_local_x, int p_local_y, int p_world_x, int p_world_y, int p_world_seed);
     bool alley_garden_strip_has_building_entrance(
@@ -284,6 +288,8 @@ private:
         int p_world_seed
     );
     TileCell get_feature_cell(int x, int y, int z, int world_seed);
+    const CityStructureInstance* city_structure_at(int p_chunk_x, int p_chunk_y);
+    std::vector<SurfaceFeatureInstance> place_structure_features(const CityStructureInstance& p_owner) const;
     bool find_feature_at(int x, int y, int z, int world_seed, SurfaceFeatureInstance& r_instance, bool p_include_void_tiles = false);
     TileCell get_base_cell_without_features(int x, int y, int z, int world_seed);
     TileCell get_dungeon_cell(int x, int y, int z, int world_seed);

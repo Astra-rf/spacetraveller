@@ -1,6 +1,7 @@
 [
     {
         "id": "cave_entrance",
+        "wild": true,
         "levels": {
             "-1": {
                 "blueprint": "(179x0, 3x1, 18x0, 8x1, 16x0, 9x1, 14x0, 10x1, 13x0, 12x1, 12x0, 12x1, 12x0, 12x1, 13x0, 11x1, 13x0, 11x1, 14x0, 9x1, 15x0, 8x1, 19x0, 2x1, 131x0)",

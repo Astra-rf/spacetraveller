@@ -1,0 +1,499 @@
+[
+    {
+        "id": "farmhouse",
+        "entrance": [
+            9.0
+        ],
+        "levels": {
+            "-1": {
+                "blueprint": "(170x0, 11x1, 13x0, 1x1, 9x2, 1x1, 13x0, 1x1, 9x2, 1x1, 13x0, 1x1, 9x2, 1x1, 13x0, 1x1, 9x2, 1x1, 13x0, 1x1, 9x2, 1x1, 13x0, 1x1, 9x2, 1x1, 13x0, 11x1, 227x0)",
+                "objects": "(195x0, 5x3, 1x0, 3x4, 23x0, 1x4, 15x0, 1x3, 1x0, 1x3, 1x0, 1x3, 19x0, 1x3, 1x0, 1x3, 1x0, 1x3, 2x0, 1x5, 23x0, 1x5, 16x0, 1x6, 1x0, 1x7, 2x0, 2x8, 1x9, 253x0)",
+                "palette": [
+                    {
+                        "tile": "void"
+                    },
+                    {
+                        "tile": "w_wall"
+                    },
+                    {
+                        "tile": "alley_bricks"
+                    },
+                    {
+                        "tile": "barrel_wine"
+                    },
+                    {
+                        "tile": "grain_sack"
+                    },
+                    {
+                        "tile": "shelf_small"
+                    },
+                    {
+                        "tile": "barrel"
+                    },
+                    {
+                        "tile": "stairs_up"
+                    },
+                    {
+                        "tile": "w_crate"
+                    },
+                    {
+                        "tile": "chest"
+                    }
+                ],
+                "rules": [
+                    {
+                        "loot_table": "pantry",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [
+                                8,
+                                13
+                            ],
+                            [
+                                9,
+                                13
+                            ],
+                            [
+                                10,
+                                11
+                            ],
+                            [
+                                10,
+                                12
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "0": {
+                "blueprint": "(26x0, 1x1, 2x2, 4x1, 2x2, 3x1, 2x2, 2x1, 2x2, 2x1, 4x0, 1x1, 9x3, 1x1, 8x3, 1x1, 4x0, 1x1, 9x3, 1x1, 1x3, 6x4, 1x3, 1x1, 4x0, 1x2, 9x3, 1x1, 1x3, 6x4, 1x3, 1x2, 4x0, 1x2, 9x3, 1x5, 1x3, 6x4, 1x3, 1x2, 4x0, 1x1, 9x3, 1x1, 8x3, 1x1, 4x0, 1x1, 9x3, 10x1, 4x0, 1x1, 9x3, 1x1, 8x3, 1x1, 4x0, 3x1, 1x5, 3x1, 2x3, 2x1, 1x3, 5x6, 2x3, 1x1, 4x0, 1x1, 3x3, 1x1, 5x3, 1x1, 1x3, 5x6, 2x3, 1x2, 4x0, 1x2, 3x3, 1x1, 7x3, 5x6, 2x3, 1x2, 4x0, 1x1, 3x3, 1x1, 5x3, 1x1, 1x3, 5x6, 2x3, 1x1, 4x0, 1x1, 3x3, 1x1, 5x3, 1x1, 8x3, 1x1, 4x0, 2x1, 1x2, 2x1, 1x2, 1x1, 1x5, 1x1, 1x2, 2x1, 2x2, 2x1, 2x2, 2x1, 11x0, 2x7, 22x0, 2x7, 16x0, 4x8, 2x0, 6x7, 3x0, 3x1, 6x0, 4x8, 2x0, 6x7, 3x0, 1x1, 1x3, 1x1, 6x0, 4x8, 8x7, 3x0, 1x1, 1x5, 1x1, 6x0, 4x8, 2x0, 11x7, 7x0, 4x8, 2x0, 2x7, 22x0, 2x7, 22x0, 2x7, 13x0)",
+                "objects": "(51x0, 3x9, 1x10, 1x11, 2x9, 2x12, 1x0, 1x13, 1x0, 1x14, 2x13, 1x14, 1x0, 1x15, 19x0, 2x13, 2x0, 1x15, 8x0, 5x16, 19x0, 5x17, 19x0, 5x16, 3x0, 1x18, 6x0, 1x19, 6x0, 1x20, 23x0, 2x20, 8x0, 2x21, 1x0, 1x10, 1x0, 2x21, 1x14, 30x0, 1x12, 1x22, 2x0, 1x19, 3x0, 1x23, 3x0, 1x16, 1x17, 1x16, 2x0, 1x24, 6x0, 1x12, 11x0, 1x16, 1x17, 1x16, 9x0, 1x20, 23x0, 1x20, 1x22, 1x25, 1x0, 1x14, 3x0, 1x26, 1x0, 1x26, 6x0, 1x18, 30x0, 1x27, 1x28, 1x27, 1x28, 1x27, 3x0, 1x27, 1x28, 1x27, 1x28, 1x27, 1x28, 2x27, 2x29, 5x0, 6x30, 18x0, 1x30, 4x31, 1x30, 18x0, 1x30, 4x32, 1x30, 5x0, 1x33, 5x0, 1x34, 6x0, 1x30, 1x0, 1x35, 2x0, 1x36, 18x0, 1x30, 4x37, 1x30, 18x0, 1x30, 1x31, 1x32, 1x31, 1x32, 1x30, 5x0, 1x38, 4x0, 2x39, 6x0, 6x30, 5x0, 1x16, 1x17, 1x16, 3x0, 1x39, 28x0)",
+                "palette": [
+                    {
+                        "tile": "void"
+                    },
+                    {
+                        "tile": "w_wall"
+                    },
+                    {
+                        "tile_group": "window"
+                    },
+                    {
+                        "tile": "w_floor"
+                    },
+                    {
+                        "tile": "carpet_blue"
+                    },
+                    {
+                        "tile": "w_door_c"
+                    },
+                    {
+                        "tile": "carpet_red"
+                    },
+                    {
+                        "tile": "alley_flagstone"
+                    },
+                    {
+                        "tile": "tilled_soil"
+                    },
+                    {
+                        "tile": "bar"
+                    },
+                    {
+                        "tile": "fireplace"
+                    },
+                    {
+                        "tile": "cooking_pot"
+                    },
+                    {
+                        "tile": "shelf_small"
+                    },
+                    {
+                        "tile": "bed"
+                    },
+                    {
+                        "tile": "dresser"
+                    },
+                    {
+                        "tile": "wardrobe"
+                    },
+                    {
+                        "tile": "dining_chair"
+                    },
+                    {
+                        "tile": "table"
+                    },
+                    {
+                        "tile": "chest"
+                    },
+                    {
+                        "tile": "coat_rack"
+                    },
+                    {
+                        "tile": "barrel"
+                    },
+                    {
+                        "tile": "bookcase"
+                    },
+                    {
+                        "tile": "grain_sack"
+                    },
+                    {
+                        "tile": "stairs_up"
+                    },
+                    {
+                        "tile": "spinning_wheel"
+                    },
+                    {
+                        "tile": "stairs_down"
+                    },
+                    {
+                        "tile": "pot"
+                    },
+                    {
+                        "tile": "flower"
+                    },
+                    {
+                        "tile": "bush"
+                    },
+                    {
+                        "tile": "woodpile"
+                    },
+                    {
+                        "tile": "w_fence"
+                    },
+                    {
+                        "tile": "crop_cabbage"
+                    },
+                    {
+                        "tile": "crop_grow"
+                    },
+                    {
+                        "tile": "well"
+                    },
+                    {
+                        "tile": "toilet"
+                    },
+                    {
+                        "tile": "scarecrow"
+                    },
+                    {
+                        "tile": "w_gate"
+                    },
+                    {
+                        "tile": "crop_wheat"
+                    },
+                    {
+                        "tile": "tree_oak"
+                    },
+                    {
+                        "tile": "haybale"
+                    }
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "resident",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [
+                                14,
+                                4
+                            ]
+                        ]
+                    },
+                    {
+                        "entity_group": "house_resident_extra",
+                        "type": "spawn_entity_group",
+                        "positions": [
+                            [
+                                7,
+                                7
+                            ],
+                            [
+                                16,
+                                12
+                            ]
+                        ]
+                    },
+                    {
+                        "entity": "chicken",
+                        "job": "animal",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [
+                                15,
+                                21
+                            ],
+                            [
+                                16,
+                                16
+                            ],
+                            [
+                                17,
+                                22
+                            ]
+                        ]
+                    },
+                    {
+                        "allowed_roles": [
+                            "resident"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0,
+                        "positions": [
+                            [
+                                13,
+                                2
+                            ],
+                            [
+                                16,
+                                2
+                            ],
+                            [
+                                17,
+                                2
+                            ]
+                        ]
+                    },
+                    {
+                        "allowed_roles": [
+                            "resident"
+                        ],
+                        "dwell_turns": [
+                            300,
+                            900
+                        ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0,
+                        "positions": [
+                            [
+                                5,
+                                4
+                            ],
+                            [
+                                5,
+                                19
+                            ],
+                            [
+                                6,
+                                3
+                            ],
+                            [
+                                6,
+                                6
+                            ],
+                            [
+                                7,
+                                4
+                            ],
+                            [
+                                8,
+                                6
+                            ],
+                            [
+                                12,
+                                18
+                            ],
+                            [
+                                15,
+                                10
+                            ],
+                            [
+                                17,
+                                11
+                            ],
+                            [
+                                19,
+                                9
+                            ],
+                            [
+                                19,
+                                10
+                            ]
+                        ]
+                    },
+                    {
+                        "loot_table": "pantry",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [
+                                3,
+                                7
+                            ],
+                            [
+                                3,
+                                8
+                            ],
+                            [
+                                3,
+                                10
+                            ],
+                            [
+                                3,
+                                11
+                            ],
+                            [
+                                3,
+                                12
+                            ],
+                            [
+                                3,
+                                13
+                            ],
+                            [
+                                4,
+                                8
+                            ],
+                            [
+                                10,
+                                2
+                            ],
+                            [
+                                11,
+                                2
+                            ]
+                        ]
+                    },
+                    {
+                        "loot_table": "cooking_items",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [
+                                3,
+                                2
+                            ],
+                            [
+                                9,
+                                2
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(26x0, 1x1, 2x2, 4x1, 2x2, 3x1, 2x2, 2x1, 2x2, 2x1, 4x0, 1x1, 9x3, 1x1, 8x3, 1x1, 4x0, 1x1, 1x3, 7x4, 1x3, 1x1, 1x3, 6x5, 1x3, 1x1, 4x0, 1x2, 1x3, 7x4, 1x3, 1x1, 1x3, 6x5, 1x3, 1x2, 4x0, 1x1, 1x3, 7x4, 1x3, 1x1, 1x3, 6x5, 1x3, 1x1, 4x0, 1x1, 9x3, 1x1, 8x3, 1x1, 4x0, 5x1, 1x6, 6x1, 1x6, 7x1, 4x0, 1x1, 18x3, 1x1, 4x0, 1x1, 18x3, 1x1, 4x0, 1x1, 9x3, 3x1, 1x6, 6x1, 4x0, 1x2, 1x3, 5x7, 3x3, 1x1, 8x3, 1x2, 4x0, 1x1, 1x3, 5x7, 3x3, 1x1, 8x3, 1x1, 4x0, 1x1, 9x3, 1x1, 8x3, 1x1, 4x0, 2x1, 2x2, 4x1, 2x2, 2x1, 2x2, 2x1, 2x2, 2x1, 68x0, 3x8, 21x0, 3x8, 21x0, 3x8, 99x0)",
+                "objects": "(51x0, 1x9, 1x0, 1x10, 1x0, 1x9, 1x0, 1x10, 1x0, 1x9, 1x0, 1x11, 1x0, 1x10, 2x9, 1x10, 1x0, 1x12, 19x0, 2x9, 12x0, 1x13, 1x14, 1x13, 42x0, 1x15, 1x12, 6x0, 1x11, 1x0, 1x15, 5x0, 1x13, 1x14, 30x0, 2x12, 5x0, 1x16, 6x0, 2x12, 1x0, 1x10, 30x0, 1x16, 7x0, 1x17, 17x0, 1x13, 1x14, 1x13, 5x0, 2x18, 2x0, 3x19, 1x20, 16x0, 1x18, 6x0, 1x20, 6x0, 2x12, 5x0, 1x12, 1x10, 1x0, 2x20, 1x0, 1x18, 1x15, 1x18, 1x0, 1x19, 243x0)",
+                "palette": [
+                    {
+                        "tile": "void"
+                    },
+                    {
+                        "tile": "w_wall"
+                    },
+                    {
+                        "tile_group": "window"
+                    },
+                    {
+                        "tile": "w_floor"
+                    },
+                    {
+                        "tile": "carpet_green"
+                    },
+                    {
+                        "tile": "carpet_yellow"
+                    },
+                    {
+                        "tile": "w_door_c"
+                    },
+                    {
+                        "tile": "carpet_red"
+                    },
+                    {
+                        "tile": "w_roof"
+                    },
+                    {
+                        "tile": "bed"
+                    },
+                    {
+                        "tile": "dresser"
+                    },
+                    {
+                        "tile": "wardrobe"
+                    },
+                    {
+                        "tile": "bookcase"
+                    },
+                    {
+                        "tile": "dining_chair"
+                    },
+                    {
+                        "tile": "table"
+                    },
+                    {
+                        "tile": "chest"
+                    },
+                    {
+                        "tile": "pot"
+                    },
+                    {
+                        "tile": "stairs_down"
+                    },
+                    {
+                        "tile": "w_crate"
+                    },
+                    {
+                        "tile": "grain_sack"
+                    },
+                    {
+                        "tile": "barrel"
+                    }
+                ],
+                "rules": [
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [
+                                13,
+                                11
+                            ],
+                            [
+                                13,
+                                12
+                            ],
+                            [
+                                14,
+                                11
+                            ],
+                            [
+                                16,
+                                13
+                            ],
+                            [
+                                18,
+                                13
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "2": {
+                "blueprint": "(26x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 218x0)",
+                "palette": [
+                    {
+                        "tile": "void"
+                    },
+                    {
+                        "tile": "w_roof"
+                    }
+                ]
+            }
+        },
+        "size": [
+            24,
+            24
+        ],
+        "type": "farmhouse"
+    }
+]

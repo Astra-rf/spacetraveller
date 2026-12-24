@@ -36,9 +36,71 @@
   },
   {
     "id": "haybale",
-    "name": "Cabbage Crop",
+    "name": "Hay Bale",
     "object": true,
     "solid": true,
-    "tags": ["SMASHABLE", "TRANSPARENT"]
-  }  
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "hay_smashed"
+  },
+  {
+    "id": "straw_floor",
+    "name": "Straw",
+    "solid": false,
+    "tags": ["FLOOR"]
+  },
+  {
+    "id": "trough",
+    "name": "Trough",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "grain_sack",
+    "name": "Grain Sack",
+    "object": true,
+    "solid": false,
+    "tags": ["SMASHABLE", "HIDDEN_ITEMS", "CONTAINER"],
+    "spawn_loot_table": "produce_common"
+  },
+  {
+    "id": "plough",
+    "name": "Plough",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "wooden_furniture_large_smashed"
+  },
+  {
+    "id": "well",
+    "name": "Well",
+    "object": true,
+    "solid": true,
+    "tags": ["TRANSPARENT"]
+  },
+  {
+    "id": "woodpile",
+    "name": "Woodpile",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "firewood"
+  },
+  {
+    "id": "scarecrow",
+    "name": "Scarecrow",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "hay_smashed"
+  },
+  {
+    "id": "spinning_wheel",
+    "name": "Spinning Wheel",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  }
 ]

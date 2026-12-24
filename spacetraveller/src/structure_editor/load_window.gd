@@ -113,6 +113,9 @@ func _on_load_pressed() -> void:
 			"entrances": StructureDb.get_dungeon_room_entrances(selectedID)
 		}
 	}
+	for field in structureEditor.KEPT_FIELDS:
+		if raw_structure_data.has(field):
+			structure_data[field] = raw_structure_data[field]
 	var structure_levels: Dictionary = structure_data["levels"]
 	
 	if structure_levels.is_empty():

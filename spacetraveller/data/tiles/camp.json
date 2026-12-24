@@ -1,0 +1,90 @@
+[{ "id": "tent_wall", "name": "Hide Wall", "joins": "tent", "casts_shadow": true, "solid": true, "tags": [ "SMASHABLE", "WALL"]
+  },
+  {
+    "id": "tent_flap_c",
+    "name": "Tent Flap",
+    "joins": "tent",
+    "casts_shadow": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "CAN_OPEN"],
+    "opens_to": "tent_flap_o"
+  },
+  {
+    "id": "tent_flap_o",
+    "name": "Open Tent Flap",
+    "joins": "tent",
+    "casts_shadow": true,
+    "solid": false,
+    "tags": ["SMASHABLE", "CAN_CLOSE"],
+    "closes_to": "tent_flap_c"
+  },
+  {
+    "id": "hide_rug",
+    "name": "Hide Rug",
+    "solid": false,
+    "tags": ["FLOOR"]
+  },
+  {
+    "id": "reed_wall",
+    "name": "Reed Wall",
+    "joins": "reed",
+    "casts_shadow": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "WALL"]
+  },
+  {
+    "id": "reed_door_c",
+    "name": "Reed Curtain",
+    "joins": "reed",
+    "casts_shadow": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "CAN_OPEN"],
+    "opens_to": "reed_door_o"
+  },
+  {
+    "id": "reed_door_o",
+    "name": "Open Reed Curtain",
+    "joins": "reed",
+    "casts_shadow": true,
+    "solid": false,
+    "tags": ["SMASHABLE", "CAN_CLOSE"],
+    "closes_to": "reed_door_c"
+  },
+  {
+    "id": "reed_mat",
+    "name": "Reed Mat",
+    "solid": false,
+    "tags": ["FLOOR"]
+  },
+  {
+    "id": "standing_stone",
+    "name": "Standing Stone",
+    "object": true,
+    "solid": true,
+    "tags": ["TRANSPARENT"]
+  },
+  {
+    "id": "totem",
+    "name": "Totem",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "w_smashed"
+  },
+  {
+    "id": "drying_rack",
+    "name": "Drying Rack",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "weapon_rack",
+    "name": "Weapon Rack",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  }
+]

@@ -1,5 +1,5 @@
 #include "entity_group_db.h"
-#include "core/sprite_list.h"
+#include "race_db.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
@@ -12,6 +12,7 @@ void EntityGroupDb::_bind_methods() {
     ClassDB::bind_method(D_METHOD("initialize_data"), &EntityGroupDb::initialize_data);
     ClassDB::bind_method(D_METHOD("get_ids"), &EntityGroupDb::get_ids);
     ClassDB::bind_method(D_METHOD("get_atlas_coords", "id"), &EntityGroupDb::get_atlas_coords);
+    ClassDB::bind_method(D_METHOD("get_chances", "id"), &EntityGroupDb::get_chances);
 }
 
 EntityGroupDb::EntityGroupDb() {}
@@ -68,8 +69,25 @@ const EntityGroupInfo* EntityGroupDb::get_entity_group(const String &p_id) const
     return get_info(p_id);
 }
 
-Vector2i EntityGroupDb::get_atlas_coords(const String &) const {
-    return SpriteList::find("ui", "entity_group");
+Vector2i EntityGroupDb::get_atlas_coords(const String &p_id) const {
+    if (const EntityGroupInfo* info = get_entity_group(p_id)) {
+        for (const EntityGroupEntry& entry : info->entries) {
+            if (!entry.none) return RaceDb::get_singleton()->get_atlas_coords(entry.entity);
+        }
+    }
+    return Vector2i(-1, -1);
+}
+
+Dictionary EntityGroupDb::get_chances(const String &p_id) const {
+    Dictionary chances;
+    const EntityGroupInfo* info = get_entity_group(p_id);
+    if (!info) return chances;
+    for (const EntityGroupEntry& entry : info->entries) {
+        const bool plain = entry.job.is_empty() || entry.job == "animal" || entry.job == "monster";
+        const String member = entry.none ? String("nothing") : plain ? entry.entity : entry.entity + String(" ") + entry.job;
+        chances[member] = double(chances.get(member, 0.0)) + double(entry.weight) / info->total_weight;
+    }
+    return chances;
 }
 
 const EntityGroupEntry* EntityGroupDb::pick_weighted_entry(const String &p_id, Rng::Seeded &p_rng) const {

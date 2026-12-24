@@ -1,0 +1,632 @@
+[
+    {
+        "id": "bandit_store",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 10x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 4x1, 2x3, 4x1, 4x0, 1x4, 1x0, 2x4, 9x0, 4x4, 4x0)",
+                "objects": "(14x0, 1x5, 2x6, 2x0, 3x7, 16x0, 1x8, 2x6, 2x0, 2x6, 1x8, 4x0, 1x8, 6x0, 1x8, 5x0, 2x6, 2x0, 1x6, 1x7, 17x0, 1x6, 6x0, 1x6, 4x0, 2x7, 4x0, 2x6, 22x0, 1x6, 11x0, 2x6, 2x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "chest"},
+                    {"tile": "w_crate"},
+                    {"tile": "barrel"},
+                    {"tile": "shelf_small"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "stolen_goods",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [2, 1]
+                        ]
+                    },
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [2, 7],
+                            [3, 1],
+                            [3, 3],
+                            [3, 5],
+                            [4, 1],
+                            [4, 3],
+                            [4, 5],
+                            [7, 3],
+                            [7, 5],
+                            [8, 3],
+                            [8, 8],
+                            [8, 10],
+                            [8, 11],
+                            [9, 7],
+                            [9, 8],
+                            [9, 11]
+                        ]
+                    },
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [2, 3],
+                            [2, 4],
+                            [9, 3],
+                            [9, 4]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [6, 8]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_armoury",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 10x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 3x1, 1x3, 2x4, 1x3, 3x1, 4x0, 6x5, 6x0, 6x5, 6x0, 6x5, 15x0)",
+                "objects": "(14x0, 1x6, 1x0, 1x6, 1x0, 1x6, 1x0, 1x6, 1x7, 16x0, 1x8, 6x0, 1x9, 7x0, 2x10, 2x0, 1x9, 4x0, 1x8, 2x0, 2x10, 2x0, 1x11, 40x0, 1x8, 6x0, 1x8, 26x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile_group": "window"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "chest"},
+                    {"tile": "mannequin"},
+                    {"tile": "shelf_small"},
+                    {"tile": "table"},
+                    {"tile": "w_crate"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "armory_secure",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [9, 1]
+                        ]
+                    },
+                    {
+                        "loot_table": "armor_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [9, 3],
+                            [9, 4]
+                        ]
+                    },
+                    {
+                        "loot_table": "weapons_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [9, 5]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [8, 6]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_cookhouse",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 10x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x3, 8x2, 1x3, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x3, 8x2, 1x3, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 4x1, 2x4, 4x1, 5x0, 4x5, 9x0, 3x5, 4x0)",
+                "objects": "(14x0, 1x6, 1x7, 1x0, 1x7, 2x8, 1x9, 1x10, 17x0, 1x11, 3x12, 1x11, 7x0, 1x11, 3x12, 1x11, 19x0, 1x11, 3x12, 1x11, 7x0, 1x11, 3x12, 1x11, 6x0, 1x13, 6x0, 1x9, 16x0, 1x13, 11x0, 2x13, 6x0, 1x9, 1x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile_group": "window"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "fireplace"},
+                    {"tile": "shelf_small"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "barrel"},
+                    {"tile": "barrel_wine"},
+                    {"tile": "chair"},
+                    {"tile": "table"},
+                    {"tile": "w_crate"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [3, 1],
+                            [5, 1]
+                        ]
+                    },
+                    {
+                        "loot_table": "drink_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [9, 1]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [8, 4]
+                        ]
+                    },
+                    {
+                        "loot_table": "gathered_food_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [2, 8],
+                            [2, 10],
+                            [2, 11],
+                            [3, 11]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_training",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 5x0, 4x1, 9x0, 2x1, 5x0)",
+                "objects": "(1x0, 10x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 1x0, 1x3, 2x0, 1x3, 2x0, 1x3, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 1x4, 6x0, 1x5, 1x2, 2x0, 1x2, 2x4, 5x0, 1x5, 1x2, 2x0, 4x2, 2x0, 4x2, 25x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "w_fence"},
+                    {"tile": "mannequin"},
+                    {"tile": "haybale"},
+                    {"tile": "weapon_rack"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [4, 4],
+                            [8, 5]
+                        ]
+                    },
+                    {
+                        "loot_table": "weapons_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [9, 7],
+                            [9, 8]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_kennel",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 5x0, 3x1, 7x0, 1x1, 2x0, 2x1, 7x0, 2x1, 2x0, 1x1, 17x0)",
+                "objects": "(1x0, 10x2, 2x0, 1x2, 1x3, 1x0, 1x3, 2x0, 1x3, 1x0, 1x3, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 8x0, 1x2, 2x0, 1x2, 1x4, 6x0, 1x5, 1x2, 2x0, 4x2, 1x0, 1x6, 4x2, 15x0, 1x7, 11x0, 2x7, 20x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "w_fence"},
+                    {"tile": "dog_house"},
+                    {"tile": "barrel"},
+                    {"tile": "w_crate"},
+                    {"tile": "w_gate"},
+                    {"tile": "haybale"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [6, 5]
+                        ]
+                    },
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [9, 6]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_gallows",
+        "levels": {
+            "0": {
+                "blueprint": "(28x0, 4x1, 7x0, 6x1, 5x0, 3x1, 2x0, 3x1, 4x0, 8x1, 4x0, 8x1, 5x0, 7x1, 5x0, 6x1, 7x0, 4x1, 9x0, 2x1, 10x0, 2x1, 5x0)",
+                "objects": "(14x0, 1x2, 6x0, 1x2, 31x0, 2x3, 54x0, 1x2, 8x0, 1x2, 25x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "skull_pike"},
+                    {"tile": "gallows"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [3, 6]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "faction": "prisoner",
+                        "job": "prisoner",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [7, 8]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_shack_1",
+        "levels": {
+            "0": {
+                "blueprint": "(14x0, 8x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x3, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 3x1, 1x4, 4x1, 6x0, 2x5, 9x0, 3x5, 9x0, 2x5, 19x0)",
+                "objects": "(27x0, 1x6, 1x0, 1x6, 1x7, 1x0, 1x8, 6x0, 1x6, 1x0, 1x6, 25x0, 1x9, 1x10, 6x0, 1x11, 3x0, 2x9, 35x0, 1x7, 11x0, 1x7, 1x12, 14x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile_group": "window"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "bed"},
+                    {"tile": "w_crate"},
+                    {"tile": "fireplace"},
+                    {"tile": "table"},
+                    {"tile": "chair"},
+                    {"tile": "chest"},
+                    {"tile": "barrel"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "camp_supplies",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [6, 2],
+                            [8, 9],
+                            [8, 10]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [4, 5]
+                        ]
+                    },
+                    {
+                        "loot_table": "personal_effects_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [3, 6]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_shack_2",
+        "levels": {
+            "0": {
+                "blueprint": "(13x0, 6x1, 6x0, 1x1, 4x2, 1x1, 6x0, 1x1, 4x2, 5x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x3, 8x2, 1x3, 2x0, 1x1, 8x2, 1x1, 2x0, 5x1, 1x4, 4x1, 5x0, 3x5, 9x0, 2x5, 18x0)",
+                "objects": "(26x0, 1x6, 1x0, 1x7, 1x8, 8x0, 1x6, 17x0, 1x6, 1x8, 6x0, 2x9, 2x0, 1x6, 7x0, 1x10, 1x9, 44x0, 1x11, 4x0, 1x12, 16x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile_group": "window"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "bed"},
+                    {"tile": "barrel"},
+                    {"tile": "w_crate"},
+                    {"tile": "table"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "boulder"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [5, 2],
+                            [9, 4]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [7, 6]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_tent_1",
+        "levels": {
+            "0": {
+                "blueprint": "(15x0, 6x1, 5x0, 2x1, 4x2, 2x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 2x1, 4x2, 2x1, 5x0, 2x1, 2x3, 2x1, 7x0, 4x4, 8x0, 4x4, 9x0, 2x4, 17x0)",
+                "objects": "(29x0, 2x5, 8x0, 1x5, 4x0, 1x6, 6x0, 1x5, 16x0, 1x7, 41x0, 1x8, 6x0, 1x9, 26x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "tent_wall"},
+                    {"tile": "hide_rug"},
+                    {"tile": "tent_flap_c"},
+                    {"tile": "dirt"},
+                    {"tile": "bedroll"},
+                    {"tile": "w_crate"},
+                    {"tile": "chest"},
+                    {"tile": "fallen_log"},
+                    {"tile": "barrel"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "camp_supplies",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [8, 3]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [5, 5]
+                        ]
+                    },
+                    {
+                        "loot_table": "personal_effects_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [8, 5]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_tent_2",
+        "levels": {
+            "0": {
+                "blueprint": "(13x0, 5x1, 7x0, 1x1, 3x2, 1x1, 7x0, 1x1, 3x2, 1x1, 1x0, 4x1, 2x0, 1x1, 3x2, 1x1, 1x0, 1x1, 2x2, 1x1, 2x0, 2x1, 1x3, 2x1, 1x0, 1x1, 2x2, 1x1, 3x0, 3x4, 2x0, 1x1, 2x2, 1x1, 3x0, 4x4, 1x0, 1x1, 1x3, 2x1, 4x0, 1x4, 1x0, 5x4, 5x0, 6x4, 7x0, 3x4, 17x0)",
+                "objects": "(26x0, 1x5, 1x0, 1x6, 9x0, 1x5, 18x0, 1x5, 11x0, 1x5, 10x0, 1x6, 19x0, 1x7, 21x0, 1x8, 5x0, 1x9, 15x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "tent_wall"},
+                    {"tile": "hide_rug"},
+                    {"tile": "tent_flap_c"},
+                    {"tile": "dirt"},
+                    {"tile": "bedroll"},
+                    {"tile": "w_crate"},
+                    {"tile": "campfire"},
+                    {"tile": "fallen_log"},
+                    {"tile": "chair"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "camp_supplies",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [4, 2],
+                            [8, 6]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [3, 4]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_lean_to",
+        "levels": {
+            "0": {
+                "blueprint": "(27x0, 1x1, 1x0, 1x1, 1x0, 1x1, 7x0, 6x1, 6x0, 6x1, 6x0, 6x1, 6x0, 2x1, 1x0, 3x1, 6x0, 5x1, 8x0, 4x1, 9x0, 2x1, 29x0)",
+                "objects": "(14x0, 8x2, 4x0, 1x2, 1x0, 1x3, 1x0, 1x3, 1x0, 1x4, 1x2, 4x0, 1x2, 6x0, 1x2, 4x0, 1x2, 26x0, 1x5, 8x0, 1x6, 5x0, 1x6, 17x0, 1x4, 11x0, 1x7, 21x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "palisade"},
+                    {"tile": "bedroll"},
+                    {"tile": "w_crate"},
+                    {"tile": "campfire"},
+                    {"tile": "fallen_log"},
+                    {"tile": "barrel"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "camp_supplies",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [2, 9],
+                            [8, 2]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [3, 4]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_tent_store",
+        "levels": {
+            "0": {
+                "blueprint": "(14x0, 8x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 3x1, 2x3, 3x1, 5x0, 6x4, 7x0, 4x4, 9x0, 2x4, 17x0)",
+                "objects": "(27x0, 1x5, 2x6, 1x0, 2x6, 18x0, 2x7, 3x0, 1x6, 18x0, 2x6, 2x0, 2x7, 29x0, 1x6, 6x0, 1x6, 11x0, 1x6, 14x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "tent_wall"},
+                    {"tile": "hide_rug"},
+                    {"tile": "tent_flap_c"},
+                    {"tile": "dirt"},
+                    {"tile": "chest"},
+                    {"tile": "w_crate"},
+                    {"tile": "barrel"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "stolen_goods",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [3, 2]
+                        ]
+                    },
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [2, 9],
+                            [3, 6],
+                            [4, 2],
+                            [4, 6],
+                            [5, 2],
+                            [7, 2],
+                            [8, 2],
+                            [8, 4],
+                            [9, 9],
+                            [9, 10]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [7, 4]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "bandit_tent_leader",
+        "levels": {
+            "0": {
+                "blueprint": "(3x0, 6x1, 5x0, 2x1, 4x2, 2x1, 3x0, 2x1, 1x3, 4x2, 1x3, 2x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 1x1, 8x3, 1x1, 2x0, 2x1, 6x3, 2x1, 3x0, 2x1, 1x3, 2x2, 1x3, 2x1, 5x0, 2x1, 2x4, 2x1, 7x0, 4x5, 9x0, 2x5, 5x0)",
+                "objects": "(27x0, 1x6, 4x0, 1x6, 5x0, 1x7, 6x0, 1x8, 11x0, 1x9, 4x0, 1x10, 2x0, 2x11, 7x0, 1x10, 2x0, 1x12, 1x11, 44x0, 1x13, 4x0, 1x13, 15x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "tent_wall"},
+                    {"tile": "carpet_red"},
+                    {"tile": "hide_rug"},
+                    {"tile": "tent_flap_c"},
+                    {"tile": "dirt"},
+                    {"tile": "candelabra"},
+                    {"tile": "chest"},
+                    {"tile": "bookcase"},
+                    {"tile": "shelf_small"},
+                    {"tile": "bed"},
+                    {"tile": "table"},
+                    {"tile": "chair"},
+                    {"tile": "brazier"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "stolen_goods",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [2, 3]
+                        ]
+                    },
+                    {
+                        "loot_table": "valuables_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [9, 4]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [8, 6]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    }
+]

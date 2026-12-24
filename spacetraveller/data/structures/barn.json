@@ -1,0 +1,234 @@
+[
+    {
+        "id": "barn",
+        "levels": {
+            "0": {
+                "blueprint": "(26x0, 3x1, 2x2, 4x1, 2x2, 4x1, 2x2, 3x1, 4x0, 1x1, 18x3, 1x1, 4x0, 1x1, 18x3, 1x1, 4x0, 1x1, 7x3, 4x4, 7x3, 1x1, 4x0, 1x1, 7x3, 4x4, 7x3, 1x1, 4x0, 1x1, 7x3, 4x4, 7x3, 1x1, 4x0, 1x1, 7x3, 4x4, 7x3, 1x1, 4x0, 1x2, 7x3, 4x4, 7x3, 1x2, 4x0, 1x1, 7x3, 4x4, 7x3, 1x1, 4x0, 1x1, 7x3, 4x4, 7x3, 1x1, 4x0, 1x1, 7x3, 4x4, 7x3, 1x1, 4x0, 1x2, 7x3, 4x4, 7x3, 1x2, 4x0, 1x1, 7x3, 4x4, 7x3, 1x1, 4x0, 1x1, 7x3, 4x4, 7x3, 1x1, 4x0, 1x1, 7x3, 11x4, 1x1, 4x0, 1x2, 7x3, 11x4, 1x2, 4x0, 1x1, 7x3, 11x4, 1x1, 4x0, 8x1, 4x5, 8x1, 6x0, 1x3, 4x0, 6x6, 12x0, 3x3, 2x0, 8x6, 11x0, 2x3, 4x0, 5x6, 1x0, 1x6, 17x0, 6x6, 19x0, 4x6, 10x0)",
+                "objects": "(51x0, 18x7, 6x0, 7x7, 4x0, 7x7, 6x0, 2x7, 1x0, 1x7, 10x0, 1x7, 1x0, 2x7, 6x0, 1x7, 16x0, 1x7, 6x0, 7x8, 4x0, 7x8, 6x0, 1x9, 5x0, 1x8, 4x0, 1x8, 5x0, 1x9, 12x0, 1x10, 4x0, 1x10, 12x0, 1x9, 5x0, 1x8, 4x0, 1x8, 5x0, 1x9, 6x0, 7x8, 4x0, 7x8, 6x0, 1x9, 5x0, 1x8, 4x0, 1x8, 5x0, 1x9, 12x0, 1x10, 4x0, 1x10, 12x0, 1x9, 5x0, 1x8, 4x0, 1x8, 5x0, 1x9, 6x0, 7x8, 4x0, 7x8, 6x0, 1x9, 5x0, 1x8, 6x0, 1x11, 1x0, 2x12, 1x13, 12x0, 1x10, 17x0, 1x7, 5x0, 1x8, 5x0, 2x14, 1x0, 1x15, 1x0, 1x16, 30x0, 2x7, 10x0, 2x17, 1x11, 10x0, 1x7, 15x0, 1x18, 75x0)",
+                "palette": [
+                    {
+                        "tile": "void"
+                    },
+                    {
+                        "tile": "w_wall"
+                    },
+                    {
+                        "tile": "w_window_c"
+                    },
+                    {
+                        "tile": "straw_floor"
+                    },
+                    {
+                        "tile": "w_floor"
+                    },
+                    {
+                        "tile": "w_door_c"
+                    },
+                    {
+                        "tile": "dirt"
+                    },
+                    {
+                        "tile": "haybale"
+                    },
+                    {
+                        "tile": "w_fence"
+                    },
+                    {
+                        "tile": "trough"
+                    },
+                    {
+                        "tile": "w_gate"
+                    },
+                    {
+                        "tile": "w_crate"
+                    },
+                    {
+                        "tile": "bar"
+                    },
+                    {
+                        "tile": "chest"
+                    },
+                    {
+                        "tile": "grain_sack"
+                    },
+                    {
+                        "tile": "plough"
+                    },
+                    {
+                        "tile": "barrel"
+                    },
+                    {
+                        "tile": "woodpile"
+                    },
+                    {
+                        "tile": "vehicle_wheel"
+                    }
+                ],
+                "rules": [
+                    {
+                        "entity_group": "barn_cow",
+                        "type": "spawn_entity_group",
+                        "positions": [
+                            [
+                                5,
+                                7
+                            ],
+                            [
+                                6,
+                                9
+                            ],
+                            [
+                                7,
+                                7
+                            ],
+                            [
+                                8,
+                                9
+                            ]
+                        ]
+                    },
+                    {
+                        "entity_group": "barn_horse",
+                        "type": "spawn_entity_group",
+                        "positions": [
+                            [
+                                15,
+                                9
+                            ],
+                            [
+                                16,
+                                7
+                            ],
+                            [
+                                17,
+                                9
+                            ],
+                            [
+                                18,
+                                7
+                            ]
+                        ]
+                    },
+                    {
+                        "entity_group": "barn_sheep",
+                        "type": "spawn_entity_group",
+                        "positions": [
+                            [
+                                5,
+                                11
+                            ],
+                            [
+                                6,
+                                13
+                            ],
+                            [
+                                7,
+                                11
+                            ],
+                            [
+                                8,
+                                13
+                            ]
+                        ]
+                    },
+                    {
+                        "entity_group": "barn_pig",
+                        "type": "spawn_entity_group",
+                        "positions": [
+                            [
+                                15,
+                                13
+                            ],
+                            [
+                                16,
+                                11
+                            ],
+                            [
+                                17,
+                                13
+                            ],
+                            [
+                                18,
+                                11
+                            ]
+                        ]
+                    },
+                    {
+                        "entity_group": "barn_chicken",
+                        "type": "spawn_entity_group",
+                        "positions": [
+                            [
+                                5,
+                                15
+                            ],
+                            [
+                                6,
+                                17
+                            ],
+                            [
+                                7,
+                                15
+                            ],
+                            [
+                                8,
+                                17
+                            ]
+                        ]
+                    },
+                    {
+                        "loot_table": "tools_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [
+                                16,
+                                15
+                            ],
+                            [
+                                18,
+                                15
+                            ],
+                            [
+                                19,
+                                15
+                            ]
+                        ]
+                    },
+                    {
+                        "loot_table": "stable_supplies",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [
+                                8,
+                                5
+                            ],
+                            [
+                                15,
+                                5
+                            ],
+                            [
+                                20,
+                                17
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(26x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 4x0, 20x1, 122x0)",
+                "palette": [
+                    {
+                        "tile": "void"
+                    },
+                    {
+                        "tile": "w_roof"
+                    }
+                ]
+            }
+        },
+        "size": [
+            24,
+            24
+        ],
+        "type": "barn"
+    }
+]

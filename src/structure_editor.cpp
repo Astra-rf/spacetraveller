@@ -3,6 +3,7 @@
 #include <godot_cpp/classes/rendering_server.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include "data/database.h"
+#include "data/entity_group_db.h"
 #include "data/race_db.h"
 #include "data/tile_group_db.h"
 #include "core/id_registry.h"
@@ -101,7 +102,11 @@ Dictionary StructureEditor::export_to_rle(const String &p_id, const Vector2i &p_
                 const uint16_t tile = p_objects ? cell.object : cell.ground;
                 has_objects = has_objects || cell.object != 0;
                 const auto known = index_of.emplace(tile, static_cast<int>(palette.size()));
-                if (known.second) palette.push_back(id_reg->get_string(tile));
+                if (known.second) {
+                    Dictionary entry;
+                    entry["tile"] = id_reg->get_string(tile);
+                    palette.push_back(entry);
+                }
                 if (known.first->second != run_index) {
                     finish_run();
                     run_index = known.first->second;
@@ -126,11 +131,12 @@ void StructureEditor::import_from_rle(const Dictionary &p_level, const Vector2i 
     Vector2i size;
     if (!world || !id_reg || !resolve_structure_editor_size(p_size, size)) return;
 
-    // Tile groups stay empty here: the editor draws them as markers.
+    // A tile group shows as its first tile; the editor remembers which squares hold one.
     std::vector<uint16_t> tiles;
     const Array palette = p_level.get("palette", Array());
     for (int i = 0; i < palette.size(); i++) {
-        const String tile = palette[i].get_type() == Variant::DICTIONARY ? String(Dictionary(palette[i]).get("tile", "void")) : String(palette[i]);
+        const Dictionary entry = palette[i];
+        const String tile = entry.has("tile_group") ? TileGroupDb::get_singleton()->get_first_tile(entry["tile_group"]) : String(entry.get("tile", "void"));
         tiles.push_back(id_reg->register_string(tile));
     }
 
@@ -198,13 +204,15 @@ void StructureEditor::_create_preview_tile(const Vector2i &pos, const String &p_
         const RaceInfo* info = race_db->get_race_info(p_id);
         if (!info) return;
         atlas_coords = info->atlas;
-    } else if (entry_type == "loot_table" || entry_type == "entity_group" ||
-               entry_type == "point_of_interest" || entry_type == "tile_group") {
+    } else if (entry_type == "entity_group") {
+        atlas_coords = EntityGroupDb::get_singleton()->get_atlas_coords(p_id);
+    } else if (entry_type == "loot_table" || entry_type == "point_of_interest") {
         atlas_coords = SpriteList::find("ui", entry_type);
     } else {
         TileDb* tile_db = TileDb::get_singleton();
         if (!tile_db) return;
-        const TileInfo* info = tile_db->get_tile_info(p_id);
+        const bool is_group = entry_type == "tile_group" || entry_type == "object_group";
+        const TileInfo* info = tile_db->get_tile_info(is_group ? TileGroupDb::get_singleton()->get_first_tile(p_id) : p_id);
         if (!info) return;
         atlas_coords = info->atlas_variants.empty() ? Vector2i(-1, -1) : info->atlas_variants[0];
         tall = info->tall;

@@ -1,6 +1,20 @@
 [
     {
         "id": "bandit_camp",
+        "feature_spawns": [
+            {
+                "pool": "bandit_camp_features",
+                "unique": true,
+                "areas": [
+                    {"origin": [5, 3], "size": [24, 12], "facing": "south"},
+                    {"origin": [5, 32], "size": [12, 12], "facing": "east"},
+                    {"origin": [18, 3], "size": [24, 12], "facing": "south"},
+                    {"origin": [31, 3], "size": [12, 24], "facing": "west"},
+                    {"origin": [31, 19], "size": [12, 24], "facing": "west"},
+                    {"origin": [31, 32], "size": [12, 12], "facing": "west"}
+                ]
+            }
+        ],
         "levels": {
             "0": {
                 "blueprint": "(983x0, 5x1, 41x0, 8x1, 25x0, 6x1, 7x0, 11x1, 22x0, 11x1, 1x0, 14x1, 20x0, 27x1, 21x0, 17x1, 1x0, 9x1, 22x0, 7x1, 3x0, 16x1, 37x0, 10x1, 42x0, 6x1, 42x0, 6x1, 43x0, 5x1, 43x0, 4x1, 43x0, 5x1, 43x0, 5x1, 43x0, 4x1, 44x0, 4x1, 44x0, 4x1, 45x0, 3x1, 45x0, 3x1, 45x0, 3x1, 45x0, 3x1, 44x0, 4x1, 44x0, 4x1, 44x0, 3x1, 45x0, 3x1, 45x0, 4x1, 44x0, 4x1, 45x0, 2x1, 23x0)",

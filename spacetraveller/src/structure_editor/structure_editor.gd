@@ -11,6 +11,9 @@ signal editor_area_changed(size: Vector2i)
 @export var TileSearch :LineEdit
 @export var TileGrid :FlowContainer
 @export var TileGroupList :VBoxContainer
+@export var ObjectSearch :LineEdit
+@export var ObjectGrid :FlowContainer
+@export var ObjectGroupList :VBoxContainer
 @export var ItemSearch :LineEdit
 @export var ItemGrid :FlowContainer
 @export var ItemGroupList :VBoxContainer
@@ -26,6 +29,7 @@ signal editor_area_changed(size: Vector2i)
 @export var NpcDialogueText :LineEdit
 @export var NpcDialoguePopup :MenuButton
 @export var TileGroupCheck :CheckBox
+@export var ObjectGroupCheck :CheckBox
 @export var LootGroupCheck :CheckBox
 @export var EntityGroupCheck :CheckBox
 @export var PoiTagsText :LineEdit
@@ -42,6 +46,8 @@ signal editor_area_changed(size: Vector2i)
 @export var LoadWindow :Window
 @export var SetTypeWindow :Window
 @export var CoordsLabel :Label
+@export var GroupMarks :Node2D
+@export var GroupInfo :PanelContainer
 @export var ChunkVisual :Line2D
 @export var ZLevelLabel :Label
 var World :GameWorld
@@ -71,6 +77,7 @@ var tileID2 :String
 var tileType1 :String = "tile"
 var tileType2 :String = "tile"
 var _tile_grid_type :String = "tile"
+var _object_grid_type :String = "object"
 var _item_grid_type :String = "item"
 var _npc_grid_type :String = "npc"
 var active_content_type :String = "tile"
@@ -86,7 +93,9 @@ var editor_area_origin :Vector2i = Vector2i(-12, -12)
 var current_structure_id :String = ""
 var current_structure_type :String = "building"
 var is_feature_selected :bool = false
-var current_placement :Dictionary = {}
+# Parts of the structure file that the editor keeps but does not edit.
+const KEPT_FIELDS :Array[String] = ["placement", "feature_spawns", "wild"]
+var current_kept_fields :Dictionary = {}
 var current_structure_path :String = "res://data/structures/structures.json"
 var current_dungeon_room_entrances :Array = ["north", "east", "south", "west"]
 var current_structure_entrances :Array = []
@@ -97,12 +106,9 @@ var show_npc_content :bool = true
 var editor_npc_rules_by_level :Dictionary = {}
 var editor_item_rules_by_level :Dictionary = {}
 var editor_loot_table_rules_by_level :Dictionary = {}
-var editor_loot_table_sprites :Dictionary = {}
 var editor_entity_group_rules_by_level :Dictionary = {}
-var editor_entity_group_sprites :Dictionary = {}
 var editor_poi_rules_by_level :Dictionary = {}
 var editor_poi_markers :Dictionary = {}
-var editor_tile_group_sprites :Dictionary = {}
 var editor_tile_group_rules_by_level :Dictionary = {}
 var editor_other_rules_by_level :Dictionary = {}
 
@@ -110,11 +116,10 @@ var undo_stack : Array = []
 var redo_stack : Array = []
 const MAX_UNDOS = 100
 const MAX_STRUCTURE_CELLS = 1024 * 1024
-var LOOT_TABLE_ATLAS := FastTileMap.find_sprite("ui", "loot_table")
-var ENTITY_GROUP_ATLAS := FastTileMap.find_sprite("ui", "entity_group")
 var POI_ATLAS := FastTileMap.find_sprite("ui", "point_of_interest")
-const GROUP_TYPE_MAP := {"tile": "tile_group", "item": "loot_table", "npc": "entity_group"}
-const TYPE_BASE_MAP := {"tile_group": "tile", "loot_table": "item", "entity_group": "npc"}
+const TYPE_BASE_MAP := {"tile_group": "tile", "object_group": "object", "loot_table": "item", "entity_group": "npc"}
+# Objects have their own tab, but share the square and the group rules of tiles.
+const PLACED_AS := {"object": "tile", "object_group": "tile_group"}
 const CONTENT_TYPES := {
 	"tile": {
 		"tab": "Tiles",
@@ -122,6 +127,20 @@ const CONTENT_TYPES := {
 		"erase_id": "void",
 		"erase_type": "tile",
 		"erase_label": "void"
+	},
+	"object": {
+		"tab": "Objects",
+		"key": "object",
+		"erase_id": "",
+		"erase_type": "object_erase",
+		"erase_label": "erase object"
+	},
+	"object_group": {
+		"tab": "",
+		"key": "object_group",
+		"erase_id": "",
+		"erase_type": "object_erase",
+		"erase_label": "erase object"
 	},
 	"item": {
 		"tab": "Items",
@@ -191,10 +210,8 @@ func update_editor_visuals():
 		World.update_world_bubble_at_z(playerOffset, active_z, false)
 	elif FastTilemap:
 		FastTilemap.update_visuals(playerOffset, playerOffset)
-	_refresh_loot_table_markers()
-	_refresh_entity_group_markers()
+	GroupMarks.queue_redraw()
 	_refresh_poi_markers()
-	_refresh_tile_group_markers()
 
 func start_live_world_editor(offset :Vector2 = Vector2.ZERO) -> void:
 	start_editor(offset, WorkspaceMode.LIVE_WORLD)
@@ -252,7 +269,8 @@ func start_editor(offset :Vector2 = Vector2.ZERO, mode :WorkspaceMode = Workspac
 	ItemGroupList.visible = false
 	NpcGrid.visible = true
 	NpcGroupList.visible = false
-	TileGrid.start(spacing, TileDb, TileSearch.text)
+	_fill_tile_picker(false)
+	_fill_tile_picker(true)
 	ItemGrid.start(spacing, ItemDb, ItemSearch.text)
 	NpcGrid.start(spacing, RaceDb, NpcSearch.text)
 	
@@ -260,6 +278,10 @@ func start_editor(offset :Vector2 = Vector2.ZERO, mode :WorkspaceMode = Workspac
 		_on_grid_selection_changed(id, _tile_grid_type, is_primary))
 	TileGroupList.selection_changed.connect(func(id, is_primary):
 		_on_grid_selection_changed(id, "tile_group", is_primary))
+	ObjectGrid.selection_changed.connect(func(id, is_primary):
+		_on_grid_selection_changed(id, "object", is_primary))
+	ObjectGroupList.selection_changed.connect(func(id, is_primary):
+		_on_grid_selection_changed(id, "object_group", is_primary))
 	ItemGrid.selection_changed.connect(func(id, is_primary):
 		_on_grid_selection_changed(id, _item_grid_type, is_primary))
 	ItemGroupList.selection_changed.connect(func(id, is_primary):
@@ -269,10 +291,12 @@ func start_editor(offset :Vector2 = Vector2.ZERO, mode :WorkspaceMode = Workspac
 	NpcGroupList.selection_changed.connect(func(id, is_primary):
 		_on_grid_selection_changed(id, "entity_group", is_primary))
 	TileSearch.text_changed.connect(_on_tile_search_changed)
+	ObjectSearch.text_changed.connect(_on_object_search_changed)
 	ItemSearch.text_changed.connect(_on_item_search_changed)
 	NpcSearch.text_changed.connect(_on_npc_search_changed)
 	
 	TileGroupCheck.toggled.connect(_on_tile_group_toggled)
+	ObjectGroupCheck.toggled.connect(_on_object_group_toggled)
 	LootGroupCheck.toggled.connect(_on_loot_group_toggled)
 	EntityGroupCheck.toggled.connect(_on_entity_group_toggled)
 	
@@ -315,6 +339,7 @@ func _process(_delta: float) -> void:
 		selection_size = active_tool.selection_rect.size
 	var global_pos = mousePos + Vector2i(playerOffset)
 	CoordsLabel.update_text(global_pos, selection_size)
+	_update_group_info()
 
 	if is_selecting_chunk and _is_live_world_workspace():
 		var hovered_chunk_origin := _chunk_origin_for_world_cell(global_pos)
@@ -490,22 +515,36 @@ func _on_content_tab_changed(tab: int) -> void:
 			set_active_content_type(_npc_grid_type, true)
 		"point_of_interest":
 			set_active_content_type("point_of_interest", true)
+		"object":
+			set_active_content_type(_object_grid_type, true)
 		_:
 			set_active_content_type(_tile_grid_type, true)
 
 func _clear_search_fields() -> void:
 	TileSearch.text = ""
+	ObjectSearch.text = ""
 	ItemSearch.text = ""
 	NpcSearch.text = ""
 
 func _on_tile_group_toggled(pressed: bool) -> void:
 	_tile_grid_type = "tile_group" if pressed else "tile"
-	TileGrid.visible = !pressed
-	TileGroupList.visible = pressed
-	if pressed:
-		TileGroupList.start(TileGroupDb, TileSearch.text)
+	_fill_tile_picker(false)
+
+func _on_object_group_toggled(pressed: bool) -> void:
+	_object_grid_type = "object_group" if pressed else "object"
+	_fill_tile_picker(true)
+
+func _fill_tile_picker(objects: bool) -> void:
+	var grid := ObjectGrid if objects else TileGrid
+	var group_list := ObjectGroupList if objects else TileGroupList
+	var query: String = (ObjectSearch if objects else TileSearch).text
+	var grouped: bool = (ObjectGroupCheck if objects else TileGroupCheck).button_pressed
+	grid.visible = !grouped
+	group_list.visible = grouped
+	if grouped:
+		group_list.start(TileGroupDb, query, func(id): return TileGroupDb.is_object(id) == objects)
 	else:
-		TileGrid.start(spacing, TileDb, TileSearch.text)
+		grid.start(spacing, TileDb, query, func(id): return TileDb.is_object(id) == objects)
 
 func _on_loot_group_toggled(pressed: bool) -> void:
 	_item_grid_type = "loot_table" if pressed else "item"
@@ -532,6 +571,10 @@ func _on_entity_group_toggled(pressed: bool) -> void:
 func _on_tile_search_changed(query: String) -> void:
 	TileGrid.set_filter(query)
 	TileGroupList.set_filter(query)
+
+func _on_object_search_changed(query: String) -> void:
+	ObjectGrid.set_filter(query)
+	ObjectGroupList.set_filter(query)
 
 func _on_item_search_changed(query: String) -> void:
 	ItemGrid.set_filter(query)
@@ -584,6 +627,7 @@ func _update_selection_labels() -> void:
 	TileIDLabel2.text = "ID2: " + _label_for_entry(tileID2, tileType2)
 	var pickers := {
 		"tile": TileGrid, "tile_group": TileGroupList,
+		"object": ObjectGrid, "object_group": ObjectGroupList,
 		"item": ItemGrid, "loot_table": ItemGroupList,
 		"npc": NpcGrid, "entity_group": NpcGroupList,
 	}
@@ -599,7 +643,7 @@ func select_entry(id: String, type: String = "tile", is_primary: bool = true):
 	if !_is_content_type(type):
 		return
 	if !is_primary:
-		if type == "tile" or type == "tile_group":
+		if type in ["tile", "tile_group", "object", "object_group"]:
 			active_content_type = type
 			tileID2 = id
 			tileType2 = type
@@ -734,13 +778,15 @@ func place_at(pos: Vector2i, id: String, type: String = "tile"):
 func place_entry(world_pos: Vector2i, id: String, type: String = "tile", amount: int = -1):
 	if id.is_empty() and !_is_erase_type(type):
 		return
+	type = PLACED_AS.get(type, type)
 	if type == "tile":
-		_remove_replaced_tile_group(world_pos, id)
+		var group := _has_group_rule_at(world_pos, "tile_group")
+		if id == "void" or TileDb.is_object(id) == TileGroupDb.is_object(group):
+			_remove_tile_group_rule(world_pos)
 	elif type == "tile_group":
-		if TileGroupDb.is_object(id):
+		if TileGroupDb.is_object(_has_group_rule_at(world_pos, "tile_group")):
 			World.clear_object(world_pos.x, world_pos.y)
-		else:
-			World.place_tile(world_pos.x, world_pos.y, "void")
+		World.place_tile(world_pos.x, world_pos.y, TileGroupDb.get_first_tile(id))
 	elif type == "item" or type == "item_erase":
 		_remove_loot_table_rule(world_pos)
 	elif type == "loot_table" or type == "loot_table_erase":
@@ -784,15 +830,26 @@ func place_entry(world_pos: Vector2i, id: String, type: String = "tile", amount:
 			_set_tile_group_rule(world_pos, id)
 		"tile_group_erase":
 			_remove_tile_group_rule(world_pos)
+		"object_erase":
+			World.clear_object(world_pos.x, world_pos.y)
+			drop_replaced_tile_groups()
 		_:
 			World.place_tile(world_pos.x, world_pos.y, id)
+			drop_replaced_tile_groups()
 
-# Ground can go under a group of objects; any other tile takes the group's place.
-func _remove_replaced_tile_group(world_pos: Vector2i, tile_id: String) -> void:
-	var group := _has_group_rule_at(world_pos, "tile_group")
-	var goes_under := tile_id != "void" and !TileDb.is_object(tile_id) and !TileDb.is_solid(tile_id)
-	if !group.is_empty() and !(goes_under and TileGroupDb.is_object(group)):
-		_remove_tile_group_rule(world_pos)
+# A square stops holding its tile group once something else has taken the place of the tile it shows.
+func drop_replaced_tile_groups() -> void:
+	var rules: Dictionary = editor_tile_group_rules_by_level.get(_active_level_key(), {})
+	for pos_key in rules.keys():
+		var group := str(rules[pos_key].tile_group)
+		var pos := _world_pos_from_local(_rule_pos_from_variant(rules[pos_key].pos))
+		if _tile_of_layer(pos, TileGroupDb.is_object(group)) != TileGroupDb.get_first_tile(group):
+			rules.erase(pos_key)
+
+func _tile_of_layer(world_pos: Vector2i, object: bool) -> String:
+	var cell: int = World.get_cell(world_pos.x, world_pos.y)
+	var tile := cell >> 16 if object else cell & 0xffff
+	return IdRegistry.get_string(tile) if tile != 0 else "void"
 
 func place_npc(world_pos: Vector2i, race_id: String, job_id: String = "") -> bool:
 	if !World or race_id.is_empty():
@@ -975,7 +1032,7 @@ func _set_loot_table_rule(world_pos: Vector2i, loot_table_id: String) -> void:
 		"loot_table": loot_table_id,
 		"pos": _rule_pos_array(local_pos)
 	}
-	_refresh_loot_table_markers()
+	GroupMarks.queue_redraw()
 
 func _remove_loot_table_rule(world_pos: Vector2i) -> void:
 	var key := _active_level_key()
@@ -984,7 +1041,7 @@ func _remove_loot_table_rule(world_pos: Vector2i) -> void:
 	var local_pos := _local_pos_from_world(world_pos)
 	var rules: Dictionary = editor_loot_table_rules_by_level[key]
 	rules.erase(_pos_key(local_pos))
-	_refresh_loot_table_markers()
+	GroupMarks.queue_redraw()
 
 func _set_entity_group_rule(world_pos: Vector2i, entity_group_id: String) -> void:
 	if entity_group_id.is_empty():
@@ -996,7 +1053,7 @@ func _set_entity_group_rule(world_pos: Vector2i, entity_group_id: String) -> voi
 		"entity_group": entity_group_id,
 		"pos": _rule_pos_array(local_pos)
 	}
-	_refresh_entity_group_markers()
+	GroupMarks.queue_redraw()
 
 func _remove_entity_group_rule(world_pos: Vector2i) -> void:
 	var key := _active_level_key()
@@ -1005,7 +1062,7 @@ func _remove_entity_group_rule(world_pos: Vector2i) -> void:
 	var local_pos := _local_pos_from_world(world_pos)
 	var rules: Dictionary = editor_entity_group_rules_by_level[key]
 	rules.erase(_pos_key(local_pos))
-	_refresh_entity_group_markers()
+	GroupMarks.queue_redraw()
 
 func _is_valid_poi_identifier(value: String) -> bool:
 	if value.is_empty() or value != value.to_lower():
@@ -1093,7 +1150,7 @@ func _set_tile_group_rule(world_pos: Vector2i, tile_group_id: String) -> void:
 		"tile_group": tile_group_id,
 		"pos": _rule_pos_array(local_pos)
 	}
-	_refresh_tile_group_markers()
+	GroupMarks.queue_redraw()
 
 func _remove_tile_group_rule(world_pos: Vector2i) -> void:
 	var key := _active_level_key()
@@ -1102,7 +1159,7 @@ func _remove_tile_group_rule(world_pos: Vector2i) -> void:
 	var local_pos := _local_pos_from_world(world_pos)
 	var rules: Dictionary = editor_tile_group_rules_by_level[key]
 	rules.erase(_pos_key(local_pos))
-	_refresh_tile_group_markers()
+	GroupMarks.queue_redraw()
 
 func _world_pos_from_editor_pos(editor_pos: Vector2i) -> Vector2i:
 	return Vector2i(int(editor_pos.x + playerOffset.x), int(editor_pos.y + playerOffset.y))
@@ -1234,7 +1291,7 @@ func _select_content_value(type: String, value: Variant, is_primary: bool) -> bo
 	if type == "tile":
 		if value == null:
 			return false
-		select_entry(top_tile(value), "tile", is_primary)
+		select_entry(top_tile(value), "object" if value >> 16 != 0 else "tile", is_primary)
 		return true
 	if type == "item":
 		if !(value is Array):
@@ -1359,10 +1416,8 @@ func capture_editor_contents(rect: Rect2i, clear_map: bool = false) -> Dictionar
 			if clear_map:
 				_clear_editor_contents_at(editor_pos)
 	if clear_map:
-		_refresh_loot_table_markers()
-		_refresh_entity_group_markers()
+		GroupMarks.queue_redraw()
 		_refresh_poi_markers()
-		_refresh_tile_group_markers()
 	return contents_by_pos
 
 func _store_npc_content(local_pos: Vector2i, rule: Dictionary) -> void:
@@ -1439,10 +1494,8 @@ func place_editor_contents(origin: Vector2i, contents_by_pos: Dictionary) -> voi
 			var value: Variant = _content_value_from_contents(contents, str(content_type))
 			if value != null:
 				_place_content_value(str(content_type), world_pos, local_pos, value)
-	_refresh_loot_table_markers()
-	_refresh_entity_group_markers()
+	GroupMarks.queue_redraw()
 	_refresh_poi_markers()
-	_refresh_tile_group_markers()
 
 func _has_group_rule_at(world_pos: Vector2i, type: String) -> String:
 	var local_pos := _local_pos_from_world(world_pos)
@@ -1453,15 +1506,19 @@ func _has_group_rule_at(world_pos: Vector2i, type: String) -> String:
 	return str(rule.get(type, ""))
 
 func select_editor_content_at(editor_pos: Vector2i, is_primary: bool = true, type_filter: String = "") -> bool:
-	if type_filter == "tile":
+	if type_filter == "tile" or type_filter == "object":
 		if !World or !is_inside_bubble(editor_pos):
 			return false
 		var world_pos := _world_pos_from_editor_pos(editor_pos)
-		var tg := _has_group_rule_at(world_pos, "tile_group")
-		if !tg.is_empty():
-			select_entry(tg, "tile_group", is_primary)
-			return true
-		select_entry(str(World.get_tile_at(world_pos.x, world_pos.y)), "tile", is_primary)
+		var wants_object := type_filter == "object"
+		var tile := _tile_of_layer(world_pos, wants_object)
+		var group := _has_group_rule_at(world_pos, "tile_group")
+		if wants_object and tile == "void":
+			return false
+		if !group.is_empty() and TileGroupDb.is_object(group) == wants_object:
+			select_entry(group, type_filter + "_group", is_primary)
+		else:
+			select_entry(tile, type_filter, is_primary)
 		return true
 	if type_filter == "item":
 		if !World or !is_inside_bubble(editor_pos):
@@ -1494,119 +1551,38 @@ func select_editor_content_at(editor_pos: Vector2i, is_primary: bool = true, typ
 			return true
 	return false
 
-func clear_editor_loot_table_markers() -> void:
-	for marker in editor_loot_table_sprites.values():
-		if is_instance_valid(marker):
-			marker.queue_free()
-	editor_loot_table_sprites.clear()
+## The rules of every group kind on this level that the view shows, as {type: rules}.
+func get_visible_group_rules() -> Dictionary:
+	var key := _active_level_key()
+	var shown := {"tile_group": editor_tile_group_rules_by_level.get(key, {})}
+	if show_item_content:
+		shown["loot_table"] = editor_loot_table_rules_by_level.get(key, {}).merged(_default_loot_rules())
+	if show_npc_content:
+		shown["entity_group"] = editor_entity_group_rules_by_level.get(key, {})
+	return shown
 
-func _refresh_loot_table_markers() -> void:
-	clear_editor_loot_table_markers()
-	if !FastTilemap or !show_item_content:
-		return
-	var tilesheet: Texture2D = FastTilemap.get_tilesheet()
-	if !tilesheet:
-		return
-	var rules: Dictionary = editor_loot_table_rules_by_level.get(_active_level_key(), {})
-	var cell_size := FastTilemap.get_cell_size()
-	for rule_key in rules.keys():
-		var rule: Dictionary = rules[rule_key]
-		var loot_table_id := str(rule.get("loot_table", ""))
-		if loot_table_id.is_empty():
-			continue
-		var atlas: Vector2i = LOOT_TABLE_ATLAS
-		if atlas.x < 0 or atlas.y < 0:
-			continue
-		var local_pos := _rule_pos_from_variant(rule.get("pos", []))
-		var world_pos := _world_pos_from_local(local_pos)
-		var atlas_texture := AtlasTexture.new()
-		atlas_texture.atlas = tilesheet
-		atlas_texture.region = FastTileMap.get_sprite_region(atlas)
-		var marker := Sprite2D.new()
-		marker.texture = atlas_texture
-		marker.centered = false
-		marker.scale = Vector2.ONE * TILE_SIZE / FastTileMap.get_sprite_size()
-		marker.modulate = Color(1, 1, 1, 0.7)
-		marker.z_index = 20
-		marker.position = (Vector2(world_pos.x, world_pos.y) - playerOffset) * cell_size
-		add_child(marker)
-		editor_loot_table_sprites[rule_key] = marker
+# Containers such as chests come with their own loot, unless the square has loot or items placed on it.
+func _default_loot_rules() -> Dictionary:
+	var rules := {}
+	for y in editor_area_size.y:
+		for x in editor_area_size.x:
+			var pos := Vector2i(x, y)
+			var loot := TileDb.get_spawn_loot_table(_tile_of_layer(_world_pos_from_local(pos), true))
+			if !loot.is_empty():
+				rules[_pos_key(pos)] = {"loot_table": loot, "pos": _rule_pos_array(pos)}
+	for rule in editor_item_rules_by_level.get(_active_level_key(), {}).values():
+		rules.erase(_pos_key(_rule_pos_from_variant(rule.pos)))
+	return rules
 
-func clear_editor_tile_group_markers() -> void:
-	for marker in editor_tile_group_sprites.values():
-		if is_instance_valid(marker):
-			marker.queue_free()
-	editor_tile_group_sprites.clear()
-
-func _refresh_tile_group_markers() -> void:
-	clear_editor_tile_group_markers()
-	if !FastTilemap:
-		return
-	var tilesheet: Texture2D = FastTilemap.get_tilesheet()
-	if !tilesheet:
-		return
-	var rules: Dictionary = editor_tile_group_rules_by_level.get(_active_level_key(), {})
-	var cell_size := FastTilemap.get_cell_size()
-	for rule_key in rules.keys():
-		var rule: Dictionary = rules[rule_key]
-		var tile_group_id := str(rule.get("tile_group", ""))
-		if tile_group_id.is_empty():
-			continue
-		var atlas: Vector2i = LOOT_TABLE_ATLAS
-		if atlas.x < 0 or atlas.y < 0:
-			continue
-		var local_pos := _rule_pos_from_variant(rule.get("pos", []))
-		var world_pos := _world_pos_from_local(local_pos)
-		var atlas_texture := AtlasTexture.new()
-		atlas_texture.atlas = tilesheet
-		atlas_texture.region = FastTileMap.get_sprite_region(atlas)
-		var marker := Sprite2D.new()
-		marker.texture = atlas_texture
-		marker.centered = false
-		marker.scale = Vector2.ONE * TILE_SIZE / FastTileMap.get_sprite_size()
-		marker.modulate = Color(1, 1, 1, 0.7)
-		marker.z_index = 20
-		marker.position = (Vector2(world_pos.x, world_pos.y) - playerOffset) * cell_size
-		add_child(marker)
-		editor_tile_group_sprites[rule_key] = marker
-
-func clear_editor_entity_group_markers() -> void:
-	for marker in editor_entity_group_sprites.values():
-		if is_instance_valid(marker):
-			marker.queue_free()
-	editor_entity_group_sprites.clear()
-
-func _refresh_entity_group_markers() -> void:
-	clear_editor_entity_group_markers()
-	if !FastTilemap or !show_npc_content:
-		return
-	var tilesheet: Texture2D = FastTilemap.get_tilesheet()
-	if !tilesheet:
-		return
-	var rules: Dictionary = editor_entity_group_rules_by_level.get(_active_level_key(), {})
-	var cell_size := FastTilemap.get_cell_size()
-	for rule_key in rules.keys():
-		var rule: Dictionary = rules[rule_key]
-		var entity_group_id := str(rule.get("entity_group", ""))
-		if entity_group_id.is_empty():
-			continue
-		var atlas: Vector2i = ENTITY_GROUP_ATLAS
-		if atlas.x < 0 or atlas.y < 0:
-			continue
-		var local_pos := _rule_pos_from_variant(rule.get("pos", []))
-		var world_pos := _world_pos_from_local(local_pos)
-		var atlas_texture := AtlasTexture.new()
-		atlas_texture.atlas = tilesheet
-		atlas_texture.region = FastTileMap.get_sprite_region(atlas)
-		var marker := Sprite2D.new()
-		marker.texture = atlas_texture
-		marker.centered = false
-		marker.scale = Vector2.ONE * TILE_SIZE / FastTileMap.get_sprite_size()
-		marker.modulate = Color(1, 1, 1, 0.7)
-		marker.z_index = 20
-		marker.position = (Vector2(world_pos.x, world_pos.y) - playerOffset) * cell_size
-		add_child(marker)
-		editor_entity_group_sprites[rule_key] = marker
+func _update_group_info() -> void:
+	var groups := {}
+	if is_inside_bubble(mousePos):
+		var pos_key := _pos_key(_local_pos_from_world(_world_pos_from_editor_pos(mousePos)))
+		var shown: Dictionary = GroupMarks.shown
+		for type in shown:
+			if shown[type].has(pos_key):
+				groups[type] = str(shown[type][pos_key][type])
+	GroupInfo.show_groups(groups)
 
 func clear_editor_poi_markers() -> void:
 	for marker in editor_poi_markers.values():
@@ -1643,13 +1619,10 @@ func _clear_editor_rule_state() -> void:
 	editor_npc_rules_by_level.clear()
 	editor_item_rules_by_level.clear()
 	editor_loot_table_rules_by_level.clear()
-	clear_editor_loot_table_markers()
 	editor_entity_group_rules_by_level.clear()
-	clear_editor_entity_group_markers()
 	editor_poi_rules_by_level.clear()
 	clear_editor_poi_markers()
 	editor_tile_group_rules_by_level.clear()
-	clear_editor_tile_group_markers()
 	editor_other_rules_by_level.clear()
 
 func commit_shape(shape_type: int, p1: Vector2i, p2: Vector2i, filled: bool, perfect: bool, id: String, type: String, amount: int = -1):
@@ -1808,10 +1781,7 @@ func _clear_current_chunk(clear_rules: bool = false) -> void:
 		return
 	clear_editor_npcs()
 	clear_editor_live_items()
-	clear_editor_loot_table_markers()
-	clear_editor_entity_group_markers()
 	clear_editor_poi_markers()
-	clear_editor_tile_group_markers()
 	if clear_rules:
 		var key := _active_level_key()
 		editor_npc_rules_by_level.erase(key)
@@ -1826,9 +1796,7 @@ func _clear_current_chunk(clear_rules: bool = false) -> void:
 		for y in range(area_world_origin.y, area_world_origin.y + editor_area_size.y):
 			World.place_tile(x, y, "void")
 
-func _palette_tile(entry: Variant) -> String:
-	if !(entry is Dictionary):
-		return str(entry)
+func _palette_tile(entry: Dictionary) -> String:
 	if entry.has("tile_group"):
 		return TILE_GROUP_PREFIX + str(entry["tile_group"])
 	return str(entry.get("tile", "void"))
@@ -2307,10 +2275,8 @@ func _apply_editor_rules_for_level(z: int) -> void:
 		var pos := _world_pos_from_local(_rule_pos_from_variant(rule.get("pos", [])))
 		World.drop_item(pos, item_id, amount)
 		editor_live_item_rules[item_key] = rule.duplicate(true)
-	_refresh_loot_table_markers()
-	_refresh_entity_group_markers()
+	GroupMarks.queue_redraw()
 	_refresh_poi_markers()
-	_refresh_tile_group_markers()
 
 func _resize_tiles(tiles: Array, source_size: Vector2i, target_size: Vector2i) -> Array:
 	var result: Array = []
@@ -2406,7 +2372,7 @@ func new_structure() -> void:
 	levels.clear()
 	structure_size = Vector2i(CHUNK_SIZE, CHUNK_SIZE)
 	is_feature_selected = false
-	current_placement.clear()
+	current_kept_fields.clear()
 	set_current_structure_details("", "building", structure_size, ["north", "east", "south", "west"], [], "res://data/structures/structures.json")
 	active_z = 0
 	World.set_active_z(active_z)
@@ -2436,10 +2402,6 @@ func import_structure(structure_data: Dictionary) -> void:
 		return
 	if !_validate_grouped_structure_rules(imported_levels, root_size, structure_id):
 		return
-	var placement: Dictionary = {}
-	var placement_var: Variant = structure_data.get("placement", {})
-	if placement_var is Dictionary:
-		placement = placement_var.duplicate(true)
 	var dungeon_entrances: Array = []
 	var dungeon_room_var: Variant = structure_data.get("dungeon_room", {})
 	if dungeon_room_var is Dictionary:
@@ -2464,7 +2426,10 @@ func import_structure(structure_data: Dictionary) -> void:
 		structure_entrances,
 		str(structure_data.get("filepath", "res://data/structures/structures.json"))
 	)
-	current_placement = placement
+	current_kept_fields.clear()
+	for field in KEPT_FIELDS:
+		if structure_data.has(field):
+			current_kept_fields[field] = structure_data[field]
 	_split_editor_rules_from_levels(imported_levels, root_size, true)
 	var levels_to_clear: Array = levels.keys()
 	for key in imported_levels.keys():
@@ -2510,8 +2475,7 @@ func export_structure(id: String, footprint: Vector2i = Vector2i(24, 24)) -> Dic
 		"size": [footprint.x, footprint.y],
 		"levels": result_levels
 	}
-	if !current_placement.is_empty():
-		result["placement"] = current_placement.duplicate(true)
+	result.merge(current_kept_fields.duplicate(true))
 	var sorted_keys: Array = levels.keys()
 	sorted_keys.sort_custom(func(a, b): return int(str(a)) < int(str(b)))
 	for key in sorted_keys:

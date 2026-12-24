@@ -573,10 +573,22 @@ double WorldGenerator::route_crossing(int p_chunk_x, int p_chunk_y, int p_side) 
     const double mid = WorldCoords::CHUNK_SIZE / 2.0;
     const int nx = p_chunk_x + SIDES[p_side][0], ny = p_chunk_y + SIDES[p_side][1];
     const uint16_t next = static_cast<uint16_t>(get_surface_chunk_data(nx, ny) & WorldCoords::ID_MASK);
+    if (chunk_has(next, tag_camp)) return gate_crossing(p_chunk_x, p_chunk_y, p_side);
     if (route_kind(next) == overmap::Type::NONE) return mid;
     const int ex = std::max(p_chunk_x, nx), ey = std::max(p_chunk_y, ny);
     const double roll = overmap::unit(static_cast<uint32_t>(world_seed), ex, ey, 190 + p_side % 2);
     return mid + std::floor(roll * (2 * SWAY + 1)) - SWAY;
+}
+
+// Where a camp's gate opens on one side of the chunk before it, or -1 where it doesn't.
+double WorldGenerator::gate_crossing(int p_chunk_x, int p_chunk_y, int p_side) {
+    static const int SIDES[4][2] = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+    static constexpr uint8_t FACING[4] = {WorldCoords::ROT_SOUTH, WorldCoords::ROT_WEST, WorldCoords::ROT_NORTH, WorldCoords::ROT_EAST};
+    const CityStructureInstance* camp = city_structure_at(p_chunk_x + SIDES[p_side][0], p_chunk_y + SIDES[p_side][1]);
+    if (!camp || camp->rotation != FACING[p_side]) return -1;
+    const int T = WorldCoords::CHUNK_SIZE;
+    const double gate = p_side % 2 ? camp->origin.y + camp->placed_size.y / 2.0 - p_chunk_y * T : camp->origin.x + camp->placed_size.x / 2.0 - p_chunk_x * T;
+    return gate >= 0 && gate <= T ? gate : -1;
 }
 
 // The path runs from each joined side towards the others on smooth curves that bend a little
@@ -604,8 +616,9 @@ const RoutePath& WorldGenerator::route_path(int p_chunk_x, int p_chunk_y) {
     int joined = 0;
     for (int side = 0; side < 4; side++) {
         const uint16_t next = static_cast<uint16_t>(get_surface_chunk_data(p_chunk_x + SIDES[side][0], p_chunk_y + SIDES[side][1]) & WorldCoords::ID_MASK);
-        if (!chunk_has(next, tag_route)) continue;
+        if (!chunk_has(next, tag_route) && !chunk_has(next, tag_camp)) continue;
         const double c = route_crossing(p_chunk_x, p_chunk_y, side);
+        if (c < 0) continue;
         ends[joined] = {side == 1 ? T : side == 3 ? 0.0 : c, side == 0 ? 0.0 : side == 2 ? T : c};
         inward[joined] = {-static_cast<double>(SIDES[side][0]), -static_cast<double>(SIDES[side][1])};
         joined++;
@@ -1356,6 +1369,7 @@ void WorldGenerator::setup_biome_rules() {
     tag_wetland = tag_reg ? tag_reg->get_tag_id("WETLAND") : 0;
     tag_crop = tag_reg ? tag_reg->get_tag_id("CROP") : 0;
     tag_route = tag_reg ? tag_reg->get_tag_id("ROUTE") : 0;
+    tag_camp = tag_reg ? tag_reg->get_tag_id("CAMP") : 0;
 
     auto reg_tile_group = [&](const String& name, const String& tile_group_id) {
         uint16_t b_id = id_reg->register_string(name);
@@ -1426,6 +1440,20 @@ void WorldGenerator::generate_region(const Vector2i& regionPos, Region& r_region
         return WorldCoords::ROT_SOUTH;
     };
 
+    // A camp's gate faces the trail before the middle of one of its sides.
+    auto camp_rotation = [&](int x, int y, int n) -> uint8_t {
+        auto path = [&](int nx, int ny) {
+            return nx >= 0 && ny >= 0 && nx < size && ny < size && (type_at(nx, ny) == overmap::Type::FORD || overmap::is_frontage(type_at(nx, ny)));
+        };
+        for (int m = (n - 1) / 2; m <= n / 2; m++) {
+            if (path(x + m, y + n)) return WorldCoords::ROT_SOUTH;
+            if (path(x + m, y - 1)) return WorldCoords::ROT_NORTH;
+            if (path(x - 1, y + m)) return WorldCoords::ROT_WEST;
+            if (path(x + n, y + m)) return WorldCoords::ROT_EAST;
+        }
+        return WorldCoords::ROT_SOUTH;
+    };
+
     struct CityPlacementCandidate {
         Vector2i anchor_chunk;
         Vector2i origin_chunk;
@@ -1444,8 +1472,9 @@ void WorldGenerator::generate_region(const Vector2i& regionPos, Region& r_region
         for (int y = 0; y < size; y++) {
             for (int x = 0; x < size; x++) {
                 const overmap::Type type = type_at(x, y);
-                const bool camp = type == overmap::Type::BANDIT_CAMP;
+                const bool camp = overmap::is_camp(type);
                 if (!overmap::is_lot(type) && !camp) continue;
+                if (camp && ((x > 0 && type_at(x - 1, y) == type) || (y > 0 && type_at(x, y - 1) == type))) continue;
 
                 const int gx = regionPos.x * size + x;
                 const int gy = regionPos.y * size + y;
@@ -1459,8 +1488,8 @@ void WorldGenerator::generate_region(const Vector2i& regionPos, Region& r_region
                 const String structure_id = (*structures)[structure_hash % structures->size()];
                 const StructureInfo* structure = s_db->get_structure_info(structure_id);
                 if (!structure || structure->size.x <= 0 || structure->size.y <= 0) continue;
-                uint8_t rotation = camp ? WorldCoords::ROT_SOUTH : lot_rotation(x, y);
-                if (!structure->placement_rotations.empty() && (camp || std::find(structure->placement_rotations.begin(), structure->placement_rotations.end(), rotation) == structure->placement_rotations.end())) {
+                uint8_t rotation = camp ? camp_rotation(x, y, overmap::camp_size(type)) : lot_rotation(x, y);
+                if (!structure->placement_rotations.empty() && std::find(structure->placement_rotations.begin(), structure->placement_rotations.end(), rotation) == structure->placement_rotations.end()) {
                     rotation = structure->placement_rotations[structure_hash % structure->placement_rotations.size()];
                 }
                 const Vector2i placed_size = get_rotated_surface_feature_size(structure->size, rotation);
@@ -1468,26 +1497,7 @@ void WorldGenerator::generate_region(const Vector2i& regionPos, Region& r_region
                 const int footprint_height = (placed_size.y + WorldCoords::CHUNK_SIZE - 1) / WorldCoords::CHUNK_SIZE;
                 Vector2i origin_chunk(x, y);
                 if (camp) {
-                    // The first footprint around the camp that stays on its own chunks.
-                    auto fits = [&](int ox, int oy) {
-                        for (int dy = 0; dy < footprint_height; dy++) {
-                            for (int dx = 0; dx < footprint_width; dx++) {
-                                const int cx = ox + dx, cy = oy + dy;
-                                if (cx < 0 || cy < 0 || cx >= size || cy >= size || !overmap::is_camp(type_at(cx, cy))) return false;
-                            }
-                        }
-                        return true;
-                    };
-                    bool found = false;
-                    for (int oy = 0; oy < footprint_height && !found; oy++) {
-                        for (int ox = 0; ox < footprint_width && !found; ox++) {
-                            if (fits(x - ox, y - oy)) {
-                                origin_chunk = Vector2i(x - ox, y - oy);
-                                found = true;
-                            }
-                        }
-                    }
-                    if (!found) continue;
+                    if (footprint_width != overmap::camp_size(type) || footprint_height != overmap::camp_size(type)) continue;
                 } else if (rotation == WorldCoords::ROT_SOUTH) {
                     origin_chunk.y -= footprint_height - 1;
                 } else if (rotation == WorldCoords::ROT_EAST) {
@@ -1595,6 +1605,7 @@ void WorldGenerator::generate_region(const Vector2i& regionPos, Region& r_region
         instance.source_size = candidate.source_size;
         instance.placed_size = candidate.placed_size;
         instance.rotation = candidate.rotation;
+        instance.features = place_structure_features(instance);
         const size_t instance_index = city_structure_instances.size();
         city_structure_instances.push_back(instance);
 
@@ -2061,7 +2072,7 @@ TileCell WorldGenerator::get_base_surface_cell(int x, int y, int world_seed) {
             get_hash(x, y, static_cast<uint32_t>(world_seed))
         );
         if (!last_biome_ptr) return structure;
-        return structure.over(pick_weighted_cell(*last_biome_ptr, get_hash(x, y, static_cast<uint32_t>(world_seed))));
+        return structure_on_land(city_structure.structure_id, structure, x, y);
     }
 
     ChunkDb* chunk_db = ChunkDb::get_singleton();
@@ -2079,12 +2090,18 @@ TileCell WorldGenerator::get_base_surface_cell(int x, int y, int world_seed) {
         String structure_id = get_structure_id_for_cell(x, y, world_seed);
         uint32_t structure_hash = get_hash(x, y, static_cast<uint32_t>(world_seed));
         const TileCell structure = s_db->get_cell_at(structure_id, rx, ry, 0, structure_hash);
-        return structure.ground != 0 ? structure : structure.over(get_natural_cell(x, y));
+        return structure_on_land(structure_id, structure, x, y);
     }
     return get_natural_cell(x, y);
 }
 
 // Water, country paths, farmland and wild land, for the chunk get_base_surface_cell last set up.
+TileCell WorldGenerator::structure_on_land(const String& p_structure_id, TileCell p_cell, int p_x, int p_y) {
+    if (p_cell.ground != 0 || !last_biome_ptr) return p_cell;
+    const StructureInfo* info = s_db->get_structure_info(p_structure_id);
+    return p_cell.over(info && info->wild ? land_cell(p_x, p_y) : clear_land_cell(p_x, p_y));
+}
+
 TileCell WorldGenerator::get_natural_cell(int x, int y) {
     if (last_water) {
         int lx = x % WorldCoords::CHUNK_SIZE; if (lx < 0) lx += WorldCoords::CHUNK_SIZE;
@@ -2109,9 +2126,8 @@ TileCell WorldGenerator::get_natural_cell(int x, int y) {
         int ly = y % WorldCoords::CHUNK_SIZE; if (ly < 0) ly += WorldCoords::CHUNK_SIZE;
         return farm_cell(x, y, lx, ly);
     }
-    if (last_biome_ptr) return land_cell(x, y);
-
-    return {};
+    if (!last_biome_ptr) return {};
+    return chunk_has(last_chunk_id, tag_open_ground) ? land_cell(x, y) : clear_land_cell(x, y);
 }
 
 TileCell WorldGenerator::get_surface_feature_cell_at(
@@ -2156,11 +2172,64 @@ bool WorldGenerator::validate_surface_feature_anchor(
     return true;
 }
 
+static constexpr uint64_t SURFACE_FEATURE_SALT = 0x5355524645415455ULL; // "SURFEATU"
+
+// Fills the areas a structure sets aside, each with a structure from its pool that fits. They turn
+// with their owner.
+std::vector<WorldGenerator::SurfaceFeatureInstance> WorldGenerator::place_structure_features(const CityStructureInstance& p_owner) const {
+    std::vector<SurfaceFeatureInstance> placed;
+    const FeatureDb* feature_db = FeatureDb::get_singleton();
+    const StructureInfo* structure = s_db->get_structure_info(p_owner.structure_id);
+    if (!feature_db || !structure) return placed;
+
+    const Vector2i owner_chunk(WorldCoords::chunk_coord(p_owner.origin.x), WorldCoords::chunk_coord(p_owner.origin.y));
+    int index = 0;
+    for (const FeatureSpawnInfo& spawn : structure->feature_spawns) {
+        const FeaturePoolInfo* pool = feature_db->get_feature_pool(spawn.pool);
+        if (!pool || pool->type != "structure_stamp") continue;
+        for (const FeatureAreaInfo& area : spawn.areas) {
+            Rng::Seeded rng = Rng::at(static_cast<uint32_t>(world_seed), owner_chunk, Rng::BIOME,
+                SURFACE_FEATURE_SALT + static_cast<uint64_t>(index++) * 0x9E3779B97F4A7C15ULL);
+            if (!rng.chance(spawn.chance)) continue;
+
+            const uint8_t facing = parse_feature_facing(area.facing, WorldCoords::ROT_SOUTH);
+            FeaturePoolInfo fitting;
+            for (const FeatureEntryInfo& entry : pool->entries) {
+                const Vector2i size = get_rotated_surface_feature_size(s_db->get_structure_size(entry.structure_id), facing);
+                if (size.x <= 0 || size.y <= 0 || size.x > area.size.x || size.y > area.size.y) continue;
+                const bool taken = spawn.unique && std::any_of(placed.begin(), placed.end(), [&](const SurfaceFeatureInstance& other) {
+                    return other.feature_id == entry.structure_id;
+                });
+                if (taken) continue;
+                fitting.entries.push_back(entry);
+                fitting.total_weight += entry.weight;
+            }
+            const FeatureEntryInfo* entry = feature_db->pick_weighted_entry(fitting, rng);
+            if (!entry) continue;
+
+            SurfaceFeatureInstance feature;
+            feature.valid = true;
+            feature.chunk_x = owner_chunk.x;
+            feature.chunk_y = owner_chunk.y;
+            feature.feature_id = entry->structure_id;
+            feature.source_size = s_db->get_structure_size(entry->structure_id);
+            feature.rotation = compose_surface_feature_rotation(facing, p_owner.rotation);
+            feature.placed_size = get_rotated_surface_feature_size(feature.source_size, feature.rotation);
+            feature.origin = p_owner.origin + rotate_layout_pos(area.origin, area.size, structure->size, p_owner.rotation);
+            const Rect2i bounds(feature.origin, feature.placed_size);
+            const bool crowded = std::any_of(placed.begin(), placed.end(), [&](const SurfaceFeatureInstance& other) {
+                return bounds.intersects(Rect2i(other.origin, other.placed_size));
+            });
+            if (!crowded) placed.push_back(feature);
+        }
+    }
+    return placed;
+}
+
 bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, SurfaceFeatureInstance& r_instance, bool p_include_void_tiles) {
     static constexpr int ROAD_SHOULDER_OFFSET = 3;
     static constexpr int ALLEY_GARDEN_START = 2;
     static constexpr int ALLEY_GARDEN_WIDTH = 3;
-    static constexpr uint64_t SURFACE_FEATURE_SALT = 0x5355524645415455ULL; // "SURFEATU"
     static const String ROADSIDE_PLACEMENT = "roadside";
     static const String ALLEY_INLINE_PLACEMENT = "alley_inline";
     static const String FIXED_AREAS_PLACEMENT = "fixed_areas";
@@ -2181,6 +2250,19 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
 
     const int current_cx = WorldCoords::chunk_coord(x);
     const int current_cy = WorldCoords::chunk_coord(y);
+
+    const CityStructureInstance* owner = z == 0 ? city_structure_at(current_cx, current_cy) : nullptr;
+    if (owner) {
+        for (const SurfaceFeatureInstance& feature : owner->features) {
+            const Vector2i local(x - feature.origin.x, y - feature.origin.y);
+            if (local.x < 0 || local.y < 0 || local.x >= feature.placed_size.x || local.y >= feature.placed_size.y) continue;
+            const uint32_t feature_hash = get_hash(x, y, static_cast<uint32_t>(world_seed));
+            if (p_include_void_tiles || !get_surface_feature_cell_at(feature.feature_id, local.x, local.y, feature.source_size, feature.rotation, feature_hash).empty()) {
+                r_instance = feature;
+                return true;
+            }
+        }
+    }
 
     auto get_chunk_data = [&](int p_chunk_x, int p_chunk_y, uint32_t& r_packed, uint16_t& r_chunk_id, uint8_t& r_neighbor_mask) -> bool {
         r_packed = get_biome_chunk_data(p_chunk_x, p_chunk_y, z, world_seed);
@@ -2242,241 +2324,7 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
         return false;
     };
 
-    // Structure-scoped features are resolved against the complete authored
-    // structure layout. This allows one feature to cross chunk boundaries
-    // without making the placement rules specific to any one structure type.
-    uint32_t current_packed = 0;
-    uint16_t current_chunk_id = 0;
-    uint8_t current_neighbor_mask = 0;
-    if (z == 0 && get_chunk_data(current_cx, current_cy, current_packed, current_chunk_id, current_neighbor_mask)) {
-        (void)current_neighbor_mask;
-        const ChunkInfo* current_chunk_info = chunk_db->get_chunk_info(current_chunk_id);
-        const CityStructureContext owner_context = get_city_structure_context(x, y, z);
-        const StructureInfo* owner_structure = owner_context.valid
-            ? s_db->get_structure_info(owner_context.structure_id)
-            : nullptr;
-        bool has_structure_scoped_features = false;
-        if (current_chunk_info && owner_structure) {
-            for (const ChunkFeatureSpawnInfo& spawn : current_chunk_info->feature_spawns) {
-                if (spawn.scope == "structure") {
-                    has_structure_scoped_features = true;
-                    break;
-                }
-            }
-        }
-
-        if (has_structure_scoped_features) {
-            const uint8_t owner_rotation = static_cast<uint8_t>(
-                (current_packed >> WorldCoords::ORIENTATION_SHIFT) & WorldCoords::ROTATION_MASK
-            );
-            const Vector2i owner_local_pos = resolve_surface_feature_placed_pos(
-                owner_context.local_pos.x,
-                owner_context.local_pos.y,
-                owner_structure->size,
-                owner_rotation
-            );
-            const Vector2i owner_origin(x - owner_local_pos.x, y - owner_local_pos.y);
-            const Vector2i owner_chunk(
-                WorldCoords::chunk_coord(owner_origin.x),
-                WorldCoords::chunk_coord(owner_origin.y));
-            const uint64_t owner_key = WorldCoords::pack_coords(owner_chunk.x, owner_chunk.y) ^
-                static_cast<uint64_t>(owner_context.structure_id.hash());
-            const Vector2i rotated_owner_size = get_rotated_surface_feature_size(owner_structure->size, owner_rotation);
-            auto validate_structure_feature_anchor = [&](const SurfaceFeatureInstance& p_candidate) {
-                for (int ly = 0; ly < p_candidate.placed_size.y; ly++) {
-                    for (int lx = 0; lx < p_candidate.placed_size.x; lx++) {
-                        const uint32_t feature_hash = get_hash(
-                            p_candidate.origin.x + lx,
-                            p_candidate.origin.y + ly,
-                            static_cast<uint32_t>(world_seed)
-                        );
-                        const TileCell feature_cell = get_surface_feature_cell_at(
-                            p_candidate.feature_id,
-                            lx,
-                            ly,
-                            p_candidate.source_size,
-                            p_candidate.rotation,
-                            feature_hash
-                        );
-                        if (feature_cell.empty()) continue;
-
-                        const Vector2i owner_local_pos(
-                            p_candidate.origin.x + lx - owner_origin.x,
-                            p_candidate.origin.y + ly - owner_origin.y
-                        );
-                        if (owner_local_pos.x < 0 || owner_local_pos.y < 0 ||
-                            owner_local_pos.x >= rotated_owner_size.x || owner_local_pos.y >= rotated_owner_size.y) {
-                            return false;
-                        }
-
-                        const Vector2i source_pos = resolve_surface_feature_source_pos(
-                            owner_local_pos.x,
-                            owner_local_pos.y,
-                            owner_structure->size,
-                            owner_rotation
-                        );
-                        const TileCell parent = s_db->get_cell_at(
-                            owner_context.structure_id,
-                            source_pos.x,
-                            source_pos.y,
-                            0,
-                            feature_hash
-                        );
-                        if (!parent.empty()) return false;
-                    }
-                }
-                return true;
-            };
-            std::vector<SurfaceFeatureInstance> structure_candidates;
-            std::vector<String> unique_feature_ids;
-            int structure_candidate_index = 0;
-
-            for (const ChunkFeatureSpawnInfo& spawn : current_chunk_info->feature_spawns) {
-                if (spawn.scope != "structure" || spawn.areas.empty()) continue;
-                const FeaturePoolInfo* pool = feature_db->get_feature_pool(spawn.pool);
-                if (!pool || pool->type != "structure_stamp") continue;
-
-                for (int area_index = 0; area_index < static_cast<int>(spawn.areas.size()); area_index++) {
-                    const ChunkFeatureAreaInfo& area = spawn.areas[area_index];
-                    for (int candidate_index = 0; candidate_index < spawn.candidates; candidate_index++) {
-                        const int rule_index = structure_candidate_index++;
-                        Rng::Seeded rng = Rng::at(
-                            static_cast<uint32_t>(world_seed),
-                            owner_chunk,
-                            Rng::BIOME,
-                            SURFACE_FEATURE_SALT ^ owner_key ^
-                                (static_cast<uint64_t>(rule_index) * 0x9E3779B97F4A7C15ULL)
-                        );
-                        if (!rng.chance(spawn.chance)) continue;
-
-                        const bool follows_structure = spawn.rotation_mode == "structure" || spawn.rotation_mode == "center";
-                        const uint8_t area_rotation = follows_structure ? owner_rotation : WorldCoords::ROT_SOUTH;
-                        const uint8_t local_feature_rotation = !area.facing.is_empty()
-                            ? parse_feature_facing(area.facing, WorldCoords::ROT_SOUTH)
-                            : spawn.rotation_mode == "center"
-                                ? get_center_facing_rotation(
-                                    area.origin,
-                                    area.size,
-                                    owner_structure->size
-                                )
-                                : WorldCoords::ROT_SOUTH;
-                        const uint8_t feature_rotation = follows_structure
-                            ? compose_surface_feature_rotation(local_feature_rotation, owner_rotation)
-                            : WorldCoords::ROT_SOUTH;
-                        const Vector2i rotated_area_size = follows_structure
-                            ? get_rotated_surface_feature_size(area.size, area_rotation)
-                            : area.size;
-
-                        std::vector<const FeatureEntryInfo*> fitting_entries;
-                        int fitting_total_weight = 0;
-                        for (const FeatureEntryInfo& pool_entry : pool->entries) {
-                            if (pool_entry.structure_id.is_empty() || pool_entry.weight <= 0) continue;
-                            if (spawn.unique &&
-                                std::find(unique_feature_ids.begin(), unique_feature_ids.end(), pool_entry.structure_id) != unique_feature_ids.end()) {
-                                continue;
-                            }
-                            const Vector2i pool_source_size = s_db->get_structure_size(pool_entry.structure_id);
-                            if (pool_source_size.x <= 0 || pool_source_size.y <= 0) continue;
-                            const Vector2i pool_placed_size = get_rotated_surface_feature_size(
-                                pool_source_size,
-                                feature_rotation
-                            );
-                            if (pool_placed_size.x > rotated_area_size.x ||
-                                pool_placed_size.y > rotated_area_size.y) {
-                                continue;
-                            }
-                            fitting_entries.push_back(&pool_entry);
-                            fitting_total_weight += pool_entry.weight;
-                        }
-                        if (fitting_entries.empty() || fitting_total_weight <= 0) continue;
-
-                        int fitting_roll = rng.range(1, fitting_total_weight);
-                        const FeatureEntryInfo* entry = nullptr;
-                        for (const FeatureEntryInfo* pool_entry : fitting_entries) {
-                            fitting_roll -= pool_entry->weight;
-                            if (fitting_roll <= 0) {
-                                entry = pool_entry;
-                                break;
-                            }
-                        }
-                        if (!entry) continue;
-
-                        SurfaceFeatureInstance candidate;
-                        candidate.chunk_x = owner_chunk.x;
-                        candidate.chunk_y = owner_chunk.y;
-                        candidate.index = rule_index;
-                        candidate.feature_id = entry->structure_id;
-                        candidate.unique = spawn.unique;
-                        candidate.source_size = s_db->get_structure_size(candidate.feature_id);
-                        if (candidate.source_size.x <= 0 || candidate.source_size.y <= 0) continue;
-
-                        candidate.rotation = feature_rotation;
-                        candidate.placed_size = get_rotated_surface_feature_size(candidate.source_size, candidate.rotation);
-                        if (candidate.placed_size.x > rotated_area_size.x ||
-                            candidate.placed_size.y > rotated_area_size.y) {
-                            continue;
-                        }
-                        const Vector2i rotated_area_origin = follows_structure
-                            ? rotate_layout_pos(area.origin, area.size, owner_structure->size, area_rotation)
-                            : area.origin;
-                        candidate.origin = owner_origin + rotated_area_origin;
-                        if (!validate_surface_feature_anchor(
-                                candidate.feature_id,
-                                candidate.origin,
-                                candidate.source_size,
-                                candidate.placed_size,
-                                candidate.rotation,
-                                world_seed,
-                                false,
-                                owner_chunk.x,
-                                owner_chunk.y)) {
-                            continue;
-                        }
-                        if (!validate_structure_feature_anchor(candidate)) continue;
-
-                        if (candidate.unique && std::find(unique_feature_ids.begin(), unique_feature_ids.end(), candidate.feature_id) != unique_feature_ids.end()) {
-                            continue;
-                        }
-                        bool overlaps = false;
-                        for (const SurfaceFeatureInstance& prior : structure_candidates) {
-                            if (candidates_overlap(candidate, prior)) {
-                                overlaps = true;
-                                break;
-                            }
-                        }
-                        if (overlaps) continue;
-
-                        if (candidate.unique) unique_feature_ids.push_back(candidate.feature_id);
-                        structure_candidates.push_back(candidate);
-                    }
-                }
-            }
-
-            for (const SurfaceFeatureInstance& candidate : structure_candidates) {
-                if (x < candidate.origin.x || x >= candidate.origin.x + candidate.placed_size.x ||
-                    y < candidate.origin.y || y >= candidate.origin.y + candidate.placed_size.y) {
-                    continue;
-                }
-                const int local_x = x - candidate.origin.x;
-                const int local_y = y - candidate.origin.y;
-                const uint32_t feature_hash = get_hash(x, y, static_cast<uint32_t>(world_seed));
-                const TileCell feature_cell = get_surface_feature_cell_at(
-                    candidate.feature_id,
-                    local_x,
-                    local_y,
-                    candidate.source_size,
-                    candidate.rotation,
-                    feature_hash
-                );
-                if (p_include_void_tiles || !feature_cell.empty()) {
-                    r_instance = candidate;
-                    return true;
-                }
-            }
-        }
-    }
-
-    auto placement_is_available = [&](int p_chunk_x, int p_chunk_y, const String& p_placement, uint16_t p_chunk_id, uint8_t p_neighbor_mask, const ChunkFeatureSpawnInfo& p_spawn) -> bool {
+    auto placement_is_available = [&](int p_chunk_x, int p_chunk_y, const String& p_placement, uint16_t p_chunk_id, uint8_t p_neighbor_mask, const FeatureSpawnInfo& p_spawn) -> bool {
         const bool north_south = (p_neighbor_mask & WorldCoords::NEIGH_NORTH) || (p_neighbor_mask & WorldCoords::NEIGH_SOUTH);
         const bool east_west = (p_neighbor_mask & WorldCoords::NEIGH_EAST) || (p_neighbor_mask & WorldCoords::NEIGH_WEST);
         if (p_placement == ROADSIDE_PLACEMENT) {
@@ -2494,8 +2342,7 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
         return false;
     };
 
-    auto spawn_expanded_count = [&](int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id, uint8_t p_neighbor_mask, const ChunkFeatureSpawnInfo& p_spawn) -> int {
-        if (p_spawn.scope == "structure") return 0;
+    auto spawn_expanded_count = [&](int p_chunk_x, int p_chunk_y, uint16_t p_chunk_id, uint8_t p_neighbor_mask, const FeatureSpawnInfo& p_spawn) -> int {
         if (!placement_is_available(p_chunk_x, p_chunk_y, p_spawn.placement, p_chunk_id, p_neighbor_mask, p_spawn)) return 0;
         const int area_count = p_spawn.placement == FIXED_AREAS_PLACEMENT ? static_cast<int>(p_spawn.areas.size()) : 1;
         return p_spawn.candidates * area_count;
@@ -2511,7 +2358,7 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
         if (!chunk_info) return 0;
 
         int count = 0;
-        for (const ChunkFeatureSpawnInfo& spawn : chunk_info->feature_spawns) {
+        for (const FeatureSpawnInfo& spawn : chunk_info->feature_spawns) {
             count += spawn_expanded_count(p_chunk_x, p_chunk_y, chunk_id, neighbor_mask, spawn);
         }
         return count;
@@ -2532,9 +2379,9 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
         const ChunkInfo* chunk_info = chunk_db->get_chunk_info(chunk_id);
         if (!chunk_info) return candidate;
 
-        const ChunkFeatureSpawnInfo* spawn_info = nullptr;
+        const FeatureSpawnInfo* spawn_info = nullptr;
         int local_index = p_index;
-        for (const ChunkFeatureSpawnInfo& spawn : chunk_info->feature_spawns) {
+        for (const FeatureSpawnInfo& spawn : chunk_info->feature_spawns) {
             const int expanded_count = spawn_expanded_count(p_chunk_x, p_chunk_y, chunk_id, neighbor_mask, spawn);
             if (expanded_count <= 0) continue;
             if (local_index < expanded_count) {
@@ -2571,7 +2418,7 @@ bool WorldGenerator::find_feature_at(int x, int y, int z, int world_seed, Surfac
         if (spawn_info->placement == FIXED_AREAS_PLACEMENT) {
             const int area_index = local_index / spawn_info->candidates;
             if (area_index < 0 || area_index >= static_cast<int>(spawn_info->areas.size())) return candidate;
-            const ChunkFeatureAreaInfo& area = spawn_info->areas[area_index];
+            const FeatureAreaInfo& area = spawn_info->areas[area_index];
 
             const bool follows_chunk_area = spawn_info->rotation_mode == "chunk" || spawn_info->rotation_mode == "center";
             const uint8_t area_rotation = follows_chunk_area ? chunk_rotation : WorldCoords::ROT_SOUTH;
@@ -3313,17 +3160,17 @@ SurfaceFeatureContext WorldGenerator::get_surface_feature_context(int x, int y, 
     return context;
 }
 
-CityStructureContext WorldGenerator::get_city_structure_context(int x, int y, int z) {
-    const int chunk_x = WorldCoords::chunk_coord(x);
-    const int chunk_y = WorldCoords::chunk_coord(y);
-    get_region(WorldCoords::region_of_chunk(chunk_x, chunk_y));
-    const uint64_t chunk_key = WorldCoords::pack_coords(chunk_x, chunk_y);
-    auto index_it = city_structure_by_chunk.find(chunk_key);
-    if (index_it == city_structure_by_chunk.end() || index_it->second >= city_structure_instances.size()) {
-        return CityStructureContext{};
-    }
+const WorldGenerator::CityStructureInstance* WorldGenerator::city_structure_at(int p_chunk_x, int p_chunk_y) {
+    get_region(WorldCoords::region_of_chunk(p_chunk_x, p_chunk_y));
+    const auto index = city_structure_by_chunk.find(WorldCoords::pack_coords(p_chunk_x, p_chunk_y));
+    return index != city_structure_by_chunk.end() ? &city_structure_instances[index->second] : nullptr;
+}
 
-    const CityStructureInstance& instance = city_structure_instances[index_it->second];
+CityStructureContext WorldGenerator::get_city_structure_context(int x, int y, int z) {
+    const CityStructureInstance* found = city_structure_at(WorldCoords::chunk_coord(x), WorldCoords::chunk_coord(y));
+    if (!found) return CityStructureContext{};
+
+    const CityStructureInstance& instance = *found;
     const StructureInfo* structure = s_db ? s_db->get_structure_info(instance.structure_id) : nullptr;
     if (!structure || structure->levels.find(z) == structure->levels.end()) {
         return CityStructureContext{};

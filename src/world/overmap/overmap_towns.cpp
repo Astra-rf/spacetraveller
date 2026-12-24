@@ -3,7 +3,6 @@
 #include "world/overmap/overmap_biomes.h"
 #include "world/overmap/overmap_grid.h"
 #include "world/overmap/overmap_ground.h"
-#include "world/overmap/overmap_hydrology.h"
 #include "world/overmap/overmap_roads.h"
 #include "world/overmap/overmap_sites.h"
 
@@ -24,23 +23,6 @@ constexpr double min_gate_angle = 0.5; // roads arriving closer together than th
 constexpr double min_gap = 0.9;    // no extra gate where two gates are closer than twice this
 constexpr double shore_gap = 2;    // chunks kept free between the edge and the sea or a lake
 constexpr int rays = 72;
-}
-
-namespace CAMPS {
-constexpr double castle[2] = {0.12, 0.45}; // share of strongholds in a ruined castle: on low ground, on hills
-constexpr double hills[2] = {0.2, 0.45};   // elevation where the second share starts to count, and counts fully
-constexpr double woods = 0.8;              // share of forest around a stronghold that makes it a hideout
-constexpr double behind_river = 0.3;       // a river farther off than this (x radius) bounds the place
-}
-
-double camp_wobble(CampStyle s) {
-    switch (s) {
-        case CampStyle::HIDEOUT: return 0.18;
-        case CampStyle::NORTH: return 0.08;
-        case CampStyle::DRY: return 0.1;
-        case CampStyle::JUNGLE: return 0.15;
-        default: return 0.12;
-    }
 }
 
 namespace VILLAGE {
@@ -136,10 +118,9 @@ double TownPlan::outside(double x, double y) const {
     return d > outer_r * 1.5 ? d - outer_r : d - outer_radius(std::atan2(y - site->y, x - site->x));
 }
 
-Towns::Towns(uint32_t p_seed, Ground& p_ground, const Hydrology& p_hydrology, const std::vector<Road>& p_roads) :
+Towns::Towns(uint32_t p_seed, Ground& p_ground, const std::vector<Road>& p_roads) :
         seed(p_seed),
         ground(p_ground),
-        hydrology(p_hydrology),
         roads(p_roads) {
 }
 
@@ -154,8 +135,6 @@ TownPlan& Towns::plan(const Site& p_site) {
         p.village = true;
         p.wobble = Radial(p.seed, 1, 12, 4, 0.2);
         p.outer_r = p_site.radius * 1.2;
-    } else if (p_site.type == SiteType::STRONGHOLD || p_site.type == SiteType::BARBARIAN) {
-        plan_camp(p);
     } else {
         plan_town(p);
     }
@@ -175,40 +154,6 @@ std::vector<double> Towns::shore_limit(const Site& site, Stops stops) {
     std::vector<double> out(N);
     for (int k = 0; k < N; k++) out[k] = std::min({rays[(k + N - 1) % N], rays[k], rays[(k + 1) % N]}) - TOWN_PLAN::shore_gap;
     return out;
-}
-
-// A camp's style comes from its culture, or for bandits from the ground: a ruin on hills now and
-// then, a hideout in the woods, else a fort. Seas and lakes bound it, and so do rivers unless one
-// runs close to the middle.
-void Towns::plan_camp(TownPlan& p) {
-    const Site& site = *p.site;
-    const int R = site.radius;
-    switch (site.culture) {
-        case Culture::NORTH: p.style = CampStyle::NORTH; break;
-        case Culture::DRY: p.style = CampStyle::DRY; break;
-        case Culture::JUNGLE: p.style = CampStyle::JUNGLE; break;
-        default: {
-            constexpr int N = 16;
-            int woods = 0;
-            for (int k = 0; k < N; k++) {
-                const double a = k * TAU / N, r = R * (k % 2 ? 1.1 : 0.5);
-                const int x = round_int(site.x + std::cos(a) * r), y = round_int(site.y + std::sin(a) * r);
-                if (is_forest(biome_at(seed, x, y, ground.site(x, y)))) woods++;
-            }
-            const double hill = smooth_range(CAMPS::hills[0], CAMPS::hills[1], hydrology.cell_elevation(site.cell));
-            if (unit(p.seed, 1) < CAMPS::castle[0] + (CAMPS::castle[1] - CAMPS::castle[0]) * hill) {
-                p.style = CampStyle::CASTLE;
-            } else {
-                p.style = static_cast<double>(woods) / N >= CAMPS::woods ? CampStyle::HIDEOUT : CampStyle::FORT;
-            }
-        }
-    }
-    auto river = [](RoadWater w) { return w != RoadWater::NONE && w != RoadWater::SEA; };
-    const std::vector<double> rivers = shore_limit(site, river);
-    const bool bounded = *std::min_element(rivers.begin(), rivers.end()) + TOWN_PLAN::shore_gap >= R * CAMPS::behind_river;
-    p.shore = shore_limit(site, [&](RoadWater w) { return w == RoadWater::SEA || (bounded && river(w)); });
-    p.wobble = Radial(p.seed, 1, 12, 4, camp_wobble(p.style));
-    for (int k = 0; k < TOWN_PLAN::rays; k++) p.outer_r = std::max(p.outer_r, p.outer_radius(k * TAU / TOWN_PLAN::rays));
 }
 
 // The outline, a wobbly circle pulled in where the sea or a lake is nearer, and one main street
@@ -639,7 +584,7 @@ void layout_village(Grid& g, TownPlan& plan, int ox, int oy) {
     std::stable_sort(lots.begin(), lots.end(), [](const Lot& u, const Lot& v) { return u.h < v.h; });
     const size_t built = static_cast<size_t>(std::ceil(lots.size() * VILLAGE::built));
     for (size_t k = 0; k < built; k++) {
-        g.set(lots[k].x, lots[k].y, k % VILLAGE::barn_every == VILLAGE::barn_every - 1 ? Type::BARN : Type::COTTAGE);
+        g.set(lots[k].x, lots[k].y, k % VILLAGE::barn_every == VILLAGE::barn_every - 1 ? Type::BARN : Type::BUILDING);
     }
 }
 

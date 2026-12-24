@@ -1,7 +1,6 @@
 #include "tile_group_db.h"
 #include "tile_db.h"
 #include "core/id_registry.h"
-#include "core/sprite_list.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
@@ -13,7 +12,8 @@ void TileGroupDb::_bind_methods() {
     ClassDB::bind_static_method("TileGroupDb", D_METHOD("get_singleton"), &TileGroupDb::get_singleton);
     ClassDB::bind_method(D_METHOD("initialize_data"), &TileGroupDb::initialize_data);
     ClassDB::bind_method(D_METHOD("get_ids"), &TileGroupDb::get_ids);
-    ClassDB::bind_method(D_METHOD("get_atlas_coords", "id"), &TileGroupDb::get_atlas_coords);
+    ClassDB::bind_method(D_METHOD("get_first_tile", "id"), &TileGroupDb::get_first_tile);
+    ClassDB::bind_method(D_METHOD("get_chances", "id"), &TileGroupDb::get_chances);
     ClassDB::bind_method(D_METHOD("is_object", "id"), &TileGroupDb::is_object);
 }
 
@@ -59,8 +59,20 @@ TileGroupInfo TileGroupDb::_parse_row(const Dictionary &p_data) {
     return info;
 }
 
-Vector2i TileGroupDb::get_atlas_coords(const String &) const {
-    return SpriteList::find("ui", "tile_group");
+String TileGroupDb::get_first_tile(const String &p_id) const {
+    const TileGroupInfo* info = get_tile_group(p_id);
+    return info && !info->entries.empty() ? IdRegistry::get_singleton()->get_string(info->entries[0].tile_id) : String();
+}
+
+Dictionary TileGroupDb::get_chances(const String &p_id) const {
+    Dictionary chances;
+    const TileGroupInfo* info = get_tile_group(p_id);
+    if (!info) return chances;
+    for (const TileGroupEntryInfo& entry : info->entries) {
+        const String tile = IdRegistry::get_singleton()->get_string(entry.tile_id);
+        chances[tile] = double(chances.get(tile, 0.0)) + double(entry.weight) / info->total_weight;
+    }
+    return chances;
 }
 
 const TileGroupInfo* TileGroupDb::get_tile_group(const String &p_id) const {

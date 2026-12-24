@@ -1,0 +1,513 @@
+[
+    {
+        "id": "bandit_stronghold_1",
+        "levels": {
+            "0": {
+                "blueprint": "(73x0, 6x1, 58x0, 6x1, 2x0, 1x1, 4x2, 1x1, 58x0, 1x1, 4x2, 1x1, 2x0, 1x1, 4x2, 1x1, 58x0, 1x1, 4x2, 1x1, 2x0, 1x1, 4x2, 60x1, 4x2, 1x1, 2x0, 1x1, 4x2, 1x3, 58x0, 1x3, 4x2, 1x1, 2x0, 6x1, 58x0, 6x1, 5x0, 1x1, 9x0, 5x4, 48x0, 1x1, 8x0, 1x1, 62x0, 1x1, 8x0, 1x1, 62x0, 1x1, 8x0, 1x1, 62x0, 1x1, 8x0, 1x1, 62x0, 1x1, 8x0, 1x1, 62x0, 1x1, 8x0, 1x1, 62x0, 1x1, 8x0, 1x1, 62x0, 1x1, 8x0, 1x1, 62x0, 1x1, 8x0, 1x1, 43x0, 2x4, 17x0, 1x1, 8x0, 1x1, 43x0, 1x4, 18x0, 1x1, 8x0, 1x1, 46x0, 1x4, 15x0, 1x1, 8x0, 1x1, 43x0, 4x4, 15x0, 1x1, 8x0, 1x1, 43x0, 5x4, 14x0, 1x1, 8x0, 1x1, 8x0, 5x4, 1x0, 6x4, 3x0, 2x4, 1x0, 6x4, 1x0, 1x4, 2x0, 2x4, 3x0, 9x4, 1x0, 2x4, 1x0, 1x4, 7x0, 1x1, 8x0, 1x1, 7x0, 48x4, 7x0, 1x1, 8x0, 1x1, 14x0, 1x4, 1x0, 5x4, 3x0, 10x4, 1x0, 4x4, 1x0, 5x4, 1x0, 2x4, 14x0, 1x1, 8x0, 1x1, 16x0, 3x4, 12x0, 1x4, 30x0, 1x1, 8x0, 1x1, 15x0, 5x4, 11x0, 1x4, 10x0, 4x4, 16x0, 1x1, 8x0, 1x1, 15x0, 5x4, 11x0, 2x4, 9x0, 4x4, 16x0, 1x1, 8x0, 1x1, 17x0, 1x4, 12x0, 3x4, 9x0, 4x4, 16x0, 1x1, 8x0, 1x1, 28x0, 2x4, 1x0, 2x4, 29x0, 1x1, 8x0, 1x1, 30x0, 2x4, 30x0, 1x1, 8x0, 1x1, 30x0, 2x4, 30x0, 1x1, 8x0, 1x1, 29x0, 1x4, 1x0, 2x4, 1x0, 1x4, 27x0, 1x1, 8x0, 1x1, 26x0, 1x4, 1x0, 7x4, 1x0, 1x4, 1x0, 1x4, 23x0, 1x1, 8x0, 1x1, 26x0, 10x4, 1x0, 3x4, 22x0, 1x1, 8x0, 1x1, 16x0, 1x4, 1x0, 5x4, 2x0, 15x4, 1x0, 2x4, 1x0, 2x4, 16x0, 1x1, 8x0, 1x1, 16x0, 31x4, 15x0, 1x1, 8x0, 1x1, 16x0, 3x4, 2x0, 3x4, 1x0, 17x4, 2x0, 1x4, 1x0, 1x4, 15x0, 1x1, 8x0, 1x1, 26x0, 10x4, 26x0, 1x1, 8x0, 1x1, 25x0, 13x4, 24x0, 1x1, 8x0, 1x1, 20x0, 3x4, 2x0, 2x4, 1x0, 8x4, 26x0, 1x1, 8x0, 1x1, 19x0, 6x4, 2x0, 9x4, 25x0, 1x4, 1x1, 8x0, 1x1, 18x0, 5x4, 5x0, 6x4, 1x0, 1x4, 24x0, 2x4, 1x1, 8x0, 1x1, 19x0, 2x4, 1x0, 1x4, 5x0, 1x4, 1x0, 3x4, 27x0, 2x4, 1x1, 8x0, 1x1, 20x0, 3x4, 7x0, 2x4, 30x0, 1x1, 8x0, 1x1, 20x0, 5x4, 6x0, 2x4, 29x0, 1x1, 8x0, 1x1, 20x0, 4x4, 6x0, 3x4, 29x0, 1x1, 8x0, 1x1, 21x0, 2x4, 1x0, 1x4, 6x0, 2x4, 29x0, 1x1, 8x0, 1x1, 8x0, 2x4, 2x0, 1x4, 1x0, 2x4, 1x0, 1x4, 1x0, 1x4, 1x0, 5x4, 1x0, 1x4, 2x0, 4x4, 1x0, 1x4, 3x0, 1x4, 2x0, 1x4, 1x0, 3x4, 2x0, 2x4, 1x0, 3x4, 7x0, 1x1, 8x0, 1x1, 7x0, 49x4, 6x0, 1x1, 8x0, 1x1, 9x0, 4x4, 1x0, 6x4, 1x0, 2x4, 1x0, 1x4, 1x0, 2x4, 1x0, 4x4, 1x0, 2x4, 5x0, 6x4, 1x0, 1x4, 1x0, 4x4, 1x0, 1x4, 6x0, 1x1, 8x0, 1x1, 30x0, 2x4, 21x0, 3x4, 6x0, 1x1, 8x0, 1x1, 31x0, 1x4, 30x0, 1x1, 8x0, 1x1, 31x0, 2x4, 29x0, 1x1, 8x0, 1x1, 31x0, 2x4, 29x0, 1x1, 8x0, 1x1, 30x0, 3x4, 29x0, 1x1, 8x0, 1x1, 31x0, 2x4, 29x0, 1x1, 8x0, 1x1, 30x0, 3x4, 29x0, 1x1, 8x0, 1x1, 30x0, 2x4, 27x0, 1x4, 2x0, 1x1, 8x0, 1x1, 29x0, 4x4, 27x0, 2x4, 1x1, 8x0, 1x1, 29x0, 4x4, 29x0, 1x1, 8x0, 1x1, 15x0, 1x4, 13x0, 4x4, 29x0, 1x1, 8x0, 1x1, 15x0, 1x4, 13x0, 4x4, 29x0, 1x1, 8x0, 1x1, 29x0, 4x4, 29x0, 1x1, 8x0, 1x1, 29x0, 4x4, 5x0, 2x4, 22x0, 1x1, 8x0, 1x1, 23x0, 2x1, 1x3, 3x1, 4x4, 3x1, 1x3, 2x1, 23x0, 1x1, 5x0, 6x1, 9x0, 1x4, 11x0, 1x1, 4x2, 1x1, 4x4, 1x1, 4x2, 1x1, 21x0, 6x1, 2x0, 1x1, 4x2, 1x3, 9x0, 2x4, 10x0, 1x1, 4x2, 1x1, 4x4, 1x1, 4x2, 1x1, 21x0, 1x3, 4x2, 1x1, 2x0, 1x1, 4x2, 23x1, 4x2, 1x1, 4x4, 1x1, 4x2, 23x1, 4x2, 1x1, 2x0, 1x1, 4x2, 1x1, 21x0, 1x1, 4x2, 1x1, 4x4, 1x1, 4x2, 1x1, 21x0, 1x1, 4x2, 1x1, 2x0, 1x1, 4x2, 1x1, 21x0, 6x1, 4x4, 6x1, 21x0, 1x1, 4x2, 1x1, 2x0, 6x1, 27x0, 4x4, 27x0, 6x1, 35x0, 4x4, 34x0)",
+                "objects": "(146x0, 1x5, 2x0, 1x6, 60x0, 1x5, 2x0, 1x6, 1829x0, 2x6, 70x0, 1x5, 295x0, 1x7, 2x0, 1x7, 72x0, 1x7, 65x0, 1x8, 74x0, 1x9, 74x0, 1x8, 65x0, 1x8, 72x0, 1x7, 2x0, 1x7, 294x0, 1x5, 1x6, 1567x0, 1x5, 2x0, 1x6, 6x0, 1x5, 2x0, 1x6, 31x0, 1x5, 2x0, 1x6, 60x0, 1x5, 2x0, 1x6, 322x0, 1x10, 6x0, 1x10, 32x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "barrel"},
+                    {"tile": "w_crate"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "campfire"},
+                    {"tile": "skull_pike"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [3, 4],
+                            [3, 68],
+                            [30, 67],
+                            [32, 46],
+                            [34, 36],
+                            [34, 70],
+                            [36, 34],
+                            [36, 38],
+                            [36, 58],
+                            [37, 70],
+                            [38, 37],
+                            [40, 67],
+                            [67, 4],
+                            [67, 68]
+                        ]
+                    },
+                    {
+                        "loot_table": "weapons_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [5, 2],
+                            [5, 66],
+                            [32, 65],
+                            [42, 65],
+                            [69, 2],
+                            [69, 66]
+                        ]
+                    },
+                    {
+                        "loot_table": "camp_supplies",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [28, 28]
+                        ]
+                    },
+                    {
+                        "loot_table": "stolen_goods",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [45, 43]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [72, 72],
+        "type": "bandit_stronghold",
+        "feature_spawns": [
+            {
+                "pool": "bandit_leaders",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [24, 7],
+                        "size": [24, 12],
+                        "facing": "south"
+                    }
+                ]
+            },
+            {
+                "pool": "bandit_quarters",
+                "chance": 1.0,
+                "unique": false,
+                "areas": [
+                    {
+                        "origin": [7, 23],
+                        "size": [12, 24],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [53, 23],
+                        "size": [12, 24],
+                        "facing": "west"
+                    }
+                ]
+            },
+            {
+                "pool": "bandit_buildings",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [8, 8],
+                        "size": [12, 12],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [52, 8],
+                        "size": [12, 12],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [8, 51],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [52, 51],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [21, 51],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [39, 51],
+                        "size": [12, 12],
+                        "facing": "north"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "bandit_stronghold_2",
+        "levels": {
+            "0": {
+                "blueprint": "(300x0, 2x1, 1x0, 42x2, 27x0, 2x1, 2x2, 2x1, 38x0, 2x2, 25x0, 2x1, 2x2, 1x1, 1x0, 1x1, 38x0, 1x1, 2x2, 24x0, 1x1, 2x2, 1x1, 39x0, 4x1, 2x2, 23x0, 2x2, 2x1, 36x0, 3x1, 2x0, 3x1, 2x2, 21x0, 2x2, 45x0, 1x1, 2x0, 2x2, 19x0, 2x2, 50x0, 2x2, 17x0, 2x2, 43x0, 3x1, 6x0, 2x2, 15x0, 2x2, 54x0, 2x2, 13x0, 2x2, 56x0, 2x2, 11x0, 2x2, 55x0, 1x1, 2x0, 2x2, 9x0, 2x2, 56x0, 2x1, 2x0, 2x2, 8x0, 1x2, 57x0, 3x1, 2x0, 1x2, 8x0, 1x2, 58x0, 2x1, 2x0, 1x2, 8x0, 1x2, 28x0, 4x1, 30x0, 1x2, 8x0, 1x2, 29x0, 3x1, 10x0, 1x1, 19x0, 1x2, 8x0, 1x2, 19x0, 1x1, 9x0, 3x1, 9x0, 3x1, 18x0, 1x2, 8x0, 1x2, 19x0, 1x1, 1x0, 15x1, 2x0, 6x1, 18x0, 1x2, 8x0, 1x2, 20x0, 24x1, 18x0, 1x2, 8x0, 1x2, 22x0, 2x1, 1x0, 2x1, 1x0, 2x1, 1x0, 1x1, 1x0, 1x1, 1x0, 3x1, 1x0, 1x1, 2x0, 1x1, 19x0, 1x2, 8x0, 1x2, 26x0, 1x1, 3x0, 2x1, 30x0, 1x2, 8x0, 1x2, 25x0, 4x1, 1x0, 2x1, 30x0, 1x2, 8x0, 1x2, 26x0, 3x1, 1x0, 3x1, 29x0, 1x2, 8x0, 1x2, 26x0, 3x1, 2x0, 2x1, 29x0, 1x2, 8x0, 1x2, 27x0, 2x1, 2x0, 1x1, 30x0, 1x2, 8x0, 1x2, 18x0, 2x1, 1x0, 1x1, 1x0, 1x1, 1x0, 1x1, 1x0, 10x1, 1x0, 2x1, 3x0, 4x1, 15x0, 1x2, 8x0, 1x2, 15x0, 32x1, 15x0, 1x2, 8x0, 1x2, 15x0, 3x1, 1x0, 1x1, 3x0, 2x1, 5x0, 10x1, 1x0, 1x1, 1x0, 2x1, 1x0, 1x1, 15x0, 1x2, 8x0, 1x2, 31x0, 9x1, 22x0, 1x2, 8x0, 1x2, 30x0, 10x1, 22x0, 1x2, 8x0, 1x2, 29x0, 12x1, 21x0, 1x2, 8x0, 1x2, 29x0, 13x1, 20x0, 1x2, 8x0, 1x2, 30x0, 12x1, 18x0, 1x1, 1x0, 1x2, 8x0, 1x2, 30x0, 11x1, 1x0, 1x1, 19x0, 1x2, 8x0, 1x2, 29x0, 12x1, 21x0, 1x2, 8x0, 1x2, 30x0, 10x1, 22x0, 1x2, 8x0, 1x2, 30x0, 10x1, 22x0, 1x2, 8x0, 1x2, 30x0, 8x1, 1x0, 1x1, 22x0, 1x2, 8x0, 1x2, 30x0, 2x1, 3x0, 2x1, 1x0, 1x1, 23x0, 1x2, 8x0, 1x2, 30x0, 3x1, 29x0, 1x2, 8x0, 1x2, 30x0, 3x1, 29x0, 1x2, 8x0, 1x2, 30x0, 3x1, 29x0, 1x2, 8x0, 1x2, 30x0, 3x1, 29x0, 1x2, 8x0, 1x2, 31x0, 2x1, 29x0, 1x2, 8x0, 1x2, 13x0, 3x1, 1x0, 5x1, 1x0, 2x1, 2x0, 2x1, 1x0, 4x1, 4x0, 1x1, 1x0, 1x1, 1x0, 3x1, 1x0, 4x1, 12x0, 1x2, 8x0, 1x2, 12x0, 32x1, 18x0, 1x2, 8x0, 1x2, 19x0, 3x1, 1x0, 1x1, 1x0, 8x1, 2x0, 4x1, 2x0, 3x1, 13x0, 2x1, 3x0, 1x2, 8x0, 1x2, 19x0, 3x1, 8x0, 3x1, 25x0, 1x1, 3x0, 1x2, 8x0, 1x2, 31x0, 2x1, 29x0, 1x2, 8x0, 1x2, 31x0, 2x1, 29x0, 1x2, 8x0, 1x2, 22x0, 1x1, 8x0, 1x1, 30x0, 1x2, 8x0, 1x2, 22x0, 1x1, 8x0, 2x1, 27x0, 1x1, 1x0, 1x2, 8x0, 2x2, 22x0, 1x1, 7x0, 1x1, 27x0, 2x1, 2x2, 9x0, 2x2, 28x0, 3x1, 26x0, 1x1, 2x2, 11x0, 2x2, 26x0, 4x1, 26x0, 2x2, 13x0, 2x2, 25x0, 4x1, 25x0, 2x2, 15x0, 2x2, 24x0, 4x1, 24x0, 2x2, 17x0, 2x2, 23x0, 4x1, 17x0, 5x1, 1x0, 2x2, 19x0, 2x2, 22x0, 4x1, 17x0, 4x1, 1x0, 2x2, 21x0, 2x2, 21x0, 4x1, 19x0, 1x1, 1x0, 2x2, 23x0, 2x2, 14x0, 2x2, 1x3, 3x2, 4x1, 3x2, 1x3, 2x2, 14x0, 2x2, 25x0, 2x2, 13x0, 1x2, 4x4, 1x2, 4x1, 1x2, 4x4, 1x2, 13x0, 2x2, 27x0, 2x2, 12x0, 1x2, 4x4, 1x2, 4x1, 1x2, 4x4, 1x2, 12x0, 2x2, 29x0, 14x2, 4x4, 1x2, 4x1, 1x2, 4x4, 14x2, 43x0, 1x2, 4x4, 1x2, 4x1, 1x2, 4x4, 1x2, 56x0, 6x2, 4x1, 6x2, 62x0, 4x1, 68x0, 4x1, 34x0)",
+                "objects": "(2206x0, 2x5, 70x0, 1x6, 1x5, 135x0, 1x7, 2x0, 1x7, 72x0, 1x7, 65x0, 1x8, 74x0, 1x9, 74x0, 1x8, 65x0, 1x8, 72x0, 1x7, 2x0, 1x7, 1859x0, 1x6, 2x0, 1x5, 6x0, 1x6, 2x0, 1x5, 421x0, 1x10, 6x0, 1x10, 32x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_door_c"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_crate"},
+                    {"tile": "barrel"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "campfire"},
+                    {"tile": "skull_pike"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [30, 67],
+                            [32, 46],
+                            [34, 70],
+                            [36, 58],
+                            [37, 70],
+                            [38, 36],
+                            [40, 34],
+                            [40, 38],
+                            [40, 67],
+                            [42, 37]
+                        ]
+                    },
+                    {
+                        "loot_table": "weapons_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [32, 65],
+                            [42, 65]
+                        ]
+                    },
+                    {
+                        "loot_table": "camp_supplies",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [47, 30]
+                        ]
+                    },
+                    {
+                        "loot_table": "stolen_goods",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [47, 31]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [72, 72],
+        "type": "bandit_stronghold",
+        "feature_spawns": [
+            {
+                "pool": "bandit_leaders",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [24, 6],
+                        "size": [24, 12],
+                        "facing": "south"
+                    }
+                ]
+            },
+            {
+                "pool": "bandit_quarters",
+                "chance": 1.0,
+                "unique": false,
+                "areas": [
+                    {
+                        "origin": [6, 25],
+                        "size": [12, 24],
+                        "facing": "east"
+                    }
+                ]
+            },
+            {
+                "pool": "bandit_buildings",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [12, 12],
+                        "size": [12, 12],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [49, 12],
+                        "size": [12, 12],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [53, 24],
+                        "size": [12, 12],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [53, 36],
+                        "size": [12, 12],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [12, 50],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [49, 49],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [21, 34],
+                        "size": [12, 12],
+                        "facing": "east"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "bandit_ruin_1",
+        "levels": {
+            "0": {
+                "blueprint": "(219x0, 1x1, 2x2, 1x1, 3x2, 52x0, 6x2, 1x1, 6x0, 1x2, 5x3, 1x2, 52x0, 1x2, 5x3, 1x2, 6x0, 1x2, 5x3, 20x2, 1x1, 1x0, 3x1, 1x0, 2x1, 1x0, 1x1, 1x0, 2x1, 20x2, 1x1, 5x3, 1x2, 6x0, 1x2, 5x3, 1x2, 20x0, 1x1, 1x0, 1x1, 1x0, 1x1, 2x0, 1x1, 2x0, 1x1, 18x0, 3x3, 1x2, 5x3, 1x2, 6x0, 1x1, 5x3, 1x2, 13x0, 1x3, 35x0, 3x3, 1x2, 5x3, 1x1, 6x0, 1x2, 6x3, 12x0, 3x3, 2x0, 1x3, 32x0, 8x3, 1x2, 6x0, 2x2, 3x1, 2x2, 11x0, 3x3, 24x2, 11x0, 3x3, 2x2, 1x1, 4x2, 8x0, 1x2, 16x0, 1x3, 1x0, 1x2, 6x3, 1x2, 8x3, 1x2, 4x3, 1x1, 1x3, 1x2, 12x0, 4x3, 2x0, 1x2, 10x0, 1x2, 18x0, 1x2, 6x3, 1x2, 2x3, 4x4, 2x3, 1x2, 6x3, 1x2, 13x0, 1x3, 4x0, 1x2, 10x0, 1x2, 18x0, 1x2, 1x3, 1x1, 2x3, 1x1, 1x3, 1x2, 2x3, 4x4, 2x3, 1x2, 5x3, 1x1, 1x2, 18x0, 1x2, 10x0, 1x2, 18x0, 1x2, 4x3, 1x1, 1x3, 1x2, 3x3, 2x4, 3x3, 1x2, 1x1, 1x3, 1x1, 2x3, 1x1, 1x2, 18x0, 1x2, 10x0, 1x2, 18x0, 1x2, 1x1, 5x3, 1x5, 3x3, 2x4, 3x3, 1x5, 6x3, 1x2, 13x0, 1x3, 4x0, 1x2, 10x0, 1x2, 18x0, 1x2, 6x3, 1x2, 3x3, 2x4, 3x3, 1x2, 6x3, 1x2, 13x0, 1x3, 4x0, 1x2, 10x0, 1x2, 18x0, 1x2, 1x1, 5x3, 1x2, 1x1, 2x3, 2x4, 3x3, 1x2, 6x3, 1x2, 13x0, 2x3, 3x0, 1x2, 10x0, 1x2, 18x0, 1x2, 6x3, 1x2, 3x3, 2x4, 3x3, 1x2, 6x3, 1x2, 13x0, 2x3, 3x0, 1x2, 10x0, 1x2, 18x0, 1x2, 6x3, 1x2, 3x3, 2x4, 3x3, 1x2, 6x3, 1x1, 18x0, 1x2, 10x0, 1x2, 18x0, 1x1, 6x3, 1x2, 3x3, 2x4, 3x3, 1x2, 6x3, 1x2, 18x0, 1x2, 10x0, 1x2, 18x0, 1x1, 4x3, 1x1, 1x3, 1x2, 3x3, 2x4, 1x1, 1x3, 1x1, 1x2, 4x3, 1x1, 1x3, 1x2, 18x0, 1x2, 10x0, 1x2, 18x0, 1x2, 6x3, 1x2, 2x3, 1x1, 2x4, 3x3, 1x2, 1x1, 5x3, 1x2, 18x0, 1x2, 10x0, 1x2, 18x0, 1x2, 6x3, 1x2, 3x3, 2x4, 3x3, 1x2, 5x3, 1x1, 1x2, 18x0, 1x2, 10x0, 1x2, 18x0, 11x2, 2x5, 11x2, 13x0, 1x3, 4x0, 1x2, 10x0, 1x2, 17x0, 1x3, 1x0, 6x3, 5x0, 1x6, 22x0, 4x3, 3x0, 1x2, 10x0, 1x2, 17x0, 2x3, 1x0, 1x3, 1x0, 2x3, 3x0, 2x3, 3x6, 20x0, 1x3, 2x0, 1x3, 4x0, 1x2, 10x0, 1x2, 18x0, 2x3, 5x0, 4x3, 3x6, 28x0, 1x2, 10x0, 1x2, 25x0, 4x3, 2x6, 29x0, 1x2, 10x0, 1x2, 24x0, 6x3, 1x6, 29x0, 1x2, 10x0, 1x2, 18x0, 1x3, 8x0, 2x3, 2x6, 29x0, 1x2, 10x0, 1x2, 16x0, 2x3, 8x0, 1x3, 3x0, 3x6, 27x0, 1x2, 10x0, 1x2, 17x0, 1x3, 9x0, 5x6, 1x0, 1x6, 26x0, 1x2, 10x0, 1x2, 17x0, 1x3, 5x0, 1x3, 1x0, 2x3, 8x6, 25x0, 1x2, 10x0, 1x2, 22x0, 2x3, 1x6, 1x3, 9x6, 25x0, 1x2, 10x0, 1x2, 22x0, 2x3, 1x0, 10x6, 25x0, 1x2, 10x0, 1x2, 17x0, 1x6, 1x0, 1x6, 2x0, 20x6, 18x0, 1x2, 10x0, 1x2, 16x0, 28x6, 16x0, 1x2, 10x0, 1x2, 16x0, 3x6, 1x0, 2x6, 1x0, 17x6, 1x0, 1x6, 1x0, 1x6, 16x0, 1x2, 10x0, 1x2, 24x0, 1x6, 1x0, 10x6, 24x0, 1x1, 10x0, 1x2, 16x0, 1x3, 9x0, 10x6, 23x0, 2x1, 10x0, 1x1, 14x0, 3x3, 6x0, 1x3, 2x0, 1x6, 1x0, 7x6, 50x0, 4x3, 6x0, 3x3, 1x6, 2x0, 3x6, 2x0, 1x6, 17x0, 3x3, 4x0, 1x1, 11x0, 2x1, 13x0, 1x3, 9x0, 1x3, 4x0, 3x6, 20x0, 4x3, 16x0, 1x1, 29x0, 2x6, 20x0, 4x3, 16x0, 1x1, 2x0, 2x3, 25x0, 2x6, 20x0, 3x3, 5x0, 1x1, 11x0, 1x1, 3x0, 2x3, 23x0, 3x6, 21x0, 3x3, 4x0, 1x1, 10x0, 1x1, 21x0, 3x6, 1x0, 1x6, 3x0, 5x6, 5x0, 1x6, 1x0, 2x6, 12x0, 2x3, 2x0, 1x1, 11x0, 1x1, 11x0, 2x3, 3x0, 29x6, 15x0, 1x1, 10x0, 1x1, 17x0, 2x6, 2x0, 2x6, 1x0, 3x6, 1x0, 7x6, 3x0, 1x6, 1x0, 1x6, 1x0, 1x6, 28x0, 1x1, 30x0, 2x6, 27x0, 2x1, 10x0, 2x1, 28x0, 2x6, 24x0, 3x3, 2x0, 1x2, 10x0, 1x1, 29x0, 3x6, 23x0, 3x3, 2x0, 1x2, 10x0, 1x2, 2x0, 3x3, 18x0, 1x3, 5x0, 3x6, 23x0, 3x3, 2x0, 1x2, 10x0, 1x2, 2x0, 3x3, 16x0, 3x3, 6x0, 2x6, 23x0, 2x3, 3x0, 1x2, 10x0, 1x2, 4x0, 1x3, 16x0, 4x3, 4x0, 3x6, 28x0, 1x2, 10x0, 1x2, 4x0, 1x3, 18x0, 1x3, 1x0, 1x3, 3x0, 3x6, 28x0, 1x2, 10x0, 1x2, 23x0, 1x3, 6x0, 2x6, 28x0, 1x2, 10x0, 1x2, 30x0, 2x6, 28x0, 1x2, 10x0, 1x2, 4x0, 1x3, 22x0, 6x6, 27x0, 1x2, 10x0, 1x2, 4x0, 1x3, 22x0, 6x6, 27x0, 1x2, 10x0, 1x2, 4x0, 4x3, 19x0, 6x6, 27x0, 1x2, 10x0, 1x2, 6x0, 1x3, 20x0, 6x6, 27x0, 1x2, 8x0, 1x2, 1x1, 3x2, 1x1, 1x2, 23x0, 6x6, 23x0, 7x2, 6x0, 1x2, 6x3, 23x0, 6x6, 23x0, 6x3, 1x2, 6x0, 1x2, 5x3, 1x2, 23x0, 6x6, 23x0, 1x2, 5x3, 1x1, 6x0, 1x2, 5x3, 1x2, 23x0, 6x6, 23x0, 1x2, 5x3, 1x2, 6x0, 1x2, 5x3, 24x2, 6x6, 24x2, 5x3, 1x2, 6x0, 1x2, 5x3, 1x2, 23x0, 6x6, 23x0, 1x1, 5x3, 1x2, 6x0, 1x2, 2x1, 4x2, 23x0, 6x6, 23x0, 1x2, 1x1, 1x2, 1x1, 2x2, 1x1, 36x0, 6x6, 66x0, 6x6, 66x0, 6x6, 33x0)",
+                "objects": "(219x0, 1x7, 145x0, 1x8, 25x0, 1x7, 6x0, 1x7, 1x0, 1x7, 23x0, 1x8, 37x0, 1x7, 3x0, 1x7, 40x0, 1x7, 64x0, 1x7, 82x0, 1x7, 45x0, 1x9, 10x0, 1x7, 33x0, 1x10, 1x0, 1x10, 6x0, 1x11, 6x0, 1x8, 1x0, 1x12, 1x0, 1x12, 51x0, 1x10, 1x0, 1x10, 148x0, 1x13, 4x0, 1x13, 7x0, 1x8, 143x0, 1x8, 50x0, 1x12, 16x0, 1x14, 1x0, 1x14, 146x0, 1x7, 48x0, 1x7, 8x0, 1x13, 4x0, 1x13, 474x0, 1x15, 249x0, 1x7, 76x0, 1x9, 202x0, 1x16, 2x0, 1x16, 72x0, 1x16, 65x0, 1x17, 74x0, 1x18, 74x0, 1x17, 24x0, 1x15, 40x0, 1x17, 9x0, 1x9, 58x0, 1x9, 3x0, 1x16, 2x0, 1x16, 27x0, 1x7, 13x0, 1x15, 23x0, 1x15, 105x0, 1x7, 12x0, 1x7, 5x0, 1x15, 161x0, 1x15, 47x0, 1x7, 59x0, 1x7, 132x0, 1x9, 10x0, 1x7, 142x0, 2x7, 10x0, 1x7, 330x0, 1x15, 47x0, 1x15, 80x0, 1x9, 402x0, 1x7, 3x0, 1x7, 140x0, 1x8, 58x0, 1x8, 213x0, 1x7, 14x0, 1x7, 57x0, 1x7, 4x0, 1x7, 219x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "gravel"},
+                    {"tile": "stone_brick_wall"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "carpet_red"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "boulder"},
+                    {"tile": "w_crate"},
+                    {"tile": "fern"},
+                    {"tile": "bed"},
+                    {"tile": "throne"},
+                    {"tile": "chest"},
+                    {"tile": "brazier"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "bush"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "campfire"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [6, 6],
+                            [6, 65],
+                            [29, 17],
+                            [33, 68],
+                            [34, 12],
+                            [34, 36],
+                            [36, 34],
+                            [36, 58],
+                            [37, 16],
+                            [38, 37],
+                            [38, 68],
+                            [43, 18]
+                        ]
+                    },
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [5, 5],
+                            [5, 64],
+                            [46, 13],
+                            [64, 5],
+                            [64, 64]
+                        ]
+                    },
+                    {
+                        "loot_table": "royal_treasure_rare",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [25, 16]
+                        ]
+                    },
+                    {
+                        "loot_table": "stolen_goods",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [44, 10],
+                            [46, 10]
+                        ]
+                    },
+                    {
+                        "loot_table": "weapons_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [42, 16]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [72, 72],
+        "type": "bandit_ruin",
+        "feature_spawns": [
+            {
+                "pool": "bandit_shelters",
+                "chance": 0.85,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [10, 28],
+                        "size": [12, 12],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [50, 28],
+                        "size": [12, 12],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [11, 48],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [49, 48],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [11, 12],
+                        "size": [12, 12],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [49, 12],
+                        "size": [12, 12],
+                        "facing": "south"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "bandit_ruin_2",
+        "levels": {
+            "0": {
+                "blueprint": "(318x0, 1x1, 1x0, 2x1, 1x0, 1x1, 1x0, 1x1, 4x2, 57x0, 1x1, 4x0, 6x1, 3x0, 5x2, 50x0, 1x2, 1x0, 1x1, 18x0, 3x2, 45x0, 4x2, 1x0, 2x1, 6x0, 1x3, 12x0, 4x2, 41x0, 2x2, 10x0, 3x3, 15x0, 2x2, 29x0, 5x2, 1x1, 1x2, 2x0, 3x2, 11x0, 3x3, 16x0, 3x2, 2x0, 3x2, 4x1, 18x0, 1x2, 5x3, 1x1, 1x0, 2x2, 13x0, 4x3, 17x0, 2x2, 1x0, 1x2, 5x3, 1x2, 18x0, 1x2, 5x3, 3x2, 36x0, 3x2, 5x3, 1x2, 18x0, 1x2, 5x3, 1x2, 40x0, 1x1, 5x3, 1x2, 18x0, 1x2, 5x3, 1x2, 40x0, 1x2, 5x3, 1x1, 18x0, 1x1, 6x3, 3x0, 3x3, 2x0, 24x2, 3x0, 2x3, 3x0, 6x3, 1x2, 18x0, 1x2, 1x1, 1x2, 1x1, 3x2, 2x0, 3x3, 3x0, 1x2, 6x3, 1x2, 4x3, 2x1, 2x3, 1x2, 1x1, 5x3, 1x2, 2x0, 4x3, 2x0, 5x2, 2x1, 18x0, 2x3, 1x2, 2x3, 4x0, 4x3, 2x0, 1x2, 1x1, 5x3, 1x2, 2x3, 4x4, 1x3, 1x1, 1x2, 6x3, 1x2, 3x0, 4x3, 1x0, 4x3, 1x2, 20x0, 1x3, 2x2, 2x3, 3x0, 4x3, 3x0, 1x2, 2x3, 1x1, 3x3, 1x2, 2x3, 4x4, 2x3, 1x2, 6x3, 1x2, 2x0, 5x3, 2x0, 3x3, 2x2, 19x0, 2x2, 1x0, 1x3, 2x0, 7x3, 2x0, 1x2, 6x3, 1x2, 1x3, 1x1, 1x3, 2x4, 1x3, 1x1, 1x3, 1x2, 6x3, 1x2, 3x0, 3x3, 2x0, 5x3, 2x2, 18x0, 1x2, 7x0, 4x3, 3x0, 1x2, 6x3, 1x5, 3x3, 2x4, 2x3, 1x1, 1x5, 6x3, 1x2, 8x0, 4x3, 2x0, 1x2, 17x0, 2x2, 7x0, 4x3, 3x0, 1x2, 6x3, 1x2, 3x3, 2x4, 3x3, 1x2, 4x3, 1x1, 1x3, 1x2, 11x0, 1x3, 1x0, 1x3, 2x2, 15x0, 2x2, 15x0, 1x2, 3x3, 1x1, 2x3, 1x2, 3x3, 2x4, 3x3, 1x2, 5x3, 1x1, 1x2, 11x0, 3x3, 1x0, 2x2, 14x0, 1x2, 2x0, 1x3, 13x0, 1x2, 1x1, 5x3, 1x2, 3x3, 2x4, 3x3, 1x2, 6x3, 1x2, 9x0, 6x3, 1x0, 1x2, 14x0, 1x2, 2x0, 2x3, 12x0, 1x1, 6x3, 1x2, 3x3, 2x4, 2x3, 1x1, 1x2, 6x3, 1x1, 11x0, 3x3, 2x0, 1x2, 13x0, 2x2, 2x0, 1x3, 13x0, 1x2, 6x3, 1x2, 1x3, 1x1, 1x3, 2x4, 3x3, 1x2, 6x3, 1x1, 1x3, 12x0, 1x3, 2x0, 2x2, 12x0, 1x2, 17x0, 1x2, 6x3, 1x2, 3x3, 2x4, 3x3, 1x2, 6x3, 1x1, 1x3, 16x0, 1x2, 11x0, 2x2, 17x0, 1x2, 2x3, 2x1, 2x3, 1x2, 1x1, 2x3, 2x4, 3x3, 1x2, 2x1, 4x3, 1x1, 2x3, 15x0, 2x2, 10x0, 1x2, 18x0, 1x2, 1x3, 1x1, 4x3, 1x2, 3x3, 2x4, 1x3, 1x1, 1x3, 1x2, 6x3, 1x2, 18x0, 1x2, 10x0, 1x2, 18x0, 11x2, 2x5, 11x2, 7x0, 2x3, 9x0, 1x2, 10x0, 1x2, 29x0, 2x6, 18x0, 3x3, 8x0, 1x2, 9x0, 2x2, 29x0, 3x6, 1x3, 17x0, 1x3, 9x0, 2x2, 8x0, 1x2, 24x0, 1x3, 3x0, 2x3, 3x6, 4x3, 25x0, 1x2, 8x0, 1x2, 24x0, 2x3, 2x0, 2x3, 3x6, 4x3, 25x0, 1x2, 8x0, 1x2, 23x0, 2x3, 4x0, 2x3, 2x6, 3x3, 26x0, 1x2, 8x0, 1x2, 24x0, 2x3, 3x0, 1x3, 2x6, 1x3, 1x0, 1x3, 27x0, 1x2, 8x0, 1x2, 23x0, 2x3, 2x0, 5x6, 1x0, 2x6, 12x0, 1x3, 14x0, 1x1, 8x0, 1x2, 23x0, 1x3, 2x0, 1x6, 1x0, 9x6, 24x0, 2x1, 8x0, 1x2, 27x0, 9x6, 1x0, 1x6, 23x0, 1x1, 9x0, 1x2, 26x0, 11x6, 24x0, 2x1, 8x0, 1x2, 17x0, 2x6, 2x0, 2x6, 2x0, 12x6, 2x0, 7x6, 1x0, 1x3, 13x0, 1x1, 9x0, 1x2, 16x0, 31x6, 1x3, 14x0, 1x1, 8x0, 2x2, 16x0, 4x6, 2x0, 14x6, 1x0, 1x6, 1x0, 3x6, 2x0, 1x6, 1x0, 1x3, 14x0, 1x1, 9x0, 1x2, 25x0, 10x6, 1x0, 1x6, 8x0, 1x3, 13x0, 1x1, 11x0, 1x2, 1x1, 24x0, 10x6, 24x0, 1x1, 12x0, 2x1, 25x0, 9x6, 16x0, 4x3, 16x0, 1x1, 16x0, 3x6, 2x0, 1x6, 1x0, 11x6, 1x0, 3x6, 1x0, 2x6, 1x0, 1x6, 9x0, 4x3, 1x0, 3x1, 13x0, 1x1, 14x0, 28x6, 8x0, 3x3, 3x0, 1x2, 13x0, 2x1, 19x0, 3x6, 1x0, 1x6, 1x0, 4x6, 1x0, 5x6, 15x0, 1x3, 1x0, 1x3, 2x0, 2x2, 13x0, 2x1, 26x0, 3x6, 22x0, 1x3, 3x0, 1x2, 43x0, 2x6, 26x0, 1x2, 15x0, 2x1, 26x0, 2x6, 25x0, 2x2, 15x0, 3x1, 24x0, 3x6, 24x0, 2x2, 17x0, 2x1, 3x0, 1x3, 21x0, 2x6, 24x0, 1x2, 18x0, 2x2, 1x0, 1x3, 1x0, 1x3, 21x0, 1x6, 24x0, 2x2, 19x0, 2x2, 2x0, 1x3, 16x0, 1x3, 3x0, 3x6, 22x0, 2x2, 21x0, 1x2, 2x0, 1x3, 15x0, 1x3, 1x0, 1x3, 2x0, 3x6, 22x0, 1x2, 22x0, 2x2, 1x0, 1x3, 16x0, 1x3, 2x0, 1x3, 2x6, 22x0, 2x2, 23x0, 2x2, 17x0, 5x3, 2x6, 20x0, 2x2, 25x0, 2x2, 16x0, 1x3, 1x0, 6x6, 18x0, 2x2, 27x0, 2x2, 17x0, 6x6, 17x0, 2x2, 29x0, 3x2, 15x0, 6x6, 5x0, 2x3, 8x0, 3x2, 32x0, 2x2, 14x0, 6x6, 5x0, 2x3, 7x0, 2x2, 35x0, 3x2, 12x0, 6x6, 5x0, 4x3, 3x0, 3x2, 38x0, 2x2, 11x0, 6x6, 5x0, 1x3, 5x0, 2x2, 41x0, 4x2, 8x0, 6x6, 8x0, 4x2, 45x0, 3x2, 6x0, 6x6, 6x0, 3x2, 50x0, 5x2, 2x0, 6x6, 2x0, 5x2, 56x0, 3x2, 6x6, 3x2, 63x0, 6x6, 66x0, 6x6, 66x0, 6x6, 66x0, 6x6, 33x0)",
+                "objects": "(325x0, 1x7, 61x0, 1x7, 4x0, 1x7, 1x0, 2x7, 226x0, 1x8, 84x0, 3x7, 25x0, 1x7, 67x0, 1x9, 31x0, 1x10, 9x0, 1x7, 4x0, 1x9, 241x0, 1x7, 13x0, 1x11, 1x0, 1x11, 6x0, 1x12, 6x0, 1x9, 1x0, 1x13, 1x0, 1x13, 51x0, 1x11, 1x0, 1x11, 148x0, 1x14, 4x0, 1x14, 7x0, 1x9, 143x0, 1x9, 50x0, 1x13, 16x0, 1x15, 1x0, 1x15, 123x0, 1x7, 22x0, 1x7, 57x0, 1x14, 4x0, 1x14, 8x0, 1x7, 343x0, 1x8, 73x0, 1x8, 56x0, 1x10, 95x0, 1x8, 151x0, 1x8, 88x0, 1x7, 111x0, 1x16, 2x0, 1x16, 27x0, 1x7, 44x0, 1x16, 27x0, 1x7, 37x0, 1x17, 32x0, 1x7, 41x0, 1x18, 74x0, 1x17, 25x0, 1x7, 39x0, 1x17, 72x0, 1x16, 2x0, 1x16, 11x0, 1x7, 28x0, 2x7, 128x0, 3x7, 157x0, 1x7, 102x0, 1x8, 40x0, 1x7, 101x0, 1x10, 43x0, 1x7, 96x0, 1x8, 496x0, 1x8, 230x0, 1x8, 604x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "gravel"},
+                    {"tile": "stone_brick_wall"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "carpet_red"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "boulder"},
+                    {"tile": "bush"},
+                    {"tile": "w_crate"},
+                    {"tile": "fern"},
+                    {"tile": "bed"},
+                    {"tile": "throne"},
+                    {"tile": "chest"},
+                    {"tile": "brazier"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "campfire"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "bandit",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [12, 12],
+                            [29, 22],
+                            [33, 68],
+                            [34, 17],
+                            [34, 40],
+                            [36, 38],
+                            [36, 58],
+                            [37, 21],
+                            [38, 41],
+                            [38, 68],
+                            [43, 23]
+                        ]
+                    },
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [11, 11],
+                            [46, 18],
+                            [58, 11]
+                        ]
+                    },
+                    {
+                        "loot_table": "royal_treasure_rare",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [25, 21]
+                        ]
+                    },
+                    {
+                        "loot_table": "stolen_goods",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [44, 15],
+                            [46, 15]
+                        ]
+                    },
+                    {
+                        "loot_table": "weapons_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [42, 21]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [72, 72],
+        "type": "bandit_ruin",
+        "feature_spawns": [
+            {
+                "pool": "bandit_shelters",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [7, 32],
+                        "size": [12, 12],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [53, 32],
+                        "size": [12, 12],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [15, 47],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [45, 47],
+                        "size": [12, 12],
+                        "facing": "north"
+                    }
+                ]
+            }
+        ]
+    }
+]

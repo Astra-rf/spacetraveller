@@ -92,5 +92,40 @@
       { "none": true, "weight": 1 },
       { "entity": "human", "weight": 1, "job": "resident" }
     ]
+  },
+  {
+    "id": "barn_cow",
+    "entries": [
+      { "none": true, "weight": 1 },
+      { "entity": "cow", "weight": 1, "job": "animal" }
+    ]
+  },
+  {
+    "id": "barn_horse",
+    "entries": [
+      { "none": true, "weight": 1 },
+      { "entity": "horse", "weight": 1, "job": "animal" }
+    ]
+  },
+  {
+    "id": "barn_sheep",
+    "entries": [
+      { "none": true, "weight": 1 },
+      { "entity": "sheep", "weight": 1, "job": "animal" }
+    ]
+  },
+  {
+    "id": "barn_pig",
+    "entries": [
+      { "none": true, "weight": 1 },
+      { "entity": "pig", "weight": 1, "job": "animal" }
+    ]
+  },
+  {
+    "id": "barn_chicken",
+    "entries": [
+      { "none": true, "weight": 1 },
+      { "entity": "chicken", "weight": 1, "job": "animal" }
+    ]
   }
 ]

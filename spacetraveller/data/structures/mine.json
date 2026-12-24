@@ -1,6 +1,7 @@
 [
     {
         "id": "mine_entrance",
+        "wild": true,
         "levels": {
             "-1": {
                 "blueprint": "(225x0, 7x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 1x1, 5x2, 1x1, 17x0, 7x1, 200x0)",

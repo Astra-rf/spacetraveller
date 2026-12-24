@@ -4,26 +4,9 @@
 #include <godot_cpp/classes/object.hpp>
 #include <godot_cpp/variant/color.hpp>
 #include "database.h"
+#include "feature_db.h"
 
 namespace godot {
-
-struct ChunkFeatureAreaInfo {
-    String id;
-    String facing;
-    Vector2i origin;
-    Vector2i size;
-};
-
-struct ChunkFeatureSpawnInfo {
-    String pool;
-    String placement;
-    String scope = "chunk";
-    String rotation_mode;
-    float chance = 0.0f;
-    int candidates = 0;
-    bool unique = false;
-    std::vector<ChunkFeatureAreaInfo> areas;
-};
 
 struct ChunkInfo {
     Color map_color;
@@ -40,7 +23,7 @@ struct ChunkInfo {
     float ambient_entity_chance = 0.0f;
     uint16_t ambient_loot_table = 0;
     float ambient_loot_chance = 0.0f;
-    std::vector<ChunkFeatureSpawnInfo> feature_spawns;
+    std::vector<FeatureSpawnInfo> feature_spawns;
 };
 
 struct CityChunkSpawnInfo {

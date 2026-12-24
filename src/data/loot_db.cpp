@@ -1,6 +1,5 @@
 #include "loot_db.h"
 #include "core/id_registry.h"
-#include "core/sprite_list.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <algorithm>
@@ -13,7 +12,7 @@ void LootDb::_bind_methods() {
     ClassDB::bind_static_method("LootDb", D_METHOD("get_singleton"), &LootDb::get_singleton);
     ClassDB::bind_method(D_METHOD("initialize_data"), &LootDb::initialize_data);
     ClassDB::bind_method(D_METHOD("get_ids"), &LootDb::get_ids);
-    ClassDB::bind_method(D_METHOD("get_atlas_coords", "id"), &LootDb::get_atlas_coords);
+    ClassDB::bind_method(D_METHOD("get_chances", "id"), &LootDb::get_chances);
     ClassDB::bind_method(D_METHOD("roll_table", "table_id", "world_seed", "pos", "stream"), &LootDb::roll_table_for_position);
 }
 
@@ -121,8 +120,23 @@ uint16_t LootDb::get_loot_table_id(const String &p_id) const {
     return reg ? reg->get_id(p_id) : 0;
 }
 
-Vector2i LootDb::get_atlas_coords(const String &) const {
-    return SpriteList::find("ui", "loot_table");
+Dictionary LootDb::get_chances(const String &p_id) const {
+    Dictionary chances;
+    _add_chances(get_loot_table(p_id), 1.0, chances, 0);
+    return chances;
+}
+
+void LootDb::_add_chances(const LootTableInfo *p_table, double p_share, Dictionary &r_chances, int p_depth) const {
+    if (!p_table || p_table->total_weight <= 0 || p_depth > MAX_NESTED_DEPTH) return;
+    for (const LootEntry& entry : p_table->entries) {
+        const double share = p_share * entry.weight / p_table->total_weight;
+        if (entry.table_id != 0) {
+            _add_chances(get_loot_table(entry.table_id), share, r_chances, p_depth + 1);
+            continue;
+        }
+        const String member = entry.none ? String("nothing") : IdRegistry::get_singleton()->get_string(entry.item_id);
+        r_chances[member] = double(r_chances.get(member, 0.0)) + share;
+    }
 }
 
 bool LootDb::roll_table(uint16_t p_table_id, Rng::Seeded &p_rng, std::vector<LootStack> &r_out) const {

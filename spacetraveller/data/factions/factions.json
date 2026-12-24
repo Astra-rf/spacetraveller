@@ -30,6 +30,14 @@
     "display_name": "Bandit",
     "relations": { "monster": "hostile" }
   },
+  "barbarian": {
+    "display_name": "Barbarian",
+    "relations": {
+      "livestock": "allied",
+      "bandit": "hostile",
+      "monster": "hostile"
+    }
+  },
   "monster": {
     "display_name": "Monster",
     "relations": {

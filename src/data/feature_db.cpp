@@ -1,4 +1,5 @@
 #include "feature_db.h"
+#include <algorithm>
 #include <godot_cpp/core/class_db.hpp>
 
 namespace godot {
@@ -40,6 +41,37 @@ FeaturePoolInfo FeatureDb::_parse_row(const Dictionary &p_data) {
     }
 
     return info;
+}
+
+std::vector<FeatureSpawnInfo> FeatureDb::parse_spawns(const Array& p_spawns) {
+    std::vector<FeatureSpawnInfo> spawns;
+    for (int i = 0; i < p_spawns.size(); i++) {
+        if (p_spawns[i].get_type() != Variant::DICTIONARY) continue;
+        const Dictionary data = p_spawns[i];
+        FeatureSpawnInfo spawn;
+        spawn.pool = String(data.get("pool", ""));
+        spawn.placement = String(data.get("placement", ""));
+        spawn.rotation_mode = String(data.get("rotation", "fixed"));
+        spawn.chance = std::clamp(static_cast<float>(static_cast<double>(data.get("chance", 1.0))), 0.0f, 1.0f);
+        spawn.candidates = static_cast<int>(data.get("candidates", 1));
+        spawn.unique = static_cast<bool>(data.get("unique", false));
+
+        const Array areas = data.get("areas", Array());
+        for (int k = 0; k < areas.size(); k++) {
+            if (areas[k].get_type() != Variant::DICTIONARY) continue;
+            const Dictionary area_data = areas[k];
+            FeatureAreaInfo area;
+            area.id = String(area_data.get("id", ""));
+            area.facing = String(area_data.get("facing", ""));
+            area.origin = variant_to_vector2i(area_data.get("origin", Array()));
+            area.size = variant_to_vector2i(area_data.get("size", Array()));
+            if (area.origin.x < 0 || area.origin.y < 0 || area.size.x <= 0 || area.size.y <= 0) continue;
+            spawn.areas.push_back(area);
+        }
+        if (spawn.pool.is_empty() || spawn.chance <= 0.0f || spawn.candidates <= 0) continue;
+        spawns.push_back(spawn);
+    }
+    return spawns;
 }
 
 const FeaturePoolInfo* FeatureDb::get_feature_pool(const String &p_id) const {

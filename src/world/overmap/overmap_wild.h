@@ -1,6 +1,8 @@
 #ifndef SPACETRAVELLER_OVERMAP_WILD_H
 #define SPACETRAVELLER_OVERMAP_WILD_H
 
+#include "world/overmap/overmap_types.h"
+
 #include <array>
 #include <cstdint>
 #include <unordered_map>
@@ -28,9 +30,9 @@ public:
 private:
     struct RoadCamp {
         bool found;
-        int x, y;
-        uint32_t seed;
-        std::vector<std::array<int, 2>> path, barriers;
+        Type type;
+        int x, y; // its corner
+        std::vector<std::array<int, 2>> path;
     };
 
     uint32_t seed;

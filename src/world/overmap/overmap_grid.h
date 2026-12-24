@@ -10,6 +10,32 @@
 
 namespace overmap {
 
+// Visits every chunk of a line whose chunks share sides.
+template <typename Visit>
+void trace_line(int x0, int y0, int x1, int y1, Visit visit) {
+    int x = x0, y = y0;
+    const int dx = std::abs(x1 - x0), dy = std::abs(y1 - y0);
+    const int sx = x1 >= x0 ? 1 : -1, sy = y1 >= y0 ? 1 : -1;
+    int err = dx - dy;
+    for (;;) {
+        visit(x, y);
+        if (x == x1 && y == y1) break;
+        const int e2 = 2 * err;
+        int nx = x, ny = y;
+        if (e2 > -dy) {
+            err -= dy;
+            nx += sx;
+        }
+        if (e2 < dx) {
+            err += dx;
+            ny += sy;
+        }
+        if (nx != x && ny != y) visit(x, ny);
+        x = nx;
+        y = ny;
+    }
+}
+
 // A square of chunk types; outside it reads as NONE and writes are dropped.
 class Grid {
 public:
@@ -27,30 +53,9 @@ public:
     // A 4-connected line; ok(x, y) decides each chunk, and may draw it itself and return false.
     template <typename Ok>
     void line(int x0, int y0, int x1, int y1, Type v, Ok ok) {
-        auto put = [&](int x, int y) {
+        trace_line(x0, y0, x1, y1, [&](int x, int y) {
             if (ok(x, y)) set(x, y, v);
-        };
-        int x = x0, y = y0;
-        const int dx = std::abs(x1 - x0), dy = std::abs(y1 - y0);
-        const int sx = x1 >= x0 ? 1 : -1, sy = y1 >= y0 ? 1 : -1;
-        int err = dx - dy;
-        for (;;) {
-            put(x, y);
-            if (x == x1 && y == y1) break;
-            const int e2 = 2 * err;
-            int nx = x, ny = y;
-            if (e2 > -dy) {
-                err -= dy;
-                nx += sx;
-            }
-            if (e2 < dx) {
-                err += dx;
-                ny += sy;
-            }
-            if (nx != x && ny != y) put(x, ny);
-            x = nx;
-            y = ny;
-        }
+        });
     }
 
     void line(int x0, int y0, int x1, int y1, Type v) {

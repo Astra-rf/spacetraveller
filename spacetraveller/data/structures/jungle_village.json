@@ -1,0 +1,528 @@
+[
+    {
+        "id": "jungle_village_1",
+        "levels": {
+            "0": {
+                "blueprint": "(240x0, 1x1, 2x2, 1x1, 5x2, 1x1, 2x2, 1x1, 1x2, 1x1, 1x0, 3x2, 1x1, 1x0, 2x2, 73x0, 1x2, 46x0, 1x2, 24x0, 1x1, 46x0, 1x2, 55x0, 1x2, 1x0, 1x1, 1x2, 1x0, 3x2, 2x1, 6x0, 1x1, 24x0, 1x1, 5x0, 1x1, 1x2, 1x1, 1x0, 3x2, 2x0, 1x2, 1x1, 12x0, 1x1, 12x0, 1x2, 4x0, 1x2, 24x0, 1x1, 4x0, 1x2, 12x0, 1x1, 10x0, 1x1, 42x0, 1x1, 28x0, 1x2, 17x0, 1x2, 24x0, 1x1, 4x0, 1x1, 12x0, 1x1, 10x0, 1x1, 12x0, 1x1, 4x0, 1x1, 24x0, 1x2, 4x0, 1x1, 23x0, 1x1, 12x0, 1x2, 4x0, 1x2, 29x0, 1x2, 12x0, 1x2, 10x0, 1x1, 12x0, 1x2, 4x0, 1x1, 24x0, 1x2, 17x0, 1x1, 10x0, 1x1, 12x0, 1x1, 4x0, 1x2, 24x0, 1x2, 4x0, 1x1, 12x0, 1x2, 23x0, 1x2, 29x0, 1x2, 4x0, 1x1, 12x0, 1x2, 23x0, 1x2, 7x0, 1x1, 2x0, 2x1, 1x2, 2x0, 3x1, 1x2, 1x1, 4x2, 1x1, 1x0, 1x1, 1x0, 1x2, 1x1, 4x0, 1x2, 12x0, 1x1, 23x0, 1x2, 15x0, 4x1, 15x0, 1x1, 12x0, 1x1, 37x0, 8x1, 13x0, 1x1, 23x0, 1x2, 12x0, 1x1, 13x0, 3x1, 2x0, 5x1, 11x0, 1x1, 23x0, 1x1, 1x0, 3x1, 1x2, 4x1, 1x2, 1x0, 2x2, 10x0, 5x1, 6x0, 4x1, 9x0, 1x2, 2x1, 2x2, 2x1, 1x0, 1x2, 1x0, 1x1, 2x0, 1x1, 17x0, 6x1, 9x0, 5x1, 9x0, 5x1, 8x0, 2x1, 1x0, 5x1, 22x0, 2x1, 1x0, 6x1, 4x0, 5x1, 12x0, 6x1, 3x0, 7x1, 1x0, 2x1, 26x0, 12x1, 18x0, 4x1, 1x0, 8x1, 32x0, 8x1, 20x0, 6x1, 42x0, 4x1, 22x0, 3x1, 45x0, 1x1, 22x0, 2x1, 47x0, 2x1, 4x0, 1x2, 1x1, 2x0, 4x1, 1x0, 1x1, 1x0, 1x2, 1x1, 5x0, 2x1, 45x0, 3x1, 3x0, 1x1, 12x0, 1x2, 4x0, 3x1, 25x0, 1x2, 1x0, 1x1, 1x0, 1x2, 1x0, 1x2, 1x1, 2x2, 1x0, 2x1, 1x2, 7x0, 3x1, 2x0, 1x1, 12x0, 1x1, 4x0, 2x1, 7x0, 2x2, 1x1, 1x2, 1x0, 1x1, 2x0, 1x2, 1x1, 1x2, 1x1, 20x0, 1x1, 8x0, 2x1, 15x0, 1x2, 3x0, 3x1, 6x0, 1x2, 12x0, 1x2, 6x0, 1x1, 12x0, 1x1, 7x0, 2x1, 21x0, 2x1, 19x0, 1x2, 6x0, 1x2, 21x0, 2x1, 2x0, 1x1, 17x0, 2x1, 6x0, 1x1, 19x0, 1x2, 12x0, 1x1, 7x0, 3x1, 2x0, 1x2, 12x0, 1x2, 3x0, 3x1, 26x0, 1x2, 21x0, 2x1, 2x0, 1x2, 12x0, 1x1, 3x0, 3x1, 19x0, 1x1, 6x0, 1x1, 12x0, 1x1, 7x0, 3x1, 2x0, 1x2, 12x0, 1x1, 3x0, 3x1, 6x0, 1x1, 12x0, 1x1, 6x0, 1x2, 12x0, 2x1, 6x0, 2x1, 3x0, 1x2, 12x0, 1x2, 3x0, 3x1, 5x0, 2x1, 12x0, 1x1, 6x0, 1x2, 12x0, 3x1, 5x0, 3x1, 2x0, 1x1, 12x0, 1x1, 3x0, 2x1, 5x0, 3x1, 12x0, 1x1, 6x0, 1x1, 12x0, 4x1, 5x0, 3x1, 1x0, 1x2, 12x0, 1x2, 2x0, 2x1, 6x0, 3x1, 32x0, 1x1, 1x0, 3x1, 5x0, 1x1, 15x0, 1x1, 2x0, 3x1, 3x0, 5x1, 12x0, 1x1, 6x0, 1x2, 12x0, 1x1, 2x0, 3x1, 3x0, 3x1, 1x0, 15x1, 1x0, 3x1, 3x0, 1x1, 1x0, 3x1, 19x0, 1x1, 12x0, 1x1, 3x0, 3x1, 1x0, 24x1, 1x0, 3x1, 3x0, 1x1, 12x0, 1x1, 6x0, 4x2, 1x0, 1x1, 1x0, 1x2, 1x1, 1x2, 1x0, 2x1, 5x0, 31x1, 3x0, 4x1, 1x0, 1x1, 1x0, 1x1, 1x2, 2x0, 1x1, 2x2, 16x0, 2x1, 8x0, 2x1, 1x0, 16x1, 3x0, 2x1, 1x0, 1x1, 1x0, 1x1, 6x0, 2x1, 24x0, 4x1, 16x0, 13x1, 13x0, 4x1, 21x0, 4x1, 16x0, 14x1, 14x0, 4x1, 21x0, 2x1, 17x0, 14x1, 15x0, 3x1, 19x0, 3x1, 18x0, 14x1, 16x0, 3x1, 11x0, 1x2, 2x1, 1x2, 1x1, 1x0, 1x2, 2x1, 1x0, 4x2, 14x0, 13x1, 13x0, 1x1, 1x2, 1x1, 2x2, 5x1, 1x0, 1x2, 1x0, 1x2, 32x0, 12x1, 27x0, 1x2, 17x0, 1x1, 14x0, 14x1, 25x0, 1x1, 4x0, 1x1, 22x0, 24x1, 7x0, 1x1, 12x0, 1x1, 4x0, 1x2, 12x0, 1x1, 1x0, 2x1, 2x0, 18x1, 1x0, 2x1, 1x2, 8x1, 1x2, 1x0, 4x1, 12x0, 1x2, 4x0, 1x1, 12x0, 1x1, 1x0, 1x1, 12x0, 1x1, 2x0, 1x1, 2x0, 2x1, 4x0, 1x2, 12x0, 1x1, 1x2, 17x0, 1x2, 12x0, 1x2, 1x0, 1x2, 17x0, 3x1, 4x0, 1x2, 12x0, 1x1, 1x2, 17x0, 1x2, 12x0, 1x2, 1x0, 1x2, 17x0, 2x1, 5x0, 1x1, 12x0, 1x1, 1x2, 12x0, 1x1, 4x0, 1x1, 14x0, 1x1, 12x0, 1x2, 4x0, 3x1, 4x0, 1x1, 12x0, 1x2, 1x1, 12x0, 1x1, 4x0, 1x2, 12x0, 1x1, 1x0, 1x2, 17x0, 2x1, 5x0, 1x2, 26x0, 1x2, 4x0, 1x2, 12x0, 1x1, 1x0, 1x2, 12x0, 1x2, 5x0, 1x1, 5x0, 1x1, 12x0, 2x2, 12x0, 1x1, 4x0, 1x1, 12x0, 1x2, 1x0, 1x1, 17x0, 2x1, 5x0, 1x2, 12x0, 2x2, 12x0, 1x1, 4x0, 1x1, 12x0, 1x2, 1x0, 1x2, 12x0, 1x2, 4x0, 3x1, 4x0, 1x1, 13x0, 1x2, 18x0, 1x1, 1x0, 1x2, 2x1, 1x2, 1x1, 1x2, 1x0, 2x2, 2x1, 14x0, 1x1, 5x0, 2x1, 4x0, 1x1, 12x0, 2x1, 1x2, 2x0, 1x1, 3x0, 1x1, 1x0, 1x2, 2x0, 1x1, 19x0, 1x2, 12x0, 1x2, 4x0, 3x1, 4x0, 1x2, 12x0, 1x1, 33x0, 1x1, 12x0, 1x2, 4x0, 3x1, 17x0, 1x2, 51x0, 3x1, 4x0, 1x2, 47x0, 1x2, 2x1, 1x2, 2x0, 1x1, 5x2, 1x1, 5x0, 2x1, 4x0, 1x2, 1x1, 1x2, 1x0, 2x1, 3x0, 1x1, 1x0, 2x1, 52x0, 4x1, 67x0, 1x1, 1x0, 1x1, 70x0, 2x1, 70x0, 3x1, 69x0, 3x1, 69x0, 3x1, 34x0)",
+                "objects": "(3054x0, 1x3, 11x0, 1x3, 64x0, 1x4, 2x0, 1x4, 72x0, 1x4, 65x0, 1x5, 74x0, 1x6, 74x0, 1x5, 65x0, 1x5, 72x0, 1x4, 2x0, 1x4, 1434x0, 1x3, 7x0, 1x3, 175x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "grass"},
+                    {"tile": "totem"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "campfire"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [31, 50],
+                            [34, 46],
+                            [36, 44],
+                            [36, 48],
+                            [38, 47],
+                            [41, 51]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian_warrior",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [34, 67],
+                            [38, 66]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [72, 72],
+        "type": "jungle_village",
+        "wild": true,
+        "feature_spawns": [
+            {
+                "pool": "jungle_shrines",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [30, 28],
+                        "size": [12, 12],
+                        "facing": "south"
+                    }
+                ]
+            },
+            {
+                "pool": "jungle_chiefs",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [24, 4],
+                        "size": [24, 12],
+                        "facing": "south"
+                    }
+                ]
+            },
+            {
+                "pool": "jungle_huts",
+                "chance": 0.95,
+                "unique": false,
+                "areas": [
+                    {
+                        "origin": [6, 8],
+                        "size": [12, 12],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [54, 8],
+                        "size": [12, 12],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [4, 30],
+                        "size": [12, 12],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [56, 30],
+                        "size": [12, 12],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [18, 53],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [43, 53],
+                        "size": [12, 12],
+                        "facing": "north"
+                    }
+                ]
+            },
+            {
+                "pool": "jungle_gardens",
+                "chance": 1.0,
+                "unique": false,
+                "areas": [
+                    {
+                        "origin": [3, 49],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [57, 49],
+                        "size": [12, 12],
+                        "facing": "north"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "jungle_village_2",
+        "levels": {
+            "0": {
+                "blueprint": "(367x0, 1x1, 2x0, 1x2, 1x0, 1x2, 1x1, 1x0, 1x1, 4x2, 1x1, 2x0, 1x2, 1x1, 1x0, 1x1, 1x2, 2x1, 1x0, 1x2, 2x1, 1x2, 1x0, 1x2, 2x0, 1x1, 1x2, 2x0, 1x2, 1x1, 2x2, 1x1, 1x0, 1x1, 1x0, 2x2, 1x0, 1x2, 1x0, 1x2, 3x1, 2x2, 1x0, 2x1, 27x0, 1x2, 2x0, 1x1, 15x0, 1x2, 55x0, 1x2, 12x0, 1x1, 2x0, 1x1, 24x0, 1x2, 14x0, 1x2, 56x0, 1x1, 14x0, 1x2, 12x0, 1x1, 2x0, 1x2, 12x0, 1x1, 2x0, 1x1, 24x0, 1x2, 14x0, 1x1, 12x0, 1x2, 15x0, 1x1, 2x0, 1x2, 24x0, 1x1, 14x0, 1x2, 12x0, 1x1, 2x0, 1x1, 15x0, 1x1, 24x0, 1x2, 14x0, 1x2, 12x0, 1x2, 15x0, 1x1, 27x0, 1x2, 27x0, 1x1, 2x0, 1x1, 12x0, 1x1, 2x0, 1x1, 24x0, 1x1, 14x0, 1x1, 15x0, 1x1, 12x0, 1x1, 2x0, 1x1, 39x0, 1x1, 15x0, 1x2, 12x0, 1x2, 42x0, 1x2, 12x0, 1x1, 43x0, 1x1, 27x0, 1x2, 2x0, 1x2, 12x0, 1x1, 2x0, 1x1, 40x0, 1x2, 1x0, 1x2, 2x1, 1x2, 1x1, 1x0, 1x1, 1x2, 1x1, 1x2, 1x1, 2x0, 1x2, 1x0, 1x1, 1x0, 1x2, 1x1, 1x0, 1x2, 3x1, 1x2, 1x1, 1x2, 3x0, 1x2, 1x0, 1x1, 1x2, 2x1, 1x0, 1x2, 1x0, 1x2, 3x1, 1x0, 3x1, 1x0, 1x2, 1x0, 1x2, 1x1, 2x2, 21x0, 3x1, 14x0, 1x1, 20x0, 3x1, 31x0, 2x1, 13x0, 4x1, 19x0, 2x1, 33x0, 2x1, 7x0, 2x2, 6x1, 2x2, 3x0, 1x1, 13x0, 3x1, 33x0, 2x1, 7x0, 1x1, 26x0, 2x1, 34x0, 3x1, 4x0, 3x1, 26x0, 2x1, 34x0, 3x1, 2x0, 3x1, 1x0, 1x1, 12x0, 1x2, 11x0, 3x1, 37x0, 1x1, 3x0, 1x1, 2x0, 1x1, 12x0, 1x1, 11x0, 3x1, 4x0, 1x2, 2x1, 1x0, 1x2, 4x0, 1x1, 1x0, 2x2, 1x1, 18x0, 3x1, 5x0, 1x1, 24x0, 2x1, 18x0, 1x1, 7x0, 1x2, 1x0, 2x2, 1x1, 1x2, 1x0, 2x2, 1x1, 1x2, 2x1, 19x0, 1x1, 10x0, 3x1, 5x0, 1x2, 19x0, 1x1, 12x0, 3x1, 4x0, 1x2, 22x0, 3x1, 39x0, 3x1, 17x0, 1x2, 9x0, 1x1, 1x0, 1x1, 6x0, 1x1, 12x0, 1x2, 19x0, 2x1, 5x0, 1x1, 12x0, 1x2, 9x0, 2x1, 20x0, 1x2, 6x0, 1x2, 12x0, 1x2, 2x1, 4x0, 1x1, 12x0, 1x2, 2x0, 1x1, 1x0, 6x1, 7x0, 2x1, 12x0, 1x1, 6x0, 1x1, 12x0, 1x2, 2x1, 4x0, 1x2, 15x0, 8x1, 6x0, 3x1, 12x0, 1x2, 19x0, 1x1, 1x0, 1x1, 1x0, 1x1, 1x0, 2x1, 12x0, 1x1, 1x0, 9x1, 3x0, 4x1, 1x0, 1x1, 12x0, 1x2, 20x0, 17x1, 1x2, 13x1, 1x0, 3x1, 3x0, 1x2, 12x0, 1x1, 6x0, 1x2, 12x0, 1x1, 1x0, 1x1, 2x0, 1x1, 1x0, 12x1, 1x0, 16x1, 3x0, 1x2, 12x0, 1x2, 6x0, 1x2, 12x0, 1x2, 7x0, 1x1, 1x0, 2x1, 2x0, 1x1, 2x0, 17x1, 5x0, 1x2, 12x0, 1x1, 6x0, 1x2, 12x0, 1x1, 19x0, 14x1, 18x0, 1x2, 6x0, 1x1, 31x0, 1x1, 1x0, 12x1, 7x0, 1x2, 1x1, 1x2, 1x0, 1x2, 1x1, 1x0, 1x1, 1x0, 2x1, 1x0, 1x2, 6x0, 1x1, 12x0, 1x1, 19x0, 13x1, 26x0, 1x1, 1x0, 1x2, 1x0, 1x2, 3x0, 1x2, 5x1, 19x0, 13x1, 59x0, 14x1, 58x0, 12x1, 60x0, 2x1, 1x0, 10x1, 62x0, 5x1, 1x0, 1x1, 66x0, 4x1, 68x0, 4x1, 35x0, 1x2, 1x0, 1x2, 1x1, 1x2, 2x0, 3x2, 1x1, 2x0, 1x2, 18x0, 3x1, 9x0, 2x2, 1x0, 1x1, 3x2, 1x0, 1x2, 1x0, 1x1, 17x0, 1x2, 12x0, 1x1, 18x0, 3x1, 7x0, 1x2, 29x0, 1x1, 12x0, 1x1, 19x0, 2x1, 7x0, 1x2, 12x0, 1x1, 29x0, 1x2, 18x0, 2x1, 8x0, 1x1, 12x0, 1x2, 16x0, 1x1, 12x0, 1x2, 18x0, 2x1, 1x0, 1x1, 6x0, 1x2, 12x0, 1x1, 16x0, 1x1, 12x0, 1x1, 18x0, 7x1, 3x0, 1x2, 12x0, 1x2, 16x0, 1x2, 15x0, 5x1, 1x0, 3x1, 1x0, 2x1, 2x0, 1x1, 1x0, 9x1, 1x0, 1x1, 12x0, 1x2, 29x0, 20x1, 3x0, 7x1, 12x0, 1x1, 16x0, 1x2, 12x0, 1x2, 1x0, 1x1, 1x0, 2x1, 1x0, 2x1, 1x0, 1x1, 1x0, 1x1, 1x0, 1x1, 1x0, 5x1, 6x0, 3x1, 12x0, 1x1, 29x0, 1x2, 3x1, 1x2, 2x1, 1x0, 1x2, 1x0, 5x1, 3x0, 3x1, 21x0, 1x1, 16x0, 1x2, 13x0, 1x2, 12x0, 1x2, 3x0, 3x1, 8x0, 1x1, 12x0, 1x2, 30x0, 1x1, 12x0, 1x1, 3x0, 1x1, 10x0, 1x1, 12x0, 1x1, 16x0, 1x2, 12x0, 2x2, 15x0, 3x1, 9x0, 1x2, 29x0, 2x1, 1x0, 1x1, 1x2, 1x0, 1x1, 2x0, 2x2, 1x1, 1x2, 1x1, 1x2, 12x0, 1x1, 3x0, 2x1, 10x0, 2x1, 1x2, 2x0, 2x1, 1x0, 1x1, 1x2, 1x1, 1x2, 1x1, 30x0, 1x1, 12x0, 1x2, 2x0, 3x1, 66x0, 1x2, 2x0, 3x1, 53x0, 1x1, 12x0, 1x2, 1x0, 3x1, 54x0, 1x2, 12x0, 1x1, 1x0, 3x1, 67x0, 1x1, 2x0, 2x1, 54x0, 1x2, 12x0, 1x2, 1x0, 3x1, 54x0, 1x1, 12x0, 1x2, 1x0, 3x1, 54x0, 1x2, 12x0, 1x2, 1x0, 3x1, 54x0, 5x2, 1x1, 1x0, 1x2, 1x0, 2x2, 1x0, 2x2, 3x1, 69x0, 2x1, 70x0, 2x1, 35x0)",
+                "objects": "(2484x0, 1x3, 11x0, 1x3, 64x0, 1x4, 2x0, 1x4, 72x0, 1x4, 65x0, 1x5, 74x0, 1x6, 74x0, 1x5, 65x0, 1x5, 72x0, 1x4, 2x0, 1x4, 2004x0, 1x3, 7x0, 1x3, 175x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "grass"},
+                    {"tile": "totem"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "campfire"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [37, 42],
+                            [40, 38],
+                            [42, 36],
+                            [42, 40],
+                            [44, 39],
+                            [47, 43]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian_warrior",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [34, 67],
+                            [38, 66]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [72, 72],
+        "type": "jungle_village",
+        "wild": true,
+        "feature_spawns": [
+            {
+                "pool": "jungle_shrines",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [8, 6],
+                        "size": [12, 12],
+                        "facing": "south"
+                    }
+                ]
+            },
+            {
+                "pool": "jungle_chiefs",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [40, 6],
+                        "size": [24, 12],
+                        "facing": "south"
+                    }
+                ]
+            },
+            {
+                "pool": "jungle_huts",
+                "chance": 1.0,
+                "unique": false,
+                "areas": [
+                    {
+                        "origin": [4, 28],
+                        "size": [12, 12],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [24, 22],
+                        "size": [12, 12],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [56, 26],
+                        "size": [12, 12],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [8, 48],
+                        "size": [12, 12],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [50, 48],
+                        "size": [12, 12],
+                        "facing": "west"
+                    }
+                ]
+            },
+            {
+                "pool": "jungle_gardens",
+                "chance": 1.0,
+                "unique": false,
+                "areas": [
+                    {
+                        "origin": [24, 6],
+                        "size": [12, 12],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [22, 57],
+                        "size": [12, 12],
+                        "facing": "north"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "jungle_hut_1",
+        "levels": {
+            "0": {
+                "blueprint": "(15x0, 6x1, 5x0, 2x1, 4x2, 2x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 2x1, 4x2, 2x1, 5x0, 2x1, 2x3, 2x1, 7x0, 4x4, 9x0, 2x4, 17x0)",
+                "objects": "(28x0, 2x5, 1x0, 1x5, 19x0, 1x6, 2x0, 1x7, 1x0, 1x8, 18x0, 1x9, 4x0, 1x10, 63x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "reed_wall"},
+                    {"tile": "reed_mat"},
+                    {"tile": "reed_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "bedroll"},
+                    {"tile": "w_crate"},
+                    {"tile": "brazier"},
+                    {"tile": "pot"},
+                    {"tile": "barrel"},
+                    {"tile": "chest"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [3, 4]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [4, 5],
+                            [7, 6]
+                        ]
+                    },
+                    {
+                        "loot_table": "personal_effects_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [8, 6]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "jungle_hut_2",
+        "levels": {
+            "0": {
+                "blueprint": "(14x0, 8x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 1x1, 6x2, 1x1, 4x0, 4x1, 1x3, 3x1, 5x0, 6x4, 6x0, 2x4, 1x0, 3x4, 6x0, 6x4, 7x0, 4x4, 9x0, 2x4, 17x0)",
+                "objects": "(27x0, 1x5, 1x0, 1x6, 1x0, 1x7, 1x5, 6x0, 1x5, 4x0, 1x5, 40x0, 1x8, 3x0, 1x9, 4x0, 1x8, 15x0, 1x10, 6x0, 1x11, 26x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "reed_wall"},
+                    {"tile": "reed_mat"},
+                    {"tile": "reed_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "bedroll"},
+                    {"tile": "w_crate"},
+                    {"tile": "shelf_small"},
+                    {"tile": "drying_rack"},
+                    {"tile": "campfire"},
+                    {"tile": "fallen_log"},
+                    {"tile": "barrel"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [5, 2]
+                        ]
+                    },
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [7, 2]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [6, 4]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "jungle_hut_3",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 5x1, 7x0, 1x1, 3x2, 1x1, 1x0, 4x1, 2x0, 1x1, 3x2, 1x1, 1x0, 1x1, 2x2, 1x1, 2x0, 1x1, 3x2, 1x1, 1x0, 1x1, 2x2, 1x1, 2x0, 2x1, 1x3, 2x1, 1x0, 1x1, 2x2, 1x1, 3x0, 3x4, 2x0, 1x1, 1x3, 2x1, 3x0, 8x4, 5x0, 2x4, 1x0, 4x4, 5x0, 6x4, 7x0, 4x4, 9x0, 2x4, 17x0)",
+                "objects": "(14x0, 2x5, 16x0, 1x6, 1x7, 22x0, 1x8, 32x0, 1x9, 20x0, 1x10, 7x0, 1x11, 25x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "reed_wall"},
+                    {"tile": "reed_mat"},
+                    {"tile": "reed_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "bedroll"},
+                    {"tile": "w_crate"},
+                    {"tile": "shelf_small"},
+                    {"tile": "barrel"},
+                    {"tile": "campfire"},
+                    {"tile": "totem"},
+                    {"tile": "drying_rack"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [8, 2]
+                        ]
+                    },
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [9, 2]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [3, 3],
+                            [8, 7]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "jungle_chief",
+        "levels": {
+            "0": {
+                "blueprint": "(6x0, 12x1, 10x0, 3x1, 3x2, 4x3, 3x2, 3x1, 6x0, 3x1, 5x2, 2x3, 1x2, 1x3, 5x2, 3x1, 4x0, 1x1, 7x2, 4x3, 7x2, 1x1, 4x0, 1x1, 18x2, 1x1, 4x0, 1x1, 18x2, 1x1, 4x0, 1x1, 18x2, 1x1, 4x0, 3x1, 14x2, 3x1, 6x0, 3x1, 10x2, 3x1, 10x0, 5x1, 2x4, 5x1, 15x0, 4x5, 21x0, 2x5, 12x0)",
+                "objects": "(53x0, 1x6, 6x0, 1x7, 5x0, 1x6, 8x0, 1x8, 16x0, 1x9, 30x0, 2x10, 3x0, 1x11, 6x0, 1x11, 4x0, 1x12, 6x0, 2x10, 97x0, 1x13, 8x0, 1x13, 32x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "reed_wall"},
+                    {"tile": "reed_mat"},
+                    {"tile": "carpet_red"},
+                    {"tile": "reed_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "candelabra"},
+                    {"tile": "throne"},
+                    {"tile": "chest"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "bedroll"},
+                    {"tile": "brazier"},
+                    {"tile": "shelf_small"},
+                    {"tile": "totem"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "valuables_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [3, 3]
+                        ]
+                    },
+                    {
+                        "loot_table": "weapons_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [20, 3]
+                        ]
+                    },
+                    {
+                        "loot_table": "medical_basic",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [20, 5]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [9, 6]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian_warrior",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [11, 8]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [24, 12],
+        "type": "feature"
+    },
+    {
+        "id": "jungle_shrine",
+        "levels": {
+            "0": {
+                "blueprint": "(2x0, 1x1, 2x0, 2x1, 2x0, 1x1, 5x0, 6x1, 4x0, 2x1, 6x2, 2x1, 2x0, 2x1, 1x2, 4x3, 1x2, 2x1, 2x0, 2x1, 1x2, 4x3, 1x2, 2x1, 2x0, 2x1, 1x2, 4x3, 1x2, 2x1, 2x0, 2x1, 1x2, 4x3, 1x2, 2x1, 2x0, 2x1, 1x2, 4x3, 1x2, 2x1, 2x0, 2x1, 2x2, 2x4, 2x2, 2x1, 3x0, 8x1, 4x0, 1x1, 1x0, 4x1, 1x0, 1x1, 7x0, 2x1, 5x0)",
+                "objects": "(2x0, 1x5, 6x0, 1x5, 15x0, 1x6, 8x0, 1x6, 5x0, 1x7, 2x0, 1x7, 21x0, 1x8, 1x6, 21x0, 1x7, 2x0, 1x7, 5x0, 1x6, 8x0, 1x6, 15x0, 1x5, 6x0, 1x5, 14x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "stone_brick_wall"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "standing_stone"},
+                    {"tile": "totem"},
+                    {"tile": "brazier"},
+                    {"tile": "chest"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "religious_items",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [5, 5]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [5, 10]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "jungle_garden",
+        "levels": {
+            "0": {
+                "blueprint": "(14x0, 8x1, 4x0, 8x1, 4x0, 8x1, 4x0, 8x1, 4x0, 8x1, 4x0, 8x1, 4x0, 8x1, 4x0, 8x1, 4x0, 8x1, 7x0, 2x2, 10x0, 2x2, 5x0)",
+                "objects": "(14x0, 8x3, 16x0, 8x4, 16x0, 8x3, 16x0, 8x4, 16x0, 8x3, 26x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "tilled_soil"},
+                    {"tile": "dirt"},
+                    {"tile": "crop_cabbage"},
+                    {"tile": "crop_grow"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [5, 10]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    }
+]

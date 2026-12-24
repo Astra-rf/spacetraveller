@@ -12,7 +12,7 @@
   {
     "id": "plains",
     "map_color": "#7d9a4e",
-    "tile_group": "grass_dirt",
+    "tile_group": "plains_floor",
     "tags": ["OPEN_GROUND"]
   },
   {
@@ -261,11 +261,6 @@
     "tile_group": "grass_dirt"
   },
   {
-    "id": "cottage",
-    "map_color": "#cf6a45",
-    "tile_group": "grass_dirt"
-  },
-  {
     "id": "market_hall",
     "map_color": "#d8a84d",
     "tile_group": "grass_dirt"
@@ -302,122 +297,14 @@
   {
     "id": "barn",
     "map_color": "#a8493c",
-    "tile_group": "grass_dirt"
+    "tile_group": "grass_dirt",
+    "structure_type": "barn"
   },
   {
     "id": "farmhouse",
     "map_color": "#6b3f2e",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "boss_hall",
-    "map_color": "#ff2e93",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "shack",
-    "map_color": "#8e3b4a",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "loot_store",
-    "map_color": "#d8a84d",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "prison_cage",
-    "map_color": "#9aa0ab",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "watchtower",
-    "map_color": "#f4e04d",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "fallen_wall",
-    "map_color": "#77747a",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "chief_hall",
-    "map_color": "#b04fd1",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "longhouse",
-    "map_color": "#7b3f26",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "earth_bank",
-    "map_color": "#5d4c38",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "standing_stone",
-    "map_color": "#d5d2ca",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "family_tent",
-    "map_color": "#9c4632",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "store_tent",
-    "map_color": "#f3ead6",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "well",
-    "map_color": "#3fa9d6",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "jungle_hut",
-    "map_color": "#d9b36c",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "garden_patch",
-    "map_color": "#a3a83a",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "stone_shrine",
-    "map_color": "#dcd8cf",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "animal_pen",
-    "map_color": "#c9b27c",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "fence",
-    "map_color": "#6b5638",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "trodden_grass",
-    "map_color": "#7d7a48",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "log_wall",
-    "map_color": "#33261c",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "trampled_earth",
-    "map_color": "#94805c",
-    "tile_group": "grass_dirt"
-  },
-  {
-    "id": "campfire",
-    "map_color": "#ff8c1a",
-    "tile_group": "grass_dirt"
+    "tile_group": "grass_dirt",
+    "structure_type": "farmhouse"
   },
   {
     "id": "crypt_entrance",
@@ -646,14 +533,6 @@
     "structure_type": "graveyard"
   },
   {
-    "id": "farm",
-    "map_color": "#c6a04c",
-    "tile_group": "grass_dirt",
-    "city_spawn_weight": 30,
-    "city_zone_min": 0.7,
-    "structure_type": "farm"
-  },
-  {
     "id": "palace",
     "map_color": "#b04fd1",
     "tile_group": "grass_dirt"
@@ -699,24 +578,48 @@
     "map_color": "#ff5fae",
     "tile_group": "grass_dirt",
     "structure_type": "bandit_camp",
-    "feature_spawns": [
-      {
-        "pool": "bandit_camp_features",
-        "chance": 1.0,
-        "candidates": 1,
-        "scope": "structure",
-        "placement": "structure_areas",
-        "rotation": "structure",
-        "unique": true,
-        "areas": [
-          { "id": "top_left", "origin": [ 5, 3 ], "size": [ 24, 12 ], "facing": "south" },
-          { "id": "bottom_left", "origin": [ 5, 32 ], "size": [ 12, 12 ], "facing": "east" },
-          { "id": "top_mid", "origin": [ 18, 3 ], "size": [ 24, 12 ], "facing": "south" },
-          { "id": "top_right", "origin": [ 31, 3 ], "size": [ 12, 24 ], "facing": "west" },
-          { "id": "mid_right", "origin": [ 31, 19 ], "size": [ 12, 24 ], "facing": "west" },
-          { "id": "bottom_right", "origin": [ 31, 32 ], "size": [ 12, 12 ], "facing": "west" }
-        ]
-      }
-    ]
+    "tags": ["CAMP"]
+  },
+  {
+    "id": "bandit_hideout",
+    "map_color": "#ff5fae",
+    "tile_group": "grass_dirt",
+    "structure_type": "bandit_hideout",
+    "tags": ["CAMP"]
+  },
+  {
+    "id": "bandit_stronghold",
+    "map_color": "#ff2e93",
+    "tile_group": "grass_dirt",
+    "structure_type": "bandit_stronghold",
+    "tags": ["CAMP"]
+  },
+  {
+    "id": "bandit_ruin",
+    "map_color": "#ff2e93",
+    "tile_group": "grass_dirt",
+    "structure_type": "bandit_ruin",
+    "tags": ["CAMP"]
+  },
+  {
+    "id": "clan_village",
+    "map_color": "#b04fd1",
+    "tile_group": "grass_dirt",
+    "structure_type": "clan_village",
+    "tags": ["CAMP"]
+  },
+  {
+    "id": "steppe_camp",
+    "map_color": "#b04fd1",
+    "tile_group": "grass_dirt",
+    "structure_type": "steppe_camp",
+    "tags": ["CAMP"]
+  },
+  {
+    "id": "jungle_village",
+    "map_color": "#b04fd1",
+    "tile_group": "grass_dirt",
+    "structure_type": "jungle_village",
+    "tags": ["CAMP"]
   }
 ]

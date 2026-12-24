@@ -59,8 +59,9 @@ Places::Places(uint32_t p_seed, Ground& p_ground, const std::vector<Site>& p_sit
 
 const Places::Built& Places::build(const Site& site) {
     if (auto it = built.find(&site); it != built.end()) return it->second;
-    TownPlan& plan = towns.plan(site);
-    const int half = static_cast<int>(std::ceil(plan.outer_r + reach(site) + 2)), size = 2 * half + 1;
+    const bool camp = is_camp_site(site);
+    TownPlan* plan = camp ? nullptr : &towns.plan(site);
+    const int half = static_cast<int>(std::ceil((camp ? site.radius : plan->outer_r) + reach(site) + 2)), size = 2 * half + 1;
     const int ox = site.x - half, oy = site.y - half;
     Grid g(size);
     std::vector<float> height(static_cast<size_t>(size) * size), slope(height.size(), 0);
@@ -79,16 +80,16 @@ const Places::Built& Places::build(const Site& site) {
     }
     roads.draw(g, ox, oy, towns);
     Built b{ox, oy, size, {}, g.c};
-    if (is_camp_site(site)) {
-        layout_camp(g, plan, ox, oy);
+    if (camp) {
+        layout_camp(g, camp_type(seed, site, ground), site, ox, oy);
     } else {
         if (site.type == SiteType::VILLAGE) {
-            layout_village(g, plan, ox, oy);
+            layout_village(g, *plan, ox, oy);
         } else {
-            layout_town(g, plan, ox, oy);
-            assign_lots(g, seed, plan, ox, oy);
+            layout_town(g, *plan, ox, oy);
+            assign_lots(g, seed, *plan, ox, oy);
         }
-        layout_farmland(g, ground, seed, plan, ox, oy, slope);
+        layout_farmland(g, ground, seed, *plan, ox, oy, slope);
     }
     b.c = std::move(g.c);
     return built.emplace(&site, std::move(b)).first->second;

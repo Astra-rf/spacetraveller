@@ -221,7 +221,18 @@
     "object": true,
     "joins": "fence",
     "solid": true,
-    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "tags": ["SMASHABLE", "TRANSPARENT", "CAN_OPEN"],
+    "opens_to": "w_gate_o",
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "w_gate_o",
+    "name": "Open Wooden Gate",
+    "object": true,
+    "joins": "fence",
+    "solid": false,
+    "tags": ["SMASHABLE", "TRANSPARENT", "CAN_CLOSE"],
+    "closes_to": "w_gate",
     "smash_loot_table": "wooden_furniture_small_smashed"
   },
   {

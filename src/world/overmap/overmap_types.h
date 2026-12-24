@@ -53,7 +53,6 @@ enum class Type : uint8_t {
     PLAZA,
     BUILDING,
     NOBLE_HOUSE,
-    COTTAGE,
     FOOD_MARKET,
     EQUIPMENT_MARKET,
     MARKET_HALL,
@@ -75,28 +74,12 @@ enum class Type : uint8_t {
     GOBLIN_CAVE_ENTRANCE,
     BEAR_CAVE_ENTRANCE,
     MINE_ENTRANCE,
-    BOSS_HALL,
-    SHACK,
-    LOOT_STORE,
-    PRISON_CAGE,
-    WATCHTOWER,
-    FALLEN_WALL,
-    CHIEF_HALL,
-    LONGHOUSE,
-    EARTH_BANK,
-    STANDING_STONE,
-    FAMILY_TENT,
-    STORE_TENT,
-    WELL,
-    JUNGLE_HUT,
-    GARDEN_PATCH,
-    STONE_SHRINE,
-    ANIMAL_PEN,
-    FENCE,
-    TRODDEN_GRASS,
-    LOG_WALL,
-    TRAMPLED_EARTH,
-    CAMPFIRE,
+    BANDIT_HIDEOUT,
+    BANDIT_STRONGHOLD,
+    BANDIT_RUIN,
+    CLAN_VILLAGE,
+    STEPPE_CAMP,
+    JUNGLE_VILLAGE,
     COUNT,
 };
 
@@ -108,14 +91,12 @@ inline const char* chunk_id(Type p_type) {
         "conifer_forest", "jungle", "bamboo_forest", "dry_forest", "plains", "dry_grassland", "scrub",
         "savanna", "heath", "bog", "desert", "dunes", "tundra", "bare_rock", "snowfield", "stone_road",
         "dirt_road", "trail", "bridge", "road", "alley", "wall", "gate", "palace", "plaza", "building",
-        "noble_house", "cottage", "food_market", "equipment_market", "market_hall", "smithy", "park",
+        "noble_house", "food_market", "equipment_market", "market_hall", "smithy", "park",
         "tavern", "adventurer_guild", "church", "graveyard", "wheat_field", "barley_field",
         "ploughed_field", "hedgerow", "barn", "farmhouse",
         "bandit_camp", "crypt_entrance", "spider_cave_entrance", "goblin_cave_entrance", "bear_cave_entrance",
-        "mine_entrance", "boss_hall", "shack", "loot_store", "prison_cage", "watchtower", "fallen_wall",
-        "chief_hall", "longhouse", "earth_bank", "standing_stone", "family_tent", "store_tent", "well",
-        "jungle_hut", "garden_patch", "stone_shrine", "animal_pen", "fence", "trodden_grass", "log_wall",
-        "trampled_earth", "campfire",
+        "mine_entrance", "bandit_hideout", "bandit_stronghold", "bandit_ruin", "clan_village", "steppe_camp",
+        "jungle_village",
     };
     static_assert(sizeof(ids) / sizeof(ids[0]) == static_cast<int>(Type::COUNT));
     return ids[static_cast<int>(p_type)];
@@ -130,9 +111,22 @@ inline bool is_lot(Type p_type) {
     return (p_type >= Type::BUILDING && p_type <= Type::GRAVEYARD) || p_type == Type::BARN || p_type == Type::FARMHOUSE;
 }
 
-// Part of a bandit or barbarian camp.
+// Chunks along each side of a bandit or barbarian camp, 0 for anything else.
+inline int camp_size(Type p_type) {
+    switch (p_type) {
+        case Type::BANDIT_CAMP:
+        case Type::BANDIT_HIDEOUT: return 2;
+        case Type::BANDIT_STRONGHOLD:
+        case Type::BANDIT_RUIN:
+        case Type::STEPPE_CAMP:
+        case Type::JUNGLE_VILLAGE: return 3;
+        case Type::CLAN_VILLAGE: return 4;
+        default: return 0;
+    }
+}
+
 inline bool is_camp(Type p_type) {
-    return p_type == Type::BANDIT_CAMP || (p_type >= Type::BOSS_HALL && p_type <= Type::CAMPFIRE);
+    return camp_size(p_type) > 0;
 }
 
 // What the front of a building can face: a road, street, lane or town wall.

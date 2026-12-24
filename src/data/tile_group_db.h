@@ -3,7 +3,7 @@
 
 #include <godot_cpp/classes/object.hpp>
 #include <godot_cpp/variant/array.hpp>
-#include <godot_cpp/variant/vector2i.hpp>
+#include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string.hpp>
 #include <vector>
 #include "database.h"
@@ -36,7 +36,10 @@ public:
 
     void initialize_data() { DataBase<TileGroupInfo, TileGroupDb>::initialize_data("res://data/tile_groups"); }
     Array get_ids() const { return DataBase<TileGroupInfo, TileGroupDb>::get_ids(); }
-    Vector2i get_atlas_coords(const String &p_id) const;
+    // The tile that stands for the group in the structure editor.
+    String get_first_tile(const String &p_id) const;
+    // Each member and its share of the rolls, from 0 to 1.
+    Dictionary get_chances(const String &p_id) const;
 
     const TileGroupInfo* get_tile_group(const String &p_id) const;
     // Whether the group fills a square's object, going by its first tile, rather than its ground.

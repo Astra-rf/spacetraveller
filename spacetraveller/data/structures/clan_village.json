@@ -1,0 +1,851 @@
+[
+    {
+        "id": "clan_village_1",
+        "levels": {
+            "0": {
+                "blueprint": "(331x0, 2x1, 88x0, 17x1, 73x0, 26x1, 1x0, 2x1, 65x0, 9x1, 13x0, 12x1, 60x0, 7x1, 4x0, 13x2, 6x0, 7x1, 57x0, 6x1, 3x0, 5x2, 11x0, 7x2, 3x0, 6x1, 53x0, 5x1, 3x0, 4x2, 21x0, 4x2, 3x0, 6x1, 49x0, 4x1, 3x0, 3x2, 27x0, 4x2, 3x0, 5x1, 46x0, 4x1, 2x0, 3x2, 12x0, 1x3, 3x0, 3x3, 13x0, 3x2, 3x0, 4x1, 43x0, 4x1, 2x0, 3x2, 36x0, 3x2, 2x0, 5x1, 41x0, 3x1, 2x0, 2x2, 1x3, 39x0, 3x2, 2x0, 4x1, 39x0, 3x1, 2x0, 2x2, 2x3, 41x0, 3x2, 1x0, 4x1, 37x0, 3x1, 2x0, 2x2, 1x0, 1x3, 44x0, 2x2, 1x0, 4x1, 35x0, 3x1, 2x0, 2x2, 48x0, 2x2, 2x0, 3x1, 33x0, 3x1, 2x0, 2x2, 15x0, 1x3, 34x0, 2x2, 2x0, 4x1, 31x0, 3x1, 1x0, 2x2, 17x0, 2x3, 33x0, 2x2, 2x0, 3x1, 30x0, 3x1, 1x0, 2x2, 17x0, 3x3, 8x0, 1x3, 25x0, 2x2, 2x0, 2x1, 29x0, 3x1, 1x0, 2x2, 29x0, 1x3, 26x0, 2x2, 2x0, 2x1, 27x0, 4x1, 1x0, 1x2, 29x0, 2x3, 27x0, 2x2, 1x0, 3x1, 26x0, 3x1, 1x0, 2x2, 59x0, 2x2, 1x0, 3x1, 25x0, 2x1, 2x0, 1x2, 61x0, 2x2, 1x0, 2x1, 24x0, 3x1, 1x0, 2x2, 62x0, 1x2, 2x0, 3x1, 22x0, 2x1, 2x0, 1x2, 63x0, 2x2, 1x0, 3x1, 22x0, 2x1, 1x0, 2x2, 64x0, 2x2, 1x0, 3x1, 20x0, 3x1, 1x0, 1x2, 66x0, 1x2, 1x0, 3x1, 20x0, 2x1, 1x0, 2x2, 66x0, 2x2, 1x0, 3x1, 18x0, 3x1, 1x0, 1x2, 68x0, 1x2, 2x0, 2x1, 17x0, 3x1, 1x0, 2x2, 68x0, 2x2, 1x0, 2x1, 18x0, 2x1, 1x0, 1x2, 70x0, 1x2, 2x0, 2x1, 16x0, 3x1, 1x0, 1x2, 12x0, 1x3, 1x0, 5x3, 1x0, 1x3, 1x0, 2x3, 3x0, 1x3, 12x0, 3x3, 1x0, 9x3, 2x0, 1x3, 14x0, 2x2, 1x0, 2x1, 16x0, 2x1, 1x0, 2x2, 11x0, 17x3, 12x0, 19x3, 12x0, 1x2, 1x0, 3x1, 15x0, 2x1, 1x0, 1x2, 13x0, 9x3, 1x0, 2x3, 1x0, 5x3, 1x0, 2x3, 1x0, 4x3, 3x0, 6x3, 1x0, 1x3, 6x0, 1x3, 1x0, 1x3, 13x0, 2x2, 1x0, 2x1, 14x0, 3x1, 1x0, 1x2, 12x0, 3x3, 21x0, 2x3, 19x0, 2x3, 14x0, 1x2, 1x0, 3x1, 13x0, 3x1, 1x0, 1x2, 13x0, 2x3, 21x0, 1x3, 20x0, 3x3, 13x0, 2x2, 1x0, 2x1, 13x0, 2x1, 1x0, 2x2, 12x0, 3x3, 20x0, 3x3, 19x0, 3x3, 14x0, 1x2, 1x0, 3x1, 12x0, 2x1, 1x0, 1x2, 13x0, 3x3, 42x0, 3x3, 14x0, 1x2, 1x0, 3x1, 11x0, 3x1, 1x0, 1x2, 14x0, 2x3, 42x0, 3x3, 14x0, 2x2, 1x0, 2x1, 11x0, 2x1, 2x0, 1x2, 13x0, 3x3, 43x0, 2x3, 15x0, 1x2, 1x0, 3x1, 9x0, 3x1, 1x0, 2x2, 14x0, 1x3, 43x0, 3x3, 15x0, 1x2, 1x0, 3x1, 9x0, 3x1, 1x0, 1x2, 15x0, 2x3, 42x0, 3x3, 15x0, 2x2, 1x0, 2x1, 9x0, 3x1, 1x0, 1x2, 15x0, 2x3, 4x0, 2x3, 36x0, 2x3, 17x0, 1x2, 1x0, 2x1, 10x0, 2x1, 1x0, 1x2, 15x0, 1x3, 5x0, 2x3, 36x0, 2x3, 17x0, 1x2, 1x0, 3x1, 8x0, 2x1, 1x0, 2x2, 15x0, 2x3, 3x0, 3x3, 37x0, 2x3, 16x0, 1x2, 1x0, 3x1, 8x0, 2x1, 1x0, 1x2, 1x3, 14x0, 3x3, 4x0, 1x3, 37x0, 2x3, 17x0, 2x2, 1x0, 2x1, 8x0, 2x1, 1x3, 1x2, 1x3, 14x0, 3x3, 43x0, 2x3, 17x0, 1x2, 1x0, 2x1, 8x0, 2x1, 1x3, 1x2, 2x3, 13x0, 3x3, 42x0, 3x3, 17x0, 1x2, 1x0, 2x1, 8x0, 2x1, 1x0, 1x2, 1x3, 14x0, 2x3, 43x0, 3x3, 17x0, 1x2, 1x0, 2x1, 7x0, 3x1, 1x0, 1x2, 16x0, 1x3, 43x0, 3x3, 17x0, 1x2, 1x0, 3x1, 6x0, 3x1, 1x0, 1x2, 15x0, 2x3, 22x0, 1x3, 21x0, 2x3, 17x0, 1x2, 1x0, 2x1, 7x0, 3x1, 1x0, 1x2, 16x0, 2x3, 20x0, 3x3, 19x0, 2x3, 18x0, 1x2, 1x0, 2x1, 7x0, 3x1, 1x0, 1x2, 16x0, 2x3, 21x0, 2x3, 20x0, 2x3, 17x0, 1x2, 1x0, 2x1, 7x0, 3x1, 1x0, 1x2, 16x0, 2x3, 21x0, 1x3, 20x0, 3x3, 17x0, 1x2, 1x0, 3x1, 6x0, 3x1, 1x0, 1x2, 15x0, 3x3, 19x0, 5x3, 3x0, 1x3, 1x0, 1x3, 12x0, 2x3, 18x0, 1x2, 1x0, 2x1, 8x0, 2x1, 1x0, 1x2, 15x0, 3x3, 2x0, 3x3, 3x0, 1x3, 4x0, 3x3, 1x0, 1x3, 1x0, 7x3, 1x0, 3x3, 2x0, 6x3, 1x0, 1x3, 1x0, 4x3, 16x0, 2x2, 1x0, 2x1, 8x0, 2x1, 1x0, 1x2, 16x0, 47x3, 16x0, 1x2, 1x0, 3x1, 7x0, 3x1, 1x0, 1x2, 16x0, 2x3, 1x0, 5x3, 1x0, 2x3, 1x0, 5x3, 1x0, 10x3, 1x0, 2x3, 1x0, 2x3, 3x0, 2x3, 1x0, 4x3, 1x0, 1x3, 17x0, 1x2, 1x0, 3x1, 8x0, 2x1, 1x0, 2x2, 23x0, 3x3, 7x0, 13x3, 5x0, 2x3, 25x0, 1x2, 1x0, 2x1, 10x0, 2x1, 1x0, 1x2, 24x0, 2x3, 6x0, 12x3, 7x0, 1x3, 25x0, 2x2, 1x0, 2x1, 10x0, 2x1, 1x0, 1x2, 24x0, 2x3, 4x0, 1x3, 1x0, 13x3, 6x0, 1x3, 25x0, 1x2, 1x0, 3x1, 9x0, 3x1, 1x0, 1x2, 4x3, 20x0, 1x3, 6x0, 15x3, 30x0, 2x2, 1x0, 2x1, 11x0, 2x1, 1x0, 2x2, 2x3, 21x0, 2x3, 6x0, 14x3, 5x0, 1x3, 24x0, 1x2, 1x0, 3x1, 11x0, 3x1, 1x0, 1x2, 2x3, 21x0, 2x3, 6x0, 13x3, 6x0, 1x3, 23x0, 2x2, 1x0, 3x1, 12x0, 2x1, 1x0, 2x2, 22x0, 1x3, 7x0, 11x3, 1x0, 2x3, 5x0, 1x3, 23x0, 1x2, 1x0, 3x1, 13x0, 3x1, 1x0, 1x2, 22x0, 2x3, 6x0, 11x3, 8x0, 1x3, 22x0, 2x2, 1x0, 3x1, 14x0, 2x1, 1x0, 2x2, 21x0, 1x3, 8x0, 10x3, 9x0, 1x3, 20x0, 2x2, 1x0, 3x1, 15x0, 3x1, 1x0, 1x2, 20x0, 3x3, 7x0, 3x3, 1x0, 5x3, 2x0, 1x3, 6x0, 3x3, 19x0, 1x2, 2x0, 2x1, 17x0, 2x1, 1x0, 2x2, 32x0, 4x3, 2x0, 3x3, 27x0, 2x2, 1x0, 3x1, 17x0, 3x1, 1x0, 2x2, 32x0, 3x3, 1x0, 4x3, 26x0, 2x2, 1x0, 3x1, 19x0, 2x1, 2x0, 1x2, 32x0, 3x3, 1x0, 4x3, 25x0, 2x2, 1x0, 3x1, 20x0, 3x1, 1x0, 2x2, 31x0, 3x3, 22x0, 1x3, 6x0, 2x2, 1x0, 4x1, 21x0, 3x1, 1x0, 2x2, 31x0, 2x3, 22x0, 3x3, 3x0, 2x2, 1x0, 4x1, 23x0, 3x1, 1x0, 2x2, 30x0, 2x3, 20x0, 4x3, 3x0, 2x2, 1x0, 4x1, 25x0, 3x1, 1x0, 2x2, 7x0, 2x3, 20x0, 2x3, 21x0, 3x3, 1x0, 3x2, 1x0, 4x1, 27x0, 2x1, 2x0, 2x2, 6x0, 2x3, 20x0, 1x3, 22x0, 1x3, 2x0, 2x2, 2x0, 4x1, 28x0, 3x1, 2x0, 2x2, 6x0, 1x3, 19x0, 2x3, 23x0, 3x2, 2x0, 3x1, 31x0, 4x1, 1x0, 2x2, 26x0, 2x3, 21x0, 2x2, 2x0, 3x1, 35x0, 3x1, 1x0, 3x2, 23x0, 3x3, 19x0, 3x2, 2x0, 4x1, 35x0, 4x1, 2x0, 2x2, 20x0, 6x3, 17x0, 2x2, 2x0, 5x1, 38x0, 3x1, 2x0, 2x2, 1x0, 1x3, 17x0, 6x3, 15x0, 3x2, 2x0, 5x1, 40x0, 4x1, 1x0, 3x2, 17x0, 6x3, 13x0, 3x2, 2x0, 5x1, 42x0, 5x1, 1x0, 1x3, 3x2, 15x0, 6x3, 11x0, 3x2, 2x0, 5x1, 46x0, 5x1, 2x0, 3x2, 13x0, 6x3, 9x0, 3x2, 2x0, 5x1, 50x0, 5x1, 2x0, 3x2, 11x0, 6x3, 6x0, 4x2, 2x0, 5x1, 54x0, 5x1, 2x0, 4x2, 8x0, 6x3, 3x0, 4x2, 3x0, 5x1, 56x0, 7x1, 3x0, 6x2, 3x0, 6x3, 4x2, 4x0, 5x1, 62x0, 6x1, 5x0, 4x2, 6x3, 4x0, 7x1, 65x0, 10x1, 4x0, 6x3, 9x1, 69x0, 12x1, 6x3, 6x1, 76x0, 2x1, 1x0, 5x1, 6x3, 2x1, 88x0, 6x3, 90x0, 6x3, 90x0, 6x3, 90x0, 6x3, 45x0)",
+                "objects": "(5607x0, 1x4, 16x0, 1x4, 86x0, 1x5, 2x0, 1x5, 96x0, 1x5, 89x0, 1x6, 86x0, 1x4, 11x0, 1x7, 10x0, 1x4, 87x0, 1x6, 89x0, 1x6, 96x0, 1x5, 2x0, 1x5, 85x0, 1x4, 16x0, 1x4, 1427x0, 1x8, 6x0, 1x8, 951x0, 1x9, 8x0, 1x9, 427x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "upturned_dirt"},
+                    {"tile": "w_wall"},
+                    {"tile": "dirt"},
+                    {"tile": "standing_stone"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "campfire"},
+                    {"tile": "brazier"},
+                    {"tile": "skull_pike"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [30, 46],
+                            [38, 34],
+                            [44, 56],
+                            [46, 62],
+                            [48, 60],
+                            [48, 64],
+                            [50, 63],
+                            [52, 57],
+                            [66, 46]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian_warrior",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [44, 86],
+                            [45, 78],
+                            [50, 78],
+                            [51, 86]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [96, 96],
+        "type": "clan_village",
+        "feature_spawns": [
+            {
+                "pool": "clan_halls",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [33, 38],
+                        "size": [29, 13],
+                        "facing": "south"
+                    }
+                ]
+            },
+            {
+                "pool": "clan_longhouses",
+                "chance": 1.0,
+                "unique": false,
+                "areas": [
+                    {
+                        "origin": [19, 23],
+                        "size": [17, 7],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [40, 12],
+                        "size": [17, 7],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [61, 23],
+                        "size": [17, 7],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [15, 37],
+                        "size": [7, 17],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [74, 37],
+                        "size": [7, 17],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [17, 60],
+                        "size": [17, 7],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [62, 60],
+                        "size": [17, 7],
+                        "facing": "north"
+                    }
+                ]
+            },
+            {
+                "pool": "clan_yards",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [28, 69],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [56, 69],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [41, 22],
+                        "size": [12, 12],
+                        "facing": "south"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "clan_village_2",
+        "levels": {
+            "0": {
+                "blueprint": "(419x0, 1x1, 2x0, 3x1, 1x0, 3x1, 2x0, 1x1, 1x0, 1x1, 1x0, 3x1, 1x0, 1x1, 3x0, 1x1, 65x0, 38x1, 54x0, 46x1, 47x0, 10x1, 17x0, 4x2, 11x0, 9x1, 43x0, 7x1, 5x0, 32x3, 5x0, 7x1, 39x0, 5x1, 3x0, 6x3, 18x0, 1x2, 11x0, 6x3, 3x0, 6x1, 35x0, 4x1, 3x0, 4x3, 40x0, 4x3, 3x0, 4x1, 33x0, 3x1, 2x0, 4x3, 46x0, 4x3, 2x0, 4x1, 29x0, 4x1, 2x0, 2x3, 52x0, 2x3, 2x0, 4x1, 26x0, 5x1, 1x0, 3x3, 54x0, 3x3, 1x0, 4x1, 25x0, 3x1, 2x0, 2x3, 58x0, 2x3, 2x0, 3x1, 24x0, 2x1, 2x0, 2x3, 60x0, 2x3, 2x0, 2x1, 23x0, 3x1, 1x0, 2x3, 62x0, 2x3, 1x0, 4x1, 19x0, 4x1, 1x0, 2x3, 64x0, 2x3, 1x0, 4x1, 18x0, 3x1, 1x0, 2x3, 66x0, 2x3, 1x0, 3x1, 17x0, 3x1, 2x0, 1x3, 68x0, 1x3, 2x0, 2x1, 17x0, 3x1, 1x0, 2x3, 68x0, 2x3, 1x0, 2x1, 17x0, 2x1, 1x0, 2x3, 70x0, 2x3, 1x0, 3x1, 14x0, 3x1, 1x0, 1x3, 72x0, 1x3, 1x0, 3x1, 14x0, 3x1, 1x0, 1x3, 72x0, 1x3, 1x0, 3x1, 13x0, 3x1, 1x0, 2x3, 72x0, 2x3, 1x0, 2x1, 13x0, 3x1, 1x0, 1x3, 73x0, 1x2, 1x3, 1x0, 3x1, 12x0, 3x1, 1x0, 1x3, 14x0, 5x2, 5x0, 3x2, 3x0, 2x2, 1x0, 1x2, 2x0, 2x2, 1x0, 5x2, 1x0, 7x2, 1x0, 7x2, 12x0, 2x2, 1x3, 1x2, 2x1, 13x0, 2x1, 1x0, 2x3, 13x0, 48x2, 11x0, 2x2, 2x3, 1x0, 2x1, 12x0, 2x1, 1x0, 1x3, 14x0, 5x2, 1x0, 1x2, 1x0, 1x2, 1x0, 1x2, 1x0, 1x2, 1x0, 1x2, 1x0, 2x2, 1x0, 1x2, 1x0, 5x2, 1x0, 1x2, 1x0, 1x2, 2x0, 2x2, 1x0, 2x2, 1x0, 1x2, 2x0, 7x2, 11x0, 1x2, 2x0, 1x3, 1x0, 3x1, 10x0, 3x1, 1x0, 1x3, 14x0, 3x2, 20x0, 3x2, 19x0, 2x2, 15x0, 1x3, 1x0, 3x1, 11x0, 2x1, 1x0, 1x3, 14x0, 2x2, 21x0, 2x2, 20x0, 4x2, 13x0, 1x3, 1x0, 3x1, 10x0, 3x1, 1x0, 1x3, 14x0, 2x2, 22x0, 2x2, 20x0, 3x2, 13x0, 1x3, 1x0, 3x1, 10x0, 2x1, 1x0, 2x3, 14x0, 3x2, 21x0, 1x2, 20x0, 2x2, 1x0, 1x2, 13x0, 2x3, 1x0, 2x1, 10x0, 2x1, 1x0, 1x3, 14x0, 1x2, 1x0, 2x2, 20x0, 3x2, 19x0, 2x2, 1x0, 1x2, 14x0, 1x3, 1x0, 2x1, 10x0, 2x1, 1x0, 1x3, 14x0, 3x2, 21x0, 3x2, 19x0, 3x2, 15x0, 1x3, 1x0, 2x1, 10x0, 2x1, 1x0, 1x3, 14x0, 4x2, 20x0, 3x2, 19x0, 3x2, 15x0, 1x3, 1x0, 3x1, 9x0, 2x1, 1x0, 1x3, 15x0, 3x2, 21x0, 2x2, 20x0, 2x2, 15x0, 1x3, 1x0, 3x1, 9x0, 2x1, 1x0, 1x3, 15x0, 3x2, 20x0, 2x2, 21x0, 1x2, 16x0, 1x3, 1x0, 2x1, 10x0, 2x1, 1x0, 1x3, 15x0, 3x2, 21x0, 4x2, 18x0, 2x2, 15x0, 1x3, 1x0, 2x1, 9x0, 3x1, 1x0, 1x3, 15x0, 2x2, 21x0, 3x2, 1x0, 3x2, 15x0, 3x2, 15x0, 1x3, 1x0, 3x1, 9x0, 2x1, 1x0, 1x3, 15x0, 3x2, 17x0, 8x2, 18x0, 2x2, 15x0, 1x3, 1x0, 2x1, 9x0, 3x1, 1x0, 1x3, 16x0, 1x2, 17x0, 11x2, 15x0, 5x2, 13x0, 1x3, 1x0, 3x1, 8x0, 3x1, 1x0, 1x3, 16x0, 2x2, 17x0, 10x2, 16x0, 4x2, 13x0, 1x3, 1x0, 3x1, 8x0, 3x1, 1x0, 1x3, 15x0, 3x2, 14x0, 1x2, 1x0, 11x2, 15x0, 3x2, 15x0, 1x3, 1x0, 3x1, 8x0, 3x1, 1x0, 1x3, 15x0, 3x2, 16x0, 13x2, 13x0, 2x2, 16x0, 1x3, 1x0, 3x1, 8x0, 3x1, 1x0, 1x3, 16x0, 5x2, 1x0, 1x2, 4x0, 2x2, 3x0, 16x2, 2x0, 1x2, 1x0, 1x2, 2x0, 4x2, 1x0, 2x2, 16x0, 1x3, 1x0, 3x1, 8x0, 3x1, 1x0, 1x3, 15x0, 48x2, 15x0, 1x3, 1x0, 2x1, 10x0, 2x1, 1x0, 1x3, 15x0, 4x2, 2x0, 1x2, 2x0, 4x2, 2x0, 18x2, 2x0, 1x2, 3x0, 3x2, 2x0, 1x2, 1x0, 2x2, 15x0, 1x3, 1x0, 3x1, 9x0, 2x1, 1x0, 1x3, 15x0, 2x2, 16x0, 14x2, 14x0, 2x2, 15x0, 1x3, 1x0, 3x1, 8x0, 3x1, 1x0, 1x3, 16x0, 2x2, 14x0, 14x2, 9x0, 2x2, 3x0, 2x2, 16x0, 1x3, 1x0, 2x1, 9x0, 3x1, 1x0, 1x3, 16x0, 2x2, 16x0, 10x2, 16x0, 3x2, 15x0, 1x3, 1x0, 2x1, 9x0, 3x1, 1x0, 1x3, 16x0, 2x2, 15x0, 12x2, 16x0, 1x2, 16x0, 1x3, 1x0, 2x1, 10x0, 2x1, 1x0, 1x3, 15x0, 3x2, 18x0, 1x2, 1x0, 3x2, 19x0, 3x2, 15x0, 1x3, 1x0, 3x1, 8x0, 3x1, 1x0, 1x3, 15x0, 3x2, 18x0, 6x2, 19x0, 2x2, 15x0, 1x3, 1x0, 3x1, 8x0, 3x1, 1x0, 1x3, 15x0, 3x2, 18x0, 1x2, 1x0, 3x2, 19x0, 3x2, 15x0, 1x3, 1x0, 2x1, 10x0, 2x1, 1x0, 1x3, 15x0, 2x2, 22x0, 1x2, 20x0, 2x2, 16x0, 1x3, 1x0, 3x1, 8x0, 3x1, 1x0, 1x3, 15x0, 2x2, 21x0, 3x2, 20x0, 1x2, 16x0, 1x3, 1x0, 3x1, 8x0, 3x1, 1x0, 1x3, 15x0, 2x2, 21x0, 3x2, 20x0, 1x2, 16x0, 1x3, 1x0, 3x1, 9x0, 2x1, 1x0, 1x3, 16x0, 1x2, 15x0, 1x2, 5x0, 2x2, 20x0, 2x2, 16x0, 1x3, 1x0, 3x1, 9x0, 2x1, 1x0, 1x3, 15x0, 3x2, 13x0, 1x2, 6x0, 3x2, 19x0, 3x2, 15x0, 1x3, 1x0, 2x1, 10x0, 2x1, 1x0, 1x3, 15x0, 3x2, 13x0, 3x2, 4x0, 3x2, 20x0, 2x2, 15x0, 1x3, 1x0, 2x1, 10x0, 2x1, 1x0, 1x3, 15x0, 2x2, 14x0, 2x2, 5x0, 2x2, 21x0, 2x2, 15x0, 1x3, 1x0, 2x1, 10x0, 2x1, 1x0, 1x3, 15x0, 3x2, 21x0, 2x2, 19x0, 3x2, 4x0, 2x2, 7x0, 1x2, 1x0, 1x3, 1x0, 2x1, 11x0, 1x1, 1x0, 2x3, 15x0, 2x2, 20x0, 3x2, 20x0, 1x2, 6x0, 2x2, 5x0, 2x2, 2x3, 1x0, 2x1, 10x0, 3x1, 1x0, 1x3, 14x0, 3x2, 3x0, 1x2, 1x0, 3x2, 1x0, 8x2, 2x0, 6x2, 1x0, 3x2, 1x0, 1x2, 2x0, 2x2, 1x0, 5x2, 1x0, 2x2, 5x0, 3x2, 7x0, 1x3, 1x0, 3x1, 10x0, 3x1, 1x0, 1x3, 14x0, 48x2, 14x0, 1x3, 1x0, 3x1, 11x0, 2x1, 1x0, 1x3, 15x0, 3x2, 5x0, 2x2, 5x0, 1x2, 1x0, 3x2, 3x0, 2x2, 1x0, 5x2, 2x0, 7x2, 1x0, 2x2, 1x0, 2x2, 15x0, 1x3, 1x2, 3x1, 10x0, 3x1, 1x0, 1x3, 37x0, 2x2, 37x0, 1x3, 1x2, 2x1, 12x0, 2x1, 1x0, 2x3, 36x0, 2x2, 36x0, 2x3, 1x0, 2x1, 12x0, 3x1, 1x0, 1x3, 36x0, 3x2, 35x0, 1x3, 1x0, 3x1, 13x0, 2x1, 1x0, 1x3, 37x0, 1x2, 36x0, 1x3, 1x0, 3x1, 13x0, 2x1, 1x0, 2x3, 35x0, 3x2, 7x0, 2x2, 25x0, 2x3, 1x0, 2x1, 14x0, 3x1, 1x0, 1x3, 35x0, 2x2, 8x0, 2x2, 25x0, 1x3, 1x0, 3x1, 15x0, 2x1, 1x0, 1x3, 36x0, 2x2, 8x0, 1x2, 25x0, 1x3, 1x0, 3x1, 15x0, 2x1, 1x0, 2x3, 6x0, 1x2, 27x0, 2x2, 3x0, 1x2, 30x0, 2x3, 1x0, 2x1, 16x0, 3x1, 1x0, 2x3, 5x0, 5x2, 24x0, 2x2, 2x0, 3x2, 27x0, 2x3, 1x0, 2x1, 18x0, 2x1, 2x0, 1x3, 6x0, 3x2, 24x0, 3x2, 1x0, 3x2, 28x0, 1x3, 2x0, 2x1, 19x0, 2x1, 1x0, 2x3, 1x0, 2x2, 29x0, 2x2, 2x0, 3x2, 27x0, 2x3, 1x0, 3x1, 19x0, 3x1, 1x0, 2x3, 2x2, 30x0, 2x2, 30x0, 2x3, 1x0, 3x1, 21x0, 3x1, 1x0, 2x3, 3x2, 27x0, 3x2, 29x0, 2x3, 1x0, 4x1, 21x0, 3x1, 2x0, 2x3, 1x2, 26x0, 6x2, 27x0, 2x3, 2x0, 3x1, 23x0, 3x1, 2x0, 2x3, 26x0, 6x2, 26x0, 2x3, 2x0, 3x1, 25x0, 4x1, 1x0, 3x3, 24x0, 6x2, 24x0, 3x3, 1x0, 4x1, 26x0, 5x1, 2x0, 2x3, 23x0, 6x2, 23x0, 2x3, 2x0, 4x1, 30x0, 3x1, 2x0, 4x3, 20x0, 6x2, 20x0, 4x3, 2x0, 4x1, 32x0, 4x1, 3x0, 4x3, 17x0, 6x2, 17x0, 4x3, 3x0, 4x1, 35x0, 6x1, 3x0, 6x3, 12x0, 6x2, 12x0, 6x3, 3x0, 6x1, 39x0, 6x1, 5x0, 13x3, 6x2, 13x3, 5x0, 6x1, 1x0, 1x1, 41x0, 10x1, 13x0, 6x2, 13x0, 9x1, 49x0, 19x1, 6x2, 19x1, 53x0, 1x1, 1x0, 16x1, 6x2, 15x1, 68x0, 1x1, 1x0, 2x1, 1x0, 1x1, 1x0, 6x2, 3x1, 4x0, 1x1, 1x0, 1x1, 80x0, 6x2, 90x0, 6x2, 90x0, 6x2, 90x0, 6x2, 45x0)",
+                "objects": "(3689x0, 1x4, 12x0, 1x4, 472x0, 1x5, 2x0, 1x5, 96x0, 1x5, 89x0, 1x6, 93x0, 1x4, 4x0, 1x7, 3x0, 1x4, 94x0, 1x6, 89x0, 1x6, 96x0, 1x5, 2x0, 1x5, 471x0, 1x4, 12x0, 1x4, 2581x0, 1x8, 6x0, 1x8, 951x0, 1x9, 8x0, 1x9, 427x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "upturned_dirt"},
+                    {"tile": "dirt"},
+                    {"tile": "w_wall"},
+                    {"tile": "standing_stone"},
+                    {"tile": "chair"},
+                    {"tile": "fallen_log"},
+                    {"tile": "campfire"},
+                    {"tile": "brazier"},
+                    {"tile": "skull_pike"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [30, 46],
+                            [45, 34],
+                            [46, 46],
+                            [48, 44],
+                            [48, 48],
+                            [48, 66],
+                            [50, 47],
+                            [51, 58],
+                            [64, 46]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian_warrior",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [44, 86],
+                            [45, 78],
+                            [50, 78],
+                            [51, 86]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [96, 96],
+        "type": "clan_village",
+        "feature_spawns": [
+            {
+                "pool": "clan_halls",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [33, 12],
+                        "size": [29, 13],
+                        "facing": "south"
+                    }
+                ]
+            },
+            {
+                "pool": "clan_longhouses",
+                "chance": 1.0,
+                "unique": false,
+                "areas": [
+                    {
+                        "origin": [16, 22],
+                        "size": [7, 17],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [16, 45],
+                        "size": [7, 17],
+                        "facing": "east"
+                    },
+                    {
+                        "origin": [73, 22],
+                        "size": [7, 17],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [73, 45],
+                        "size": [7, 17],
+                        "facing": "west"
+                    },
+                    {
+                        "origin": [20, 68],
+                        "size": [17, 7],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [59, 68],
+                        "size": [17, 7],
+                        "facing": "north"
+                    }
+                ]
+            },
+            {
+                "pool": "clan_yards",
+                "chance": 1.0,
+                "unique": true,
+                "areas": [
+                    {
+                        "origin": [28, 30],
+                        "size": [12, 12],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [56, 30],
+                        "size": [12, 12],
+                        "facing": "south"
+                    },
+                    {
+                        "origin": [28, 50],
+                        "size": [12, 12],
+                        "facing": "north"
+                    },
+                    {
+                        "origin": [56, 50],
+                        "size": [12, 12],
+                        "facing": "north"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "clan_hall_1",
+        "levels": {
+            "0": {
+                "blueprint": "(30x0, 27x1, 2x0, 27x1, 2x0, 27x1, 2x0, 27x1, 2x0, 3x2, 24x1, 2x0, 1x1, 2x2, 24x1, 2x0, 3x2, 24x1, 2x0, 27x1, 2x0, 27x1, 2x0, 27x1, 2x0, 27x1, 5x0, 1x3, 4x0, 1x3, 4x0, 2x4, 4x0, 1x3, 4x0, 1x3, 3x0)",
+                "objects": "(30x5, 1x6, 1x5, 1x7, 1x5, 1x8, 17x5, 1x8, 1x5, 1x7, 1x5, 1x6, 4x5, 6x9, 1x5, 6x9, 1x5, 6x9, 9x5, 6x10, 1x5, 6x10, 1x5, 6x10, 3x5, 1x11, 61x5, 1x12, 3x5, 1x13, 4x5, 1x13, 5x5, 1x13, 4x5, 1x13, 68x5, 6x10, 1x5, 6x10, 1x5, 6x10, 2x5, 2x14, 5x5, 6x9, 1x5, 6x9, 1x5, 6x9, 2x5, 1x15, 4x5, 1x6, 1x5, 1x16, 1x5, 1x16, 17x5, 1x17, 1x5, 1x17, 1x5, 1x17, 30x5)",
+                "palette": [
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile": "carpet_red"},
+                    {"tile_group": "window"},
+                    {"tile": "w_door_c"},
+                    {"tile": "void"},
+                    {"tile": "chest"},
+                    {"tile": "barrel_wine"},
+                    {"tile": "shelf_small"},
+                    {"tile": "chair"},
+                    {"tile": "table"},
+                    {"tile": "bookcase"},
+                    {"tile": "throne"},
+                    {"tile": "brazier"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "fireplace"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "barrel"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "valuables_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [1, 1],
+                            [1, 11],
+                            [27, 1]
+                        ]
+                    },
+                    {
+                        "loot_table": "drink_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [3, 1],
+                            [23, 11],
+                            [25, 1],
+                            [25, 11],
+                            [27, 11]
+                        ]
+                    },
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [5, 1],
+                            [23, 1]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian_warrior",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [3, 8],
+                            [11, 4]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [9, 8],
+                            [20, 4],
+                            [25, 6]
+                        ]
+                    },
+                    {
+                        "loot_table": "weapons_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [3, 11],
+                            [5, 11]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [29, 13],
+        "type": "feature"
+    },
+    {
+        "id": "clan_hall_2",
+        "levels": {
+            "0": {
+                "blueprint": "(30x0, 4x1, 1x0, 3x1, 3x2, 1x1, 3x2, 6x1, 1x0, 5x1, 2x0, 4x1, 1x0, 3x1, 7x2, 6x1, 1x0, 5x1, 2x0, 4x1, 1x0, 16x1, 1x0, 5x1, 2x0, 4x1, 1x3, 16x1, 1x3, 5x1, 7x0, 16x1, 7x0, 5x4, 1x0, 16x1, 1x0, 11x4, 1x0, 16x1, 1x0, 11x4, 1x0, 16x1, 1x0, 11x4, 1x5, 16x1, 1x5, 11x4, 1x0, 16x1, 1x0, 11x4, 1x0, 16x1, 1x0, 11x4, 8x0, 2x3, 8x0, 6x4)",
+                "objects": "(30x4, 1x6, 1x4, 1x6, 1x7, 7x4, 1x8, 6x4, 1x9, 1x4, 1x9, 1x4, 1x10, 1x4, 3x11, 2x4, 1x6, 1x4, 1x6, 19x4, 1x10, 3x4, 1x12, 28x4, 1x12, 2x4, 1x13, 6x4, 1x14, 8x4, 1x14, 6x4, 2x15, 1x4, 1x16, 37x4, 4x17, 5x4, 4x17, 16x4, 4x17, 2x4, 1x14, 2x4, 4x17, 16x4, 4x18, 5x4, 4x18, 45x4, 4x17, 5x4, 4x17, 16x4, 4x18, 5x4, 4x18, 38x4)",
+                "palette": [
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile": "carpet_red"},
+                    {"tile": "w_door_c"},
+                    {"tile": "void"},
+                    {"tile_group": "window"},
+                    {"tile": "bed"},
+                    {"tile": "dresser"},
+                    {"tile": "throne"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "w_crate"},
+                    {"tile": "barrel"},
+                    {"tile": "shelf_small"},
+                    {"tile": "chest"},
+                    {"tile": "brazier"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "fireplace"},
+                    {"tile": "table"},
+                    {"tile": "chair"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [23, 1],
+                            [23, 2]
+                        ]
+                    },
+                    {
+                        "loot_table": "drink_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [25, 1],
+                            [26, 1],
+                            [27, 1]
+                        ]
+                    },
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [27, 2],
+                            [27, 3]
+                        ]
+                    },
+                    {
+                        "loot_table": "valuables_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [1, 4]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian_warrior",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [13, 4],
+                            [13, 11]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [14, 9],
+                            [21, 10]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [29, 13],
+        "type": "feature"
+    },
+    {
+        "id": "clan_longhouse_1",
+        "levels": {
+            "0": {
+                "blueprint": "(18x0, 15x1, 2x0, 15x1, 2x0, 15x1, 2x0, 15x1, 2x0, 15x1, 4x0, 1x2, 4x0, 1x3, 4x0, 1x2, 3x0)",
+                "objects": "(18x4, 2x5, 1x4, 2x5, 1x4, 2x5, 1x4, 2x5, 1x4, 1x6, 1x4, 1x7, 24x4, 1x8, 3x4, 1x8, 24x4, 1x9, 1x10, 1x4, 1x6, 2x4, 1x11, 1x12, 1x11, 3x4, 1x13, 1x4, 1x14, 18x4)",
+                "palette": [
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile_group": "window"},
+                    {"tile": "w_door_c"},
+                    {"tile": "void"},
+                    {"tile": "bed"},
+                    {"tile": "w_crate"},
+                    {"tile": "chest"},
+                    {"tile": "brazier"},
+                    {"tile": "shelf_small"},
+                    {"tile": "barrel"},
+                    {"tile": "chair"},
+                    {"tile": "table"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "fireplace"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [4, 5],
+                            [13, 1]
+                        ]
+                    },
+                    {
+                        "loot_table": "personal_effects_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [15, 1]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [3, 3],
+                            [13, 3]
+                        ]
+                    },
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [1, 5]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [17, 7],
+        "type": "feature"
+    },
+    {
+        "id": "clan_longhouse_2",
+        "levels": {
+            "0": {
+                "blueprint": "(18x0, 5x1, 1x0, 9x1, 2x0, 5x1, 1x0, 9x1, 2x0, 5x1, 1x2, 9x1, 2x0, 5x1, 1x0, 9x1, 2x0, 5x1, 1x0, 9x1, 4x0, 1x3, 4x0, 1x2, 4x0, 1x3, 3x0)",
+                "objects": "(18x4, 1x5, 1x4, 1x5, 1x4, 1x5, 2x4, 1x6, 1x4, 2x7, 1x4, 1x8, 2x9, 2x4, 1x5, 1x4, 1x5, 1x4, 1x5, 9x4, 1x8, 11x4, 1x10, 24x4, 1x11, 1x4, 1x12, 1x4, 1x13, 1x4, 1x14, 1x15, 1x14, 2x4, 1x14, 1x15, 1x14, 1x16, 18x4)",
+                "palette": [
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile_group": "window"},
+                    {"tile": "void"},
+                    {"tile": "bed"},
+                    {"tile": "fireplace"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "shelf_small"},
+                    {"tile": "barrel"},
+                    {"tile": "brazier"},
+                    {"tile": "chest"},
+                    {"tile": "dresser"},
+                    {"tile": "wardrobe"},
+                    {"tile": "chair"},
+                    {"tile": "table"},
+                    {"tile": "w_crate"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [13, 1],
+                            [15, 2]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [12, 3]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian_warrior",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [2, 4]
+                        ]
+                    },
+                    {
+                        "loot_table": "personal_effects_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [1, 5]
+                        ]
+                    },
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [15, 5]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [17, 7],
+        "type": "feature"
+    },
+    {
+        "id": "clan_longhouse_3",
+        "levels": {
+            "0": {
+                "blueprint": "(18x0, 6x1, 1x0, 8x1, 2x0, 6x1, 1x0, 8x1, 2x0, 6x1, 1x2, 8x1, 2x0, 6x1, 1x0, 6x1, 2x3, 2x0, 6x1, 1x0, 4x1, 4x3, 4x0, 1x4, 2x0, 1x2, 4x0, 1x2, 5x0)",
+                "objects": "(18x5, 2x6, 1x5, 2x6, 2x5, 2x7, 1x5, 1x7, 1x5, 3x8, 14x5, 3x8, 2x5, 1x9, 3x5, 1x10, 9x5, 1x8, 19x5, 1x11, 1x5, 1x12, 1x13, 1x12, 2x5, 1x14, 1x5, 1x14, 23x5)",
+                "palette": [
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile_group": "window"},
+                    {"tile": "void"},
+                    {"tile": "bed"},
+                    {"tile": "w_crate"},
+                    {"tile": "haybale"},
+                    {"tile": "chest"},
+                    {"tile": "brazier"},
+                    {"tile": "shelf_small"},
+                    {"tile": "chair"},
+                    {"tile": "table"},
+                    {"tile": "barrel"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "storage_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [8, 1],
+                            [9, 1],
+                            [11, 1]
+                        ]
+                    },
+                    {
+                        "loot_table": "personal_effects_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [1, 3]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [3, 3]
+                        ]
+                    },
+                    {
+                        "entity": "sheep",
+                        "faction": "livestock",
+                        "job": "animal",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [10, 4]
+                        ]
+                    },
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [1, 5]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [17, 7],
+        "type": "feature"
+    },
+    {
+        "id": "clan_smithy",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 10x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 1x1, 8x2, 1x1, 2x0, 10x2, 2x0, 10x2, 3x0, 8x2, 4x0, 1x2, 1x0, 4x2, 1x0, 1x2, 7x0, 2x2, 5x0)",
+                "objects": "(14x0, 2x3, 1x0, 1x4, 1x0, 2x5, 1x6, 18x0, 1x7, 16x0, 1x8, 5x0, 1x9, 4x0, 1x8, 16x0, 1x10, 8x0, 1x10, 15x0, 1x5, 6x0, 1x11, 4x0, 1x5, 6x0, 1x11, 14x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_wall"},
+                    {"tile": "dirt"},
+                    {"tile": "furnace"},
+                    {"tile": "shelf_small"},
+                    {"tile": "w_crate"},
+                    {"tile": "barrel"},
+                    {"tile": "anvil"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "table"},
+                    {"tile": "palisade"},
+                    {"tile": "boulder"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "tools_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [5, 1]
+                        ]
+                    },
+                    {
+                        "loot_table": "blacksmith_supplies",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [2, 9],
+                            [2, 10],
+                            [7, 1],
+                            [8, 1]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [6, 4]
+                        ]
+                    },
+                    {
+                        "loot_table": "weapons_common",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [8, 5],
+                            [9, 4]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "clan_smokehouse",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 7x1, 5x0, 1x1, 5x2, 1x1, 5x0, 1x1, 5x2, 1x1, 5x0, 1x1, 5x2, 1x1, 5x0, 1x1, 5x2, 1x1, 5x0, 1x1, 5x2, 1x1, 5x0, 3x1, 1x3, 3x1, 7x0, 3x4, 9x0, 3x4, 9x0, 4x4, 9x0, 3x4, 17x0)",
+                "objects": "(14x0, 1x5, 1x0, 2x6, 1x7, 3x0, 1x8, 16x0, 1x9, 1x0, 1x9, 4x0, 1x8, 15x0, 1x5, 1x0, 1x7, 1x0, 1x10, 3x0, 1x8, 27x0, 1x8, 4x0, 1x8, 1x0, 1x8, 16x0, 1x8, 6x0, 1x11, 14x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "w_crate"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "barrel"},
+                    {"tile": "drying_rack"},
+                    {"tile": "brazier"},
+                    {"tile": "shelf_small"},
+                    {"tile": "haybale"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "food_preserved",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [2, 1],
+                            [2, 5]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [5, 4]
+                        ]
+                    },
+                    {
+                        "loot_table": "cooking_items",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [6, 5]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "clan_pen",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 10x1, 2x0, 7x1, 2x2, 1x1, 2x0, 7x1, 2x2, 1x1, 2x0, 10x1, 6x0, 2x1, 7x0, 1x1, 2x0, 2x1, 2x0, 1x1, 14x0)",
+                "objects": "(1x0, 10x3, 2x0, 1x3, 2x4, 6x0, 1x3, 2x0, 1x3, 1x4, 7x0, 1x3, 2x0, 1x3, 8x0, 1x3, 2x0, 1x3, 8x0, 1x3, 2x0, 1x3, 8x0, 1x3, 2x0, 1x3, 8x0, 1x3, 2x0, 1x3, 8x0, 1x3, 2x0, 5x3, 1x5, 4x3, 15x0, 1x6, 6x0, 1x4, 14x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "water"},
+                    {"tile": "w_fence"},
+                    {"tile": "haybale"},
+                    {"tile": "w_gate"},
+                    {"tile": "barrel"}
+                ],
+                "rules": [
+                    {
+                        "entity": "sheep",
+                        "faction": "livestock",
+                        "job": "animal",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [4, 2],
+                            [6, 7]
+                        ]
+                    },
+                    {
+                        "entity": "cow",
+                        "faction": "livestock",
+                        "job": "animal",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [7, 3]
+                        ]
+                    },
+                    {
+                        "entity": "pig",
+                        "faction": "livestock",
+                        "job": "animal",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [4, 5]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "clan_ring",
+        "levels": {
+            "0": {
+                "blueprint": "(5x0, 1x1, 9x0, 6x1, 5x0, 8x1, 4x0, 8x1, 4x0, 8x1, 3x0, 10x1, 3x0, 8x1, 4x0, 8x1, 4x0, 8x1, 5x0, 6x1, 8x0, 2x1, 17x0)",
+                "objects": "(5x0, 1x2, 20x0, 1x2, 6x0, 1x2, 27x0, 1x2, 8x0, 1x2, 27x0, 1x2, 6x0, 1x2, 38x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "dirt"},
+                    {"tile": "standing_stone"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "barbarian_warrior",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [7, 5]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    },
+    {
+        "id": "clan_plots",
+        "levels": {
+            "0": {
+                "blueprint": "(26x0, 8x1, 4x0, 8x1, 4x0, 8x1, 4x0, 8x1, 4x0, 4x1, 1x2, 3x1, 4x0, 8x1, 4x0, 8x1, 7x0, 2x2, 10x0, 2x2, 17x0)",
+                "objects": "(13x0, 10x3, 2x0, 1x3, 8x4, 1x3, 2x0, 1x3, 8x0, 1x3, 2x0, 1x3, 8x5, 1x3, 2x0, 1x3, 8x0, 1x3, 2x0, 1x3, 4x4, 1x0, 3x4, 1x3, 2x0, 1x3, 8x0, 1x3, 2x0, 1x3, 8x5, 1x3, 2x0, 4x3, 2x0, 4x3, 3x0, 1x6, 21x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "tilled_soil"},
+                    {"tile": "dirt"},
+                    {"tile": "w_fence"},
+                    {"tile": "crop_cabbage"},
+                    {"tile": "crop_grow"},
+                    {"tile": "barrel"}
+                ],
+                "rules": [
+                    {
+                        "entity": "human",
+                        "job": "barbarian",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [6, 6]
+                        ]
+                    }
+                ]
+            }
+        },
+        "size": [12, 12],
+        "type": "feature"
+    }
+]

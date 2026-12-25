@@ -18,6 +18,7 @@
 #include "entities/entity_factory.h"
 #include "world/traversal_rules.h"
 #include "data/job_db.h"
+#include "data/loot_set_db.h"
 #include "components/locomotion.h"
 #include "components/social_profile.h"
 #include <godot_cpp/variant/utility_functions.hpp>
@@ -88,6 +89,7 @@ void GameWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_cell", "x", "y"), &GameWorld::get_cell);
     ClassDB::bind_method(D_METHOD("set_cell", "x", "y", "packed"), &GameWorld::set_cell);
     ClassDB::bind_method(D_METHOD("clear_object", "x", "y"), &GameWorld::clear_object);
+    ClassDB::bind_method(D_METHOD("get_furniture_loot", "area", "loot_set"), &GameWorld::get_furniture_loot);
     ClassDB::bind_method(D_METHOD("fill_tiles", "x", "y", "tile_id", "player_pos", "mask", "invert_mask", "contiguous", "layer"), &GameWorld::fill_tiles, DEFVAL(Rect2i()), DEFVAL(false), DEFVAL(true), DEFVAL(LAYER_TILE));
     ClassDB::bind_method(D_METHOD("clear_cache", "layer"), &GameWorld::clear_cache, DEFVAL(LAYER_TILE));
     ClassDB::bind_method(D_METHOD("clear_all_caches"), &GameWorld::clear_all_caches);
@@ -500,6 +502,21 @@ void GameWorld::set_cell(int x, int y, int64_t p_packed) {
 
 void GameWorld::clear_object(int x, int y) {
     bubble.set_cell(x, y, TileCell{bubble.query_cell(x, y).ground});
+}
+
+Dictionary GameWorld::get_furniture_loot(const Rect2i& p_area, const String& p_loot_set) {
+    Dictionary found;
+    const LootSetDb* loot_sets = LootSetDb::get_singleton();
+    const IdRegistry* registry = IdRegistry::get_singleton();
+    if (!loot_sets || !registry) return found;
+    for (int y = p_area.position.y; y < p_area.get_end().y; y++) {
+        for (int x = p_area.position.x; x < p_area.get_end().x; x++) {
+            const uint16_t object = bubble.query_cell(x, y).object;
+            const uint16_t table = object != 0 ? loot_sets->get_loot_table(String(), p_loot_set, object) : 0;
+            if (table != 0) found[Vector2i(x, y)] = registry->get_string(table);
+        }
+    }
+    return found;
 }
 
 void GameWorld::fill_tiles(int x, int y, const String& tile_id, const Vector2i& player_pos, const Rect2i& mask, bool invert_mask, bool contiguous, BubbleLayer p_layer) {
@@ -1802,7 +1819,7 @@ Color GameWorld::debug_npc_mark(uint32_t entity_id) {
     if (job == "guard" || job == "watchman") return GUARD;
     if (const Traveller* traveller = travellers.get(entity_id)) return traveller->passing ? PASSER : VISITOR;
     if (job == "resident" || job == "villager" || job == "noble") return RESIDENT;
-    if (job.begins_with("merchant_") || job == "tavern_worker" || job == "servant") return WORKER;
+    if (job.begins_with("merchant_") || job == "blacksmith" || job == "tavern_worker" || job == "servant" || job == "musician") return WORKER;
     return OTHER;
 }
 

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "lamp_post",
+    "name": "Lamp Post",
+    "object": true,
+    "solid": true,
+    "light": {"strength": 14},
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "glass_smashed"
+  },
+  {
+    "id": "market_cart",
+    "name": "Market Cart",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT", "HIDDEN_ITEMS"],
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "produce_pile"
+  },
+  {
+    "id": "produce_crate",
+    "name": "Crate of Produce",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT", "HIDDEN_ITEMS"],
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "produce_pile"
+  },
+  {
+    "id": "fish_crate",
+    "name": "Crate of Fish",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT", "HIDDEN_ITEMS"],
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "fish_crate_common"
+  },
+  {
+    "id": "cloth_rolls",
+    "name": "Rolls of Cloth",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT", "HIDDEN_ITEMS"],
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "cloth_rolls_common"
+  },
+  {
+    "id": "flower_pot",
+    "name": "Pot of Flowers",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "ceramic_smashed"
+  },
+  {
+    "id": "notice_board",
+    "name": "Notice Board",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT"],
+    "smash_loot_table": "wooden_furniture_small_smashed"
+  },
+  {
+    "id": "spice_sacks",
+    "name": "Sacks of Spice",
+    "object": true,
+    "solid": true,
+    "tags": ["SMASHABLE", "TRANSPARENT", "HIDDEN_ITEMS"],
+    "smash_loot_table": "wooden_furniture_small_smashed",
+    "spawn_loot_table": "spice_sacks_common"
+  }
+]

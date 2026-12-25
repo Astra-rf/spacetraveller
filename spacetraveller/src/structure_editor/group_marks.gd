@@ -38,6 +38,6 @@ func _draw_tab(corner: Vector2, color: Color, index: int, tab_size: float) -> vo
 	var right: float = corner.x + _editor.TILE_SIZE * (1 - index * TAB_SIZE)
 	var left_point := Vector2(right - tab, corner.y)
 	var low_point := Vector2(right, corner.y + tab)
-	draw_colored_polygon(PackedVector2Array([left_point, Vector2(right, corner.y), low_point]), color)
+	draw_primitive(PackedVector2Array([left_point, Vector2(right, corner.y), low_point]), PackedColorArray([color, color, color]), PackedVector2Array())
 	if tab_size == TAB_SIZE:
 		draw_line(left_point, low_point, Color.BLACK, 1.0)

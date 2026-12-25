@@ -330,7 +330,8 @@ private:
         int p_local_y,
         const Vector2i& p_source_size,
         uint8_t p_rotation,
-        uint32_t p_position_hash = 0
+        uint32_t p_position_hash = 0,
+        int p_z = 0
     ) const;
 
 public:

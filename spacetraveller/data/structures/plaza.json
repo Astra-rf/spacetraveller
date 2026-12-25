@@ -1,0 +1,783 @@
+[
+    {
+        "dungeon_room": {
+            "entrances": [
+                "north",
+                "east",
+                "south",
+                "west"
+            ]
+        },
+        "feature_spawns": [
+            {
+                "areas": [
+                    {
+                        "facing": "south",
+                        "origin": [
+                            5.0,
+                            4.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    },
+                    {
+                        "facing": "south",
+                        "origin": [
+                            15.0,
+                            5.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    },
+                    {
+                        "facing": "south",
+                        "origin": [
+                            25.0,
+                            4.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    },
+                    {
+                        "facing": "east",
+                        "origin": [
+                            5.0,
+                            10.0
+                        ],
+                        "size": [
+                            4.0,
+                            8.0
+                        ]
+                    },
+                    {
+                        "facing": "south",
+                        "origin": [
+                            13.0,
+                            12.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    }
+                ],
+                "pool": "plaza_food_stalls",
+                "unique": true
+            },
+            {
+                "areas": [
+                    {
+                        "facing": "south",
+                        "origin": [
+                            41.0,
+                            4.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    },
+                    {
+                        "facing": "south",
+                        "origin": [
+                            50.0,
+                            5.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    },
+                    {
+                        "facing": "south",
+                        "origin": [
+                            59.0,
+                            4.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    },
+                    {
+                        "facing": "west",
+                        "origin": [
+                            63.0,
+                            10.0
+                        ],
+                        "size": [
+                            4.0,
+                            8.0
+                        ]
+                    },
+                    {
+                        "facing": "south",
+                        "origin": [
+                            41.0,
+                            12.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    },
+                    {
+                        "facing": "south",
+                        "origin": [
+                            50.0,
+                            12.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    }
+                ],
+                "pool": "plaza_goods_stalls",
+                "unique": true
+            },
+            {
+                "areas": [
+                    {
+                        "facing": "east",
+                        "origin": [
+                            40.0,
+                            58.0
+                        ],
+                        "size": [
+                            4.0,
+                            8.0
+                        ]
+                    }
+                ],
+                "pool": "food_market_fruit_stall"
+            },
+            {
+                "areas": [
+                    {
+                        "facing": "west",
+                        "origin": [
+                            64.0,
+                            59.0
+                        ],
+                        "size": [
+                            4.0,
+                            8.0
+                        ]
+                    }
+                ],
+                "pool": "food_market_fish_stall"
+            },
+            {
+                "areas": [
+                    {
+                        "facing": "west",
+                        "origin": [
+                            64.0,
+                            46.0
+                        ],
+                        "size": [
+                            4.0,
+                            8.0
+                        ]
+                    }
+                ],
+                "pool": "food_market_foraging_stall"
+            },
+            {
+                "areas": [
+                    {
+                        "facing": "north",
+                        "origin": [
+                            51.0,
+                            53.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    }
+                ],
+                "pool": "equipment_market_clothing_stall"
+            },
+            {
+                "areas": [
+                    {
+                        "facing": "south",
+                        "origin": [
+                            54.0,
+                            59.0
+                        ],
+                        "size": [
+                            8.0,
+                            4.0
+                        ]
+                    }
+                ],
+                "pool": "equipment_market_weapon_stall"
+            }
+        ],
+        "id": "plaza_1",
+        "levels": {
+            "-1": {
+                "blueprint": "(3281x0, 17x1, 55x0, 1x1, 6x2, 1x1, 8x2, 1x1, 55x0, 1x1, 6x2, 1x1, 8x2, 1x1, 55x0, 1x1, 15x2, 1x1, 55x0, 1x1, 6x2, 1x1, 8x2, 1x1, 55x0, 1x1, 6x2, 9x1, 56x0, 1x1, 6x2, 1x1, 64x0, 1x1, 6x2, 1x1, 64x0, 8x1, 1319x0)",
+                "objects": "(3354x0, 2x3, 1x0, 1x3, 3x0, 2x4, 2x0, 1x4, 60x0, 1x3, 12x0, 1x5, 62x0, 1x6, 1x0, 1x7, 4x0, 1x8, 62x0, 1x9, 4x0, 1x4, 2x0, 1x10, 2x0, 1x10, 130x0, 1x11, 1x0, 1x11, 1x0, 1x6, 67x0, 2x11, 2x0, 1x6, 1x3, 1392x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "stone_brick_wall"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "w_crate"},
+                    {"tile": "chest"},
+                    {"tile": "shelf_small"},
+                    {"tile": "barrel"},
+                    {"tile": "iron_gate"},
+                    {"tile": "candelabra"},
+                    {"tile": "stairs_up"},
+                    {"tile": "display_case"},
+                    {"tile": "barrel_wine"}
+                ],
+                "rules": [
+                    {
+                        "loot_table": "valuables_common",
+                        "positions": [ [ 49, 46 ], [ 49, 49 ], [ 53, 46 ] ],
+                        "type": "spawn_loot_table"
+                    }
+                ]
+            },
+            "0": {
+                "blueprint": "(219x0, 66x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 23x0, 19x1, 22x0, 1x1, 6x0, 1x1, 22x0, 2x1, 6x0, 1x1, 3x0, 1x1, 6x0, 2x1, 21x0, 1x1, 6x0, 1x1, 21x0, 2x1, 7x0, 1x1, 3x0, 1x1, 7x0, 2x1, 20x0, 1x1, 6x0, 1x1, 20x0, 2x1, 3x0, 2x2, 2x3, 2x2, 3x4, 2x2, 2x3, 2x2, 3x0, 2x1, 19x0, 1x1, 6x0, 1x1, 19x0, 2x1, 3x0, 2x2, 4x5, 1x6, 3x7, 1x6, 4x8, 2x2, 3x0, 2x1, 18x0, 1x1, 6x0, 1x1, 1x0, 8x9, 9x0, 2x1, 3x0, 2x2, 5x5, 1x6, 3x7, 1x6, 5x8, 2x2, 3x0, 2x1, 6x0, 10x10, 1x0, 1x1, 6x0, 1x1, 1x0, 8x9, 8x0, 2x1, 3x0, 2x2, 6x5, 1x6, 3x7, 1x6, 6x8, 2x2, 3x0, 2x1, 5x0, 10x10, 1x0, 1x1, 6x0, 1x1, 1x0, 8x9, 7x0, 2x1, 3x0, 2x2, 7x5, 1x6, 3x7, 1x6, 7x8, 2x2, 3x0, 2x1, 4x0, 10x10, 1x0, 1x1, 6x0, 1x1, 1x0, 8x9, 6x0, 2x1, 3x0, 3x2, 7x5, 1x6, 3x7, 1x6, 7x8, 3x2, 3x0, 2x1, 3x0, 10x10, 1x0, 1x1, 6x0, 1x1, 14x0, 2x1, 3x0, 5x2, 6x5, 1x6, 3x7, 1x6, 6x8, 5x2, 3x0, 2x1, 2x0, 10x10, 1x0, 1x1, 6x0, 1x1, 13x0, 2x1, 3x0, 2x2, 2x11, 3x2, 5x5, 1x6, 3x7, 1x6, 5x8, 3x2, 2x12, 2x2, 3x0, 2x1, 1x0, 10x10, 1x0, 1x1, 6x0, 1x1, 13x0, 1x1, 3x0, 2x2, 4x11, 3x2, 4x5, 5x7, 4x8, 3x2, 4x12, 2x2, 3x0, 1x1, 12x0, 1x1, 6x0, 1x1, 13x0, 1x1, 2x0, 2x2, 6x11, 2x2, 3x5, 7x7, 3x8, 2x2, 6x12, 2x2, 2x0, 1x1, 1x0, 5x10, 1x0, 5x10, 1x1, 6x0, 1x1, 13x0, 1x1, 2x0, 1x2, 9x11, 1x6, 11x7, 1x6, 9x12, 1x2, 2x0, 1x1, 1x0, 5x10, 1x0, 5x10, 1x1, 6x0, 1x1, 13x0, 1x1, 2x0, 1x3, 9x11, 4x7, 5x13, 4x7, 9x12, 1x3, 2x0, 1x1, 1x0, 5x10, 1x0, 5x10, 1x1, 6x0, 1x1, 13x0, 1x1, 2x0, 1x3, 9x11, 3x7, 1x13, 5x6, 1x13, 3x7, 9x12, 1x3, 2x0, 1x1, 1x0, 5x10, 1x0, 5x10, 1x1, 6x0, 1x1, 13x0, 1x1, 2x0, 1x2, 8x11, 3x7, 1x13, 7x6, 1x13, 3x7, 8x12, 1x2, 2x0, 1x1, 1x0, 5x10, 1x0, 5x10, 1x1, 6x0, 17x1, 1x2, 7x6, 3x7, 1x13, 9x6, 1x13, 3x7, 7x6, 1x2, 16x1, 6x0, 1x1, 13x0, 1x1, 2x0, 1x4, 10x7, 1x13, 3x6, 3x14, 3x6, 1x13, 10x7, 1x4, 2x0, 1x1, 12x0, 1x1, 6x0, 1x1, 13x0, 1x1, 2x0, 1x4, 10x7, 1x13, 3x6, 1x14, 1x15, 1x14, 3x6, 1x13, 10x7, 1x4, 2x0, 1x1, 12x0, 1x1, 6x0, 1x1, 13x0, 1x1, 2x0, 1x4, 10x7, 1x13, 3x6, 3x14, 3x6, 1x13, 10x7, 1x4, 2x0, 1x1, 12x0, 1x1, 6x0, 17x1, 1x2, 7x6, 3x7, 1x13, 9x6, 1x13, 3x7, 7x6, 1x2, 16x1, 6x0, 1x1, 13x0, 1x1, 2x0, 1x2, 8x9, 3x7, 1x13, 7x6, 1x13, 3x7, 8x13, 1x2, 2x0, 1x1, 12x0, 1x1, 6x0, 1x1, 1x0, 8x9, 4x0, 1x1, 2x0, 1x3, 9x9, 3x7, 1x13, 5x6, 1x13, 3x7, 9x13, 1x3, 2x0, 1x1, 2x0, 9x10, 1x0, 1x1, 6x0, 1x1, 1x0, 8x9, 4x0, 1x1, 2x0, 1x3, 9x9, 4x7, 5x13, 4x7, 9x13, 1x3, 2x0, 1x1, 2x0, 9x10, 1x0, 1x1, 6x0, 1x1, 1x0, 8x9, 4x0, 1x1, 2x0, 1x2, 9x9, 1x6, 11x7, 1x6, 9x13, 1x2, 2x0, 1x1, 2x0, 9x10, 1x0, 1x1, 6x0, 1x1, 1x0, 8x9, 4x0, 1x1, 2x0, 2x2, 6x9, 2x2, 10x7, 3x16, 2x2, 6x13, 2x2, 2x0, 1x1, 2x0, 9x10, 1x0, 1x1, 6x0, 1x1, 13x0, 1x1, 3x0, 2x2, 4x9, 3x2, 9x7, 4x16, 3x2, 4x13, 2x2, 3x0, 1x1, 2x0, 9x10, 1x0, 1x1, 6x0, 1x1, 13x0, 2x1, 3x0, 2x2, 2x9, 3x2, 5x7, 1x6, 3x7, 1x6, 5x16, 3x2, 2x13, 2x2, 3x0, 2x1, 2x0, 9x10, 1x0, 1x1, 6x0, 1x1, 14x0, 2x1, 3x0, 5x2, 6x7, 1x6, 3x7, 1x6, 6x16, 5x2, 3x0, 2x1, 13x0, 1x1, 6x0, 1x1, 15x0, 2x1, 3x0, 3x2, 7x7, 1x6, 3x7, 1x6, 7x16, 3x2, 3x0, 2x1, 14x0, 1x1, 6x0, 1x1, 16x0, 2x1, 3x0, 2x2, 7x7, 1x6, 3x7, 1x6, 7x16, 2x2, 3x0, 2x1, 15x0, 1x1, 6x0, 1x1, 17x0, 2x1, 3x0, 2x2, 6x7, 1x6, 3x7, 1x6, 6x16, 2x2, 3x0, 2x1, 16x0, 1x1, 6x0, 1x1, 18x0, 2x1, 3x0, 2x2, 5x7, 1x6, 3x7, 1x6, 5x16, 2x2, 3x0, 2x1, 17x0, 1x1, 6x0, 1x1, 19x0, 2x1, 3x0, 2x2, 4x7, 1x6, 3x7, 1x6, 4x16, 2x2, 3x0, 2x1, 18x0, 1x1, 6x0, 1x1, 20x0, 2x1, 3x0, 2x2, 2x3, 2x2, 3x4, 2x2, 2x3, 2x2, 3x0, 2x1, 19x0, 1x1, 6x0, 1x1, 21x0, 2x1, 7x0, 1x1, 3x0, 1x1, 7x0, 2x1, 20x0, 1x1, 6x0, 1x1, 22x0, 2x1, 6x0, 1x1, 3x0, 1x1, 6x0, 2x1, 21x0, 1x1, 6x0, 1x1, 2x0, 6x17, 2x18, 11x17, 2x0, 19x1, 22x0, 1x1, 6x0, 1x1, 1x0, 7x17, 2x18, 13x17, 7x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 1x0, 7x17, 2x18, 18x17, 2x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 1x0, 4x17, 16x18, 8x17, 1x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 1x0, 3x17, 2x18, 7x14, 2x19, 1x18, 4x14, 4x18, 5x17, 1x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 1x0, 2x17, 2x18, 3x14, 2x17, 3x14, 2x19, 8x14, 2x18, 4x17, 1x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 1x0, 2x17, 1x18, 3x14, 3x17, 3x14, 2x19, 9x14, 5x18, 1x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 1x0, 2x17, 2x18, 3x14, 1x17, 4x14, 2x19, 9x14, 5x18, 1x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 1x0, 3x17, 3x18, 6x14, 2x19, 8x14, 2x18, 4x17, 1x0, 1x1, 3x0, 1x1, 10x0, 3x17, 16x0, 1x1, 6x0, 1x1, 1x0, 5x17, 18x18, 5x17, 1x0, 1x1, 3x0, 1x1, 10x0, 3x17, 16x0, 1x1, 6x0, 1x1, 1x0, 17x17, 2x18, 9x17, 1x0, 1x1, 3x0, 1x1, 10x0, 3x17, 16x0, 1x1, 6x0, 1x1, 2x0, 16x17, 2x18, 8x17, 2x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 1x1, 30x0, 1x1, 3x0, 1x1, 29x0, 1x1, 6x0, 66x1, 219x0)",
+                "objects": "(292x20, 1x21, 28x20, 1x21, 5x20, 1x21, 27x20, 1x21, 386x20, 1x21, 82x20, 1x21, 5x20, 1x21, 27x20, 1x21, 62x20, 1x22, 386x20, 1x21, 44x20, 1x21, 42x20, 1x23, 3x20, 1x24, 5x20, 1x24, 3x20, 1x23, 130x20, 1x25, 1x26, 1x27, 1x28, 5x20, 1x28, 1x29, 1x26, 1x29, 34x20, 1x23, 4x20, 1x30, 1x31, 1x23, 16x20, 1x27, 3x20, 1x32, 5x20, 1x33, 3x20, 1x29, 13x20, 10x34, 12x20, 1x35, 3x20, 1x26, 16x20, 1x36, 4x20, 1x32, 5x20, 1x33, 4x20, 1x37, 12x20, 1x34, 1x38, 6x20, 1x39, 1x34, 20x20, 1x31, 11x20, 1x40, 5x20, 1x32, 5x20, 1x33, 5x20, 1x37, 11x20, 1x34, 8x20, 1x34, 10x20, 1x41, 6x20, 1x41, 16x20, 1x31, 3x20, 1x32, 5x20, 1x33, 3x20, 1x29, 13x20, 1x34, 8x20, 1x34, 33x20, 1x42, 4x20, 1x33, 10x20, 1x30, 12x20, 1x34, 8x20, 1x34, 22x20, 1x21, 6x20, 1x43, 14x20, 1x29, 3x20, 1x37, 3x20, 1x44, 1x45, 8x20, 3x34, 1x46, 6x34, 10x20, 2x47, 1x20, 2x47, 1x20, 2x47, 10x20, 1x43, 2x20, 1x43, 5x20, 1x41, 1x28, 5x20, 1x28, 1x37, 5x20, 1x25, 2x20, 1x37, 41x20, 1x23, 2x20, 1x43, 2x20, 1x43, 1x20, 1x40, 2x20, 1x32, 1x20, 1x32, 7x20, 1x30, 1x20, 1x29, 2x20, 1x48, 1x20, 1x37, 2x20, 1x48, 2x20, 1x23, 3x20, 5x34, 1x20, 5x34, 10x20, 2x47, 2x20, 2x47, 9x20, 1x43, 7x20, 1x43, 3x20, 1x41, 5x20, 1x41, 3x20, 1x48, 7x20, 1x48, 5x20, 1x34, 1x38, 1x20, 1x39, 1x34, 1x20, 1x34, 1x38, 1x20, 1x39, 1x34, 19x20, 1x49, 5x20, 1x26, 3x20, 1x36, 25x20, 1x26, 5x20, 1x34, 3x20, 1x34, 1x20, 1x34, 3x20, 1x34, 25x20, 1x43, 6x20, 1x50, 1x40, 3x20, 1x47, 5x20, 1x47, 3x20, 1x48, 1x37, 6x20, 1x48, 3x20, 1x21, 1x20, 1x34, 3x20, 1x34, 1x20, 1x34, 3x20, 1x34, 8x20, 1x21, 14x20, 1x51, 1x20, 1x28, 4x33, 1x20, 1x43, 1x28, 1x20, 1x41, 1x20, 1x47, 7x20, 1x47, 1x20, 1x41, 1x20, 1x28, 1x48, 1x20, 4x33, 1x28, 1x20, 1x51, 3x20, 2x34, 1x46, 2x34, 1x20, 2x34, 1x46, 2x34, 359x20, 1x21, 8x20, 1x21, 14x20, 1x51, 1x20, 1x28, 4x33, 2x20, 1x28, 1x20, 1x41, 1x20, 1x47, 7x20, 1x47, 1x20, 1x41, 1x20, 1x28, 1x52, 1x20, 4x33, 1x28, 1x20, 1x51, 23x20, 1x33, 2x53, 2x27, 2x53, 1x33, 4x20, 1x21, 3x20, 1x53, 6x20, 1x27, 1x54, 3x20, 1x47, 5x20, 1x47, 3x20, 1x52, 1x55, 6x20, 1x55, 6x20, 4x34, 1x46, 4x34, 10x20, 1x33, 5x20, 1x26, 1x33, 8x20, 1x26, 29x20, 1x26, 3x20, 1x21, 2x20, 1x34, 1x38, 5x20, 1x39, 1x34, 10x20, 1x33, 6x20, 1x33, 8x20, 1x53, 7x20, 1x56, 3x20, 1x41, 5x20, 1x41, 3x20, 1x55, 7x20, 1x55, 6x20, 1x34, 7x20, 1x34, 10x20, 2x33, 4x54, 2x33, 1x57, 5x20, 1x23, 2x20, 1x53, 2x20, 1x53, 1x20, 1x53, 2x20, 1x51, 1x20, 1x31, 7x20, 1x44, 1x20, 1x44, 2x20, 1x55, 1x20, 1x55, 2x20, 1x55, 2x20, 1x23, 4x20, 1x34, 7x20, 1x34, 28x20, 1x53, 2x20, 1x58, 5x20, 1x41, 1x28, 5x20, 1x28, 1x58, 5x20, 1x59, 2x20, 1x52, 8x20, 1x34, 7x20, 1x34, 29x20, 1x53, 4x20, 1x40, 13x20, 1x44, 4x20, 1x27, 9x20, 9x34, 11x20, 3x56, 4x20, 1x56, 1x54, 1x56, 6x20, 1x31, 5x20, 1x60, 4x20, 1x42, 5x20, 1x59, 4x20, 1x58, 33x20, 3x54, 20x20, 1x51, 13x20, 1x59, 2x44, 32x20, 3x56, 18x20, 1x42, 17x20, 1x44, 14x20, 1x21, 23x20, 3x56, 13x20, 1x61, 10x20, 1x58, 4x20, 1x62, 39x20, 3x54, 11x20, 1x31, 6x20, 1x42, 5x20, 1x44, 3x20, 1x44, 35x20, 1x56, 1x54, 1x56, 2x20, 3x56, 15x20, 1x63, 1x31, 1x40, 1x28, 5x20, 1x28, 1x27, 2x44, 7x20, 1x21, 25x20, 1x21, 15x20, 1x21, 80x20, 1x23, 3x20, 1x24, 5x20, 1x24, 1x64, 2x20, 1x23, 67x20, 1x21, 22x20, 1x21, 15x20, 6x65, 2x20, 11x65, 52x20, 2x65, 5x66, 2x20, 10x66, 3x65, 50x20, 1x65, 1x67, 1x66, 1x20, 2x47, 1x68, 2x20, 1x68, 2x47, 4x20, 2x47, 1x66, 1x69, 1x66, 6x65, 15x20, 1x21, 29x20, 1x65, 1x66, 18x20, 1x66, 1x20, 4x66, 2x65, 34x20, 1x31, 9x20, 1x65, 1x66, 3x20, 1x70, 19x20, 1x69, 1x66, 1x65, 44x20, 1x65, 15x20, 1x70, 10x20, 1x65, 44x20, 1x65, 1x66, 5x20, 1x67, 12x20, 1x70, 51x20, 1x65, 1x66, 8x20, 1x70, 8x20, 1x70, 8x20, 1x21, 15x20, 2x47, 26x20, 1x65, 1x66, 13x20, 1x70, 10x20, 1x66, 1x65, 16x20, 1x66, 1x20, 1x66, 25x20, 1x65, 1x66, 1x67, 22x20, 1x67, 1x20, 1x65, 16x20, 1x66, 1x67, 1x20, 1x47, 24x20, 2x65, 2x66, 1x20, 2x47, 2x20, 4x66, 2x47, 1x20, 1x68, 2x20, 1x68, 2x20, 2x47, 2x66, 2x65, 16x20, 3x66, 1x47, 25x20, 16x65, 2x20, 8x65, 29x20, 1x21, 14x20, 1x21, 34x20, 1x21, 6x20, 1x21, 16x20, 1x31, 296x20)",
+                "palette": [
+                    {"tile": "road_flagstone"},
+                    {"tile": "alley_bricks"},
+                    {"tile": "palace_wall"},
+                    {"tile": "stained_window"},
+                    {"tile": "fine_door_o"},
+                    {"tile": "carpet_purple"},
+                    {"tile": "palace_floor"},
+                    {"tile": "carpet_red"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "w_floor"},
+                    {"tile": "straw_floor"},
+                    {"tile": "carpet_green"},
+                    {"tile": "carpet_grey"},
+                    {"tile": "carpet_yellow"},
+                    {"tile": "water"},
+                    {"tile": "fountain"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "grass"},
+                    {"tile": "gravel"},
+                    {"tile": "bridge"},
+                    {"tile": "void"},
+                    {"tile": "lamp_post"},
+                    {"tile": "notice_board"},
+                    {"tile": "banner_church"},
+                    {"tile": "statue_body"},
+                    {"tile": "chest"},
+                    {"tile": "bedroll"},
+                    {"tile": "shelf_small"},
+                    {"tile": "pillar"},
+                    {"tile": "cloth_rolls"},
+                    {"tile": "folding_screen"},
+                    {"tile": "flower_pot"},
+                    {"tile": "display_case"},
+                    {"tile": "bar"},
+                    {"tile": "w_fence"},
+                    {"tile": "harp"},
+                    {"tile": "writing_desk"},
+                    {"tile": "mannequin"},
+                    {"tile": "trough"},
+                    {"tile": "haybale"},
+                    {"tile": "armchair"},
+                    {"tile": "candelabra"},
+                    {"tile": "statue_bust"},
+                    {"tile": "bookcase"},
+                    {"tile": "w_crate"},
+                    {"tile": "anvil"},
+                    {"tile": "w_gate"},
+                    {"tile": "pew"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "well"},
+                    {"tile": "globe"},
+                    {"tile": "topiary"},
+                    {"tile": "pot"},
+                    {"tile": "barrel_wine"},
+                    {"tile": "table"},
+                    {"tile": "spice_sacks"},
+                    {"tile": "chair"},
+                    {"tile": "hanging_sign"},
+                    {"tile": "barrel"},
+                    {"tile": "grain_sack"},
+                    {"tile": "art_canvas"},
+                    {"tile": "stairs_up"},
+                    {"tile": "stairs_down"},
+                    {"tile": "grandfather_clock"},
+                    {"tile": "sign"},
+                    {"tile": "hedge"},
+                    {"tile": "flower"},
+                    {"tile": "tree_cherry"},
+                    {"tile": "stone_lantern"},
+                    {"tile": "tree_maple"},
+                    {"tile": "water_lily"}
+                ],
+                "rules": [
+                    {
+                        "data": {
+                            "text": "Market days: every day but the king's birthday. No fighting, no goats in the hall."
+                        },
+                        "meta_type": "signage",
+                        "positions": [ [ 58, 12 ] ],
+                        "type": "set_metadata"
+                    },
+                    {
+                        "data": {
+                            "text": "The Market Hall"
+                        },
+                        "meta_type": "signage",
+                        "positions": [ [ 40, 53 ] ],
+                        "type": "set_metadata"
+                    },
+                    {
+                        "data": {
+                            "text": "Ale, Wine and Mead"
+                        },
+                        "meta_type": "signage",
+                        "positions": [ [ 13, 43 ] ],
+                        "type": "set_metadata"
+                    },
+                    {
+                        "entity": "human",
+                        "extra_roles": [
+                            "shop_3"
+                        ],
+                        "job": "merchant_books",
+                        "positions": [ [ 23, 31 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "extra_roles": [
+                            "shop_5"
+                        ],
+                        "job": "merchant_wine",
+                        "positions": [ [ 23, 41 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "extra_roles": [
+                            "shop_1"
+                        ],
+                        "job": "merchant_jeweller",
+                        "positions": [ [ 31, 23 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "guard",
+                        "positions": [ [ 34, 54 ], [ 38, 18 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "extra_roles": [
+                            "shop_2"
+                        ],
+                        "job": "merchant_tailor",
+                        "positions": [ [ 41, 23 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "extra_roles": [
+                            "shop_4"
+                        ],
+                        "job": "merchant_armor",
+                        "positions": [ [ 49, 31 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "extra_roles": [
+                            "shop_6"
+                        ],
+                        "job": "merchant_spices",
+                        "positions": [ [ 49, 41 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "musician",
+                        "positions": [ [ 8, 24 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "entity": "human",
+                        "extra_roles": [
+                            "drinks_bar"
+                        ],
+                        "job": "merchant_wine",
+                        "positions": [ [ 8, 42 ] ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "loot_table": "tavern_counter",
+                        "positions": [ [ 10, 43 ], [ 7, 43 ], [ 8, 43 ], [ 9, 43 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "loot_table": "tavern_table",
+                        "positions": [ [ 12, 50 ], [ 13, 50 ], [ 14, 46 ], [ 14, 50 ], [ 6, 47 ], [ 7, 47 ], [ 8, 47 ], [ 8, 51 ] ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "entity_group": "barn_pig",
+                        "positions": [ [ 58, 31 ], [ 59, 32 ], [ 60, 32 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "entity_group": "barn_horse",
+                        "positions": [ [ 60, 25 ], [ 62, 24 ], [ 62, 25 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "entity_group": "barn_sheep",
+                        "positions": [ [ 60, 42 ], [ 61, 42 ], [ 61, 44 ], [ 65, 42 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "entity_group": "barn_chicken",
+                        "positions": [ [ 64, 31 ], [ 64, 32 ], [ 65, 32 ], [ 66, 31 ], [ 66, 32 ] ],
+                        "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "customer"
+                        ],
+                        "dwell_turns": [
+                            120.0,
+                            600.0
+                        ],
+                        "initial_visitor_spawn": true,
+                        "positions": [ [ 10, 30 ], [ 10, 57 ], [ 10, 65 ], [ 11, 28 ], [ 11, 30 ], [ 11, 46 ], [ 11, 48 ], [ 11, 50 ], [ 11, 52 ], [ 11, 65 ], [ 12, 28 ], [ 12, 46 ], [ 12, 48 ], [ 12, 49 ], [ 12, 51 ], [ 13, 46 ], [ 13, 48 ], [ 13, 49 ], [ 13, 51 ], [ 14, 49 ], [ 14, 51 ], [ 15, 57 ], [ 16, 57 ], [ 17, 61 ], [ 18, 62 ], [ 18, 65 ], [ 19, 65 ], [ 21, 57 ], [ 22, 57 ], [ 23, 24 ], [ 23, 48 ], [ 24, 24 ], [ 24, 48 ], [ 27, 65 ], [ 28, 65 ], [ 32, 33 ], [ 32, 39 ], [ 33, 32 ], [ 33, 40 ], [ 39, 32 ], [ 39, 40 ], [ 40, 33 ], [ 40, 39 ], [ 48, 24 ], [ 49, 24 ], [ 49, 62 ], [ 5, 28 ], [ 50, 62 ], [ 52, 64 ], [ 52, 65 ], [ 56, 24 ], [ 59, 34 ], [ 6, 28 ], [ 6, 30 ], [ 6, 46 ], [ 6, 48 ], [ 60, 28 ], [ 62, 39 ], [ 65, 34 ], [ 7, 30 ], [ 7, 46 ], [ 7, 48 ], [ 7, 51 ], [ 8, 28 ], [ 8, 46 ], [ 8, 48 ], [ 8, 51 ], [ 9, 28 ], [ 9, 57 ] ],
+                        "tags": [
+                            "park"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "customer"
+                        ],
+                        "dwell_turns": [
+                            60.0,
+                            240.0
+                        ],
+                        "initial_visitor_spawn": true,
+                        "positions": [ [ 10, 44 ], [ 12, 44 ], [ 14, 44 ], [ 22, 34 ], [ 22, 38 ], [ 23, 34 ], [ 23, 38 ], [ 24, 34 ], [ 24, 38 ], [ 25, 34 ], [ 25, 38 ], [ 27, 31 ], [ 27, 41 ], [ 31, 27 ], [ 31, 46 ], [ 32, 48 ], [ 34, 22 ], [ 34, 23 ], [ 34, 24 ], [ 34, 25 ], [ 34, 26 ], [ 38, 22 ], [ 38, 23 ], [ 38, 24 ], [ 38, 25 ], [ 41, 27 ], [ 41, 45 ], [ 45, 31 ], [ 45, 41 ], [ 47, 34 ], [ 47, 38 ], [ 48, 34 ], [ 48, 38 ], [ 49, 34 ], [ 49, 38 ], [ 50, 34 ], [ 50, 38 ], [ 6, 44 ], [ 8, 44 ] ],
+                        "tags": [
+                            "shopping"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "musician"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 11, 23 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "drinks_bar"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 11, 41 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_3"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 21, 31 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_5"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 21, 41 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_3"
+                        ],
+                        "dwell_turns": [
+                            600.0,
+                            1800.0
+                        ],
+                        "positions": [ [ 23, 31 ], [ 24, 31 ] ],
+                        "tags": [
+                            "work",
+                            "stall"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_5"
+                        ],
+                        "dwell_turns": [
+                            600.0,
+                            1800.0
+                        ],
+                        "positions": [ [ 23, 41 ], [ 25, 41 ] ],
+                        "tags": [
+                            "work",
+                            "stall"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_1"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 31, 21 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_1"
+                        ],
+                        "dwell_turns": [
+                            600.0,
+                            1800.0
+                        ],
+                        "positions": [ [ 31, 23 ], [ 31, 25 ] ],
+                        "tags": [
+                            "work",
+                            "stall"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_2"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 41, 21 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_2"
+                        ],
+                        "dwell_turns": [
+                            600.0,
+                            1800.0
+                        ],
+                        "positions": [ [ 41, 23 ], [ 41, 25 ] ],
+                        "tags": [
+                            "work",
+                            "stall"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_4"
+                        ],
+                        "dwell_turns": [
+                            600.0,
+                            1800.0
+                        ],
+                        "positions": [ [ 47, 31 ], [ 49, 31 ] ],
+                        "tags": [
+                            "work",
+                            "stall"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_6"
+                        ],
+                        "dwell_turns": [
+                            600.0,
+                            1800.0
+                        ],
+                        "positions": [ [ 47, 41 ], [ 49, 41 ] ],
+                        "tags": [
+                            "work",
+                            "stall"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_4"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 51, 31 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "shop_6"
+                        ],
+                        "dwell_turns": [
+                            43200.0,
+                            43200.0
+                        ],
+                        "positions": [ [ 51, 41 ] ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "musician"
+                        ],
+                        "dwell_turns": [
+                            300.0,
+                            900.0
+                        ],
+                        "positions": [ [ 7, 24 ], [ 8, 24 ], [ 9, 24 ] ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "drinks_bar"
+                        ],
+                        "dwell_turns": [
+                            600.0,
+                            1800.0
+                        ],
+                        "positions": [ [ 8, 42 ], [ 9, 42 ] ],
+                        "tags": [
+                            "work",
+                            "stall"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(1469x0, 15x1, 56x0, 17x1, 54x0, 19x1, 52x0, 21x1, 50x0, 23x1, 48x0, 25x1, 46x0, 27x1, 44x0, 29x1, 42x0, 11x1, 2x2, 5x3, 2x2, 11x1, 40x0, 9x1, 4x2, 7x4, 4x2, 9x1, 39x0, 9x1, 1x2, 13x4, 1x2, 9x1, 39x0, 9x1, 1x2, 13x4, 1x2, 9x1, 39x0, 8x1, 2x2, 4x4, 5x5, 4x4, 2x2, 8x1, 39x0, 8x1, 1x2, 4x4, 7x5, 4x4, 1x2, 8x1, 39x0, 8x1, 1x2, 3x4, 9x5, 3x4, 1x2, 8x1, 39x0, 8x1, 1x3, 3x4, 9x5, 3x4, 1x3, 8x1, 39x0, 8x1, 1x2, 3x4, 9x5, 3x4, 1x2, 8x1, 39x0, 8x1, 1x3, 3x4, 9x5, 3x4, 1x3, 8x1, 39x0, 8x1, 1x2, 3x4, 9x5, 3x4, 1x2, 8x1, 39x0, 8x1, 1x2, 4x4, 7x5, 4x4, 1x2, 8x1, 39x0, 8x1, 2x2, 4x4, 5x5, 4x4, 2x2, 8x1, 39x0, 9x1, 1x2, 13x4, 1x2, 9x1, 39x0, 9x1, 1x2, 1x6, 11x4, 1x6, 1x2, 9x1, 39x0, 9x1, 1x2, 2x6, 9x4, 2x6, 1x2, 9x1, 40x0, 7x1, 2x2, 3x6, 7x4, 3x6, 2x2, 7x1, 42x0, 5x1, 2x2, 6x6, 3x4, 6x6, 2x2, 5x1, 44x0, 3x1, 2x2, 1x7, 6x6, 3x4, 6x6, 1x7, 2x2, 3x1, 46x0, 2x1, 1x2, 2x7, 6x6, 3x4, 6x6, 2x7, 1x2, 2x1, 48x0, 1x1, 1x2, 3x7, 5x6, 3x4, 5x6, 3x7, 1x2, 1x1, 50x0, 2x2, 3x7, 4x6, 3x4, 4x6, 3x7, 2x2, 52x0, 2x2, 4x7, 2x6, 3x4, 2x6, 4x7, 2x2, 54x0, 2x2, 13x7, 2x2, 56x0, 2x2, 2x3, 2x2, 3x3, 2x2, 2x3, 2x2, 1396x0)",
+                "objects": "(2121x0, 1x8, 1x9, 1x0, 1x10, 1x0, 1x9, 1x8, 62x0, 1x11, 11x0, 1x12, 62x0, 7x13, 62x0, 1x12, 1x0, 2x13, 5x0, 2x13, 1x0, 1x14, 60x0, 2x13, 7x0, 2x13, 59x0, 1x15, 1x0, 1x13, 9x0, 1x13, 1x0, 1x8, 57x0, 1x9, 1x0, 1x13, 9x0, 1x13, 59x0, 1x16, 1x0, 1x13, 9x0, 1x13, 1x0, 1x17, 59x0, 1x13, 9x0, 1x13, 59x0, 1x15, 1x0, 1x13, 9x0, 1x13, 1x0, 1x9, 59x0, 2x13, 7x0, 2x13, 60x0, 1x14, 1x0, 2x13, 5x0, 2x13, 64x0, 7x13, 2x0, 1x12, 59x0, 1x12, 11x0, 1x14, 142x0, 1x18, 59x0, 1x9, 11x0, 1x16, 58x0, 1x19, 12x0, 1x18, 2x0, 1x8, 54x0, 1x11, 17x0, 1x15, 66x0, 1x18, 4x0, 1x20, 54x0, 1x21, 6x0, 1x18, 1x16, 1x18, 2x0, 1x16, 71x0, 1x18, 2x0, 1x14, 58x0, 1x8, 1x9, 2x15, 2x0, 1x22, 1x0, 1x14, 1x12, 1472x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"},
+                    {"tile": "palace_wall"},
+                    {"tile_group": "fine_window"},
+                    {"tile": "carpet_red"},
+                    {"tile": "air"},
+                    {"tile": "w_floor"},
+                    {"tile": "carpet_yellow"},
+                    {"tile": "flower_pot"},
+                    {"tile": "armchair"},
+                    {"tile": "telescope"},
+                    {"tile": "statue_bust"},
+                    {"tile": "candelabra"},
+                    {"tile": "balustrade"},
+                    {"tile": "topiary"},
+                    {"tile": "bookcase"},
+                    {"tile": "table"},
+                    {"tile": "harpsichord"},
+                    {"tile": "chair"},
+                    {"tile": "grandfather_clock"},
+                    {"tile": "globe"},
+                    {"tile": "stairs_down"},
+                    {"tile": "art_canvas"}
+                ]
+            },
+            "2": {
+                "blueprint": "(2048x0, 9x1, 60x0, 15x1, 57x0, 15x1, 57x0, 15x1, 56x0, 17x1, 55x0, 17x1, 55x0, 17x1, 55x0, 17x1, 55x0, 17x1, 55x0, 17x1, 55x0, 17x1, 55x0, 17x1, 55x0, 17x1, 56x0, 15x1, 57x0, 15x1, 57x0, 15x1, 56x0, 17x1, 54x0, 19x1, 52x0, 21x1, 51x0, 21x1, 51x0, 21x1, 51x0, 21x1, 52x0, 19x1, 54x0, 17x1, 56x0, 15x1, 1396x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"}
+                ]
+            }
+        },
+        "size": [
+            72,
+            72
+        ],
+        "type": "plaza"
+    }
+]

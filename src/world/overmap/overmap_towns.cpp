@@ -44,7 +44,6 @@ constexpr LotRule LOT_RULES[] = {
     {Type::BUILDING, 40, false, {0, 0}, 0, 0, false, 0},
     {Type::FOOD_MARKET, 0.6, false, {0, 0}, 0, 0, false, 0},
     {Type::EQUIPMENT_MARKET, 0.4, false, {0, 0}, 0, 0, false, 0},
-    {Type::MARKET_HALL, 0.3, false, {0, 0}, 0, 0, false, 0},
     {Type::SMITHY, 0.2, false, {0, 0}, 0, 0, false, 0},
     {Type::PARK, 35, true, {0.15, 0.85}, 1, 4, false, 0},
     {Type::TAVERN, 5, true, {0, 0.45}, 1, 3, true, 6},
@@ -169,7 +168,7 @@ void Towns::plan_town(TownPlan& p) {
 
     constexpr int N = TOWN_PLAN::rays;
     p.shore = shore_limit(site, [](RoadWater w) { return w == RoadWater::SEA; });
-    p.centre = city ? (p.inner ? 3 : 2) : (R >= 13 ? 2 : 1);
+    p.centre = p.inner ? 3 : city ? 2 : 1;
     p.walled = !city && R >= TOWN_PLAN::walled_town;
     p.rings = p.inner ? std::max(1, round_int(grow * 2) + 1) : 0;
 
@@ -436,7 +435,7 @@ void assign_lots(Grid& g, uint32_t p_seed, const TownPlan& plan, int ox, int oy)
 
     const int hubs = plan.inner ? 3 : city ? 2 : 1, per_hub = plan.inner ? 13 : city ? 8 : 3;
     const size_t frontage_slots = static_cast<size_t>(std::ceil(per_hub * 0.7));
-    constexpr Type MARKET_MIX[5] = {Type::MARKET_HALL, Type::FOOD_MARKET, Type::FOOD_MARKET, Type::EQUIPMENT_MARKET, Type::SMITHY};
+    constexpr Type MARKET_MIX[6] = {Type::FOOD_MARKET, Type::EQUIPMENT_MARKET, Type::SMITHY, Type::FOOD_MARKET, Type::EQUIPMENT_MARKET, Type::FOOD_MARKET};
     for (int hub = 0; hub < hubs; hub++) {
         const Gate& gate = gates[hub * gates.size() / hubs];
         const double r = plan.wall_radius(gate.a) + (plan.outer_radius(gate.a) - plan.wall_radius(gate.a)) * 0.58;
@@ -456,8 +455,8 @@ void assign_lots(Grid& g, uint32_t p_seed, const TownPlan& plan, int ox, int oy)
         };
         const std::vector<size_t> frontage = ranked([](const Lot& l) { return l.main_street; }, frontage_slots);
         const std::vector<size_t> side = ranked([](const Lot& l) { return !l.main_street && l.near_main; }, per_hub - frontage.size());
-        for (size_t j = 0; j < frontage.size(); j++) take(frontage[j], MARKET_MIX[j % 5]);
-        for (size_t j = 0; j < side.size(); j++) take(side[j], MARKET_MIX[(frontage.size() + j) % 5]);
+        for (size_t j = 0; j < frontage.size(); j++) take(frontage[j], MARKET_MIX[j % 6]);
+        for (size_t j = 0; j < side.size(); j++) take(side[j], MARKET_MIX[(frontage.size() + j) % 6]);
     }
 
     auto allowed = [&](const Lot& l, const LotRule& t) {

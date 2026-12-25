@@ -124,6 +124,8 @@ public:
     int64_t get_cell(int x, int y) const;
     void set_cell(int x, int y, int64_t p_packed);
     void clear_object(int x, int y);
+    // The loot table that comes with the furniture on each cell, in a building with this loot set.
+    Dictionary get_furniture_loot(const Rect2i& p_area, const String& p_loot_set);
     void fill_tiles(int x, int y, const String& tile_id, const Vector2i& player_pos, const Rect2i& mask = Rect2i(), bool invert_mask = false, bool contiguous = true, BubbleLayer p_layer = LAYER_TILE);
     void clear_cache(BubbleLayer p_layer = LAYER_TILE);
     void clear_all_caches();

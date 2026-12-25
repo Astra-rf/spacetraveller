@@ -1,10 +1,17 @@
 {
   "blacksmith": {
     "display_name": "Blacksmith",
-    "dialogues": ["blacksmith"],
+    "dialogues": ["merchant"],
     "reaction_policy": "defensive",
+    "faction": "settlement",
     "default_ai_state": "idle",
     "traits": [],
+    "context_tags": ["worker", "blacksmith"],
+    "schedule": [
+      {"hours": [7, 19], "tags": ["work"]},
+      {"hours": [22, 6], "tags": ["sleep"]},
+      {"hours": [0, 24], "tags": ["home"]}
+    ],
     "quest_kinds": ["blacksmith_gather"],
     "vendor_loot_table": "blacksmith_vendor_stock",
     "quest_loot_tables": {
@@ -217,6 +224,82 @@
     "context_tags": ["worker", "merchant"],
     "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "clothing_vendor_stock"
+  },
+  "merchant_tailor": {
+    "display_name": "Tailor",
+    "dialogues": ["merchant"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "idle",
+    "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
+    "vendor_loot_table": "tailor_vendor_stock"
+  },
+  "merchant_jeweller": {
+    "display_name": "Jeweller",
+    "dialogues": ["merchant"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "idle",
+    "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
+    "vendor_loot_table": "jeweller_vendor_stock"
+  },
+  "merchant_books": {
+    "display_name": "Bookseller",
+    "dialogues": ["merchant"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "idle",
+    "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
+    "vendor_loot_table": "books_vendor_stock"
+  },
+  "merchant_wine": {
+    "display_name": "Wine Merchant",
+    "dialogues": ["merchant"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "idle",
+    "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
+    "vendor_loot_table": "wine_vendor_stock"
+  },
+  "merchant_spices": {
+    "display_name": "Spice Merchant",
+    "dialogues": ["merchant"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "idle",
+    "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
+    "vendor_loot_table": "spices_vendor_stock"
+  },
+  "merchant_tools": {
+    "display_name": "Tool Merchant",
+    "dialogues": ["merchant"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "idle",
+    "traits": [],
+    "context_tags": ["worker", "merchant"],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
+    "vendor_loot_table": "tools_vendor_stock"
+  },
+  "musician": {
+    "display_name": "Musician",
+    "dialogues": ["villager_market", "villager_outside"],
+    "reaction_policy": "defensive",
+    "faction": "settlement",
+    "default_ai_state": "idle",
+    "traits": [],
+    "context_tags": ["worker", "musician"],
+    "schedule": [{"hours": [10, 22], "tags": ["work"]}, {"hours": [0, 24], "tags": ["sleep"]}]
   },
   "merchant_scavenger": {
     "display_name": "Scavenger",

@@ -314,6 +314,12 @@
     ]
   },
   {
+    "id": "plaza_paving",
+    "entries": [
+      { "tile": "road_bricks", "weight": 1 }
+    ]
+  },
+  {
     "id": "gate_floor",
     "entries": [
       { "tile": "gate_floor", "weight": 1 }

@@ -1046,5 +1046,38 @@
       { "item_id": "ruby", "weight": 2 },
       { "item_id": "golden_coin", "weight": 2 }
     ]
+  },
+  {
+    "id": "fish_crate_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "allow_duplicates": true,
+    "entries": [
+      { "none": true, "weight": 40 },
+      { "item_id": "raw_fish", "weight": 60, "amount_min": 1, "amount_max": 4 }
+    ]
+  },
+  {
+    "id": "cloth_rolls_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "allow_duplicates": true,
+    "entries": [
+      { "none": true, "weight": 45 },
+      { "item_id": "cloth_scrap", "weight": 45, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "thread", "weight": 10 }
+    ]
+  },
+  {
+    "id": "spice_sacks_common",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "allow_duplicates": true,
+    "entries": [
+      { "none": true, "weight": 45 },
+      { "item_id": "salt", "weight": 25, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "pepper", "weight": 18, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "garlic", "weight": 12, "amount_min": 1, "amount_max": 2 }
+    ]
   }
 ]

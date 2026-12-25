@@ -120,6 +120,7 @@ uint32_t EntityFactory::create_npc(const String& race_id, const Vector2i& pos, i
                 profile.context_tags.push_back(tag);
             }
         }
+        profile.context_tags.append_array(overrides.extra_roles);
 
         if (profile.traits.is_empty()) {
             profile.traits.push_back(profile_rng.chance(0.5f) ? String("wary") : String("plainspoken"));

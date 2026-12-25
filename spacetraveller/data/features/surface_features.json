@@ -33,7 +33,12 @@
       { "structure": "stall_foraging", "weight": 3 },
       { "structure": "stall_weapon", "weight": 1 },
       { "structure": "stall_clothing", "weight": 1 },
-      { "structure": "stall_armor", "weight": 1 }
+      { "structure": "stall_armor", "weight": 1 },
+      { "structure": "stall_spices", "weight": 1 },
+      { "structure": "stall_wine", "weight": 1 },
+      { "structure": "stall_tools", "weight": 1 },
+      { "structure": "stall_cloth", "weight": 1 },
+      { "structure": "stall_books", "weight": 1 }
     ]
   },
   {
@@ -257,6 +262,30 @@
     "type": "structure_stamp",
     "entries": [
       { "structure": "jungle_garden", "weight": 1 }
+    ]
+  },
+  {
+    "id": "plaza_food_stalls",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "stall_fruit_veg", "weight": 1 },
+      { "structure": "stall_food", "weight": 1 },
+      { "structure": "stall_fish", "weight": 1 },
+      { "structure": "stall_foraging", "weight": 1 },
+      { "structure": "stall_spices", "weight": 1 },
+      { "structure": "stall_wine", "weight": 1 }
+    ]
+  },
+  {
+    "id": "plaza_goods_stalls",
+    "type": "structure_stamp",
+    "entries": [
+      { "structure": "stall_weapon", "weight": 1 },
+      { "structure": "stall_armor", "weight": 1 },
+      { "structure": "stall_clothing", "weight": 1 },
+      { "structure": "stall_cloth", "weight": 1 },
+      { "structure": "stall_tools", "weight": 1 },
+      { "structure": "stall_books", "weight": 1 }
     ]
   }
 ]

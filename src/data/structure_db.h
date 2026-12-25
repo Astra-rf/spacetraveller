@@ -46,6 +46,7 @@ struct StructureRuleInfo {
     String downed_target_policy;
     int reaction_radius = 0;
     String ai_state;
+    Array extra_roles; // Added to the roles of the job
     uint16_t loot_table = 0;
     uint16_t item_id = 0;
     int amount = 0;

@@ -355,6 +355,7 @@ static void parse_rules(
             attack_policy.get("downed_targets", "")).to_lower();
         rule.reaction_radius = static_cast<int>(rule_data.get("reaction_radius", 0));
         rule.ai_state = String(rule_data.get("ai_state", ""));
+        rule.extra_roles = rule_data.get("extra_roles", Array());
 
         String type_str = String(rule_data.get("type", ""));
         if (!parse_rule_type(type_str, rule.type)) {

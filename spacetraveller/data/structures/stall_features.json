@@ -1,25 +1,20 @@
 [
     {
         "dungeon_room": {
-            "entrances": [
-                "north",
-                "east",
-                "south",
-                "west"
-            ]
+            "entrances": ["north", "east", "south", "west"]
         },
         "id": "stall_fruit_veg",
         "levels": {
             "0": {
-                "blueprint": "(6x0, 3x1, 6x0, 3x1, 1x0, 1x1, 2x0, 10x1)",
-                "objects": "(1x2, 4x1, 1x3, 1x2, 1x1, 1x2, 1x4, 1x1, 1x5, 2x1, 1x2, 1x1, 3x2, 2x6, 2x2, 1x7, 8x1)",
+                "blueprint": "(6x0, 3x1, 6x0, 2x1, 5x0, 10x1)",
+                "objects": "(1x2, 4x1, 1x3, 1x2, 1x1, 1x2, 2x1, 1x4, 2x1, 1x2, 1x1, 1x2, 1x5, 3x6, 1x5, 1x2, 1x7, 8x1)",
                 "palette": [
                     {"tile": "w_floor"},
                     {"tile": "void"},
                     {"tile": "bar"},
                     {"tile": "bedroll"},
-                    {"tile": "barrel"},
                     {"tile": "chair"},
+                    {"tile": "produce_crate"},
                     {"tile": "table"},
                     {"tile": "hanging_sign"}
                 ],
@@ -29,48 +24,56 @@
                             "text": "Fruit and Vegetables Market"
                         },
                         "meta_type": "signage",
-                        "positions": [ [ 7, 2 ] ],
+                        "positions": [
+                            [7, 2]
+                        ],
                         "type": "set_metadata"
                     },
                     {
                         "entity": "human",
                         "job": "merchant_fruit_veg",
-                        "positions": [ [ 3, 1 ] ],
+                        "positions": [
+                            [3, 1]
+                        ],
                         "type": "spawn_entity"
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 600.0, 1800.0 ],
-                        "positions": [ [ 3, 1 ] ],
-                        "tags": [ "work", "stall" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600.0, 1800.0],
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "tags": ["work", "stall"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 43200.0, 43200.0 ],
-                        "positions": [ [ 5, 0 ] ],
-                        "tags": [ "sleep" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200.0, 43200.0],
+                        "positions": [
+                            [5, 0]
+                        ],
+                        "tags": ["sleep"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
                         "loot_table": "fruit_veg_vendor_stock",
-                        "positions": [ [ 0, 2 ], [ 1, 2 ] ],
+                        "positions": [
+                            [2, 2],
+                            [4, 2]
+                        ],
                         "type": "spawn_loot_table"
                     },
                     {
-                        "allowed_roles": [
-                            "customer"
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60.0, 240.0],
+                        "positions": [
+                            [2, 3],
+                            [3, 3],
+                            [4, 3]
                         ],
-                        "dwell_turns": [
-                            60.0,
-                            240.0
-                        ],
-                        "positions": [ [ 2, 3 ], [ 3, 3 ], [ 4, 3 ] ],
-                        "tags": [
-                            "shopping"
-                        ],
+                        "tags": ["shopping"],
                         "initial_visitor_spawn": true,
                         "type": "point_of_interest",
                         "weight": 3.0
@@ -78,33 +81,25 @@
                 ]
             }
         },
-        "size": [
-            8.0,
-            4.0
-        ],
+        "size": [8.0, 4.0],
         "type": "feature"
     },
     {
         "dungeon_room": {
-            "entrances": [
-                "north",
-                "east",
-                "south",
-                "west"
-            ]
+            "entrances": ["north", "east", "south", "west"]
         },
         "id": "stall_fish",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 5x1, 3x0, 6x1, 3x0, 4x1, 10x0)",
-                "objects": "(1x2, 1x3, 1x0, 1x4, 1x2, 1x5, 1x3, 1x0, 1x5, 1x3, 4x0, 1x3, 1x0, 1x2, 4x3, 1x2, 1x3, 1x6, 8x0)",
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 2x0, 5x1, 10x0)",
+                "objects": "(1x2, 2x0, 1x3, 2x0, 1x2, 1x0, 1x2, 5x0, 1x2, 1x0, 1x2, 1x4, 3x5, 1x4, 1x2, 1x6, 8x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_floor"},
-                    {"tile": "barrel"},
                     {"tile": "bar"},
                     {"tile": "bedroll"},
-                    {"tile": "w_crate"},
+                    {"tile": "fish_crate"},
+                    {"tile": "table"},
                     {"tile": "hanging_sign"}
                 ],
                 "rules": [
@@ -113,60 +108,72 @@
                             "text": "Fishmonger Market"
                         },
                         "meta_type": "signage",
-                        "positions": [ [ 7, 2 ] ],
+                        "positions": [
+                            [7, 2]
+                        ],
                         "type": "set_metadata"
                     },
                     {
                         "entity": "human",
                         "job": "merchant_fish",
-                        "positions": [ [ 3, 1 ] ],
+                        "positions": [
+                            [3, 1]
+                        ],
                         "type": "spawn_entity"
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 600.0, 1800.0 ],
-                        "positions": [ [ 3, 1 ] ],
-                        "tags": [ "work", "stall" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600.0, 1800.0],
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "tags": ["work", "stall"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 43200.0, 43200.0 ],
-                        "positions": [ [ 3, 0 ] ],
-                        "tags": [ "sleep" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200.0, 43200.0],
+                        "positions": [
+                            [3, 0]
+                        ],
+                        "tags": ["sleep"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
                         "amount": 3.0,
                         "item_id": "raw_fish",
-                        "positions": [ [ 3, 2 ] ],
+                        "positions": [
+                            [3, 2]
+                        ],
                         "type": "spawn_item"
                     },
                     {
                         "amount": 1.0,
                         "item_id": "raw_fish",
-                        "positions": [ [ 6, 1 ] ],
+                        "positions": [
+                            [6, 1]
+                        ],
                         "type": "spawn_item"
                     },
                     {
                         "loot_table": "fish_vendor_stock",
-                        "positions": [ [ 2, 2 ], [ 4, 2 ] ],
+                        "positions": [
+                            [2, 2],
+                            [4, 2]
+                        ],
                         "type": "spawn_loot_table"
                     },
                     {
-                        "allowed_roles": [
-                            "customer"
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60.0, 240.0],
+                        "positions": [
+                            [2, 3],
+                            [3, 3],
+                            [4, 3]
                         ],
-                        "dwell_turns": [
-                            60.0,
-                            240.0
-                        ],
-                        "positions": [ [ 2, 3 ], [ 3, 3 ], [ 4, 3 ] ],
-                        "tags": [
-                            "shopping"
-                        ],
+                        "tags": ["shopping"],
                         "initial_visitor_spawn": true,
                         "type": "point_of_interest",
                         "weight": 3.0
@@ -174,35 +181,26 @@
                 ]
             }
         },
-        "size": [
-            8.0,
-            4.0
-        ],
+        "size": [8.0, 4.0],
         "type": "feature"
     },
     {
         "dungeon_room": {
-            "entrances": [
-                "north",
-                "east",
-                "south",
-                "west"
-            ]
+            "entrances": ["north", "east", "south", "west"]
         },
         "id": "stall_food",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 5x1, 3x0, 6x1, 5x0, 2x1, 10x0)",
-                "objects": "(1x2, 1x3, 3x0, 1x4, 1x2, 1x0, 1x2, 1x5, 1x6, 1x7, 2x0, 1x2, 1x0, 7x2, 1x8, 8x0)",
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 2x0, 5x1, 10x0)",
+                "objects": "(1x2, 4x0, 1x3, 1x2, 1x0, 1x2, 1x0, 1x4, 1x0, 1x5, 1x0, 1x2, 1x0, 2x2, 3x6, 2x2, 1x7, 8x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_floor"},
                     {"tile": "bar"},
-                    {"tile": "w_crate"},
                     {"tile": "bedroll"},
-                    {"tile": "chest"},
                     {"tile": "chair"},
-                    {"tile": "barrel"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "table"},
                     {"tile": "hanging_sign"}
                 ],
                 "rules": [
@@ -211,49 +209,72 @@
                             "text": "Prepared Food Market"
                         },
                         "meta_type": "signage",
-                        "positions": [ [ 7, 2 ] ],
+                        "positions": [
+                            [7, 2]
+                        ],
                         "type": "set_metadata"
                     },
                     {
                         "entity": "human",
                         "job": "merchant_food",
-                        "positions": [ [ 2, 1 ] ],
+                        "positions": [
+                            [2, 1]
+                        ],
                         "type": "spawn_entity"
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 600.0, 1800.0 ],
-                        "positions": [ [ 2, 1 ] ],
-                        "tags": [ "work", "stall" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600.0, 1800.0],
+                        "positions": [
+                            [2, 1]
+                        ],
+                        "tags": ["work", "stall"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 43200.0, 43200.0 ],
-                        "positions": [ [ 5, 0 ] ],
-                        "tags": [ "sleep" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200.0, 43200.0],
+                        "positions": [
+                            [5, 0]
+                        ],
+                        "tags": ["sleep"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
                         "amount": 3.0,
                         "item_id": "bread",
-                        "positions": [ [ 4, 2 ] ],
+                        "positions": [
+                            [2, 2]
+                        ],
                         "type": "spawn_item"
                     },
                     {
-                        "allowed_roles": [
-                            "customer"
+                        "amount": 2.0,
+                        "item_id": "cheese",
+                        "positions": [
+                            [3, 2]
                         ],
-                        "dwell_turns": [
-                            60.0,
-                            240.0
+                        "type": "spawn_item"
+                    },
+                    {
+                        "amount": 1.0,
+                        "item_id": "meat_pie",
+                        "positions": [
+                            [4, 2]
                         ],
-                        "positions": [ [ 1, 3 ], [ 2, 3 ], [ 3, 3 ] ],
-                        "tags": [
-                            "shopping"
+                        "type": "spawn_item"
+                    },
+                    {
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60.0, 240.0],
+                        "positions": [
+                            [1, 3],
+                            [2, 3],
+                            [3, 3]
                         ],
+                        "tags": ["shopping"],
                         "initial_visitor_spawn": true,
                         "type": "point_of_interest",
                         "weight": 3.0
@@ -261,34 +282,27 @@
                 ]
             }
         },
-        "size": [
-            8.0,
-            4.0
-        ],
+        "size": [8.0, 4.0],
         "type": "feature"
     },
     {
         "dungeon_room": {
-            "entrances": [
-                "north",
-                "east",
-                "south",
-                "west"
-            ]
+            "entrances": ["north", "east", "south", "west"]
         },
         "id": "stall_foraging",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 5x1, 3x0, 6x1, 3x0, 1x1, 2x0, 1x1, 10x0)",
-                "objects": "(1x2, 1x3, 3x0, 1x4, 1x2, 1x0, 1x2, 1x3, 1x0, 1x5, 1x3, 1x0, 1x2, 1x0, 1x2, 4x6, 2x2, 1x7, 8x0)",
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 2x0, 5x1, 10x0)",
+                "objects": "(1x2, 4x0, 1x3, 1x2, 1x0, 1x2, 2x0, 1x4, 2x0, 1x2, 1x0, 1x2, 1x5, 3x6, 1x7, 1x2, 1x8, 8x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_floor"},
                     {"tile": "bar"},
-                    {"tile": "barrel"},
                     {"tile": "bedroll"},
                     {"tile": "chair"},
+                    {"tile": "spice_sacks"},
                     {"tile": "table"},
+                    {"tile": "flower_pot"},
                     {"tile": "hanging_sign"}
                 ],
                 "rules": [
@@ -297,48 +311,56 @@
                             "text": "Foraging Market"
                         },
                         "meta_type": "signage",
-                        "positions": [ [ 7, 2 ] ],
+                        "positions": [
+                            [7, 2]
+                        ],
                         "type": "set_metadata"
                     },
                     {
                         "entity": "human",
                         "job": "merchant_foraging",
-                        "positions": [ [ 3, 1 ] ],
+                        "positions": [
+                            [3, 1]
+                        ],
                         "type": "spawn_entity"
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 600.0, 1800.0 ],
-                        "positions": [ [ 3, 1 ] ],
-                        "tags": [ "work", "stall" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600.0, 1800.0],
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "tags": ["work", "stall"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 43200.0, 43200.0 ],
-                        "positions": [ [ 5, 0 ] ],
-                        "tags": [ "sleep" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200.0, 43200.0],
+                        "positions": [
+                            [5, 0]
+                        ],
+                        "tags": ["sleep"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
                         "loot_table": "gathered_food_common",
-                        "positions": [ [ 2, 2 ], [ 4, 2 ] ],
+                        "positions": [
+                            [2, 2],
+                            [4, 2]
+                        ],
                         "type": "spawn_loot_table"
                     },
                     {
-                        "allowed_roles": [
-                            "customer"
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60.0, 240.0],
+                        "positions": [
+                            [2, 3],
+                            [3, 3],
+                            [4, 3]
                         ],
-                        "dwell_turns": [
-                            60.0,
-                            240.0
-                        ],
-                        "positions": [ [ 2, 3 ], [ 3, 3 ], [ 4, 3 ] ],
-                        "tags": [
-                            "shopping"
-                        ],
+                        "tags": ["shopping"],
                         "initial_visitor_spawn": true,
                         "type": "point_of_interest",
                         "weight": 3.0
@@ -346,34 +368,26 @@
                 ]
             }
         },
-        "size": [
-            8.0,
-            4.0
-        ],
+        "size": [8.0, 4.0],
         "type": "feature"
     },
     {
         "dungeon_room": {
-            "entrances": [
-                "north",
-                "east",
-                "south",
-                "west"
-            ]
+            "entrances": ["north", "east", "south", "west"]
         },
         "id": "stall_weapon",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 5x1, 3x0, 6x1, 4x0, 3x1, 10x0)",
-                "objects": "(1x2, 1x3, 3x0, 1x4, 1x2, 1x0, 1x2, 1x5, 1x6, 3x0, 1x2, 1x0, 4x2, 1x7, 1x8, 1x2, 1x9, 8x0)",
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 2x0, 5x1, 10x0)",
+                "objects": "(1x2, 1x3, 4x0, 1x2, 1x0, 1x2, 1x0, 1x4, 3x0, 1x2, 1x0, 1x2, 1x5, 2x6, 1x7, 1x8, 1x2, 1x9, 8x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_floor"},
                     {"tile": "bar"},
                     {"tile": "bedroll"},
-                    {"tile": "dungeon_stuff"},
-                    {"tile": "w_crate"},
                     {"tile": "chair"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "table"},
                     {"tile": "furnace"},
                     {"tile": "anvil"},
                     {"tile": "hanging_sign"}
@@ -384,48 +398,56 @@
                             "text": "Weapons Market"
                         },
                         "meta_type": "signage",
-                        "positions": [ [ 7, 2 ] ],
+                        "positions": [
+                            [7, 2]
+                        ],
                         "type": "set_metadata"
                     },
                     {
                         "entity": "human",
                         "job": "merchant_weapons",
-                        "positions": [ [ 2, 1 ] ],
+                        "positions": [
+                            [2, 1]
+                        ],
                         "type": "spawn_entity"
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 600.0, 1800.0 ],
-                        "positions": [ [ 2, 1 ] ],
-                        "tags": [ "work", "stall" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600.0, 1800.0],
+                        "positions": [
+                            [2, 1]
+                        ],
+                        "tags": ["work", "stall"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 43200.0, 43200.0 ],
-                        "positions": [ [ 1, 0 ] ],
-                        "tags": [ "sleep" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200.0, 43200.0],
+                        "positions": [
+                            [1, 0]
+                        ],
+                        "tags": ["sleep"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
                         "loot_table": "weapon_vendor_stock",
-                        "positions": [ [ 4, 2 ] ],
+                        "positions": [
+                            [2, 2],
+                            [3, 2]
+                        ],
                         "type": "spawn_loot_table"
                     },
                     {
-                        "allowed_roles": [
-                            "customer"
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60, 240],
+                        "positions": [
+                            [1, 3],
+                            [2, 3],
+                            [3, 3]
                         ],
-                        "dwell_turns": [
-                            60,
-                            240
-                        ],
-                        "positions": [ [ 1, 3 ], [ 2, 3 ], [ 3, 3 ] ],
-                        "tags": [
-                            "shopping"
-                        ],
+                        "tags": ["shopping"],
                         "initial_visitor_spawn": true,
                         "type": "point_of_interest",
                         "weight": 3
@@ -433,35 +455,27 @@
                 ]
             }
         },
-        "size": [
-            8,
-            4
-        ],
+        "size": [8, 4],
         "type": "feature"
     },
     {
         "dungeon_room": {
-            "entrances": [
-                "north",
-                "east",
-                "south",
-                "west"
-            ]
+            "entrances": ["north", "east", "south", "west"]
         },
         "id": "stall_clothing",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 4x1, 4x0, 6x1, 3x0, 2x1, 1x0, 1x1, 10x0)",
-                "objects": "(1x2, 1x3, 3x0, 1x4, 1x2, 1x5, 1x2, 1x5, 2x0, 1x6, 1x0, 1x2, 1x0, 1x7, 4x2, 1x7, 1x2, 1x8, 8x0)",
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 2x0, 5x1, 10x0)",
+                "objects": "(1x2, 1x3, 4x0, 1x2, 1x0, 1x2, 3x0, 1x4, 1x0, 1x2, 1x0, 1x2, 1x5, 3x6, 1x7, 1x2, 1x8, 8x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_floor"},
                     {"tile": "bar"},
                     {"tile": "bedroll"},
-                    {"tile": "flower"},
-                    {"tile": "mannequin"},
                     {"tile": "chair"},
-                    {"tile": "barrel"},
+                    {"tile": "mannequin"},
+                    {"tile": "table"},
+                    {"tile": "cloth_rolls"},
                     {"tile": "hanging_sign"}
                 ],
                 "rules": [
@@ -470,48 +484,56 @@
                             "text": "Clothing Market"
                         },
                         "meta_type": "signage",
-                        "positions": [ [ 7, 2 ] ],
+                        "positions": [
+                            [7, 2]
+                        ],
                         "type": "set_metadata"
                     },
                     {
                         "entity": "human",
                         "job": "merchant_clothing",
-                        "positions": [ [ 4, 1 ] ],
+                        "positions": [
+                            [4, 1]
+                        ],
                         "type": "spawn_entity"
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 600.0, 1800.0 ],
-                        "positions": [ [ 4, 1 ] ],
-                        "tags": [ "work", "stall" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600.0, 1800.0],
+                        "positions": [
+                            [4, 1]
+                        ],
+                        "tags": ["work", "stall"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 43200.0, 43200.0 ],
-                        "positions": [ [ 1, 0 ] ],
-                        "tags": [ "sleep" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200.0, 43200.0],
+                        "positions": [
+                            [1, 0]
+                        ],
+                        "tags": ["sleep"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
                         "loot_table": "clothing_vendor_stock",
-                        "positions": [ [ 2, 2 ] ],
+                        "positions": [
+                            [2, 2],
+                            [4, 2]
+                        ],
                         "type": "spawn_loot_table"
                     },
                     {
-                        "allowed_roles": [
-                            "customer"
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60.0, 240.0],
+                        "positions": [
+                            [3, 3],
+                            [4, 3],
+                            [5, 3]
                         ],
-                        "dwell_turns": [
-                            60.0,
-                            240.0
-                        ],
-                        "positions": [ [ 3, 3 ], [ 4, 3 ], [ 5, 3 ] ],
-                        "tags": [
-                            "shopping"
-                        ],
+                        "tags": ["shopping"],
                         "initial_visitor_spawn": true,
                         "type": "point_of_interest",
                         "weight": 3.0
@@ -519,35 +541,27 @@
                 ]
             }
         },
-        "size": [
-            8.0,
-            4.0
-        ],
+        "size": [8.0, 4.0],
         "type": "feature"
     },
     {
         "dungeon_room": {
-            "entrances": [
-                "north",
-                "east",
-                "south",
-                "west"
-            ]
+            "entrances": ["north", "east", "south", "west"]
         },
         "id": "stall_armor",
         "levels": {
             "0": {
-                "blueprint": "(1x0, 4x1, 3x0, 6x1, 3x0, 2x1, 1x0, 1x1, 11x0)",
-                "objects": "(1x2, 1x3, 1x4, 1x0, 1x5, 1x2, 1x6, 1x0, 1x2, 2x0, 1x7, 1x0, 1x2, 1x6, 1x0, 7x2, 1x8, 8x0)",
+                "blueprint": "(1x0, 5x1, 2x0, 6x1, 3x0, 5x1, 10x0)",
+                "objects": "(1x2, 1x0, 1x3, 3x0, 1x2, 1x0, 1x2, 2x0, 1x4, 2x0, 1x2, 1x0, 1x2, 1x5, 3x6, 1x7, 1x2, 1x8, 8x0)",
                 "palette": [
                     {"tile": "void"},
                     {"tile": "w_floor"},
                     {"tile": "bar"},
-                    {"tile": "bookcase"},
                     {"tile": "bedroll"},
-                    {"tile": "mannequin"},
-                    {"tile": "barrel"},
                     {"tile": "chair"},
+                    {"tile": "mannequin"},
+                    {"tile": "table"},
+                    {"tile": "weapon_rack"},
                     {"tile": "hanging_sign"}
                 ],
                 "rules": [
@@ -556,48 +570,56 @@
                             "text": "Armor Market"
                         },
                         "meta_type": "signage",
-                        "positions": [ [ 7, 2 ] ],
+                        "positions": [
+                            [7, 2]
+                        ],
                         "type": "set_metadata"
                     },
                     {
                         "entity": "human",
                         "job": "merchant_armor",
-                        "positions": [ [ 3, 1 ] ],
+                        "positions": [
+                            [3, 1]
+                        ],
                         "type": "spawn_entity"
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 600.0, 1800.0 ],
-                        "positions": [ [ 3, 1 ] ],
-                        "tags": [ "work", "stall" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600.0, 1800.0],
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "tags": ["work", "stall"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
-                        "allowed_roles": [ "merchant" ],
-                        "dwell_turns": [ 43200.0, 43200.0 ],
-                        "positions": [ [ 2, 0 ] ],
-                        "tags": [ "sleep" ],
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200.0, 43200.0],
+                        "positions": [
+                            [2, 0]
+                        ],
+                        "tags": ["sleep"],
                         "type": "point_of_interest",
                         "weight": 1.0
                     },
                     {
                         "loot_table": "armor_vendor_stock",
-                        "positions": [ [ 4, 2 ] ],
+                        "positions": [
+                            [2, 2],
+                            [4, 2]
+                        ],
                         "type": "spawn_loot_table"
                     },
                     {
-                        "allowed_roles": [
-                            "customer"
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60.0, 240.0],
+                        "positions": [
+                            [2, 3],
+                            [3, 3],
+                            [4, 3]
                         ],
-                        "dwell_turns": [
-                            60.0,
-                            240.0
-                        ],
-                        "positions": [ [ 2, 3 ], [ 3, 3 ], [ 4, 3 ] ],
-                        "tags": [
-                            "shopping"
-                        ],
+                        "tags": ["shopping"],
                         "initial_visitor_spawn": true,
                         "type": "point_of_interest",
                         "weight": 3.0
@@ -605,10 +627,419 @@
                 ]
             }
         },
-        "size": [
-            8.0,
-            4.0
-        ],
+        "size": [8.0, 4.0],
+        "type": "feature"
+    },
+    {
+        "id": "stall_spices",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 2x0, 5x1, 10x0)",
+                "objects": "(1x2, 3x0, 1x3, 1x0, 1x2, 1x0, 1x2, 2x0, 1x4, 2x0, 1x2, 1x0, 1x2, 1x5, 3x6, 1x5, 1x2, 1x7, 8x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_floor"},
+                    {"tile": "bar"},
+                    {"tile": "bedroll"},
+                    {"tile": "chair"},
+                    {"tile": "spice_sacks"},
+                    {"tile": "table"},
+                    {"tile": "hanging_sign"}
+                ],
+                "rules": [
+                    {
+                        "data": {
+                            "text": "Spice Market"
+                        },
+                        "meta_type": "signage",
+                        "positions": [
+                            [7, 2]
+                        ],
+                        "type": "set_metadata"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "merchant_spices",
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600, 1800],
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "tags": ["work", "stall"],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200, 43200],
+                        "positions": [
+                            [4, 0]
+                        ],
+                        "tags": ["sleep"],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "loot_table": "spices_vendor_stock",
+                        "positions": [
+                            [2, 2],
+                            [4, 2]
+                        ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60, 240],
+                        "positions": [
+                            [2, 3],
+                            [3, 3],
+                            [4, 3]
+                        ],
+                        "tags": ["shopping"],
+                        "initial_visitor_spawn": true,
+                        "type": "point_of_interest",
+                        "weight": 3.0
+                    }
+                ]
+            }
+        },
+        "size": [8, 4],
+        "type": "feature"
+    },
+    {
+        "id": "stall_wine",
+        "levels": {
+            "0": {
+                "blueprint": "(6x0, 3x1, 6x0, 2x1, 5x0, 10x1)",
+                "objects": "(1x2, 1x3, 3x1, 1x4, 1x2, 1x1, 1x2, 2x1, 1x5, 2x1, 1x2, 1x1, 2x2, 3x6, 1x3, 1x2, 1x7, 8x1)",
+                "palette": [
+                    {"tile": "w_floor"},
+                    {"tile": "void"},
+                    {"tile": "bar"},
+                    {"tile": "barrel_wine"},
+                    {"tile": "bedroll"},
+                    {"tile": "chair"},
+                    {"tile": "table"},
+                    {"tile": "hanging_sign"}
+                ],
+                "rules": [
+                    {
+                        "data": {
+                            "text": "Wine Market"
+                        },
+                        "meta_type": "signage",
+                        "positions": [
+                            [7, 2]
+                        ],
+                        "type": "set_metadata"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "merchant_wine",
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600, 1800],
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "tags": ["work", "stall"],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200, 43200],
+                        "positions": [
+                            [5, 0]
+                        ],
+                        "tags": ["sleep"],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "loot_table": "wine_vendor_stock",
+                        "positions": [
+                            [2, 2],
+                            [4, 2]
+                        ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60, 240],
+                        "positions": [
+                            [2, 3],
+                            [3, 3],
+                            [4, 3]
+                        ],
+                        "tags": ["shopping"],
+                        "initial_visitor_spawn": true,
+                        "type": "point_of_interest",
+                        "weight": 3.0
+                    }
+                ]
+            }
+        },
+        "size": [8, 4],
+        "type": "feature"
+    },
+    {
+        "id": "stall_tools",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 2x0, 5x1, 10x0)",
+                "objects": "(1x2, 3x0, 1x3, 1x0, 1x2, 1x0, 1x2, 2x0, 1x4, 2x0, 1x2, 1x0, 1x2, 1x5, 3x6, 1x7, 1x2, 1x8, 8x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_floor"},
+                    {"tile": "bar"},
+                    {"tile": "bedroll"},
+                    {"tile": "chair"},
+                    {"tile": "w_crate"},
+                    {"tile": "table"},
+                    {"tile": "vehicle_wheel"},
+                    {"tile": "hanging_sign"}
+                ],
+                "rules": [
+                    {
+                        "data": {
+                            "text": "Tool Market"
+                        },
+                        "meta_type": "signage",
+                        "positions": [
+                            [7, 2]
+                        ],
+                        "type": "set_metadata"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "merchant_tools",
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600, 1800],
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "tags": ["work", "stall"],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200, 43200],
+                        "positions": [
+                            [4, 0]
+                        ],
+                        "tags": ["sleep"],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "loot_table": "tools_vendor_stock",
+                        "positions": [
+                            [2, 2],
+                            [4, 2]
+                        ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60, 240],
+                        "positions": [
+                            [2, 3],
+                            [3, 3],
+                            [4, 3]
+                        ],
+                        "tags": ["shopping"],
+                        "initial_visitor_spawn": true,
+                        "type": "point_of_interest",
+                        "weight": 3.0
+                    }
+                ]
+            }
+        },
+        "size": [8, 4],
+        "type": "feature"
+    },
+    {
+        "id": "stall_cloth",
+        "levels": {
+            "0": {
+                "blueprint": "(1x0, 5x1, 3x0, 6x1, 2x0, 5x1, 10x0)",
+                "objects": "(1x2, 4x0, 1x3, 1x2, 1x0, 1x2, 2x0, 1x4, 2x0, 1x2, 1x0, 1x2, 1x5, 3x6, 1x5, 1x2, 1x7, 8x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_floor"},
+                    {"tile": "bar"},
+                    {"tile": "bedroll"},
+                    {"tile": "chair"},
+                    {"tile": "cloth_rolls"},
+                    {"tile": "table"},
+                    {"tile": "hanging_sign"}
+                ],
+                "rules": [
+                    {
+                        "data": {
+                            "text": "Cloth Market"
+                        },
+                        "meta_type": "signage",
+                        "positions": [
+                            [7, 2]
+                        ],
+                        "type": "set_metadata"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "merchant_tailor",
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600, 1800],
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "tags": ["work", "stall"],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200, 43200],
+                        "positions": [
+                            [5, 0]
+                        ],
+                        "tags": ["sleep"],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "loot_table": "tailor_vendor_stock",
+                        "positions": [
+                            [2, 2],
+                            [4, 2]
+                        ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60, 240],
+                        "positions": [
+                            [2, 3],
+                            [3, 3],
+                            [4, 3]
+                        ],
+                        "tags": ["shopping"],
+                        "initial_visitor_spawn": true,
+                        "type": "point_of_interest",
+                        "weight": 3.0
+                    }
+                ]
+            }
+        },
+        "size": [8, 4],
+        "type": "feature"
+    },
+    {
+        "id": "stall_books",
+        "levels": {
+            "0": {
+                "blueprint": "(6x0, 3x1, 6x0, 2x1, 5x0, 10x1)",
+                "objects": "(1x2, 2x3, 2x1, 1x4, 1x2, 1x1, 1x2, 2x1, 1x5, 2x1, 1x2, 1x1, 1x2, 1x6, 3x7, 2x2, 1x8, 8x1)",
+                "palette": [
+                    {"tile": "w_floor"},
+                    {"tile": "void"},
+                    {"tile": "bar"},
+                    {"tile": "bookcase"},
+                    {"tile": "bedroll"},
+                    {"tile": "chair"},
+                    {"tile": "shelf_small"},
+                    {"tile": "table"},
+                    {"tile": "hanging_sign"}
+                ],
+                "rules": [
+                    {
+                        "data": {
+                            "text": "Book Market"
+                        },
+                        "meta_type": "signage",
+                        "positions": [
+                            [7, 2]
+                        ],
+                        "type": "set_metadata"
+                    },
+                    {
+                        "entity": "human",
+                        "job": "merchant_books",
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "type": "spawn_entity"
+                    },
+                    {
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [600, 1800],
+                        "positions": [
+                            [3, 1]
+                        ],
+                        "tags": ["work", "stall"],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": ["merchant"],
+                        "dwell_turns": [43200, 43200],
+                        "positions": [
+                            [5, 0]
+                        ],
+                        "tags": ["sleep"],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "loot_table": "books_vendor_stock",
+                        "positions": [
+                            [2, 2],
+                            [4, 2]
+                        ],
+                        "type": "spawn_loot_table"
+                    },
+                    {
+                        "allowed_roles": ["customer"],
+                        "dwell_turns": [60, 240],
+                        "positions": [
+                            [2, 3],
+                            [3, 3],
+                            [4, 3]
+                        ],
+                        "tags": ["shopping"],
+                        "initial_visitor_spawn": true,
+                        "type": "point_of_interest",
+                        "weight": 3.0
+                    }
+                ]
+            }
+        },
+        "size": [8, 4],
         "type": "feature"
     }
 ]

@@ -60,6 +60,7 @@ void FastTileMap::_bind_methods() {
 
     ClassDB::bind_method(D_METHOD("init_world_bubble", "playerPos", "is_square"), &FastTileMap::init_world_bubble, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("update_visuals", "render_focus", "view_origin"), &FastTileMap::update_visuals);
+    ClassDB::bind_method(D_METHOD("update_area", "area"), &FastTileMap::update_area);
 
     ClassDB::bind_method(D_METHOD("set_spacing", "spacing"), &FastTileMap::set_spacing);
     ClassDB::bind_method(D_METHOD("get_spacing"), &FastTileMap::get_spacing);
@@ -182,27 +183,47 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
     last_view_origin = view_origin;
     has_rendered = true;
 
+    const std::vector<uint64_t> offset_keys = get_render_offset_keys();
+    draw_cells(offset_keys, bubble_source->build_snapshot(render_focus, view_origin, offset_keys, occlusion_enabled));
+}
+
+void FastTileMap::update_area(const Rect2i& p_area) {
+    if (!tilesheet.is_valid() || !bubble_source || !has_rendered) return;
+
+    // The squares next to a changed one may join up with it, and are drawn by what is next to them in turn
+    const auto offset_keys_around = [&](int p_margin) {
+        std::vector<uint64_t> keys;
+        const Rect2i cells = p_area.grow(p_margin);
+        for (int y = cells.position.y; y < cells.get_end().y; y++) {
+            for (int x = cells.position.x; x < cells.get_end().x; x++) {
+                const uint64_t key = WorldCoords::pack_coords(x - last_render_focus.x, y - last_render_focus.y);
+                if (tile_rids[LAYER_TILE].count(key)) keys.push_back(key);
+            }
+        }
+        return keys;
+    };
+    draw_cells(offset_keys_around(1), bubble_source->build_snapshot(last_render_focus, last_view_origin, offset_keys_around(2), occlusion_enabled));
+}
+
+void FastTileMap::draw_cells(const std::vector<uint64_t>& p_offset_keys, const WorldBubble::BubbleSnapshot& snapshot) {
+    const Vector2i render_focus = last_render_focus;
     RenderingServer* rs = RenderingServer::get_singleton();
     RID texture_rid = tilesheet->get_rid();
     TileDb* tile_db = TileDb::get_singleton();
     ItemDb* item_db = ItemDb::get_singleton();
     if (!tile_db || !item_db) return;
 
-    std::vector<uint64_t> offset_keys = get_render_offset_keys();
-
-    WorldBubble::BubbleSnapshot snapshot = bubble_source->build_snapshot(render_focus, view_origin, offset_keys, occlusion_enabled);
-
     for (int l = 0; l < LAYER_MAX; l++) {
         const LayerProperties& props = LAYER_PROPS[l];
-        for (auto& pair : tile_rids[l]) {
-            uint64_t offset_key = pair.first;
+        for (const uint64_t offset_key : p_offset_keys) {
+            const RID tile_rid = tile_rids[l].at(offset_key);
             Vector2i offset = WorldCoords::unpack_coords(offset_key);
             int ox = offset.x;
             int oy = offset.y;
 
             auto snap_it = snapshot.cells[l].find(offset_key);
             if (snap_it == snapshot.cells[l].end()) {
-                rs->canvas_item_clear(pair.second);
+                rs->canvas_item_clear(tile_rid);
                 continue;
             }
 
@@ -214,13 +235,13 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
                 if (!visual.tile.empty()) {
                     update_tile_at(ox, oy, render_focus, visual.tile, snapshot.cells[l], rs, texture_rid, tile_db, (Layer)l);
                 } else {
-                    rs->canvas_item_clear(pair.second);
+                    rs->canvas_item_clear(tile_rid);
                 }
                 draw_item_at(ox, oy, visual.item_id, rs, texture_rid, item_db, (Layer)l);
             } else if (visual.draw_overlay) {
-                rs->canvas_item_clear(pair.second);
+                rs->canvas_item_clear(tile_rid);
                 rs->canvas_item_add_texture_rect_region(
-                    pair.second,
+                    tile_rid,
                     Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
                     texture_rid,
                     TilesheetLayout::sprite_region(Vector2i(visual.overlay_atlas_x, visual.overlay_atlas_y))
@@ -231,19 +252,19 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
             } else if (!visual.tile.empty()) {
                 update_tile_at(ox, oy, render_focus, visual.tile, snapshot.cells[l], rs, texture_rid, tile_db, (Layer)l);
             } else {
-                rs->canvas_item_clear(pair.second);
+                rs->canvas_item_clear(tile_rid);
             }
 
             if (l == LAYER_TILE && visual.entity_sprite_id != 0 && show_entities) {
                 if (visual.entity_mark.a > 0.0f) {
                     rs->canvas_item_add_rect(
-                        pair.second,
+                        tile_rid,
                         Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
                         visual.entity_mark
                     );
                 }
                 rs->canvas_item_add_texture_rect_region(
-                    pair.second,
+                    tile_rid,
                     Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
                     texture_rid,
                     TilesheetLayout::sprite_region(Vector2i(visual.entity_atlas_x, visual.entity_atlas_y))
@@ -251,21 +272,21 @@ void FastTileMap::update_visuals(const Vector2i& render_focus, const Vector2i& v
             }
 
             if (l == LAYER_INDICATOR && visual.draw_overlay) {
-                rs->canvas_item_set_modulate(pair.second, visual.overlay_color);
+                rs->canvas_item_set_modulate(tile_rid, visual.overlay_color);
             } else if (used_below_tile) {
                 if (occlusion_enabled && visual.occluded) {
-                    rs->canvas_item_set_modulate(pair.second, props.seen_modulation);
+                    rs->canvas_item_set_modulate(tile_rid, props.seen_modulation);
                 } else {
-                    rs->canvas_item_set_modulate(pair.second, modulation_for_light_level(visual.light_level));
+                    rs->canvas_item_set_modulate(tile_rid, modulation_for_light_level(visual.light_level));
                 }
             } else if (occlusion_enabled) {
                 if (!visual.occluded) {
-                    rs->canvas_item_set_modulate(pair.second, modulation_for_light_level(visual.light_level));
+                    rs->canvas_item_set_modulate(tile_rid, modulation_for_light_level(visual.light_level));
                 } else {
-                    rs->canvas_item_set_modulate(pair.second, visual.seen ? props.seen_modulation : props.hidden_modulation);
+                    rs->canvas_item_set_modulate(tile_rid, visual.seen ? props.seen_modulation : props.hidden_modulation);
                 }
             } else {
-                rs->canvas_item_set_modulate(pair.second, Color(1, 1, 1, 1));
+                rs->canvas_item_set_modulate(tile_rid, Color(1, 1, 1, 1));
             }
         }
     }

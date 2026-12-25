@@ -4,6 +4,7 @@
 #include <godot_cpp/classes/node2d.hpp>
 #include <godot_cpp/classes/texture2d.hpp>
 #include <godot_cpp/classes/rendering_server.hpp>
+#include <godot_cpp/variant/rect2i.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
 #include <godot_cpp/variant/rid.hpp>
 #include <godot_cpp/variant/color.hpp>
@@ -63,6 +64,7 @@ protected:
     void update_tile_at(int ox, int oy, const Vector2i& render_focus, const TileCell& tile, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer = LAYER_TILE);
     void draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, const TileCell& tile, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db);
 
+    void draw_cells(const std::vector<uint64_t>& p_offset_keys, const WorldBubble::BubbleSnapshot& snapshot);
     void _draw_tile(RID tile_rid, const TileCell& tile, int ox, int oy, const Vector2i& render_focus, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db) const;
     Vector2i _pick_sprite(const TileInfo* info, int ox, int oy, const Vector2i& render_focus, int depth, const WorldBubble::CellVisuals& cells, TileDb* tile_db) const;
 
@@ -107,6 +109,8 @@ public:
     void init_world_bubble(const Vector2i& playerPos, bool is_square = true);
     std::vector<uint64_t> get_render_offset_keys() const;
     void update_visuals(const Vector2i& render_focus, const Vector2i& view_origin);
+    // Redraws only these world cells, where nothing else has changed.
+    void update_area(const Rect2i& p_area);
     void _process(double delta) override;
 };
 

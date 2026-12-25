@@ -151,5 +151,107 @@
     "entries": [
       { "item_id": "candle", "weight": 1, "amount_min": 1, "amount_max": 1 }
     ]
+  },
+  {
+    "id": "tailor_vendor_stock",
+    "rolls_min": 6,
+    "rolls_max": 10,
+    "allow_duplicates": true,
+    "entries": [
+      { "item_id": "fine_doublet", "weight": 5 },
+      { "item_id": "fine_gown", "weight": 5 },
+      { "item_id": "robe", "weight": 8 },
+      { "item_id": "linen_dress", "weight": 10 },
+      { "item_id": "wool_cloak", "weight": 10 },
+      { "item_id": "wool_hood", "weight": 6 },
+      { "item_id": "tunic_wool", "weight": 8 },
+      { "item_id": "pants_wool", "weight": 8 },
+      { "item_id": "linen_shirt", "weight": 8 },
+      { "item_id": "leather_belt", "weight": 5 },
+      { "item_id": "leather_gloves", "weight": 5 },
+      { "item_id": "thread", "weight": 6, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "iron_needle", "weight": 4 }
+    ]
+  },
+  {
+    "id": "jeweller_vendor_stock",
+    "rolls_min": 5,
+    "rolls_max": 8,
+    "allow_duplicates": true,
+    "entries": [
+      { "item_id": "silver_earrings", "weight": 20 },
+      { "item_id": "silver_necklace", "weight": 18 },
+      { "item_id": "gold_ring", "weight": 12 },
+      { "item_id": "gold_necklace", "weight": 7 },
+      { "item_id": "silver_goblet", "weight": 14 },
+      { "item_id": "hand_mirror", "weight": 10 },
+      { "item_id": "comb", "weight": 8 },
+      { "item_id": "ruby", "weight": 4 },
+      { "item_id": "diamond", "weight": 2 }
+    ]
+  },
+  {
+    "id": "books_vendor_stock",
+    "rolls_min": 8,
+    "rolls_max": 13,
+    "allow_duplicates": true,
+    "entries": [
+      { "table_id": "books_common", "weight": 12 },
+      { "item_id": "paper", "weight": 4, "amount_min": 2, "amount_max": 8 },
+      { "item_id": "ink", "weight": 3 },
+      { "item_id": "pen", "weight": 3 },
+      { "item_id": "map", "weight": 2 }
+    ]
+  },
+  {
+    "id": "wine_vendor_stock",
+    "rolls_min": 7,
+    "rolls_max": 11,
+    "allow_duplicates": true,
+    "entries": [
+      { "item_id": "wine", "weight": 20, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "mead", "weight": 12, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "ale", "weight": 10, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "strong_spirits", "weight": 8 },
+      { "item_id": "cheese", "weight": 8 },
+      { "item_id": "tankard", "weight": 5 },
+      { "item_id": "jug", "weight": 5 },
+      { "item_id": "silver_goblet", "weight": 2 }
+    ]
+  },
+  {
+    "id": "spices_vendor_stock",
+    "rolls_min": 8,
+    "rolls_max": 13,
+    "allow_duplicates": true,
+    "entries": [
+      { "item_id": "salt", "weight": 18, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "pepper", "weight": 14, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "garlic", "weight": 12, "amount_min": 1, "amount_max": 4 },
+      { "item_id": "medical_herbs", "weight": 12, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "honey", "weight": 10 },
+      { "item_id": "herbal_tea", "weight": 8 },
+      { "item_id": "willow_bark", "weight": 6 },
+      { "item_id": "beeswax", "weight": 5 },
+      { "item_id": "soap", "weight": 5 }
+    ]
+  },
+  {
+    "id": "tools_vendor_stock",
+    "rolls_min": 7,
+    "rolls_max": 11,
+    "allow_duplicates": true,
+    "entries": [
+      { "table_id": "tools_common", "weight": 14 },
+      { "item_id": "nails", "weight": 6, "amount_min": 6, "amount_max": 20 },
+      { "item_id": "rope", "weight": 6, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "lantern", "weight": 4 },
+      { "item_id": "torch", "weight": 5, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "bucket", "weight": 4 },
+      { "item_id": "broom", "weight": 3 },
+      { "item_id": "watering_can", "weight": 3 },
+      { "item_id": "sack", "weight": 4 },
+      { "item_id": "hoe", "weight": 3 }
+    ]
   }
 ]

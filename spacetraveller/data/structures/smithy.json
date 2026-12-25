@@ -1,0 +1,178 @@
+[
+    {
+        "id": "smithy_1",
+        "type": "smithy",
+        "size": [24, 24],
+        "entrance": [9],
+        "levels": {
+            "0": {
+                "blueprint": "(197x0, 10x1, 14x0, 1x1, 8x2, 1x1, 6x3, 8x0, 1x1, 8x2, 1x1, 5x4, 1x3, 8x0, 1x5, 8x2, 1x1, 3x6, 2x4, 1x5, 8x0, 1x5, 8x2, 1x7, 3x6, 2x4, 1x5, 8x0, 1x1, 8x2, 1x1, 5x4, 1x3, 8x0, 3x1, 2x2, 5x1, 2x3, 1x5, 3x3, 8x0, 1x1, 6x4, 1x1, 16x0, 1x5, 6x4, 1x5, 1x0, 4x8, 11x0, 1x5, 1x4, 3x9, 2x4, 1x1, 1x0, 4x8, 11x0, 1x1, 1x4, 3x9, 2x4, 1x1, 2x0, 2x8, 12x0, 1x1, 2x5, 1x1, 1x7, 1x1, 1x5, 1x1, 19x0, 3x10, 21x0, 3x10, 21x0, 3x10, 21x0, 3x10, 13x0)",
+                "objects": "(1x0, 1x11, 1x12, 1x11, 2x0, 1x12, 1x11, 1x0, 1x11, 3x0, 1x12, 2x11, 1x0, 1x11, 3x0, 1x11, 2x0, 1x11, 10x0, 1x13, 5x0, 1x12, 1x13, 1x12, 2x0, 1x12, 4x0, 1x14, 7x0, 1x13, 6x0, 1x12, 9x0, 1x12, 9x0, 3x11, 1x0, 1x12, 3x0, 1x12, 15x0, 2x11, 3x0, 1x15, 1x11, 1x0, 1x13, 3x0, 1x12, 3x0, 1x11, 13x0, 1x13, 27x0, 1x11, 9x0, 1x11, 14x0, 1x11, 17x0, 1x12, 1x11, 2x0, 1x11, 6x0, 1x16, 1x17, 1x0, 1x18, 1x0, 1x19, 2x20, 12x0, 1x13, 10x0, 1x21, 1x0, 1x22, 1x23, 1x24, 2x25, 5x0, 1x11, 1x0, 1x12, 2x0, 1x26, 2x0, 1x27, 8x0, 2x25, 3x0, 1x11, 6x0, 1x26, 14x0, 1x28, 2x0, 1x12, 1x11, 4x0, 1x16, 4x0, 2x29, 2x0, 1x30, 1x17, 1x31, 1x0, 1x32, 34x0, 1x20, 3x0, 1x32, 1x17, 4x0, 1x11, 6x0, 1x11, 4x0, 1x12, 1x0, 4x26, 4x0, 2x28, 7x0, 1x12, 4x0, 1x13, 8x0, 1x12, 2x0, 1x16, 1x19, 6x0, 1x11, 1x0, 1x13, 3x0, 1x21, 4x0, 1x20, 27x0, 1x11, 1x0, 2x11, 5x0, 1x12, 5x0, 1x33, 12x0, 1x11, 5x0, 1x12, 13x0, 1x13, 2x0, 1x13, 1x34, 1x0, 1x12, 4x0, 1x14, 2x0, 1x12, 1x13, 10x0, 1x12, 1x13, 3x0, 1x13, 1x0, 1x11, 3x0, 1x12, 1x0, 1x12, 8x0, 1x12, 3x0, 1x12, 3x0, 1x11)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "stone_brick_wall"},
+                    {"tile": "stone_brick_floor"},
+                    {"tile": "w_wall"},
+                    {"tile": "w_floor"},
+                    {"tile_group": "window"},
+                    {"tile": "carpet_blue"},
+                    {"tile": "w_door_c"},
+                    {"tile": "dirt"},
+                    {"tile": "carpet_red"},
+                    {"tile": "alley_flagstone"},
+                    {"tile": "flower"},
+                    {"tile": "fern"},
+                    {"tile": "bush"},
+                    {"tile": "tree_birch"},
+                    {"tile": "tree_oak"},
+                    {"tile": "w_crate"},
+                    {"tile": "shelf_small"},
+                    {"tile": "furnace"},
+                    {"tile": "barrel"},
+                    {"tile": "weapon_rack"},
+                    {"tile": "mannequin"},
+                    {"tile": "fireplace"},
+                    {"tile": "cooking_pot"},
+                    {"tile": "dresser"},
+                    {"tile": "bed"},
+                    {"tile": "bar"},
+                    {"tile": "anvil"},
+                    {"tile": "woodpile"},
+                    {"tile": "table"},
+                    {"tile": "wardrobe"},
+                    {"tile": "chest"},
+                    {"tile": "bookcase"},
+                    {"tile": "sign"},
+                    {"tile": "tree_stump"}
+                ],
+                "rules": [
+                    {
+                        "type": "set_metadata",
+                        "meta_type": "signage",
+                        "data": {
+                            "text": "Smithy"
+                        },
+                        "positions": [
+                            [6, 21]
+                        ]
+                    },
+                    {
+                        "type": "spawn_entity",
+                        "entity": "human",
+                        "job": "blacksmith",
+                        "positions": [
+                            [9, 12]
+                        ]
+                    },
+                    {
+                        "entity_group": "house_resident_extra",
+                        "type": "spawn_entity_group",
+                        "positions": [
+                            [17, 11]
+                        ]
+                    },
+                    {
+                        "allowed_roles": [
+                            "blacksmith"
+                        ],
+                        "dwell_turns": [120, 480],
+                        "positions": [
+                            [9, 12],
+                            [9, 10],
+                            [10, 11],
+                            [11, 12],
+                            [7, 15],
+                            [8, 15]
+                        ],
+                        "tags": [
+                            "work"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "customer"
+                        ],
+                        "dwell_turns": [60, 240],
+                        "positions": [
+                            [7, 17],
+                            [9, 17],
+                            [10, 18]
+                        ],
+                        "tags": [
+                            "shopping"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0,
+                        "initial_visitor_spawn": true
+                    },
+                    {
+                        "allowed_roles": [
+                            "blacksmith",
+                            "resident"
+                        ],
+                        "dwell_turns": [300, 900],
+                        "positions": [
+                            [16, 11],
+                            [17, 12],
+                            [19, 12]
+                        ],
+                        "tags": [
+                            "home"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "allowed_roles": [
+                            "blacksmith",
+                            "resident"
+                        ],
+                        "dwell_turns": [43200, 43200],
+                        "positions": [
+                            [18, 10],
+                            [19, 10]
+                        ],
+                        "tags": [
+                            "sleep"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
+                    },
+                    {
+                        "loot_table": "blacksmith_supplies",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [6, 9],
+                            [7, 9],
+                            [11, 15],
+                            [16, 17]
+                        ]
+                    },
+                    {
+                        "loot_table": "tools_full",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [6, 13]
+                        ]
+                    },
+                    {
+                        "loot_table": "shelf_pantry",
+                        "type": "spawn_loot_table",
+                        "positions": [
+                            [16, 13]
+                        ]
+                    }
+                ]
+            },
+            "1": {
+                "blueprint": "(197x0, 10x1, 14x0, 16x1, 8x0, 16x1, 8x0, 16x1, 8x0, 16x1, 8x0, 16x1, 8x0, 16x1, 8x0, 8x1, 16x0, 8x1, 1x0, 4x1, 11x0, 8x1, 1x0, 4x1, 11x0, 8x1, 2x0, 2x1, 12x0, 8x1, 107x0)",
+                "palette": [
+                    {"tile": "void"},
+                    {"tile": "w_roof"}
+                ]
+            }
+        }
+    }
+]

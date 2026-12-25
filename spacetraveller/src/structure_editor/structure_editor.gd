@@ -772,8 +772,11 @@ func _npc_job_for_race(_race_id: String) -> String:
 
 func place_at(pos: Vector2i, id: String, type: String = "tile"):
 	if !is_inside_bubble(pos): return
-	place_entry(Vector2i(int(pos.x + playerOffset.x), int(pos.y + playerOffset.y)), id, type)
-	update_editor_visuals()
+	var world_pos := pos + Vector2i(playerOffset)
+	place_entry(world_pos, id, type)
+	FastTilemap.update_area(Rect2i(world_pos, Vector2i.ONE))
+	GroupMarks.queue_redraw()
+	_refresh_poi_markers()
 
 func place_entry(world_pos: Vector2i, id: String, type: String = "tile", amount: int = -1):
 	if id.is_empty() and !_is_erase_type(type):
@@ -1564,12 +1567,10 @@ func get_visible_group_rules() -> Dictionary:
 # Furniture comes with its own loot, unless the square has loot or items placed on it.
 func _default_loot_rules() -> Dictionary:
 	var rules := {}
-	for y in editor_area_size.y:
-		for x in editor_area_size.x:
-			var pos := Vector2i(x, y)
-			var loot := LootSetDb.get_loot_table(get_loot_set(), _tile_of_layer(_world_pos_from_local(pos), true))
-			if !loot.is_empty():
-				rules[_pos_key(pos)] = {"loot_table": loot, "pos": _rule_pos_array(pos), "default": true}
+	var loot: Dictionary = World.get_furniture_loot(Rect2i(_editor_world_origin(), editor_area_size), get_loot_set())
+	for world_pos: Vector2i in loot:
+		var pos := _local_pos_from_world(world_pos)
+		rules[_pos_key(pos)] = {"loot_table": loot[world_pos], "pos": _rule_pos_array(pos), "default": true}
 	for rule in editor_item_rules_by_level.get(_active_level_key(), {}).values():
 		rules.erase(_pos_key(_rule_pos_from_variant(rule.pos)))
 	return rules
@@ -2112,6 +2113,8 @@ func _split_editor_rules_for_level(key: String, level_data: Dictionary, grouped_
 					var stored_job := str(rule.get("job", "")).strip_edges()
 					if !stored_job.is_empty():
 						stored_rule["job"] = stored_job
+					if rule.has("extra_roles"):
+						stored_rule["extra_roles"] = rule["extra_roles"].duplicate()
 					if _is_sapient_race(race_id):
 						var dialogue_id := str(rule.get("dialogue_id", "")).strip_edges()
 						if !dialogue_id.is_empty() and _job_allows_dialogue(stored_job, dialogue_id):

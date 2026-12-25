@@ -76,7 +76,8 @@ static bool spawn_npc_at(
     EntityLedger& p_ledger,
     EntityTracker& p_tracker,
     WorldBubble& p_bubble,
-    TurnScheduler& p_scheduler
+    TurnScheduler& p_scheduler,
+    const Array& p_extra_roles = Array()
 ) {
     if (p_race_id.is_empty()) return false;
 
@@ -88,6 +89,7 @@ static bool spawn_npc_at(
     overrides.downed_target_policy = p_downed_target_policy;
     overrides.reaction_radius = p_reaction_radius;
     overrides.ai_state = p_ai_state;
+    overrides.extra_roles = p_extra_roles;
 
     return EntityFactory::create_npc(
         p_race_id,
@@ -131,7 +133,8 @@ static bool spawn_with_structure_rule(
         p_ledger,
         p_tracker,
         p_bubble,
-        p_scheduler
+        p_scheduler,
+        p_rule.extra_roles
     );
 }
 

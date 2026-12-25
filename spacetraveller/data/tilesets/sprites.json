@@ -227,7 +227,15 @@
     "water_lily": [[9, 68], [10, 68]],
     "tree_cherry": [[11, 68], [12, 68]],
     "tree_maple": [[13, 68], [14, 68]],
-    "futon": {"at": [[0, 69]], "autotile": true}
+    "futon": {"at": [[0, 69]], "autotile": true},
+    "lamp_post": {"at": [[0, 71]], "tall": true},
+    "market_cart": [1, 71],
+    "produce_crate": [[2, 71], [3, 71], [4, 71], [5, 71]],
+    "fish_crate": [6, 71],
+    "cloth_rolls": [[7, 71], [8, 71]],
+    "flower_pot": [[9, 71], [10, 71], [11, 71]],
+    "notice_board": [12, 71],
+    "spice_sacks": [[13, 71], [14, 71]]
   },
   "creatures": {
     "player": [0, 11],
@@ -257,6 +265,12 @@
     "human_merchant_weapons": [12, 11],
     "human_merchant_armor": [12, 11],
     "human_merchant_clothing": [12, 11],
+    "human_merchant_tailor": [12, 11],
+    "human_merchant_jeweller": [12, 11],
+    "human_merchant_books": [12, 11],
+    "human_merchant_wine": [12, 11],
+    "human_merchant_spices": [12, 11],
+    "human_merchant_tools": [12, 11],
     "human_merchant_scavenger": [4, 11],
 
     "goblin": [0, 12],

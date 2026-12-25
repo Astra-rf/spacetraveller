@@ -24,6 +24,7 @@ namespace EntityFactory {
         String ai_state;
         Array traits;
         Array context_tags;
+        Array extra_roles;
         uint64_t identity_salt = 0;
     };
 

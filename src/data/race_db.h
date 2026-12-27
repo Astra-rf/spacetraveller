@@ -45,6 +45,12 @@ struct RaceInfo {
     std::vector<RacePartDefinition> parts;
     NaturalArmorInfo natural_armor;
     LightEmissionInfo light;
+    Array genders; // Empty if the race has none
+    Dictionary hair_styles; // Gender to names
+    Dictionary beards; // Gender to names, where an empty one is no beard
+    Array hair_colors; // Also of beards
+    Array eye_colors;
+    Dictionary outfits; // For people without a job, as in JobInfo
 };
 
 class RaceDb : public Object, public DataBase<RaceInfo, RaceDb> {
@@ -56,11 +62,14 @@ protected:
 
     std::vector<RaceInfo> fast_cache;
 
+    static void find_sprites(RaceInfo& r_info, const String& p_id);
+
 public:
     RaceDb();
     ~RaceDb();
 
     void initialize_data() { fast_cache.clear(); DataBase::initialize_data("res://data/races"); }
+    void refresh_sprites(); // After the tileset has changed
     Array get_ids() const { return DataBase::get_ids(); }
 
     const RaceInfo* get_race_info(const String &p_id) const;

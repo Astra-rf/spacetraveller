@@ -79,6 +79,19 @@ bool TileDb::_validate_row(
     return true;
 }
 
+void TileDb::find_sprites(TileInfo& r_info, const String& p_id) {
+    r_info.atlas_variants = SpriteList::find_all("tiles", p_id);
+    r_info.autotile = SpriteList::is_autotile("tiles", p_id);
+    r_info.tall = SpriteList::is_tall("tiles", p_id);
+}
+
+void TileDb::refresh_sprites() {
+    for (auto& [id, info] : cache) {
+        find_sprites(info, id);
+        fast_cache[IdRegistry::get_singleton()->get_id(id)] = info;
+    }
+}
+
 TileInfo TileDb::_parse_row(const Dictionary &p_data) {
     TileInfo info;
 
@@ -87,9 +100,7 @@ TileInfo TileDb::_parse_row(const Dictionary &p_data) {
         rarity_from_string(String(p_data["rarity"]), info.rarity);
     }
 
-    info.atlas_variants = SpriteList::find_all("tiles", p_data["id"]);
-    info.autotile = SpriteList::is_autotile("tiles", p_data["id"]);
-    info.tall = SpriteList::is_tall("tiles", p_data["id"]);
+    find_sprites(info, p_data["id"]);
     info.casts_shadow = p_data.get("casts_shadow", false);
     info.solid = p_data.get("solid", false);
     info.is_object = p_data.get("object", false);

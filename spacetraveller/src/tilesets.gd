@@ -1,22 +1,32 @@
 extends Node
 
-## The tilesets the player can choose from, listed in data/tilesets/tilesets.json.
+## The tilesets the player can choose from, listed in gfx/tilesets/tilesets.json.
 ##
-## data/tilesets/sprites.json says which column and row each sprite is in, by the id
-## of the tile, item, creature or map square. Every sheet has the same layout, with a
-## 1 pixel gap around each sprite. "size" is the width and height of one sprite.
+## Each one is a folder of sheets ("tiles", "objects", "autotiles", "entities", "items",
+## "ui") with a sprites.json that says which column and row of its sheet each sprite is in.
+## The sheets are joined into one texture when the tileset is chosen.
+## "size" is the width and height of one sprite; there is a 1 pixel gap around each.
 ## Sprites are drawn at the same size on screen whatever their size on the sheet.
+##
+## A tileset with a "person_size" also has a "humanoid" folder, which draws people in layers:
+## "hat_back", "hair_back", "body", "clothing", "hair", "beard", "eyes" and "hat". Its frames are
+## larger, to leave room for hair and hats. Hair that has to look different under a hat has a
+## second frame, such as "wolf_cut_mage", which is empty if the hat hides it. Hats can have one
+## for a style of hair: "maid_high_bun".
+## colors.json lists the sheets that come in several colors. They are drawn in one set of
+## colors, which is swapped for each of the others.
 
 signal changed
 
-const LIST_PATH := "res://data/tilesets/tilesets.json"
+const FOLDER := "res://gfx/tilesets/"
+const LIST_PATH := FOLDER + "tilesets.json"
+const NORMAL_TILE_PIXELS := 24.0
 
 var list: Array = []
 var texture: Texture2D
+var person_texture: Texture2D
 # Cameras multiply their zoom by this, so every sprite pixel covers a whole number of screen pixels.
 var zoom_scale := 1.0
-
-const NORMAL_TILE_PIXELS := 24.0
 
 func _init() -> void:
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(LIST_PATH))
@@ -30,15 +40,67 @@ func get_names() -> Array:
 
 func apply(index: int) -> void:
 	var tileset: Dictionary = list[index]
-	var new_texture := load(tileset.image) as Texture2D
-	if not new_texture:
-		push_error("Could not load the image of tileset " + str(tileset.name))
+	var folder: String = FOLDER + tileset.folder
+	var sprites = JSON.parse_string(FileAccess.get_file_as_string(folder + "/sprites.json"))
+	if not sprites is Dictionary:
+		push_error("Could not read the sprites of tileset " + str(tileset.name))
 		return
 	var size := int(tileset.size)
-	if (new_texture.get_width() - 1) % (size + 1) != 0:
-		push_warning("Tileset %s does not fit a grid of %dx%d sprites with 1 pixel gaps." % [tileset.name, size, size])
-	texture = new_texture
+	var person_size := int(tileset.get("person_size", 0))
+	var first_rows := {}
+	texture = _join_sheets(_load_sheets(folder, sprites), size + 1, first_rows)
+	person_texture = null
+	if person_size > 0:
+		folder += "/humanoid"
+		var people: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder + "/sprites.json"))
+		var sheets := _load_sheets(folder, people)
+		_add_colors(sheets, people, JSON.parse_string(FileAccess.get_file_as_string(folder + "/colors.json")))
+		person_texture = _join_sheets(sheets, person_size + 1, first_rows)
+		sprites.merge(people)
 	zoom_scale = ceilf(NORMAL_TILE_PIXELS / size) * size / NORMAL_TILE_PIXELS
 	FastTileMap.set_sprite_size(size)
+	FastTileMap.set_person_size(person_size)
 	FastTileMap.set_autotile_enabled(tileset.get("autotile", false))
+	FastTileMap.load_sprites(sprites, first_rows)
 	changed.emit()
+
+func _load_sheets(folder: String, sprites: Dictionary) -> Dictionary:
+	var sheets := {}
+	for sheet in sprites:
+		var image := (load("%s/%s.png" % [folder, sheet]) as Texture2D).get_image()
+		image.convert(Image.FORMAT_RGBA8)
+		sheets[sheet] = image
+	return sheets
+
+# Adds a copy of a sheet in each of its colors, such as "hair_brown" for "hair".
+func _add_colors(sheets: Dictionary, sprites: Dictionary, color_sets: Array) -> void:
+	for color_set in color_sets:
+		for sheet in color_set.sheets:
+			for color in color_set.colors:
+				sheets[sheet + "_" + color] = _recolor(sheets[sheet], color_set.drawn, color_set.colors[color])
+				sprites[sheet + "_" + color] = sprites[sheet]
+
+func _recolor(image: Image, from: Array, to: Array) -> Image:
+	var swaps := {}
+	for i in from.size():
+		swaps[Color.html(from[i]).to_abgr32()] = Color.html(to[i]).to_abgr32()
+	var pixels := image.get_data().to_int32_array()
+	for i in pixels.size():
+		pixels[i] = swaps.get(pixels[i] & 0xFFFFFFFF, pixels[i])
+	return Image.create_from_data(image.get_width(), image.get_height(), false, Image.FORMAT_RGBA8, pixels.to_byte_array())
+
+# Puts the sheets under each other, and notes the row each one starts at.
+func _join_sheets(sheets: Dictionary, pitch: int, first_rows: Dictionary) -> Texture2D:
+	var width := 0
+	var rows := 0
+	for sheet in sheets:
+		var size: Vector2i = sheets[sheet].get_size() - Vector2i.ONE
+		if size % pitch != Vector2i.ZERO:
+			push_warning("The sheet %s does not fit a grid of %d pixel sprites with 1 pixel gaps." % [sheet, pitch - 1])
+		first_rows[sheet] = rows
+		width = maxi(width, size.x + 1)
+		rows += size.y / pitch
+	var joined := Image.create_empty(width, rows * pitch + 1, false, Image.FORMAT_RGBA8)
+	for sheet in sheets:
+		joined.blit_rect(sheets[sheet], Rect2i(Vector2i.ZERO, sheets[sheet].get_size()), Vector2i(0, first_rows[sheet] * pitch))
+	return ImageTexture.create_from_image(joined)

@@ -56,6 +56,9 @@ public:
         uint16_t entity_sprite_id = 0;
         uint16_t entity_atlas_x = 0;
         uint16_t entity_atlas_y = 0;
+        const std::vector<Vector2i>* entity_layers = nullptr; // Drawn instead of the single sprite
+        bool entity_downed = false;
+        bool entity_faces_right = false;
         Color entity_mark = Color(0, 0, 0, 0);
         bool draw_overlay = false;
         uint16_t overlay_atlas_x = 0;

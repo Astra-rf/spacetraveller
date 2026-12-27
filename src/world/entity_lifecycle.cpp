@@ -14,6 +14,7 @@
 #include "entities/entity_pool.h"
 #include "entities/entity_tracker.h"
 #include "components/anatomy.h"
+#include "components/clothing.h"
 #include "components/equipment.h"
 
 #include <godot_cpp/variant/utility_functions.hpp>
@@ -43,6 +44,14 @@ void drop_entity_contents(uint32_t entity_id, EntityLedger& ledger, WorldBubble&
     if (equipment && item_ids) {
         for (const String& item_id :
             Equipment::get_wielded_weapon_ids(*equipment)) {
+            const uint16_t numeric_id = item_ids->get_id(item_id);
+            if (numeric_id != 0) bubble.drop_item(pos, numeric_id, 1);
+        }
+    }
+
+    const ClothingData* clothing = ledger.try_get_clothing(entity_id);
+    if (clothing && item_ids) {
+        for (const String& item_id : Clothing::get_worn_items(*clothing)) {
             const uint16_t numeric_id = item_ids->get_id(item_id);
             if (numeric_id != 0) bubble.drop_item(pos, numeric_id, 1);
         }

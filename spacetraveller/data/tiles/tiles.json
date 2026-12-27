@@ -105,7 +105,8 @@
     "name": "Flower",
     "object": true,
     "solid": false,
-    "tags": ["GROUND", "VEGETATION"]
+    "tags": ["GROUND", "VEGETATION", "SMASHABLE"],
+    "smash_loot_table": "flower_smashed"
   },
   {
     "id": "leaf_litter",

@@ -1006,6 +1006,12 @@ WorldBubble::BubbleSnapshot WorldBubble::build_snapshot(
         const EntityVisualAtlas atlas = resolve_entity_visual_atlas(p_entity_id, *entity, entity_ledger_source);
         r_visual.entity_atlas_x = atlas.x;
         r_visual.entity_atlas_y = atlas.y;
+        r_visual.entity_faces_right = entity->faces_right;
+        if (!entity_ledger_source) return;
+        const AppearanceData* appearance = entity_ledger_source->try_get_appearance(p_entity_id);
+        if (appearance && !appearance->layers.empty()) r_visual.entity_layers = &appearance->layers;
+        const PhysiologyData* physiology = entity_ledger_source->try_get_physiology(p_entity_id);
+        r_visual.entity_downed = physiology && physiology->downed;
     };
 
     for (int l = 0; l < LAYER_MAX; l++) {

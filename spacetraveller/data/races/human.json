@@ -11,7 +11,23 @@
   "attack_policy": { "downed_targets": "ignore" },
   "reaction_radius": 12,
   "traversal_profile": "smart_walker",
-  "tags": ["GENDER", "SAPIENT"],
+  "tags": ["SAPIENT"],
+  "genders": ["female", "male"],
+  "hair_styles": {
+    "female": ["high_bun", "low_bun", "wolf_cut", "twin_tails", "elf_braid", "bob",
+      "long_straight", "hime", "half_up", "high_tail", "pixie", "bun_tail"],
+    "male": ["spiky", "side_part", "slicked_back", "slicked_back_long", "tousled", "short_crop",
+      "bowl_cut", "ruffled", "tied_back", "swept", "layered"]
+  },
+  "beards": {
+    "male": ["", "", "", "short", "full", { "pick": "braided", "weight": 0.2 }]
+  },
+  "hair_colors": ["brown", "brown", "blonde", "blonde", "ginger", "ginger", "black", "black", "silver", "rose", "blue"],
+  "eye_colors": ["blue", "green", "amber", "violet", "red", "brown"],
+  "outfits": {
+    "female": ["wool_clothes", "seamstress_dress", "milkmaid_dress", ["florist_dress", "flower"], ["nun_robe", "nun_habit"], "hunter_outfit", ["hunter_outfit", "wool_hood"], { "pick": ["mage_robe", "mage_hat"], "weight": 0.1 }],
+    "male": ["wool_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit", ["hunter_outfit", "wool_hood"], { "pick": ["mage_robe", "mage_hat"], "weight": 0.1 }]
+  },
   "parts": [
     { "id": "torso", "parent": "", "count": 1, "height": "MID" },
     { "id": "head", "parent": "torso", "count": 1, "height": "HIGH" },

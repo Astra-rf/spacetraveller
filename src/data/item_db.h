@@ -43,6 +43,8 @@ struct ItemInfo {
     int price = 0;
     std::vector<uint16_t> tags;
     std::vector<ClothingSlotInfo> clothing_slots;
+    String outfit; // Drawing of it on a person, in the "clothing" sheet
+    String hat;    // The same in the "hat" and "hat_back" sheets
     WeaponItemInfo weapon;
     String category_id;
     uint8_t capabilities = 0;
@@ -61,11 +63,14 @@ protected:
 
     std::vector<ItemInfo> fast_cache;
 
+    static void find_sprites(ItemInfo& r_info, const String& p_id);
+
 public:
     ItemDb();
     ~ItemDb();
 
     void initialize_data() { fast_cache.clear(); DataBase::initialize_data("res://data/items"); }
+    void refresh_sprites(); // After the tileset has changed
     Array get_ids() const { return DataBase::get_ids(); }
 
     // Fast C++ access

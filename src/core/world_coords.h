@@ -31,9 +31,10 @@ struct WorldCoords {
         NEIGH_WEST = 1 << 3
     };
 
+    // MSVC 19.50 miscompiles the usual "value % size < 0" test when it vectorises this.
     static inline int floor_div(int value, int size) {
         const int quotient = value / size;
-        return value % size < 0 ? quotient - 1 : quotient;
+        return quotient * size > value ? quotient - 1 : quotient;
     }
 
     static inline int chunk_coord(int value) {

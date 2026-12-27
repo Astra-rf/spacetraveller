@@ -156,6 +156,7 @@ ActionResult ActionResolver::resolve_move(const Intent& intent, Entity& entity, 
             return ActionResult::make_failure(ActionFailure::OCCUPIED);
         }
     }
+    if (intent.target.x != old_x) entity.faces_right = intent.target.x > old_x;
     entity.x = intent.target.x;
     entity.y = intent.target.y;
     entity.z = target_z;

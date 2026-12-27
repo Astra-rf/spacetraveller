@@ -168,7 +168,7 @@ void Towns::plan_town(TownPlan& p) {
 
     constexpr int N = TOWN_PLAN::rays;
     p.shore = shore_limit(site, [](RoadWater w) { return w == RoadWater::SEA; });
-    p.centre = p.inner ? 3 : city ? 2 : 1;
+    p.centre = city ? 2 : 1;
     p.walled = !city && R >= TOWN_PLAN::walled_town;
     p.rings = p.inner ? std::max(1, round_int(grow * 2) + 1) : 0;
 

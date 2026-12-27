@@ -116,7 +116,6 @@ var undo_stack : Array = []
 var redo_stack : Array = []
 const MAX_UNDOS = 100
 const MAX_STRUCTURE_CELLS = 1024 * 1024
-var POI_ATLAS := FastTileMap.find_sprite("ui", "point_of_interest")
 const TYPE_BASE_MAP := {"tile_group": "tile", "object_group": "object", "loot_table": "item", "entity_group": "npc"}
 # Objects have their own tab, but share the square and the group rules of tiles.
 const PLACED_AS := {"object": "tile", "object_group": "tile_group"}
@@ -1606,7 +1605,7 @@ func _refresh_poi_markers() -> void:
 		var world_pos := _world_pos_from_local(local_pos)
 		var atlas_texture := AtlasTexture.new()
 		atlas_texture.atlas = tilesheet
-		atlas_texture.region = FastTileMap.get_sprite_region(POI_ATLAS)
+		atlas_texture.region = FastTileMap.get_sprite_region(FastTileMap.find_sprite("ui", "point_of_interest"))
 		var marker := Sprite2D.new()
 		marker.texture = atlas_texture
 		marker.centered = false

@@ -1,0 +1,4 @@
+[
+	{ "name": "Custom", "folder": "custom", "size": 24, "autotile": true, "person_size": 32 },
+	{ "name": "Urizen", "folder": "urizen", "size": 12 }
+]

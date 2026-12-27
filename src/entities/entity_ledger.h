@@ -3,6 +3,7 @@
 
 #include "entity_pool.h"
 #include "components/anatomy.h"
+#include "components/appearance.h"
 #include "components/clothing.h"
 #include "components/inventory.h"
 #include "components/health.h"
@@ -73,6 +74,7 @@ public:
     std::unordered_map<uint32_t, AIData> ai_data;
     std::unordered_map<uint32_t, String> combat_style;
     std::unordered_map<uint32_t, String> gender;
+    std::unordered_map<uint32_t, AppearanceData> appearance_data;
     std::unordered_map<uint32_t, String> entity_name;
     std::unordered_map<uint32_t, int> friendship;
     std::unordered_map<uint32_t, int> romance;
@@ -91,6 +93,8 @@ public:
     uint32_t spawn_entity(const Vector2i& pos, int z, uint16_t atlas_x, uint16_t atlas_y, const String& race_id);
     uint32_t spawn_player(const Vector2i& pos, uint16_t atlas_x, uint16_t atlas_y);
     void destroy_entity(uint32_t id);
+    void find_sprite(uint32_t id);
+    void refresh_sprites(); // After the tileset has changed
 
     AnatomyData* try_get_anatomy(uint32_t id) { return try_get_ptr(anatomy_data, id); }
     const AnatomyData* try_get_anatomy(uint32_t id) const { return try_get_ptr(anatomy_data, id); }
@@ -114,6 +118,8 @@ public:
     const AIData* try_get_ai(uint32_t id) const { return try_get_ptr(ai_data, id); }
     String* try_get_combat_style(uint32_t id) { return try_get_ptr(combat_style, id); }
     const String* try_get_combat_style(uint32_t id) const { return try_get_ptr(combat_style, id); }
+    AppearanceData* try_get_appearance(uint32_t id) { return try_get_ptr(appearance_data, id); }
+    const AppearanceData* try_get_appearance(uint32_t id) const { return try_get_ptr(appearance_data, id); }
     String* try_get_gender(uint32_t id) { return try_get_ptr(gender, id); }
     const String* try_get_gender(uint32_t id) const { return try_get_ptr(gender, id); }
     String* try_get_name(uint32_t id) { return try_get_ptr(entity_name, id); }

@@ -87,6 +87,7 @@ public:
     void set_debug_mode_enabled(bool p_enabled);
     bool is_debug_mode_enabled() const;
     FastTileMap* get_renderer() const { return renderer; }
+    void refresh_entity_sprites() { entity_ledger.refresh_sprites(); }
     WorldBubble* get_bubble() { return &bubble; }
     const WorldBubble* get_bubble() const { return &bubble; }
 

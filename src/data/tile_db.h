@@ -46,11 +46,14 @@ protected:
 
     std::vector<TileInfo> fast_cache;
 
+    static void find_sprites(TileInfo& r_info, const String& p_id);
+
 public:
     TileDb();
     ~TileDb();
 
     void initialize_data() { fast_cache.clear(); DataBase::initialize_data("res://data/tiles"); }
+    void refresh_sprites(); // After the tileset has changed
     Array get_ids() const { return DataBase::get_ids(); }
 
     // Fast C++ access

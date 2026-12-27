@@ -119,6 +119,7 @@ JobInfo JobDb::_parse_row(const Dictionary &p_data) {
     }
     info.quest_loot_tables = p_data.get("quest_loot_tables", Dictionary());
     info.schedule = parse_schedule(p_data.get("schedule", Array()));
+    info.outfits = p_data.get("outfits", Dictionary());
     return info;
 }
 

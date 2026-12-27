@@ -137,8 +137,7 @@
       { "table_id": "valuables_common", "weight": 7 },
       { "table_id": "toiletries", "weight": 6 },
       { "item_id": "key", "weight": 3 },
-      { "item_id": "adventure_tale", "weight": 2 },
-      { "table_id": "clothing_accessories", "weight": 5 }
+      { "item_id": "adventure_tale", "weight": 2 }
     ]
   }
 ]

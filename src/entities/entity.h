@@ -17,6 +17,7 @@ struct Entity {
     float condition_recovery_multiplier;
     uint16_t atlas_x;
     uint16_t atlas_y;
+    bool faces_right = false;
 };
 
 }

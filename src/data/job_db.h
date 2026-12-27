@@ -45,6 +45,7 @@ struct JobInfo {
     uint16_t vendor_loot_table = 0;
     Dictionary quest_loot_tables;
     std::vector<ScheduleWindow> schedule;
+    Dictionary outfits; // Gender to choices of an item, or of an outfit and a hat. Empty if the job is drawn as a single sprite
 
     int schedule_window_at(int64_t p_calendar_turn, const Vector2i& p_home) const;
 };

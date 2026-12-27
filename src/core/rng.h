@@ -31,6 +31,7 @@ namespace Rng {
         ORE_CELL = 18,
         SLEEP = 19,
         BUILDING_CHARACTER = 20,
+        APPEARANCE = 21,
     };
 
     inline uint64_t mix64(uint64_t z) {

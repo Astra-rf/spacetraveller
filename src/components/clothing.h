@@ -16,6 +16,12 @@ struct ClothingData {
     std::map<int, std::map<String, String>> equipped;
 };
 
+// The drawings of what someone wears, each empty if there is none
+struct WornLook {
+    String outfit;
+    String hat;
+};
+
 struct ProtectionLayer {
     String item_id;
     String layer;
@@ -32,6 +38,9 @@ namespace Clothing {
     bool equip_item(ClothingData& data, const class AnatomyData& anatomy, const String& item_id);
     bool unequip(ClothingData& data, const String& item_id);
     bool is_equipped(const ClothingData& data, const String& item_id);
+    std::vector<String> get_worn_items(const ClothingData& data);
+    std::vector<String> find_in_the_way(const ClothingData& data, const AnatomyData& anatomy, const String& item_id); // What has to come off to wear it
+    WornLook get_look(const ClothingData& data);
     std::vector<ProtectionLayer> get_protection_layers_for_part(
         const ClothingData& data,
         const class AnatomyData& anatomy,

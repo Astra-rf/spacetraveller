@@ -5,29 +5,22 @@ extends BaseListTab
 @export var _GameWorld :GameWorld
 
 func _get_display_data() -> Array:
-	var clothing = _GameWorld.get_entity_clothing(0)
-	var formatted = []
-	
-	var equipped = clothing.get("equipped", {})
-	var part_keys = equipped.keys()
-	
-	for part_idx in part_keys:
-		var layers = equipped[part_idx]
-		var layer_keys = layers.keys()
-		
-		for layer in layer_keys:
-			var item_id = layers[layer]
-			var part_name = _GameWorld.get_entity_anatomy_part_name(0, int(part_idx))
-			
-			formatted.append({
-				"id": item_id,
-				"display_name": ItemDb.get_item_name(item_id),
-				"description": ItemDb.get_item_description(item_id),
-				"part_name": part_name,
-				"layer": layer,
-				"quantity_text": "",
-				"separator_key": part_name
-			})
+	var equipped: Dictionary = _GameWorld.get_entity_clothing(0).get("equipped", {})
+	var worn := {}
+	for part_idx in equipped:
+		for item_id in equipped[part_idx].values():
+			worn[item_id] = true
+
+	var formatted := []
+	for item_id in worn:
+		var part := str(ItemDb.get_clothing_slots(item_id)[0].get("part", ""))
+		formatted.append({
+			"id": item_id,
+			"display_name": ItemDb.get_item_name(item_id),
+			"description": ItemDb.get_item_description(item_id),
+			"separator_key": part,
+			"separator_label": {"torso": "Outfit", "head": "Hat"}.get(part, "Jewellery"),
+		})
 	return formatted
 
 func _update_details_ui(item_data: Dictionary) -> void:

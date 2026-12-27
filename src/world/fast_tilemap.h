@@ -46,8 +46,11 @@ protected:
     int world_seed = 0;
 
     std::unordered_map<uint64_t, RID> tile_rids[LAYER_MAX];
+    std::unordered_map<uint64_t, RID> entity_rids;
 
     Ref<Texture2D> tilesheet;
+    Ref<Texture2D> person_sheet;
+    std::vector<Vector2i> wall_shadows; // North, west, both
 
     WorldBubble* bubble_source = nullptr;
 
@@ -60,6 +63,8 @@ protected:
     Vector2i last_view_origin;
     bool has_rendered = false;
 
+    void free_canvas_items();
+    void draw_entity_at(int ox, int oy, const WorldBubble::CellVisual& visual, RenderingServer* rs, RID texture_rid);
     void draw_item_at(int ox, int oy, uint16_t item_id, RenderingServer* rs, RID texture_rid, class ItemDb* item_db, Layer p_layer = LAYER_TILE);
     void update_tile_at(int ox, int oy, const Vector2i& render_focus, const TileCell& tile, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer = LAYER_TILE);
     void draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, const TileCell& tile, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db);
@@ -78,6 +83,7 @@ public:
 
     void set_tilesheet(const Ref<Texture2D>& texture);
     Ref<Texture2D> get_tilesheet() const;
+    void set_person_sheet(const Ref<Texture2D>& texture) { person_sheet = texture; } // Set it before set_tilesheet
 
     void set_bubble(WorldBubble* p_bubble) { bubble_source = p_bubble; }
     WorldBubble* get_bubble() const { return bubble_source; }
@@ -96,8 +102,10 @@ public:
     int get_world_seed() const { return world_seed; }
 
     static int get_tile_size() { return TILE_SIZE; }
-    // The sprite size applies to every renderer. Set it before set_tilesheet.
+    // The sprites and their size apply to every renderer. Set them before set_tilesheet.
+    static void load_sprites(const Dictionary& p_sheets, const Dictionary& p_first_rows);
     static void set_sprite_size(int p_size);
+    static void set_person_size(int p_size);
     static int get_sprite_size();
     static void set_autotile_enabled(bool p_enabled) { autotile_enabled = p_enabled; }
     static Rect2 get_sprite_region(const Vector2i& p_atlas);

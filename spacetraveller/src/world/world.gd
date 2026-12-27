@@ -36,6 +36,8 @@ func _ready() -> void:
 	set_sky_light(TimeManager.sky_light, TimeManager.sky_sight_range)
 
 func _update_tilesheet() -> void:
+	refresh_entity_sprites()
+	get_renderer().set_person_sheet(Tilesets.person_texture)
 	get_renderer().tilesheet = Tilesets.texture
 
 func _process(_delta: float) -> void:

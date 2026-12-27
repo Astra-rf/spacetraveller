@@ -55,10 +55,17 @@
     "entries": [
       { "table_id": "clothing_common", "weight": 10 },
       { "item_id": "linen_dress", "weight": 1 },
-      { "item_id": "leather_belt", "weight": 1 },
-      { "item_id": "leather_gloves", "weight": 1 },
       { "item_id": "straw_hat", "weight": 1 },
-      { "item_id": "apron", "weight": 1 }
+      { "item_id": "apron", "weight": 1 },
+      { "item_id": "farmer_clothes", "weight": 2 },
+      { "item_id": "milkmaid_dress", "weight": 2 },
+      { "item_id": "florist_dress", "weight": 1 },
+      { "item_id": "seamstress_dress", "weight": 1 },
+      { "item_id": "hunter_outfit", "weight": 2 },
+      { "item_id": "blacksmith_apron", "weight": 1 },
+      { "item_id": "merchant_clothes", "weight": 1 },
+      { "item_id": "wool_hood", "weight": 1 },
+      { "item_id": "merchant_beret", "weight": 1 }
     ]
   },
   {
@@ -130,6 +137,7 @@
       { "item_id": "medical_herbs", "weight": 1, "amount_min": 1, "amount_max": 3 },
       { "item_id": "willow_bark", "weight": 2 },
       { "item_id": "beeswax", "weight": 1 },
+      { "item_id": "flower", "weight": 4 },
       { "item_id": "herbal_tea", "weight": 1 }
     ]
   },
@@ -162,15 +170,19 @@
       { "item_id": "fine_gown", "weight": 5 },
       { "item_id": "robe", "weight": 8 },
       { "item_id": "linen_dress", "weight": 10 },
-      { "item_id": "wool_cloak", "weight": 10 },
       { "item_id": "wool_hood", "weight": 6 },
-      { "item_id": "tunic_wool", "weight": 8 },
-      { "item_id": "pants_wool", "weight": 8 },
-      { "item_id": "linen_shirt", "weight": 8 },
-      { "item_id": "leather_belt", "weight": 5 },
-      { "item_id": "leather_gloves", "weight": 5 },
+      { "item_id": "wool_clothes", "weight": 8 },
+      { "item_id": "linen_clothes", "weight": 8 },
       { "item_id": "thread", "weight": 6, "amount_min": 1, "amount_max": 4 },
-      { "item_id": "iron_needle", "weight": 4 }
+      { "item_id": "iron_needle", "weight": 4 },
+      { "item_id": "fine_coat", "weight": 5 },
+      { "item_id": "maid_dress", "weight": 5 },
+      { "item_id": "nun_robe", "weight": 2 },
+      { "item_id": "nun_habit", "weight": 2 },
+      { "item_id": "butler_suit", "weight": 5 },
+      { "item_id": "maid_headband", "weight": 3 },
+      { "item_id": "mage_robe", "weight": 2 },
+      { "item_id": "mage_hat", "weight": 2 }
     ]
   },
   {

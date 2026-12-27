@@ -33,17 +33,20 @@ const ClothingSlotInfo* find_matching_slot(
     return nullptr;
 }
 
-void add_matching_assignments(
-    std::vector<ClothingAssignment>& assignments,
-    const AnatomyData& anatomy,
-    const String& item_id,
-    const ClothingSlotInfo& slot
-) {
-    for (int i = 0; i < anatomy.parts.size(); i++) {
-        if (anatomy.parts[i].type_id == slot.part && Anatomy::is_functional(anatomy, i)) {
-            assignments.push_back({i, slot.layer, item_id});
+std::vector<ClothingAssignment> find_assignments(const AnatomyData& anatomy, const String& item_id) {
+    std::vector<ClothingAssignment> assignments;
+    ItemDb* db = ItemDb::get_singleton();
+    const std::vector<ClothingSlotInfo>* slots = db ? db->get_clothing_slots_info(item_id) : nullptr;
+    if (!slots) return assignments;
+
+    for (const ClothingSlotInfo& slot : *slots) {
+        for (int i = 0; i < anatomy.parts.size(); i++) {
+            if (anatomy.parts[i].type_id == slot.part && Anatomy::is_functional(anatomy, i)) {
+                assignments.push_back({i, slot.layer, item_id});
+            }
         }
     }
+    return assignments;
 }
 
 bool assignment_slot_is_free(const ClothingData& data, const ClothingAssignment& assignment) {
@@ -100,17 +103,7 @@ bool Clothing::equip(ClothingData& data, const AnatomyData& anatomy, int part_in
 }
 
 bool Clothing::equip_item(ClothingData& data, const AnatomyData& anatomy, const String& item_id) {
-    ItemDb* db = ItemDb::get_singleton();
-    if (!db) return false;
-
-    const std::vector<ClothingSlotInfo>* slots = db->get_clothing_slots_info(item_id);
-    if (!slots || slots->empty()) return false;
-
-    std::vector<ClothingAssignment> assignments;
-    for (const ClothingSlotInfo& slot : *slots) {
-        add_matching_assignments(assignments, anatomy, item_id, slot);
-    }
-
+    const std::vector<ClothingAssignment> assignments = find_assignments(anatomy, item_id);
     if (assignments.empty()) return false;
     for (const ClothingAssignment& assignment : assignments) {
         if (!assignment_slot_is_free(data, assignment)) return false;
@@ -144,6 +137,39 @@ bool Clothing::is_equipped(const ClothingData& data, const String& item_id) {
         }
     }
     return false;
+}
+
+std::vector<String> Clothing::get_worn_items(const ClothingData& data) {
+    std::vector<String> items;
+    for (const auto& part : data.equipped) {
+        for (const auto& worn : part.second) {
+            if (std::find(items.begin(), items.end(), worn.second) == items.end()) items.push_back(worn.second);
+        }
+    }
+    return items;
+}
+
+std::vector<String> Clothing::find_in_the_way(const ClothingData& data, const AnatomyData& anatomy, const String& item_id) {
+    std::vector<String> items;
+    for (const ClothingAssignment& assignment : find_assignments(anatomy, item_id)) {
+        if (assignment_slot_is_free(data, assignment)) continue;
+        const String& worn = data.equipped.at(assignment.part_index).at(assignment.layer);
+        if (std::find(items.begin(), items.end(), worn) == items.end()) items.push_back(worn);
+    }
+    return items;
+}
+
+WornLook Clothing::get_look(const ClothingData& data) {
+    WornLook look;
+    ItemDb* db = ItemDb::get_singleton();
+    if (!db) return look;
+    for (const String& item_id : get_worn_items(data)) {
+        const ItemInfo* item = db->get_item_info(item_id);
+        if (!item) continue;
+        if (!item->outfit.is_empty()) look.outfit = item->outfit;
+        if (!item->hat.is_empty()) look.hat = item->hat;
+    }
+    return look;
 }
 
 std::vector<ProtectionLayer> Clothing::get_protection_layers_for_part(

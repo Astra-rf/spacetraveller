@@ -65,6 +65,35 @@ uint32_t EntityLedger::spawn_player(const Vector2i& pos, uint16_t atlas_x, uint1
     return id;
 }
 
+void EntityLedger::find_sprite(uint32_t id) {
+    Entity* entity = entity_pool.get_entity(id);
+    if (!entity) return;
+    const AnatomyData* anatomy = try_get_anatomy(id);
+    const SocialProfileData* profile = try_get_social_profile(id);
+    const bool is_player = id == EntityPool::PLAYER_ID;
+    const String race_id = anatomy ? anatomy->race_id : String();
+    const String job = profile ? profile->job : String();
+
+    const Vector2i atlas = is_player || !anatomy
+        ? SpriteList::find("entities", "player")
+        : SpriteList::find_creature(race_id, job);
+    entity->atlas_x = static_cast<uint16_t>(atlas.x);
+    entity->atlas_y = static_cast<uint16_t>(atlas.y);
+
+    AppearanceData* appearance = try_get_appearance(id);
+    const String* person_gender = try_get_gender(id);
+    if (!appearance || !person_gender) return;
+    const WornLook worn = Clothing::get_look(clothing_data[id]);
+    // Jobs without clothes are drawn as a single sprite
+    if (is_player || !worn.outfit.is_empty()) {
+        Appearance::find_sprites(*appearance, race_id + String("_") + *person_gender, worn);
+    }
+}
+
+void EntityLedger::refresh_sprites() {
+    for (uint32_t id : entity_pool.get_live_ids()) find_sprite(id);
+}
+
 void EntityLedger::destroy_entity(uint32_t id) {
     for (auto& pair : ai_data) {
         AIData& ai = pair.second;
@@ -93,6 +122,7 @@ void EntityLedger::destroy_entity(uint32_t id) {
     ai_data.erase(id);
     combat_style.erase(id);
     gender.erase(id);
+    appearance_data.erase(id);
     entity_name.erase(id);
     friendship.erase(id);
     romance.erase(id);
@@ -381,13 +411,17 @@ bool EntityLedger::equip_clothing(uint32_t id, int part_index, const String& ite
     auto cloth_it = clothing_data.find(id);
     if (anat_it == anatomy_data.end() || cloth_it == clothing_data.end()) return false;
     
-    return Clothing::equip(cloth_it->second, anat_it->second, part_index, item_id, layer);
+    const bool equipped = Clothing::equip(cloth_it->second, anat_it->second, part_index, item_id, layer);
+    find_sprite(id);
+    return equipped;
 }
 
 bool EntityLedger::unequip_clothing(uint32_t id, const String& item_id) {
     auto it = clothing_data.find(id);
     if (it == clothing_data.end()) return false;
-    return Clothing::unequip(it->second, item_id);
+    const bool unequipped = Clothing::unequip(it->second, item_id);
+    find_sprite(id);
+    return unequipped;
 }
 
 bool EntityLedger::equip_clothing_by_string(uint32_t id, const String& item_id) {
@@ -401,7 +435,9 @@ bool EntityLedger::equip_clothing_by_string(uint32_t id, const String& item_id) 
     auto cloth_it = clothing_data.find(id);
     if (anat_it == anatomy_data.end() || cloth_it == clothing_data.end()) return false;
     
-    return Clothing::equip_item(cloth_it->second, anat_it->second, item_id);
+    const bool equipped = Clothing::equip_item(cloth_it->second, anat_it->second, item_id);
+    find_sprite(id);
+    return equipped;
 }
 
 bool EntityLedger::unequip_clothing_by_string(uint32_t id, const String& item_id) {
@@ -486,6 +522,7 @@ void EntityLedger::deserialize(const Dictionary& data) {
     ai_data.clear();
     combat_style.clear();
     gender.clear();
+    appearance_data.clear();
     entity_name.clear();
     friendship.clear();
     romance.clear();
@@ -513,6 +550,7 @@ Dictionary EntityLedger::serialize_entity(uint32_t id) const {
     data["x"] = e->x;
     data["y"] = e->y;
     data["z"] = e->z;
+    data["faces_right"] = e->faces_right;
     data["next_turn_time"] = e->next_turn_time;
     data["condition_time"] = e->condition_time;
     data["condition_recovery_multiplier"] =
@@ -586,6 +624,10 @@ Dictionary EntityLedger::serialize_entity(uint32_t id) const {
     auto gender_it = gender.find(id);
     if (gender_it != gender.end()) {
         data["gender"] = gender_it->second;
+    }
+
+    if (const AppearanceData* appearance = try_get_appearance(id)) {
+        data["appearance"] = Appearance::serialize(*appearance);
     }
 
     auto name_it = entity_name.find(id);
@@ -662,6 +704,7 @@ uint32_t EntityLedger::deserialize_entity(const Dictionary& data) {
             static_cast<float>(static_cast<double>(data["condition_time"]));
         e->condition_recovery_multiplier = static_cast<float>(
             static_cast<double>(data["condition_recovery_multiplier"]));
+        e->faces_right = data["faces_right"];
     }
 
     if (data.has("anatomy")) {
@@ -775,6 +818,10 @@ uint32_t EntityLedger::deserialize_entity(const Dictionary& data) {
         gender[id] = data["gender"];
     }
 
+    if (data.has("appearance")) {
+        Appearance::deserialize(appearance_data[id], data["appearance"]);
+    }
+
     if (data.has("name")) {
         entity_name[id] = data["name"];
     }
@@ -798,16 +845,7 @@ uint32_t EntityLedger::deserialize_entity(const Dictionary& data) {
         social_profiles[id] = sp;
     }
 
-    if (e) {
-        const auto profile_it = social_profiles.find(id);
-        const Vector2i atlas = id == EntityPool::PLAYER_ID || anatomy_it == anatomy_data.end()
-            ? SpriteList::find("creatures", "player")
-            : SpriteList::find_creature(
-                  anatomy_it->second.race_id,
-                  profile_it != social_profiles.end() ? profile_it->second.job : String());
-        e->atlas_x = static_cast<uint16_t>(atlas.x);
-        e->atlas_y = static_cast<uint16_t>(atlas.y);
-    }
+    find_sprite(id);
 
     if (data.has("allegiance")) {
         Allegiance::deserialize(allegiance_data[id], data["allegiance"]);

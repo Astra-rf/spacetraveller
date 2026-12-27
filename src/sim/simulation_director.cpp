@@ -1960,9 +1960,6 @@ float SimulationDirector::resolve_attack(
         defender_id,
         attack_id,
         body_part_index);
-    if (!d.ledger->is_alive(defender_id)) {
-        return ActionCost::ATTACK;
-    }
 
     if (atk.invalid_selection) {
         return 0.0f;
@@ -2128,14 +2125,24 @@ bool SimulationDirector::submit_player_unwield(const String& slot_name) {
 bool SimulationDirector::submit_player_wear(const String& item_id) {
     if (!d.ledger || has_player_activity() ||
         d.ledger->get_inventory_item_amount(d.player_entity_id, item_id) <= 0) return false;
-    if (!d.ledger->equip_clothing_by_string(d.player_entity_id, item_id)) return false;
-    if (!d.ledger->remove_inventory_item(d.player_entity_id, item_id, 1)) {
-        d.ledger->unequip_clothing_by_string(d.player_entity_id, item_id);
-        return false;
-    }
-    if (finish_short_player_action()) return true;
-    d.ledger->add_inventory_item(d.player_entity_id, item_id, 1);
-    d.ledger->unequip_clothing_by_string(d.player_entity_id, item_id);
+    const uint32_t player = d.player_entity_id;
+    const ClothingData* clothing = d.ledger->try_get_clothing(player);
+    const AnatomyData* anatomy = d.ledger->try_get_anatomy(player);
+    if (!clothing || !anatomy) return false;
+
+    // What was worn there goes in the bag
+    const std::vector<String> replaced = Clothing::find_in_the_way(*clothing, *anatomy, item_id);
+    for (const String& old : replaced) d.ledger->unequip_clothing_by_string(player, old);
+    const bool worn = d.ledger->equip_clothing_by_string(player, item_id) &&
+        d.ledger->remove_inventory_item(player, item_id, 1);
+    size_t packed = 0;
+    while (worn && packed < replaced.size() && d.ledger->add_inventory_item(player, replaced[packed], 1)) ++packed;
+    if (worn && packed == replaced.size() && finish_short_player_action()) return true;
+
+    for (size_t i = 0; i < packed; ++i) d.ledger->remove_inventory_item(player, replaced[i], 1);
+    if (worn) d.ledger->add_inventory_item(player, item_id, 1);
+    d.ledger->unequip_clothing_by_string(player, item_id);
+    for (const String& old : replaced) d.ledger->equip_clothing_by_string(player, old);
     return false;
 }
 

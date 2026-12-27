@@ -22,12 +22,8 @@
       { "id": "leather_scrap", "amount": 2 }
     ],
     "equipment": [
-      { "id": "linen_shirt", "mode": "wear" },
-      { "id": "linen_trousers", "mode": "wear" },
       { "id": "leather_armor", "mode": "wear" },
       { "id": "leather_helmet", "mode": "wear" },
-      { "id": "leather_boots", "mode": "wear" },
-      { "id": "leather_arm_guards", "mode": "wear" },
       { "id": "longsword", "mode": "wield" }
     ]
   },
@@ -53,10 +49,7 @@
       { "id": "torch", "amount": 1 }
     ],
     "equipment": [
-      { "id": "bra_wool", "mode": "wear" },
-      { "id": "panties_wool", "mode": "wear" },
-      { "id": "linen_shirt", "mode": "wear" },
-      { "id": "linen_trousers", "mode": "wear" }
+      { "id": "wool_clothes", "mode": "wear" }
     ]
   }
 ]

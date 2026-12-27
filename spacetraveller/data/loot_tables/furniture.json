@@ -1,35 +1,5 @@
 [
   {
-    "id": "clothing_tops",
-    "rolls_min": 1,
-    "rolls_max": 1,
-    "entries": [
-      { "item_id": "fiber_tunic", "weight": 18 },
-      { "item_id": "linen_shirt", "weight": 16 },
-      { "item_id": "tunic_wool", "weight": 12 },
-      { "item_id": "linen_dress", "weight": 8 }
-    ]
-  },
-  {
-    "id": "clothing_legs",
-    "rolls_min": 1,
-    "rolls_max": 1,
-    "entries": [
-      { "item_id": "fiber_pants", "weight": 18 },
-      { "item_id": "linen_trousers", "weight": 16 },
-      { "item_id": "pants_wool", "weight": 12 }
-    ]
-  },
-  {
-    "id": "clothing_underwear",
-    "rolls_min": 1,
-    "rolls_max": 1,
-    "entries": [
-      { "item_id": "bra_wool", "weight": 1 },
-      { "item_id": "panties_wool", "weight": 1 }
-    ]
-  },
-  {
     "id": "tableware",
     "rolls_min": 1,
     "rolls_max": 1,
@@ -208,8 +178,8 @@
     "rolls_max": 1,
     "entries": [
       { "none": true, "weight": 50 },
-      { "table_id": "clothing_outerwear", "weight": 32 },
-      { "table_id": "clothing_tops", "weight": 8 },
+      { "table_id": "clothing_hats", "weight": 32 },
+      { "table_id": "clothing_common", "weight": 8 },
       { "table_id": "coat_rack_full", "weight": 10, "full": true }
     ]
   },
@@ -302,30 +272,13 @@
     ]
   },
   {
-    "id": "clothing_footwear",
+    "id": "clothing_hats",
     "rolls_min": 1,
     "rolls_max": 1,
     "entries": [
-      { "item_id": "cloth_shoes", "weight": 45 },
-      { "item_id": "wool_socks", "weight": 55 }
-    ]
-  },
-  {
-    "id": "clothing_outerwear",
-    "rolls_min": 1,
-    "rolls_max": 1,
-    "entries": [
-      { "item_id": "wool_cloak", "weight": 50 },
-      { "item_id": "wool_hood", "weight": 50 }
-    ]
-  },
-  {
-    "id": "clothing_accessories",
-    "rolls_min": 1,
-    "rolls_max": 1,
-    "entries": [
-      { "item_id": "leather_belt", "weight": 60 },
-      { "item_id": "leather_gloves", "weight": 40 }
+      { "item_id": "wool_hood", "weight": 50 },
+      { "item_id": "straw_hat", "weight": 40 },
+      { "item_id": "merchant_beret", "weight": 10 }
     ]
   },
   {
@@ -421,26 +374,18 @@
     "rolls_min": 1,
     "rolls_max": 2,
     "entries": [
-      { "table_id": "clothing_tops", "weight": 35 },
-      { "table_id": "clothing_legs", "weight": 30 },
-      { "table_id": "clothing_underwear", "weight": 10 },
-      { "table_id": "clothing_footwear", "weight": 10 },
-      { "table_id": "clothing_outerwear", "weight": 8 },
-      { "table_id": "clothing_accessories", "weight": 7 }
+      { "table_id": "clothing_common", "weight": 35 },
+      { "table_id": "clothing_hats", "weight": 8 }
     ]
   },
   {
     "id": "wardrobe_full",
     "collection": true,
     "entries": [
-      { "table_id": "outfit", "chance": 100 },
-      { "table_id": "outfit", "chance": 60 },
-      { "table_id": "clothing_tops", "chance": 50 },
-      { "table_id": "clothing_legs", "chance": 35 },
-      { "table_id": "clothing_underwear", "chance": 70 },
-      { "table_id": "clothing_footwear", "chance": 60 },
-      { "table_id": "clothing_outerwear", "chance": 75 },
-      { "table_id": "clothing_accessories", "chance": 40 },
+      { "table_id": "clothing_common", "chance": 100 },
+      { "table_id": "clothing_common", "chance": 60 },
+      { "table_id": "clothing_common", "chance": 50 },
+      { "table_id": "clothing_hats", "chance": 75 },
       { "table_id": "valuables_common", "chance": 6 }
     ]
   },
@@ -449,10 +394,7 @@
     "rolls_min": 1,
     "rolls_max": 2,
     "entries": [
-      { "table_id": "clothing_underwear", "weight": 24 },
-      { "item_id": "wool_socks", "weight": 18 },
-      { "table_id": "clothing_tops", "weight": 14 },
-      { "table_id": "clothing_legs", "weight": 12 },
+      { "table_id": "clothing_common", "weight": 14 },
       { "table_id": "toiletries", "weight": 16 },
       { "item_id": "cloth_scrap", "weight": 6, "amount_min": 1, "amount_max": 3 },
       { "item_id": "thread", "weight": 4 },
@@ -465,13 +407,8 @@
     "id": "dresser_clothes_full",
     "collection": true,
     "entries": [
-      { "table_id": "outfit", "chance": 100 },
-      { "table_id": "clothing_tops", "chance": 50 },
-      { "table_id": "clothing_legs", "chance": 40 },
-      { "item_id": "bra_wool", "chance": 70, "amount_min": 1, "amount_max": 3 },
-      { "item_id": "panties_wool", "chance": 75, "amount_min": 1, "amount_max": 4 },
-      { "item_id": "wool_socks", "chance": 80, "amount_min": 1, "amount_max": 4 },
-      { "table_id": "clothing_accessories", "chance": 30 },
+      { "table_id": "clothing_common", "chance": 100 },
+      { "table_id": "clothing_common", "chance": 50 },
       { "item_id": "cloth_scrap", "chance": 35, "amount_min": 1, "amount_max": 3 }
     ]
   },
@@ -496,13 +433,11 @@
     "id": "coat_rack_full",
     "collection": true,
     "entries": [
-      { "item_id": "wool_cloak", "chance": 100, "amount_min": 1, "amount_max": 2 },
       { "item_id": "wool_hood", "chance": 90, "amount_min": 1, "amount_max": 2 },
-      { "item_id": "leather_belt", "chance": 60 },
-      { "item_id": "leather_gloves", "chance": 50 },
-      { "table_id": "clothing_tops", "chance": 50 },
+      { "table_id": "clothing_common", "chance": 50 },
       { "item_id": "straw_hat", "chance": 45 },
-      { "item_id": "apron", "chance": 30 }
+      { "item_id": "apron", "chance": 30 },
+      { "item_id": "merchant_beret", "chance": 15 }
     ]
   },
   {
@@ -512,8 +447,7 @@
     "entries": [
       { "item_id": "cloth_scrap", "weight": 18, "amount_min": 1, "amount_max": 4 },
       { "item_id": "candle", "weight": 14, "amount_min": 1, "amount_max": 2 },
-      { "table_id": "clothing_tops", "weight": 10 },
-      { "table_id": "clothing_legs", "weight": 9 },
+      { "table_id": "clothing_common", "weight": 10 },
       { "item_id": "bedroll", "weight": 10 },
       { "item_id": "bandage", "weight": 9, "amount_min": 1, "amount_max": 2 },
       { "item_id": "rope", "weight": 9 },
@@ -537,7 +471,6 @@
       { "item_id": "dried_meat", "chance": 65, "amount_min": 1, "amount_max": 4 },
       { "item_id": "bandage", "chance": 60, "amount_min": 1, "amount_max": 3 },
       { "item_id": "water", "chance": 55, "amount_min": 1, "amount_max": 3 },
-      { "item_id": "wool_cloak", "chance": 50 },
       { "item_id": "lantern", "chance": 35 },
       { "item_id": "map", "chance": 35 },
       { "item_id": "quarterstaff", "chance": 15 }
@@ -574,7 +507,6 @@
       { "item_id": "iron_hatchet", "chance": 40 },
       { "item_id": "iron_hammer", "chance": 30 },
       { "item_id": "bucket", "chance": 40 },
-      { "item_id": "leather_gloves", "chance": 35 },
       { "item_id": "iron_needle", "chance": 20 },
       { "item_id": "pickaxe", "chance": 20 }
     ]
@@ -709,8 +641,7 @@
     "entries": [
       { "item_id": "wool", "chance": 100, "amount_min": 5, "amount_max": 12 },
       { "item_id": "thread", "chance": 100, "amount_min": 3, "amount_max": 8 },
-      { "item_id": "wool_socks", "chance": 45, "amount_min": 1, "amount_max": 3 },
-      { "item_id": "tunic_wool", "chance": 35 },
+      { "item_id": "wool_clothes", "chance": 35 },
       { "item_id": "wool_hood", "chance": 25 },
       { "item_id": "iron_needle", "chance": 20 }
     ]
@@ -762,57 +693,6 @@
       { "item_id": "silver_coin", "chance": 18, "amount_min": 1, "amount_max": 2 },
       { "item_id": "silver_earrings", "chance": 6 },
       { "item_id": "gold_ring", "chance": 4 }
-    ]
-  },
-  {
-    "id": "outfit",
-    "rolls_min": 1,
-    "rolls_max": 1,
-    "entries": [
-      { "table_id": "outfit_plain", "weight": 40 },
-      { "table_id": "outfit_linen", "weight": 25 },
-      { "table_id": "outfit_wool", "weight": 20 },
-      { "table_id": "outfit_dress", "weight": 15 }
-    ]
-  },
-  {
-    "id": "outfit_plain",
-    "collection": true,
-    "entries": [
-      { "item_id": "fiber_tunic", "chance": 100 },
-      { "item_id": "fiber_pants", "chance": 100 },
-      { "item_id": "wool_socks", "chance": 90 },
-      { "item_id": "leather_belt", "chance": 55 }
-    ]
-  },
-  {
-    "id": "outfit_linen",
-    "collection": true,
-    "entries": [
-      { "item_id": "linen_shirt", "chance": 100 },
-      { "item_id": "linen_trousers", "chance": 100 },
-      { "item_id": "wool_socks", "chance": 90 },
-      { "item_id": "leather_belt", "chance": 75 }
-    ]
-  },
-  {
-    "id": "outfit_wool",
-    "collection": true,
-    "entries": [
-      { "item_id": "tunic_wool", "chance": 100 },
-      { "item_id": "pants_wool", "chance": 100 },
-      { "item_id": "wool_socks", "chance": 90 },
-      { "item_id": "leather_belt", "chance": 60 },
-      { "item_id": "wool_hood", "chance": 35 }
-    ]
-  },
-  {
-    "id": "outfit_dress",
-    "collection": true,
-    "entries": [
-      { "item_id": "linen_dress", "chance": 100 },
-      { "item_id": "wool_socks", "chance": 90 },
-      { "item_id": "leather_belt", "chance": 35 }
     ]
   },
   {
@@ -974,13 +854,11 @@
     "entries": [
       { "none": true, "weight": 960 },
       { "item_id": "cloth_scrap", "weight": 10, "amount_min": 1, "amount_max": 2 },
-      { "item_id": "wool_socks", "weight": 6 },
       { "item_id": "bone", "weight": 5 },
       { "item_id": "paper", "weight": 5 },
       { "item_id": "plate", "weight": 3 },
       { "item_id": "cup", "weight": 3 },
-      { "item_id": "fiber_tunic", "weight": 2 },
-      { "item_id": "fiber_pants", "weight": 2 },
+      { "item_id": "rough_clothes", "weight": 2 },
       { "item_id": "bowl", "weight": 2 },
       { "item_id": "candle", "weight": 2 }
     ]

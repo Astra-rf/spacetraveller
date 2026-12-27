@@ -68,6 +68,7 @@ void GameWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_debug_mode_enabled", "enabled"), &GameWorld::set_debug_mode_enabled);
     ClassDB::bind_method(D_METHOD("is_debug_mode_enabled"), &GameWorld::is_debug_mode_enabled);
     ClassDB::bind_method(D_METHOD("get_renderer"), &GameWorld::get_renderer);
+    ClassDB::bind_method(D_METHOD("refresh_entity_sprites"), &GameWorld::refresh_entity_sprites);
 
     ClassDB::bind_method(D_METHOD("init_world_bubble", "player_pos", "is_square"), &GameWorld::init_world_bubble, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("update_world_bubble", "playerPos"), &GameWorld::update_world_bubble);
@@ -876,7 +877,7 @@ Array GameWorld::find_path(const Vector2i& start, const Vector2i& goal) {
 
 
 uint32_t GameWorld::spawn_player(int x, int y, const String& race_id) {
-    const uint32_t id = EntityFactory::create_player(race_id, Vector2i(x, y), entity_ledger, entity_tracker, bubble, turn_scheduler);
+    const uint32_t id = EntityFactory::create_player(race_id, Vector2i(x, y), world_seed, entity_ledger, entity_tracker, bubble, turn_scheduler);
     reveal_map(Vector2i(WorldCoords::chunk_coord(x), WorldCoords::chunk_coord(y)));
     return id;
 }

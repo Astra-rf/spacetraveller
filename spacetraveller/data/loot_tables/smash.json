@@ -98,6 +98,22 @@
     ]
   },
   {
+    "id": "flower_pot_smashed",
+    "collection": true,
+    "entries": [
+      { "item_id": "flower", "chance": 100, "amount_min": 1, "amount_max": 2 },
+      { "item_id": "ceramic_shard", "chance": 100, "amount_min": 1, "amount_max": 3 }
+    ]
+  },
+  {
+    "id": "flower_smashed",
+    "rolls_min": 1,
+    "rolls_max": 1,
+    "entries": [
+      { "item_id": "flower", "weight": 1, "amount_min": 1, "amount_max": 2 }
+    ]
+  },
+  {
     "id": "brick_smashed",
     "rolls_min": 1,
     "rolls_max": 1,

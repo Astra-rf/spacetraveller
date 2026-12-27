@@ -1,6 +1,10 @@
 {
   "blacksmith": {
     "display_name": "Blacksmith",
+    "outfits": {
+      "female": ["blacksmith_apron"],
+      "male": ["blacksmith_apron"]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -58,6 +62,10 @@
   },
   "adventurer": {
     "display_name": "Adventurer",
+    "outfits": {
+      "female": ["hunter_outfit", ["hunter_outfit", "wool_hood"], "steel_armor", "leather_armor", { "pick": ["mage_robe", "mage_hat"], "weight": 0.2 }],
+      "male": ["hunter_outfit", ["hunter_outfit", "wool_hood"], "steel_armor", "leather_armor", { "pick": ["mage_robe", "mage_hat"], "weight": 0.2 }]
+    },
     "dialogues": ["adventurer"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -66,6 +74,10 @@
   },
   "guild_master": {
     "display_name": "Guild Master",
+    "outfits": {
+      "female": ["hunter_outfit"],
+      "male": ["hunter_outfit"]
+    },
     "dialogues": ["guild_master"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -80,6 +92,10 @@
   },
   "mercenary": {
     "display_name": "Mercenary",
+    "outfits": {
+      "female": ["steel_armor", "leather_armor"],
+      "male": ["steel_armor", "leather_armor"]
+    },
     "dialogues": ["mercenary"],
     "reaction_policy": "aggressive",
     "default_ai_state": "guard",
@@ -88,6 +104,7 @@
   },
   "chief_butler": {
     "display_name": "Chief Butler",
+    "outfits": { "male": ["butler_suit"] },
     "dialogues": ["chief_butler"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -97,6 +114,10 @@
   },
   "guard": {
     "display_name": "Guard",
+    "outfits": {
+      "female": [["steel_armor", "steel_helmet"]],
+      "male": [["steel_armor", "steel_helmet"]]
+    },
     "dialogues": ["guard", "guard_church"],
     "reaction_policy": "aggressive",
     "default_ai_state": "idle",
@@ -104,6 +125,10 @@
   },
   "watchman": {
     "display_name": "Watchman",
+    "outfits": {
+      "female": [["steel_armor", "steel_helmet"]],
+      "male": [["steel_armor", "steel_helmet"]]
+    },
     "dialogues": ["guard"],
     "reaction_policy": "aggressive",
     "default_ai_state": "wander",
@@ -111,6 +136,10 @@
   },
   "prisoner": {
     "display_name": "Prisoner",
+    "outfits": {
+      "female": ["rough_clothes"],
+      "male": ["rough_clothes"]
+    },
     "dialogues": ["prisoner"],
     "reaction_policy": "defensive",
     "faction": "prisoner",
@@ -132,6 +161,7 @@
   },
   "merchant_church": {
     "display_name": "Faith Merchant",
+    "outfits": { "female": [["nun_robe", "nun_habit"]] },
     "dialogues": ["merchant_church"],
     "reaction_policy": "defensive",
     "faction": "church",
@@ -141,6 +171,7 @@
   },
   "church_offering": {
     "display_name": "Church Offering",
+    "outfits": { "female": [["nun_robe", "nun_habit"]] },
     "dialogues": ["church_offering"],
     "reaction_policy": "defensive",
     "faction": "church",
@@ -150,6 +181,10 @@
   },
   "merchant_fruit_veg": {
     "display_name": "Fruit and Veg Merchant",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -161,6 +196,10 @@
   },
   "merchant_fish": {
     "display_name": "Fish Merchant",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -172,6 +211,10 @@
   },
   "merchant_food": {
     "display_name": "Food Merchant",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -183,6 +226,10 @@
   },
   "merchant_foraging": {
     "display_name": "Foraging Merchant",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -194,6 +241,10 @@
   },
   "merchant_weapons": {
     "display_name": "Weapons Merchant",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -205,6 +256,10 @@
   },
   "merchant_armor": {
     "display_name": "Armor Merchant",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -216,6 +271,10 @@
   },
   "merchant_clothing": {
     "display_name": "Clothing Merchant",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -227,6 +286,10 @@
   },
   "merchant_tailor": {
     "display_name": "Tailor",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -238,6 +301,10 @@
   },
   "merchant_jeweller": {
     "display_name": "Jeweller",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -249,6 +316,10 @@
   },
   "merchant_books": {
     "display_name": "Bookseller",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -260,6 +331,10 @@
   },
   "merchant_wine": {
     "display_name": "Wine Merchant",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -271,6 +346,10 @@
   },
   "merchant_spices": {
     "display_name": "Spice Merchant",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -282,6 +361,10 @@
   },
   "merchant_tools": {
     "display_name": "Tool Merchant",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["merchant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -293,6 +376,10 @@
   },
   "musician": {
     "display_name": "Musician",
+    "outfits": {
+      "female": ["wool_clothes", "seamstress_dress", "seamstress_dress", "milkmaid_dress", "milkmaid_dress", ["florist_dress", "flower"], ["florist_dress", "flower"], "hunter_outfit", ["nun_robe", "nun_habit"]],
+      "male": ["wool_clothes", "wool_clothes", "farmer_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit"]
+    },
     "dialogues": ["villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -303,6 +390,10 @@
   },
   "merchant_scavenger": {
     "display_name": "Scavenger",
+    "outfits": {
+      "female": [["merchant_clothes", "merchant_beret"]],
+      "male": [["merchant_clothes", "merchant_beret"]]
+    },
     "dialogues": ["scavenger_merchant"],
     "reaction_policy": "defensive",
     "default_ai_state": "idle",
@@ -311,6 +402,10 @@
   },
   "villager": {
     "display_name": "Villager",
+    "outfits": {
+      "female": ["wool_clothes", "seamstress_dress", "seamstress_dress", "milkmaid_dress", "milkmaid_dress", ["florist_dress", "flower"], ["florist_dress", "flower"], "hunter_outfit", ["nun_robe", "nun_habit"]],
+      "male": ["wool_clothes", "wool_clothes", "farmer_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit"]
+    },
     "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -320,6 +415,10 @@
   },
   "resident": {
     "display_name": "Villager",
+    "outfits": {
+      "female": ["wool_clothes", "seamstress_dress", "seamstress_dress", "milkmaid_dress", "milkmaid_dress", ["florist_dress", "flower"], ["florist_dress", "flower"], "hunter_outfit", ["nun_robe", "nun_habit"]],
+      "male": ["wool_clothes", "wool_clothes", "farmer_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit"]
+    },
     "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -333,6 +432,7 @@
   },
   "noble": {
     "display_name": "Noble",
+    "outfits": { "male": ["fine_coat", "fine_doublet"] },
     "dialogues": ["noble"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -346,6 +446,10 @@
   },
   "servant": {
     "display_name": "Servant",
+    "outfits": {
+      "female": [["maid_dress", "maid_headband"]],
+      "male": ["butler_suit"]
+    },
     "dialogues": ["servant"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -359,6 +463,10 @@
   },
   "traveller": {
     "display_name": "Traveller",
+    "outfits": {
+      "female": ["wool_clothes", "seamstress_dress", "milkmaid_dress", ["florist_dress", "flower"], ["nun_robe", "nun_habit"], "hunter_outfit", ["hunter_outfit", "wool_hood"], { "pick": ["mage_robe", "mage_hat"], "weight": 0.1 }],
+      "male": ["wool_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit", ["hunter_outfit", "wool_hood"], { "pick": ["mage_robe", "mage_hat"], "weight": 0.1 }]
+    },
     "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -368,6 +476,10 @@
   },
   "visitor": {
     "display_name": "Visitor",
+    "outfits": {
+      "female": ["wool_clothes", "seamstress_dress", "milkmaid_dress", ["florist_dress", "flower"], ["nun_robe", "nun_habit"], "hunter_outfit", ["hunter_outfit", "wool_hood"], { "pick": ["mage_robe", "mage_hat"], "weight": 0.1 }],
+      "male": ["wool_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit", ["hunter_outfit", "wool_hood"], { "pick": ["mage_robe", "mage_hat"], "weight": 0.1 }]
+    },
     "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -380,6 +492,10 @@
   },
   "tavern_worker": {
     "display_name": "Tavern Worker",
+    "outfits": {
+      "female": ["milkmaid_dress", ["maid_dress", "maid_headband"]],
+      "male": ["butler_suit"]
+    },
     "dialogues": ["tavern_worker"],
     "reaction_policy": "defensive",
     "faction": "settlement",

@@ -112,33 +112,18 @@
     ]
   },
   {
-    "id": "fiber_tunic",
-    "name": "Fiber Tunic",
-    "time": 500.0,
+    "id": "rough_clothes",
+    "name": "Rough Clothes",
+    "time": 950.0,
     "components": [
-      { "id": "fiber", "amount": 6 },
-      { "id": "rope", "amount": 1 }
+      { "id": "fiber", "amount": 11 },
+      { "id": "rope", "amount": 2 }
     ],
     "tool_requirements": [
       { "quality": "sewing", "minimum_rarity": "common" }
     ],
     "results": [
-      { "id": "fiber_tunic", "amount": 1 }
-    ]
-  },
-  {
-    "id": "fiber_pants",
-    "name": "Fiber Pants",
-    "time": 450.0,
-    "components": [
-      { "id": "fiber", "amount": 5 },
-      { "id": "rope", "amount": 1 }
-    ],
-    "tool_requirements": [
-      { "quality": "sewing", "minimum_rarity": "common" }
-    ],
-    "results": [
-      { "id": "fiber_pants", "amount": 1 }
+      { "id": "rough_clothes", "amount": 1 }
     ]
   },
   {

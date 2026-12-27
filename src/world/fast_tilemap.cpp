@@ -1,6 +1,7 @@
 #include "fast_tilemap.h"
 #include "cell_area.h"
 #include "data/item_db.h"
+#include "data/race_db.h"
 #include "data/tile_db.h"
 #include "core/sprite_list.h"
 #include "core/tilesheet_layout.h"
@@ -57,6 +58,7 @@ void FastTileMap::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_tilesheet", "texture"), &FastTileMap::set_tilesheet);
     ClassDB::bind_method(D_METHOD("get_tilesheet"), &FastTileMap::get_tilesheet);
     ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "tilesheet", PROPERTY_HINT_RESOURCE_TYPE, "Texture2D"), "set_tilesheet", "get_tilesheet");
+    ClassDB::bind_method(D_METHOD("set_person_sheet", "texture"), &FastTileMap::set_person_sheet);
 
     ClassDB::bind_method(D_METHOD("init_world_bubble", "playerPos", "is_square"), &FastTileMap::init_world_bubble, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("update_visuals", "render_focus", "view_origin"), &FastTileMap::update_visuals);
@@ -71,7 +73,9 @@ void FastTileMap::_bind_methods() {
     ADD_PROPERTY(PropertyInfo(Variant::INT, "world_seed"), "set_world_seed", "get_world_seed");
 
     ClassDB::bind_static_method("FastTileMap", D_METHOD("get_tile_size"), &FastTileMap::get_tile_size);
+    ClassDB::bind_static_method("FastTileMap", D_METHOD("load_sprites", "sheets", "first_rows"), &FastTileMap::load_sprites);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("set_sprite_size", "size"), &FastTileMap::set_sprite_size);
+    ClassDB::bind_static_method("FastTileMap", D_METHOD("set_person_size", "size"), &FastTileMap::set_person_size);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("get_sprite_size"), &FastTileMap::get_sprite_size);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("set_autotile_enabled", "enabled"), &FastTileMap::set_autotile_enabled);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("get_sprite_region", "atlas"), &FastTileMap::get_sprite_region);
@@ -97,22 +101,38 @@ FastTileMap::FastTileMap() {
 }
 
 FastTileMap::~FastTileMap() {
+    free_canvas_items();
+}
+
+void FastTileMap::free_canvas_items() {
     RenderingServer* rs = RenderingServer::get_singleton();
-    for (int l = 0; l < LAYER_MAX; l++) {
-        for (auto& pair : tile_rids[l]) {
-            rs->free_rid(pair.second);
-        }
-        tile_rids[l].clear();
+    for (auto& rids : tile_rids) {
+        for (auto& pair : rids) rs->free_rid(pair.second);
+        rids.clear();
     }
+    for (auto& pair : entity_rids) rs->free_rid(pair.second);
+    entity_rids.clear();
 }
 
 void FastTileMap::set_tilesheet(const Ref<Texture2D>& texture) {
     tilesheet = texture;
+    wall_shadows = SpriteList::find_all("ui", "wall_shadow");
     if (has_rendered) update_visuals(last_render_focus, last_view_origin);
+}
+
+void FastTileMap::load_sprites(const Dictionary& p_sheets, const Dictionary& p_first_rows) {
+    SpriteList::load(p_sheets, p_first_rows);
+    if (TileDb* tile_db = TileDb::get_singleton()) tile_db->refresh_sprites();
+    if (ItemDb* item_db = ItemDb::get_singleton()) item_db->refresh_sprites();
+    if (RaceDb* race_db = RaceDb::get_singleton()) race_db->refresh_sprites();
 }
 
 void FastTileMap::set_sprite_size(int p_size) {
     if (p_size > 0) TilesheetLayout::sprite_size = p_size;
+}
+
+void FastTileMap::set_person_size(int p_size) {
+    if (p_size > 0) TilesheetLayout::person_size = p_size;
 }
 
 int FastTileMap::get_sprite_size() {
@@ -144,26 +164,27 @@ void FastTileMap::init_world_bubble(const Vector2i& playerPos, bool is_square) {
     RenderingServer* rs = RenderingServer::get_singleton();
     RID parent_rid = get_canvas_item();
 
-    for (int l = 0; l < LAYER_MAX; l++) {
-        for (auto& pair : tile_rids[l]) {
-            rs->free_rid(pair.second);
-        }
-        tile_rids[l].clear();
-    }
+    free_canvas_items();
 
     CellArea render_area = is_square
         ? CellArea::square(Vector2i(), 0, world_bubble_radius)
         : CellArea::circle(Vector2i(), 0, world_bubble_radius);
 
     for (uint64_t offset_key : render_area.offset_keys()) {
+        // Lower rows on top, so tall tiles cover what is behind them, and people on top of the tiles of their row
+        const int draw_index = 2 * (WorldCoords::unpack_coords(offset_key).y - world_bubble_radius);
         for (int l = 0; l < LAYER_MAX; l++) {
             RID tile_rid = rs->canvas_item_create();
             rs->canvas_item_set_parent(tile_rid, parent_rid);
             rs->canvas_item_set_z_index(tile_rid, LAYER_PROPS[l].z_index);
-            // Lower rows on top, so tall tiles cover what is behind them
-            rs->canvas_item_set_draw_index(tile_rid, WorldCoords::unpack_coords(offset_key).y - world_bubble_radius);
+            rs->canvas_item_set_draw_index(tile_rid, draw_index);
             tile_rids[l][offset_key] = tile_rid;
         }
+        const RID entity_rid = rs->canvas_item_create();
+        rs->canvas_item_set_parent(entity_rid, parent_rid);
+        rs->canvas_item_set_z_index(entity_rid, LAYER_PROPS[LAYER_TILE].z_index);
+        rs->canvas_item_set_draw_index(entity_rid, draw_index + 1);
+        entity_rids[offset_key] = entity_rid;
     }
 }
 
@@ -220,6 +241,7 @@ void FastTileMap::draw_cells(const std::vector<uint64_t>& p_offset_keys, const W
             Vector2i offset = WorldCoords::unpack_coords(offset_key);
             int ox = offset.x;
             int oy = offset.y;
+            if (l == LAYER_TILE) rs->canvas_item_clear(entity_rids.at(offset_key));
 
             auto snap_it = snapshot.cells[l].find(offset_key);
             if (snap_it == snapshot.cells[l].end()) {
@@ -256,39 +278,57 @@ void FastTileMap::draw_cells(const std::vector<uint64_t>& p_offset_keys, const W
             }
 
             if (l == LAYER_TILE && visual.entity_sprite_id != 0 && show_entities) {
-                if (visual.entity_mark.a > 0.0f) {
-                    rs->canvas_item_add_rect(
-                        tile_rid,
-                        Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
-                        visual.entity_mark
-                    );
-                }
-                rs->canvas_item_add_texture_rect_region(
-                    tile_rid,
-                    Rect2(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE),
-                    texture_rid,
-                    TilesheetLayout::sprite_region(Vector2i(visual.entity_atlas_x, visual.entity_atlas_y))
-                );
+                draw_entity_at(ox, oy, visual, rs, texture_rid);
             }
 
+            Color shade(1, 1, 1);
             if (l == LAYER_INDICATOR && visual.draw_overlay) {
-                rs->canvas_item_set_modulate(tile_rid, visual.overlay_color);
+                shade = visual.overlay_color;
             } else if (used_below_tile) {
-                if (occlusion_enabled && visual.occluded) {
-                    rs->canvas_item_set_modulate(tile_rid, props.seen_modulation);
-                } else {
-                    rs->canvas_item_set_modulate(tile_rid, modulation_for_light_level(visual.light_level));
-                }
+                shade = occlusion_enabled && visual.occluded ? props.seen_modulation : modulation_for_light_level(visual.light_level);
             } else if (occlusion_enabled) {
                 if (!visual.occluded) {
-                    rs->canvas_item_set_modulate(tile_rid, modulation_for_light_level(visual.light_level));
+                    shade = modulation_for_light_level(visual.light_level);
                 } else {
-                    rs->canvas_item_set_modulate(tile_rid, visual.seen ? props.seen_modulation : props.hidden_modulation);
+                    shade = visual.seen ? props.seen_modulation : props.hidden_modulation;
                 }
-            } else {
-                rs->canvas_item_set_modulate(tile_rid, Color(1, 1, 1, 1));
             }
+            rs->canvas_item_set_modulate(tile_rid, shade);
+            if (l == LAYER_TILE) rs->canvas_item_set_modulate(entity_rids.at(offset_key), shade);
         }
+    }
+}
+
+void FastTileMap::draw_entity_at(int ox, int oy, const WorldBubble::CellVisual& visual, RenderingServer* rs, RID texture_rid) {
+    const RID entity_rid = entity_rids.at(WorldCoords::pack_coords(ox, oy));
+    const Rect2 cell(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE);
+    if (visual.entity_mark.a > 0.0f) rs->canvas_item_add_rect(entity_rid, cell, visual.entity_mark);
+
+    // Sprites look to the left. A negative width mirrors them in place.
+    const auto facing = [&](const Vector2& p_position, float p_size) {
+        const bool mirrored = visual.entity_faces_right && !visual.entity_downed;
+        return Rect2(p_position, Vector2(mirrored ? -p_size : p_size, p_size));
+    };
+
+    if (!visual.entity_layers || person_sheet.is_null()) {
+        const Vector2i atlas(visual.entity_atlas_x, visual.entity_atlas_y);
+        rs->canvas_item_add_texture_rect_region(entity_rid, facing(cell.position, TILE_SIZE), texture_rid, TilesheetLayout::sprite_region(atlas));
+        return;
+    }
+
+    // The feet are in the middle of the frame's bottom edge. Downed people are drawn on their side, with the feet to the right.
+    const float size = static_cast<float>(TILE_SIZE) * TilesheetLayout::person_size / TilesheetLayout::sprite_size;
+    const float spare = size - TILE_SIZE;
+    const Vector2 corner = visual.entity_downed ? Vector2(spare, spare / 2) : Vector2(spare / 2, spare);
+    for (const Vector2i& layer : *visual.entity_layers) {
+        rs->canvas_item_add_texture_rect_region(
+            entity_rid,
+            facing(cell.position - corner, size),
+            person_sheet->get_rid(),
+            TilesheetLayout::person_region(layer),
+            Color(1, 1, 1),
+            visual.entity_downed
+        );
     }
 }
 
@@ -370,8 +410,7 @@ void FastTileMap::_draw_tile(RID tile_rid, const TileCell& tile, int ox, int oy,
     if (!either(tile, tile_db, casts_shadow)) {
         const int shadow = (either(tile_at(cells, ox, oy - 1, depth), tile_db, casts_shadow) ? 1 : 0) +
             (either(tile_at(cells, ox - 1, oy, depth), tile_db, casts_shadow) ? 2 : 0);
-        static const std::vector<Vector2i> shadows = SpriteList::find_all("ui", "wall_shadow"); // North, west, both
-        if (shadow != 0 && shadows.size() == 3) draw(shadows[shadow - 1], oy);
+        if (shadow != 0 && wall_shadows.size() == 3) draw(wall_shadows[shadow - 1], oy);
     }
 
     if (object) draw(sprite(object), oy);

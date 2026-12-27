@@ -2,15 +2,16 @@
   {
     "id": "steel_armor",
     "name": "Steel Armor",
-    "description": "Heavy steel armor.",
+    "description": "A full suit of steel over a blue skirt, from the neck to the boots.",
     "category": "clothing",
-    "price": 4200,
-    "weight": 10.0,
+    "price": 7200,
+    "weight": 16.5,
     "tags": [],
+    "outfit": "knight",
     "clothing": [
       {
         "part": "torso",
-        "layer": "armor",
+        "layer": "middle",
         "coverage": 0.95,
         "bash": 6.0,
         "cut": 14.0,
@@ -18,48 +19,26 @@
         "bash_transmission": 0.15
       },
       {
-        "part": "leg",
-        "layer": "armor",
+        "part": "arm",
+        "layer": "middle",
         "coverage": 0.95,
-        "bash": 4.8,
-        "cut": 11.2,
-        "pierce": 9.6,
+        "bash": 4.2,
+        "cut": 9.8,
+        "pierce": 8.4,
         "bash_transmission": 0.15
-      }
-    ]
-  },
-  {
-    "id": "steel_helmet",
-    "name": "Steel Helmet",
-    "description": "A sturdy steel helmet.",
-    "category": "clothing",
-    "price": 1800,
-    "weight": 2.5,
-    "tags": [],
-    "clothing": [
+      },
       {
-        "part": "head",
-        "layer": "armor",
+        "part": "leg",
+        "layer": "middle",
         "coverage": 0.95,
         "bash": 4.8,
         "cut": 11.2,
         "pierce": 9.6,
         "bash_transmission": 0.15
-      }
-    ]
-  },
-  {
-    "id": "steel_boots",
-    "name": "Steel Boots",
-    "description": "Heavy steel boots.",
-    "category": "clothing",
-    "price": 1400,
-    "weight": 3.0,
-    "tags": [],
-    "clothing": [
+      },
       {
         "part": "foot",
-        "layer": "armor",
+        "layer": "middle",
         "coverage": 0.95,
         "bash": 3.6,
         "cut": 8.4,
@@ -69,37 +48,18 @@
     ]
   },
   {
-    "id": "steel_arm_guards",
-    "name": "Steel Arm Guards",
-    "description": "Heavy steel arm guards.",
-    "category": "clothing",
-    "price": 1600,
-    "weight": 3.0,
-    "tags": [],
-    "clothing": [
-      {
-        "part": "arm",
-        "layer": "armor",
-        "coverage": 0.95,
-        "bash": 4.2,
-        "cut": 9.8,
-        "pierce": 8.4,
-        "bash_transmission": 0.15
-      }
-    ]
-  },
-  {
     "id": "leather_armor",
     "name": "Leather Armor",
-    "description": "Flexible leather armor.",
+    "description": "A hard leather jerkin with trousers, arm guards and boots to match.",
     "category": "clothing",
-    "price": 2100,
-    "weight": 3.0,
+    "price": 3600,
+    "weight": 5.5,
     "tags": [],
+    "outfit": "hunter",
     "clothing": [
       {
         "part": "torso",
-        "layer": "armor",
+        "layer": "middle",
         "coverage": 0.85,
         "bash": 2.0,
         "cut": 5.0,
@@ -107,48 +67,26 @@
         "bash_transmission": 0.35
       },
       {
-        "part": "leg",
-        "layer": "armor",
+        "part": "arm",
+        "layer": "middle",
         "coverage": 0.85,
-        "bash": 1.5,
-        "cut": 3.8,
-        "pierce": 2.3,
+        "bash": 1.3,
+        "cut": 3.1,
+        "pierce": 1.9,
         "bash_transmission": 0.35
-      }
-    ]
-  },
-  {
-    "id": "leather_helmet",
-    "name": "Leather Helmet",
-    "description": "Sturdy leather helmet.",
-    "category": "clothing",
-    "price": 900,
-    "weight": 0.8,
-    "tags": [],
-    "clothing": [
+      },
       {
-        "part": "head",
-        "layer": "armor",
+        "part": "leg",
+        "layer": "middle",
         "coverage": 0.85,
         "bash": 1.5,
         "cut": 3.8,
         "pierce": 2.3,
         "bash_transmission": 0.35
-      }
-    ]
-  },
-  {
-    "id": "leather_boots",
-    "name": "Leather Boots",
-    "description": "Sturdy leather boots.",
-    "category": "clothing",
-    "price": 700,
-    "weight": 1.0,
-    "tags": [],
-    "clothing": [
+      },
       {
         "part": "foot",
-        "layer": "armor",
+        "layer": "middle",
         "coverage": 0.85,
         "bash": 1.0,
         "cut": 2.5,
@@ -158,21 +96,42 @@
     ]
   },
   {
-    "id": "leather_arm_guards",
-    "name": "Leather Arm Guards",
-    "description": "Reinforced leather guards for the arms.",
+    "id": "steel_helmet",
+    "name": "Steel Helmet",
+    "description": "A sturdy steel helmet that leaves the face open.",
     "category": "clothing",
-    "price": 800,
-    "weight": 1.0,
+    "price": 1800,
+    "weight": 2.5,
+    "tags": [],
+    "hat": "guard",
+    "clothing": [
+      {
+        "part": "head",
+        "layer": "middle",
+        "coverage": 0.95,
+        "bash": 4.8,
+        "cut": 11.2,
+        "pierce": 9.6,
+        "bash_transmission": 0.15
+      }
+    ]
+  },
+  {
+    "id": "leather_helmet",
+    "name": "Leather Cap",
+    "description": "A cap of hard leather.",
+    "category": "clothing",
+    "price": 900,
+    "weight": 0.8,
     "tags": [],
     "clothing": [
       {
-        "part": "arm",
-        "layer": "armor",
+        "part": "head",
+        "layer": "middle",
         "coverage": 0.85,
-        "bash": 1.3,
-        "cut": 3.1,
-        "pierce": 1.9,
+        "bash": 1.5,
+        "cut": 3.8,
+        "pierce": 2.3,
         "bash_transmission": 0.35
       }
     ]

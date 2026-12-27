@@ -1,14 +1,21 @@
 #ifndef SPACETRAVELLER_SPRITE_LIST_H
 #define SPACETRAVELLER_SPRITE_LIST_H
 
+#include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
 #include <vector>
 
-// Where each sprite is on the tilesheets, read from data/tilesets/sprites.json.
-// Things are looked up by section ("tiles", "items", "creatures", "ui") and by
-// their own id, so data files do not mention sprites. All tilesheets share this layout.
+// Where each sprite of the current tileset is on its joined tilesheet.
+// Things are looked up by section ("tiles", "items", "entities", "ui") and by
+// their own id, so data files do not mention sprites. The "objects" and
+// "autotiles" sheets hold tiles too, and are looked up under "tiles". The sheets of
+// the humanoid folder are joined separately. Those of hair and eyes are looked up with
+// their color, such as "hair_brown".
 namespace godot::SpriteList {
+
+// Takes the sprites of each sheet, and the row each sheet starts at on the joined one.
+void load(const Dictionary& p_sheets, const Dictionary& p_first_rows);
 
 bool has(const String& p_section, const String& p_name);
 

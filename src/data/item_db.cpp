@@ -363,11 +363,22 @@ bool ItemDb::_validate_row(
     return true;
 }
 
+void ItemDb::find_sprites(ItemInfo& r_info, const String& p_id) {
+    r_info.atlas = SpriteList::find("items", p_id);
+}
+
+void ItemDb::refresh_sprites() {
+    for (auto& [id, info] : cache) {
+        find_sprites(info, id);
+        fast_cache[IdRegistry::get_singleton()->get_id(id)] = info;
+    }
+}
+
 ItemInfo ItemDb::_parse_row(const Dictionary &p_data) {
     ItemInfo info;
     info.name = p_data.get("name", "");
     info.description = p_data.get("description", "");
-    info.atlas = SpriteList::find("items", p_data["id"]);
+    find_sprites(info, p_data["id"]);
     info.weight = p_data.get("weight", 0.0f);
     info.price = int(p_data.get("price", 0));
     if (info.price < 0) info.price = 0;
@@ -379,6 +390,8 @@ ItemInfo ItemDb::_parse_row(const Dictionary &p_data) {
 
     if (p_data.has("clothing")) {
         info.clothing_slots = parse_clothing_slots(p_data["clothing"]);
+        info.outfit = p_data.get("outfit", "");
+        info.hat = p_data.get("hat", "");
         info.capabilities |= capability_bit(ItemCapability::CLOTHING);
     }
     if (p_data.has("weapon")) {

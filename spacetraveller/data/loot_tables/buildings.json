@@ -358,7 +358,6 @@
       { "none": true, "weight": 40 },
       { "item_id": "straw_hat", "weight": 20 },
       { "item_id": "apron", "weight": 15 },
-      { "item_id": "wool_cloak", "weight": 8 },
       { "item_id": "wool_hood", "weight": 7 },
       { "table_id": "coat_rack_full", "weight": 10, "full": true }
     ]
@@ -600,31 +599,25 @@
     "rolls_min": 1,
     "rolls_max": 2,
     "entries": [
-      { "item_id": "linen_shirt", "weight": 26 },
-      { "item_id": "linen_trousers", "weight": 24 },
-      { "item_id": "tunic_wool", "weight": 12 },
-      { "item_id": "pants_wool", "weight": 10 },
-      { "table_id": "clothing_accessories", "weight": 10 },
+      { "item_id": "linen_clothes", "weight": 26 },
+      { "item_id": "wool_clothes", "weight": 12 },
       { "item_id": "fine_doublet", "weight": 7 },
       { "item_id": "fine_gown", "weight": 7 },
-      { "table_id": "clothing_footwear", "weight": 4 }
+      { "item_id": "fine_coat", "weight": 7 }
     ]
   },
   {
     "id": "noble_wardrobe_full",
     "collection": true,
     "entries": [
-      { "item_id": "linen_shirt", "chance": 100, "amount_min": 1, "amount_max": 3 },
-      { "item_id": "linen_trousers", "chance": 95, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "linen_clothes", "chance": 100, "amount_min": 1, "amount_max": 3 },
       { "item_id": "fine_doublet", "chance": 75 },
       { "item_id": "fine_gown", "chance": 75 },
-      { "item_id": "tunic_wool", "chance": 60 },
-      { "item_id": "pants_wool", "chance": 55 },
-      { "table_id": "clothing_accessories", "chance": 70 },
-      { "table_id": "clothing_outerwear", "chance": 65 },
-      { "table_id": "clothing_footwear", "chance": 60 },
+      { "item_id": "wool_clothes", "chance": 60 },
+      { "table_id": "clothing_hats", "chance": 65 },
       { "item_id": "silver_earrings", "chance": 15 },
-      { "item_id": "gold_ring", "chance": 5 }
+      { "item_id": "gold_ring", "chance": 5 },
+      { "item_id": "fine_coat", "chance": 60 }
     ]
   },
   {
@@ -632,9 +625,7 @@
     "rolls_min": 1,
     "rolls_max": 2,
     "entries": [
-      { "table_id": "clothing_underwear", "weight": 28 },
-      { "item_id": "linen_shirt", "weight": 18 },
-      { "item_id": "linen_trousers", "weight": 16 },
+      { "item_id": "linen_clothes", "weight": 18 },
       { "table_id": "toiletries", "weight": 24 },
       { "item_id": "silver_coin", "weight": 7, "amount_min": 1, "amount_max": 2 },
       { "item_id": "silver_earrings", "weight": 5 },
@@ -648,7 +639,6 @@
       { "item_id": "hand_mirror", "chance": 95 },
       { "item_id": "comb", "chance": 90 },
       { "item_id": "soap", "chance": 85, "amount_min": 1, "amount_max": 3 },
-      { "table_id": "clothing_underwear", "chance": 75 },
       { "item_id": "candle", "chance": 55, "amount_min": 1, "amount_max": 3 },
       { "item_id": "silver_coin", "chance": 50, "amount_min": 2, "amount_max": 6 },
       { "item_id": "book_of_poems", "chance": 45 },
@@ -665,8 +655,7 @@
     "entries": [
       { "item_id": "silver_coin", "weight": 26, "amount_min": 1, "amount_max": 3 },
       { "item_id": "candle", "weight": 20, "amount_min": 1, "amount_max": 3 },
-      { "item_id": "linen_shirt", "weight": 15 },
-      { "item_id": "linen_trousers", "weight": 13 },
+      { "item_id": "linen_clothes", "weight": 15 },
       { "table_id": "valuables_common", "weight": 18 },
       { "item_id": "paper", "weight": 8, "amount_min": 1, "amount_max": 3 }
     ]

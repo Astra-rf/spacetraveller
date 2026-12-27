@@ -18,18 +18,51 @@
 
 using namespace godot;
 
-uint32_t EntityFactory::create_player(const String& race_id, const Vector2i& pos,
+namespace {
+
+void choose_gender_looks_and_clothes(uint32_t id, const RaceInfo& race, const Dictionary& outfits, const Vector2i& pos, int world_seed, uint64_t salt, EntityLedger& ledger) {
+    const auto roll = [&](Rng::Stream stream) {
+        return salt == 0
+            ? Rng::at(static_cast<uint32_t>(world_seed), pos, stream)
+            : Rng::at(static_cast<uint32_t>(world_seed), pos, stream, salt);
+    };
+    // Some jobs only have outfits for one gender
+    const Array genders = outfits.is_empty() ? race.genders : outfits.keys();
+    Rng::Seeded gender_rng = roll(Rng::GENDER);
+    const String gender = genders[gender_rng.range(0, static_cast<int>(genders.size()) - 1)];
+    ledger.gender[id] = gender;
+    Rng::Seeded looks_rng = roll(Rng::APPEARANCE);
+    Appearance::randomize(ledger.appearance_data[id], race, gender, looks_rng);
+
+    const Array choices = outfits.get(gender, Array());
+    if (choices.is_empty()) return;
+    const Variant choice = Appearance::pick(choices, looks_rng);
+    const Array items = choice.get_type() == Variant::ARRAY ? Array(choice) : Array::make(choice);
+    for (int i = 0; i < items.size(); ++i) {
+        Clothing::equip_item(ledger.clothing_data[id], ledger.anatomy_data[id], items[i]);
+    }
+}
+
+}
+
+uint32_t EntityFactory::create_player(const String& race_id, const Vector2i& pos, int world_seed,
                                       EntityLedger& ledger, EntityTracker& tracker, WorldBubble& bubble, TurnScheduler& scheduler) {
     RaceDb* race_db = RaceDb::get_singleton();
     if (!race_db) return EntityPool::PLAYER_ID;
 
-    const Vector2i atlas = SpriteList::find("creatures", "player");
+    const Vector2i atlas = SpriteList::find("entities", "player");
     uint32_t id = ledger.spawn_player(pos, static_cast<uint16_t>(atlas.x), static_cast<uint16_t>(atlas.y));
 
     LocomotionData& loco = ledger.locomotion_data[id];
     Locomotion::init(loco, MovementTuning::PLAYER_BASE_SPEED);
 
     ledger.combat_style[id] = "default";
+
+    const RaceInfo* race = race_db->get_race_info(race_id);
+    if (race && !race->genders.is_empty()) {
+        choose_gender_looks_and_clothes(id, *race, Dictionary(), pos, world_seed, 0, ledger);
+        ledger.find_sprite(id);
+    }
 
     if (!EntityLifecycle::activate_entity(id, pos, 0.0f, ledger, tracker, bubble, scheduler)) {
         ledger.destroy_entity(id);
@@ -78,19 +111,15 @@ uint32_t EntityFactory::create_npc(const String& race_id, const Vector2i& pos, i
 
     ledger.combat_style[id] = race->combat_style;
 
-    if (race_db->has_tag(race_id, "GENDER")) {
-        Rng::Seeded rng = overrides.identity_salt == 0
-            ? Rng::at(static_cast<uint32_t>(world_seed), pos, Rng::GENDER)
-            : Rng::at(static_cast<uint32_t>(world_seed), pos, Rng::GENDER, overrides.identity_salt);
-        String g = rng.chance(0.5f) ? "male" : "female";
-        ledger.gender[id] = g;
+    if (!race->genders.is_empty()) {
+        choose_gender_looks_and_clothes(id, *race, job_info ? job_info->outfits : race->outfits, pos, world_seed, overrides.identity_salt, ledger);
 
         NameDb* name_db = NameDb::get_singleton();
         if (name_db) {
             Rng::Seeded name_rng = overrides.identity_salt == 0
                 ? Rng::at(static_cast<uint32_t>(world_seed), pos, Rng::NAME)
                 : Rng::at(static_cast<uint32_t>(world_seed), pos, Rng::NAME, overrides.identity_salt);
-            String full_name = name_db->generate(race_id, g, name_rng);
+            String full_name = name_db->generate(race_id, ledger.gender[id], name_rng);
             if (!full_name.is_empty()) ledger.entity_name[id] = full_name;
         }
     }
@@ -171,6 +200,7 @@ uint32_t EntityFactory::create_npc(const String& race_id, const Vector2i& pos, i
     ai.home_position = pos;
     ai.wander_radius = 4.0f;
     ai.calm_scan_countdown = 0;
+    ledger.find_sprite(id);
 
     if (!EntityLifecycle::activate_entity(id, pos, p_initial_turn_time, ledger, tracker, bubble, scheduler)) {
         ledger.destroy_entity(id);

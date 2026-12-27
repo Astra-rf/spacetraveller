@@ -64,6 +64,7 @@ static Vector2i resolve_structure_rule_local(const Vector2i& p_structure_pos, ui
 static bool spawn_npc_at(
     const String& p_race_id,
     const String& p_job,
+    const String& p_person_class,
     const String& p_dialogue_id,
     const String& p_faction,
     const String& p_reaction_policy,
@@ -83,6 +84,7 @@ static bool spawn_npc_at(
 
     EntityFactory::SpawnOverrides overrides;
     overrides.job = p_job;
+    overrides.person_class = p_person_class;
     overrides.dialogue_id = p_dialogue_id;
     overrides.faction = p_faction;
     overrides.reaction_policy = p_reaction_policy;
@@ -121,6 +123,7 @@ static bool spawn_with_structure_rule(
     return spawn_npc_at(
         p_rule.entity,
         p_rule.job,
+        String(),
         p_rule.dialogue_id,
         p_rule.faction,
         p_rule.reaction_policy,
@@ -356,6 +359,7 @@ static bool apply_ambient_chunk_entity(
     return spawn_npc_at(
         entry->entity,
         entry->job,
+        entry->person_class,
         entry->dialogue_id,
         entry->faction,
         entry->reaction_policy,
@@ -406,6 +410,7 @@ static bool apply_dungeon_ambient_entity(
     return spawn_npc_at(
         entry->entity,
         entry->job,
+        entry->person_class,
         entry->dialogue_id,
         entry->faction,
         entry->reaction_policy,
@@ -455,6 +460,7 @@ static bool apply_webbed_floor_spider_spawn(
     return spawn_npc_at(
         pale_spider,
         "monster",
+        "",
         "",
         "",
         "",
@@ -544,6 +550,7 @@ static bool apply_structure_spawn_group_rule(
     if (!spawn_npc_at(
         entry->entity,
         p_rule.job.is_empty() ? entry->job : p_rule.job,
+        entry->person_class,
         p_rule.dialogue_id.is_empty() ? entry->dialogue_id : p_rule.dialogue_id,
         p_rule.faction.is_empty() ? entry->faction : p_rule.faction,
         p_rule.reaction_policy.is_empty() ? entry->reaction_policy : p_rule.reaction_policy,

@@ -17,6 +17,7 @@ struct EntityGroupEntry {
     int weight = 1;
     int cumulative_weight = 0;
     String job;
+    String person_class;
     String dialogue_id;
     String faction;
     String reaction_policy;

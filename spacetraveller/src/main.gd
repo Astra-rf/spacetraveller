@@ -39,6 +39,7 @@ func _ready() -> void:
 	AbilityDb.initialize_data()
 	NameDb.initialize_data()
 	FactionDb.initialize_data()
+	PersonClassDb.initialize_data()
 	JobDb.initialize_data()
 	EntityGroupDb.initialize_data()
 	QuestDb.initialize_data()

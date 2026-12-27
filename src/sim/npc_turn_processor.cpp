@@ -601,6 +601,7 @@ void NpcTurnProcessor::run_turn(
                     target_point->dwell_max
                 );
                 ai->routine_failed_attempts = 0;
+                director.d.poi_registry->face_across_counter(*entity);
                 Locomotion::clear_path(*loco);
                 if (AIController::is_sleep_spot(target_point->tags)) {
                     ai->asleep = true;

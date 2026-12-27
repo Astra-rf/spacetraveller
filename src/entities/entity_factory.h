@@ -16,6 +16,7 @@ class TurnScheduler;
 namespace EntityFactory {
     struct SpawnOverrides {
         String job;
+        String person_class;
         String dialogue_id;
         String faction;
         String reaction_policy;

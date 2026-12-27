@@ -42,6 +42,13 @@ protected:
         return false;
     }
 
+    // A row with a "base" is a copy of that row of the same file, apart from what it sets itself.
+    static Dictionary with_base(const Dictionary &p_row, const Dictionary &p_file) {
+        Dictionary row = Dictionary(p_file.get(p_row["base"], Dictionary())).duplicate();
+        row.merge(p_row, true);
+        return row;
+    }
+
     void load_json_file(const String &p_path) {
         String json_text = FileAccess::get_file_as_string(p_path);
         if (json_text.is_empty()) return;
@@ -72,6 +79,7 @@ protected:
                     if (val.get_type() == Variant::DICTIONARY) {
                         Dictionary item = val;
                         if (!item.has("id")) item["id"] = keys[i];
+                        if (item.has("base")) item = with_base(item, dict);
                         if (validate_row(item)) {
                             cache[keys[i]] = _parse_row(item);
                         }

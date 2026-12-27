@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 using namespace godot;
 
@@ -334,6 +335,31 @@ std::vector<Vector3i> PointOfInterestRegistry::find_in_chunk(
         return a.x < b.x;
     });
     return result;
+}
+
+void PointOfInterestRegistry::face_across_counter(Entity& r_entity) const {
+    const Vector3i position(r_entity.x, r_entity.y, r_entity.z);
+    const PointOfInterestInfo* spot = get(position);
+    if (!spot) return;
+    std::vector<String> other_side;
+    if (tags_overlap(spot->tags, {"stall"})) other_side = {"shopping"};
+    else if (tags_overlap(spot->tags, {"shopping"})) other_side = {"stall"};
+    else return;
+
+    int64_t nearest = std::numeric_limits<int64_t>::max();
+    int step_x = 0;
+    for (const auto& pair : points) {
+        const PointOfInterestInfo& info = pair.second;
+        if (info.position.z != position.z || !(info.scope == spot->scope)
+            || !tags_overlap(info.tags, other_side)) {
+            continue;
+        }
+        const int64_t distance = (info.position - position).length_squared();
+        if (distance >= nearest) continue;
+        nearest = distance;
+        step_x = info.position.x - position.x;
+    }
+    if (step_x != 0) r_entity.faces_right = step_x > 0;
 }
 
 bool PointOfInterestRegistry::is_reserved(const Vector3i& p_position) const {

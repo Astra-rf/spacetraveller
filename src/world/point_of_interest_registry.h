@@ -12,6 +12,7 @@
 
 namespace godot {
 
+struct Entity;
 class EntityLedger;
 class WorldGenerator;
 struct CellArea;
@@ -82,6 +83,8 @@ public:
     std::vector<Vector3i> find_in_chunk(const Vector3i& p_chunk) const;
     // One spot of each loaded instance of the structure, keyed by the instance's origin.
     std::unordered_map<uint64_t, Vector3i> find_structure_spots(const String& p_structure_id) const;
+    // Turns a merchant towards their nearest customer spot, and a customer towards the merchant's.
+    void face_across_counter(Entity& r_entity) const;
     bool is_reserved(const Vector3i& p_position) const;
     bool try_reserve_weighted(
         std::vector<Vector3i> p_candidates,

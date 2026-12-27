@@ -1,0 +1,89 @@
+{
+  "villager": {
+    "display_name": "Villager",
+    "hair_colors": [
+      { "pick": "brown", "weight": 3 },
+      { "pick": "black_brown", "weight": 3 },
+      { "pick": "light_brown", "weight": 2.5 },
+      { "pick": "chestnut", "weight": 2.5 },
+      { "pick": "dark_blonde", "weight": 2 },
+      { "pick": "black", "weight": 2 },
+      { "pick": "blonde", "weight": 1.5 },
+      { "pick": "ginger", "weight": 1.2 },
+      { "pick": "auburn", "weight": 1.2 },
+      { "pick": "grey", "weight": 0.7 }
+    ],
+    "eye_colors": ["blue", "green", "amber", "brown"],
+    "outfits": {
+      "female": [
+        "wool_clothes",
+        { "pick": "seamstress_dress", "weight": 2 },
+        { "pick": "milkmaid_dress", "weight": 2 },
+        { "pick": ["florist_dress", "flower"], "weight": 2 },
+        ["nun_robe", "nun_habit"],
+        "hunter_outfit",
+        { "pick": ["hunter_outfit", "wool_hood"], "weight": 0.5 }
+      ],
+      "male": [
+        { "pick": "wool_clothes", "weight": 2 },
+        { "pick": "farmer_clothes", "weight": 2 },
+        "blacksmith_apron",
+        "hunter_outfit",
+        { "pick": ["hunter_outfit", "wool_hood"], "weight": 0.5 }
+      ]
+    }
+  },
+  "soldier": {
+    "base": "villager",
+    "display_name": "Soldier",
+    "outfits": {
+      "female": ["steel_armor", "leather_armor"],
+      "male": ["steel_armor", "leather_armor"]
+    }
+  },
+  "noble": {
+    "display_name": "Noble",
+    "hair_colors": [
+      { "pick": "blonde", "weight": 2 },
+      "dark_blonde", "chestnut", "auburn", "black",
+      { "pick": "blue_black", "weight": 2 },
+      { "pick": "silver", "weight": 2 },
+      "rose", "blue"
+    ],
+    "eye_colors": ["blue", "green", "amber", "brown", "violet"],
+    "outfits": { "male": ["fine_coat", "fine_doublet"] }
+  },
+  "mage": {
+    "display_name": "Mage",
+    "hair_colors": ["blue_black", "silver", "rose", "blue", { "pick": "grey", "weight": 0.5 }],
+    "eye_colors": ["blue", "green", "amber", "violet", "violet", "red"],
+    "outfits": {
+      "female": [["mage_robe", "mage_hat"]],
+      "male": [["mage_robe", "mage_hat"]]
+    }
+  },
+  "hero": {
+    "display_name": "Hero",
+    "hair_colors": [
+      "blue_black", "silver", "rose", "blue",
+      { "pick": "blonde", "weight": 0.5 },
+      { "pick": "ginger", "weight": 0.5 },
+      { "pick": "auburn", "weight": 0.5 }
+    ],
+    "eye_colors": ["blue", "green", "amber", "brown", "violet", "red"],
+    "outfits": {
+      "female": ["hunter_outfit", ["hunter_outfit", "wool_hood"], "steel_armor", "leather_armor"],
+      "male": ["hunter_outfit", ["hunter_outfit", "wool_hood"], "steel_armor", "leather_armor"]
+    }
+  },
+  "outlaw": {
+    "base": "villager",
+    "display_name": "Outlaw",
+    "outfits": {}
+  },
+  "tribesfolk": {
+    "base": "villager",
+    "display_name": "Tribesfolk",
+    "outfits": {}
+  }
+}

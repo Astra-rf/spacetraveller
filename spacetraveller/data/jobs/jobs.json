@@ -25,6 +25,7 @@
   },
   "scavenger": {
     "display_name": "Scavenger",
+    "class": "outlaw",
     "dialogues": ["scavenger"],
     "reaction_policy": "defensive",
     "default_ai_state": "wander",
@@ -38,6 +39,7 @@
   },
   "bandit": {
     "display_name": "Bandit",
+    "class": "outlaw",
     "dialogues": [],
     "reaction_policy": "aggressive",
     "default_ai_state": "idle",
@@ -46,6 +48,7 @@
   },
   "barbarian": {
     "display_name": "Tribesfolk",
+    "class": "tribesfolk",
     "dialogues": ["barbarian"],
     "reaction_policy": "defensive",
     "default_ai_state": "wander",
@@ -54,6 +57,7 @@
   },
   "barbarian_warrior": {
     "display_name": "Tribe Warrior",
+    "class": "tribesfolk",
     "dialogues": ["barbarian"],
     "reaction_policy": "aggressive",
     "default_ai_state": "idle",
@@ -62,10 +66,7 @@
   },
   "adventurer": {
     "display_name": "Adventurer",
-    "outfits": {
-      "female": ["hunter_outfit", ["hunter_outfit", "wool_hood"], "steel_armor", "leather_armor", { "pick": ["mage_robe", "mage_hat"], "weight": 0.2 }],
-      "male": ["hunter_outfit", ["hunter_outfit", "wool_hood"], "steel_armor", "leather_armor", { "pick": ["mage_robe", "mage_hat"], "weight": 0.2 }]
-    },
+    "class": "hero",
     "dialogues": ["adventurer"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -74,6 +75,7 @@
   },
   "guild_master": {
     "display_name": "Guild Master",
+    "class": "hero",
     "outfits": {
       "female": ["hunter_outfit"],
       "male": ["hunter_outfit"]
@@ -92,10 +94,7 @@
   },
   "mercenary": {
     "display_name": "Mercenary",
-    "outfits": {
-      "female": ["steel_armor", "leather_armor"],
-      "male": ["steel_armor", "leather_armor"]
-    },
+    "class": "soldier",
     "dialogues": ["mercenary"],
     "reaction_policy": "aggressive",
     "default_ai_state": "guard",
@@ -114,6 +113,7 @@
   },
   "guard": {
     "display_name": "Guard",
+    "class": "soldier",
     "outfits": {
       "female": [["steel_armor", "steel_helmet"]],
       "male": [["steel_armor", "steel_helmet"]]
@@ -125,6 +125,7 @@
   },
   "watchman": {
     "display_name": "Watchman",
+    "class": "soldier",
     "outfits": {
       "female": [["steel_armor", "steel_helmet"]],
       "male": [["steel_armor", "steel_helmet"]]
@@ -148,6 +149,7 @@
   },
   "priest": {
     "display_name": "Priest",
+    "outfits": {},
     "dialogues": ["priest"],
     "reaction_policy": "defensive",
     "faction": "church",
@@ -179,8 +181,8 @@
     "traits": [],
     "vendor_loot_table": "offering_vendor_stock"
   },
-  "merchant_fruit_veg": {
-    "display_name": "Fruit and Veg Merchant",
+  "merchant": {
+    "display_name": "Merchant",
     "outfits": {
       "female": [["merchant_clothes", "merchant_beret"]],
       "male": [["merchant_clothes", "merchant_beret"]]
@@ -191,195 +193,75 @@
     "default_ai_state": "idle",
     "traits": [],
     "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
+    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}]
+  },
+  "merchant_fruit_veg": {
+    "base": "merchant",
+    "display_name": "Fruit and Veg Merchant",
     "vendor_loot_table": "fruit_veg_vendor_stock"
   },
   "merchant_fish": {
+    "base": "merchant",
     "display_name": "Fish Merchant",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "fish_vendor_stock"
   },
   "merchant_food": {
+    "base": "merchant",
     "display_name": "Food Merchant",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "food_vendor_stock"
   },
   "merchant_foraging": {
+    "base": "merchant",
     "display_name": "Foraging Merchant",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "foraging_vendor_stock"
   },
   "merchant_weapons": {
+    "base": "merchant",
     "display_name": "Weapons Merchant",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "weapon_vendor_stock"
   },
   "merchant_armor": {
+    "base": "merchant",
     "display_name": "Armor Merchant",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "armor_vendor_stock"
   },
   "merchant_clothing": {
+    "base": "merchant",
     "display_name": "Clothing Merchant",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "clothing_vendor_stock"
   },
   "merchant_tailor": {
+    "base": "merchant",
     "display_name": "Tailor",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "tailor_vendor_stock"
   },
   "merchant_jeweller": {
+    "base": "merchant",
     "display_name": "Jeweller",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "jeweller_vendor_stock"
   },
   "merchant_books": {
+    "base": "merchant",
     "display_name": "Bookseller",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "books_vendor_stock"
   },
   "merchant_wine": {
+    "base": "merchant",
     "display_name": "Wine Merchant",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "wine_vendor_stock"
   },
   "merchant_spices": {
+    "base": "merchant",
     "display_name": "Spice Merchant",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "spices_vendor_stock"
   },
   "merchant_tools": {
+    "base": "merchant",
     "display_name": "Tool Merchant",
-    "outfits": {
-      "female": [["merchant_clothes", "merchant_beret"]],
-      "male": [["merchant_clothes", "merchant_beret"]]
-    },
-    "dialogues": ["merchant"],
-    "reaction_policy": "defensive",
-    "faction": "settlement",
-    "default_ai_state": "idle",
-    "traits": [],
-    "context_tags": ["worker", "merchant"],
-    "schedule": [{"hours": [7, 19], "tags": ["work"]}, {"hours": [21, 6], "tags": ["sleep"]}, {"hours": [0, 24], "tags": ["stall"]}],
     "vendor_loot_table": "tools_vendor_stock"
   },
   "musician": {
     "display_name": "Musician",
-    "outfits": {
-      "female": ["wool_clothes", "seamstress_dress", "seamstress_dress", "milkmaid_dress", "milkmaid_dress", ["florist_dress", "flower"], ["florist_dress", "flower"], "hunter_outfit", ["nun_robe", "nun_habit"]],
-      "male": ["wool_clothes", "wool_clothes", "farmer_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit"]
-    },
     "dialogues": ["villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -402,10 +284,6 @@
   },
   "villager": {
     "display_name": "Villager",
-    "outfits": {
-      "female": ["wool_clothes", "seamstress_dress", "seamstress_dress", "milkmaid_dress", "milkmaid_dress", ["florist_dress", "flower"], ["florist_dress", "flower"], "hunter_outfit", ["nun_robe", "nun_habit"]],
-      "male": ["wool_clothes", "wool_clothes", "farmer_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit"]
-    },
     "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -415,10 +293,6 @@
   },
   "resident": {
     "display_name": "Villager",
-    "outfits": {
-      "female": ["wool_clothes", "seamstress_dress", "seamstress_dress", "milkmaid_dress", "milkmaid_dress", ["florist_dress", "flower"], ["florist_dress", "flower"], "hunter_outfit", ["nun_robe", "nun_habit"]],
-      "male": ["wool_clothes", "wool_clothes", "farmer_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit"]
-    },
     "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -432,7 +306,7 @@
   },
   "noble": {
     "display_name": "Noble",
-    "outfits": { "male": ["fine_coat", "fine_doublet"] },
+    "class": "noble",
     "dialogues": ["noble"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -463,10 +337,6 @@
   },
   "traveller": {
     "display_name": "Traveller",
-    "outfits": {
-      "female": ["wool_clothes", "seamstress_dress", "milkmaid_dress", ["florist_dress", "flower"], ["nun_robe", "nun_habit"], "hunter_outfit", ["hunter_outfit", "wool_hood"], { "pick": ["mage_robe", "mage_hat"], "weight": 0.1 }],
-      "male": ["wool_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit", ["hunter_outfit", "wool_hood"], { "pick": ["mage_robe", "mage_hat"], "weight": 0.1 }]
-    },
     "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -476,10 +346,6 @@
   },
   "visitor": {
     "display_name": "Visitor",
-    "outfits": {
-      "female": ["wool_clothes", "seamstress_dress", "milkmaid_dress", ["florist_dress", "flower"], ["nun_robe", "nun_habit"], "hunter_outfit", ["hunter_outfit", "wool_hood"], { "pick": ["mage_robe", "mage_hat"], "weight": 0.1 }],
-      "male": ["wool_clothes", "farmer_clothes", "blacksmith_apron", "hunter_outfit", ["hunter_outfit", "wool_hood"], { "pick": ["mage_robe", "mage_hat"], "weight": 0.1 }]
-    },
     "dialogues": ["villager_tavern", "villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",

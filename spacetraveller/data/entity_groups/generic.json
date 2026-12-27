@@ -52,21 +52,17 @@
   {
     "id": "travellers",
     "entries": [
-      {
-        "entity": "human",
-        "weight": 1,
-        "job": "traveller"
-      }
+      { "entity": "human", "weight": 98, "job": "traveller" },
+      { "entity": "human", "weight": 1, "job": "traveller", "class": "mage" },
+      { "entity": "human", "weight": 1, "job": "traveller", "class": "hero" }
     ]
   },
   {
     "id": "visitors",
     "entries": [
-      {
-        "entity": "human",
-        "weight": 1,
-        "job": "visitor"
-      }
+      { "entity": "human", "weight": 98, "job": "visitor" },
+      { "entity": "human", "weight": 1, "job": "visitor", "class": "mage" },
+      { "entity": "human", "weight": 1, "job": "visitor", "class": "hero" }
     ]
   },
   {

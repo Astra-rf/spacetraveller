@@ -61,9 +61,7 @@ RaceInfo RaceDb::_parse_row(const Dictionary &p_data) {
     info.genders = p_data.get("genders", Array());
     info.hair_styles = p_data.get("hair_styles", Dictionary());
     info.beards = p_data.get("beards", Dictionary());
-    info.hair_colors = p_data.get("hair_colors", Array());
-    info.eye_colors = p_data.get("eye_colors", Array());
-    info.outfits = p_data.get("outfits", Dictionary());
+    info.person_class = p_data.get("class", "");
 
     if (p_data.has("natural_armor")) {
         Dictionary armor = p_data["natural_armor"];

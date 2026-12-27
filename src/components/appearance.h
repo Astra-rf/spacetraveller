@@ -10,6 +10,7 @@
 
 namespace godot {
 
+struct PersonClassInfo;
 struct RaceInfo;
 struct WornLook;
 
@@ -25,7 +26,7 @@ struct AppearanceData {
 
 namespace Appearance {
     Variant pick(const Array& choices, Rng::Seeded& rng); // A choice can be {"pick": ..., "weight": ...} to be rarer than the others, which weigh 1
-    void randomize(AppearanceData& data, const RaceInfo& race, const String& gender, Rng::Seeded& rng);
+    void randomize(AppearanceData& data, const RaceInfo& race, const PersonClassInfo* person, const String& gender, Rng::Seeded& rng);
     void find_sprites(AppearanceData& data, const String& body, const WornLook& worn);
     Dictionary serialize(const AppearanceData& data);
     void deserialize(AppearanceData& data, const Dictionary& dict);

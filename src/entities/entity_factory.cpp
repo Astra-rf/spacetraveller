@@ -7,6 +7,7 @@
 #include "world/entity_lifecycle.h"
 #include "data/race_db.h"
 #include "data/job_db.h"
+#include "data/person_class_db.h"
 #include "data/name_db.h"
 #include "core/rng.h"
 #include "core/sprite_list.h"
@@ -20,19 +21,21 @@ using namespace godot;
 
 namespace {
 
-void choose_gender_looks_and_clothes(uint32_t id, const RaceInfo& race, const Dictionary& outfits, const Vector2i& pos, int world_seed, uint64_t salt, EntityLedger& ledger) {
+const char* PLAYER_CLASS = "hero";
+
+void choose_gender_looks_and_clothes(uint32_t id, const RaceInfo& race, const PersonClassInfo* person, const Dictionary& outfits, const Vector2i& pos, int world_seed, uint64_t salt, EntityLedger& ledger) {
     const auto roll = [&](Rng::Stream stream) {
         return salt == 0
             ? Rng::at(static_cast<uint32_t>(world_seed), pos, stream)
             : Rng::at(static_cast<uint32_t>(world_seed), pos, stream, salt);
     };
-    // Some jobs only have outfits for one gender
+    // Some outfits are only for one gender
     const Array genders = outfits.is_empty() ? race.genders : outfits.keys();
     Rng::Seeded gender_rng = roll(Rng::GENDER);
     const String gender = genders[gender_rng.range(0, static_cast<int>(genders.size()) - 1)];
     ledger.gender[id] = gender;
     Rng::Seeded looks_rng = roll(Rng::APPEARANCE);
-    Appearance::randomize(ledger.appearance_data[id], race, gender, looks_rng);
+    Appearance::randomize(ledger.appearance_data[id], race, person, gender, looks_rng);
 
     const Array choices = outfits.get(gender, Array());
     if (choices.is_empty()) return;
@@ -60,7 +63,7 @@ uint32_t EntityFactory::create_player(const String& race_id, const Vector2i& pos
 
     const RaceInfo* race = race_db->get_race_info(race_id);
     if (race && !race->genders.is_empty()) {
-        choose_gender_looks_and_clothes(id, *race, Dictionary(), pos, world_seed, 0, ledger);
+        choose_gender_looks_and_clothes(id, *race, PersonClassDb::get_singleton()->get_info(PLAYER_CLASS), Dictionary(), pos, world_seed, 0, ledger);
         ledger.find_sprite(id);
     }
 
@@ -101,6 +104,10 @@ uint32_t EntityFactory::create_npc(const String& race_id, const Vector2i& pos, i
         if (!job.is_empty()) job_info = job_db->get_job_info(job);
     }
 
+    String person_class = race->person_class;
+    if (job_info && !job_info->person_class.is_empty()) person_class = job_info->person_class;
+    if (!overrides.person_class.is_empty()) person_class = overrides.person_class;
+
     const Vector2i atlas = SpriteList::find_creature(race_id, job);
 
     uint32_t id = ledger.spawn_entity(pos, bubble.get_active_z(), static_cast<uint16_t>(atlas.x), static_cast<uint16_t>(atlas.y), race_id);
@@ -112,7 +119,10 @@ uint32_t EntityFactory::create_npc(const String& race_id, const Vector2i& pos, i
     ledger.combat_style[id] = race->combat_style;
 
     if (!race->genders.is_empty()) {
-        choose_gender_looks_and_clothes(id, *race, job_info ? job_info->outfits : race->outfits, pos, world_seed, overrides.identity_salt, ledger);
+        const PersonClassInfo* person = PersonClassDb::get_singleton()->get_info(person_class);
+        const bool job_clothes = job_info && job_info->outfits.get_type() == Variant::DICTIONARY;
+        const Dictionary outfits = job_clothes ? Dictionary(job_info->outfits) : person ? person->outfits : Dictionary();
+        choose_gender_looks_and_clothes(id, *race, person, outfits, pos, world_seed, overrides.identity_salt, ledger);
 
         NameDb* name_db = NameDb::get_singleton();
         if (name_db) {
@@ -130,6 +140,7 @@ uint32_t EntityFactory::create_npc(const String& race_id, const Vector2i& pos, i
         ledger.init_social_profile(id, job, overrides.dialogue_id);
 
         SocialProfileData& profile = ledger.social_profiles[id];
+        profile.person_class = person_class;
         if (!overrides.traits.is_empty()) {
             for (int i = 0; i < overrides.traits.size(); i++) {
                 profile.traits.push_back(String(overrides.traits[i]));

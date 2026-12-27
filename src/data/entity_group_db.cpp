@@ -43,6 +43,7 @@ EntityGroupInfo EntityGroupDb::_parse_row(const Dictionary &p_data) {
         if (entry.weight <= 0) continue;
 
         entry.job = String(entry_data.get("job", ""));
+        entry.person_class = String(entry_data.get("class", ""));
         entry.dialogue_id = String(entry_data.get("dialogue_id", ""));
         entry.faction = String(entry_data.get("faction", "")).to_lower();
         entry.reaction_policy = String(entry_data.get("reaction_policy", "")).to_lower();
@@ -84,7 +85,8 @@ Dictionary EntityGroupDb::get_chances(const String &p_id) const {
     if (!info) return chances;
     for (const EntityGroupEntry& entry : info->entries) {
         const bool plain = entry.job.is_empty() || entry.job == "animal" || entry.job == "monster";
-        const String member = entry.none ? String("nothing") : plain ? entry.entity : entry.entity + String(" ") + entry.job;
+        String member = entry.none ? String("nothing") : plain ? entry.entity : entry.entity + String(" ") + entry.job;
+        if (!entry.person_class.is_empty()) member += String(" (") + entry.person_class + String(")");
         chances[member] = double(chances.get(member, 0.0)) + double(entry.weight) / info->total_weight;
     }
     return chances;

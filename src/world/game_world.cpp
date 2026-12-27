@@ -1744,7 +1744,10 @@ void GameWorld::place_by_schedule(uint32_t entity_id) {
         return;
     }
     const JobInfo* job = JobDb::get_singleton() ? JobDb::get_singleton()->get_job_info(profile->job) : nullptr;
-    if (!job || job->schedule.empty()) return;
+    if (!job || job->schedule.empty()) {
+        poi_registry.face_across_counter(*entity);
+        return;
+    }
     const int window = sim_director.schedule_window(*job, *ai, entity->next_turn_time);
     if (window < 0 || window == ai->schedule_window) return;
 
@@ -1791,6 +1794,7 @@ void GameWorld::place_by_schedule(uint32_t entity_id) {
 
     const PointOfInterestInfo* point = poi_registry.get(spot);
     if (point) AIController::claim_bed(*ai, spot, point->tags);
+    poi_registry.face_across_counter(*entity);
     ai->routine_target = spot;
     ai->routine_has_target = true;
     ai->routine_phase = RoutinePhase::DWELLING;

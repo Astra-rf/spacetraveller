@@ -50,7 +50,7 @@
                     {"tile": "w_wall"},
                     {"tile": "w_door_c"},
                     {"tile": "w_floor"},
-                    {"tile_group": "window"},
+                    {"tile": "w_window_o"},
                     {"tile": "vehicle_wheel"},
                     {"tile": "w_fence"},
                     {"tile": "w_crate"},
@@ -62,6 +62,22 @@
                         "entity_group": "generic_merchants",
                         "positions": [ [ 2, 1 ] ],
                         "type": "spawn_entity_group"
+                    },
+                    {
+                        "allowed_roles": [
+                            "merchant"
+                        ],
+                        "dwell_turns": [
+                            600,
+                            1800
+                        ],
+                        "positions": [ [ 2, 1 ] ],
+                        "tags": [
+                            "work",
+                            "stall"
+                        ],
+                        "type": "point_of_interest",
+                        "weight": 1.0
                     },
                     {
                         "allowed_roles": [

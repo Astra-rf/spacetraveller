@@ -24,6 +24,7 @@ func _ready() -> void:
 	OreDb.initialize_data()
 	RaceDb.initialize_data()
 	FactionDb.initialize_data()
+	PersonClassDb.initialize_data()
 	JobDb.initialize_data()
 	EntityGroupDb.initialize_data()
 

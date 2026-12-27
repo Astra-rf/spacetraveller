@@ -262,6 +262,7 @@ uint32_t TravellerDirector::create(
     if (!player) return EntityPool::INVALID_ID;
     EntityFactory::SpawnOverrides overrides;
     overrides.job = p_entry.job;
+    overrides.person_class = p_entry.person_class;
     overrides.dialogue_id = p_entry.dialogue_id;
     overrides.faction = p_entry.faction;
     overrides.reaction_policy = p_entry.reaction_policy;
@@ -415,6 +416,7 @@ bool TravellerDirector::seat_visitors(
             ai->routine_has_target = true;
             ai->routine_phase = RoutinePhase::DWELLING;
             ai->routine_dwell_remaining = rng.range(point->dwell_min, point->dwell_max);
+            poi_registry->face_across_counter(*ledger->get_entity_pool().get_entity(id));
         }
         Traveller visitor;
         visitor.venue = p_key;

@@ -1,6 +1,7 @@
 #include "appearance.h"
 #include "clothing.h"
 #include "core/sprite_list.h"
+#include "data/person_class_db.h"
 #include "data/race_db.h"
 
 namespace godot {
@@ -22,11 +23,12 @@ Variant Appearance::pick(const Array& choices, Rng::Seeded& rng) {
     return choice.get_type() == Variant::DICTIONARY ? Dictionary(choice).get("pick", Variant()) : choice;
 }
 
-void Appearance::randomize(AppearanceData& data, const RaceInfo& race, const String& gender, Rng::Seeded& rng) {
+void Appearance::randomize(AppearanceData& data, const RaceInfo& race, const PersonClassInfo* person, const String& gender, Rng::Seeded& rng) {
     data.hair = pick(race.hair_styles.get(gender, Array()), rng);
-    data.hair_color = pick(race.hair_colors, rng);
-    data.eye_color = pick(race.eye_colors, rng);
     data.beard = pick(race.beards.get(gender, Array()), rng);
+    if (!person) return;
+    data.hair_color = pick(person->hair_colors, rng);
+    data.eye_color = pick(person->eye_colors, rng);
 }
 
 void Appearance::find_sprites(AppearanceData& data, const String& body, const WornLook& worn) {

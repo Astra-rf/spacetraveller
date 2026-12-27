@@ -48,9 +48,7 @@ struct RaceInfo {
     Array genders; // Empty if the race has none
     Dictionary hair_styles; // Gender to names
     Dictionary beards; // Gender to names, where an empty one is no beard
-    Array hair_colors; // Also of beards
-    Array eye_colors;
-    Dictionary outfits; // For people without a job, as in JobInfo
+    String person_class; // Of those whose job or spawn does not say. Empty if the race has none
 };
 
 class RaceDb : public Object, public DataBase<RaceInfo, RaceDb> {

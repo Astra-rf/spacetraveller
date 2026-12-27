@@ -9,6 +9,7 @@ namespace godot {
 
 struct SocialProfileData {
     String job = "drifter";
+    String person_class;
     String dialogue_id = "";
     Array traits;
     Array context_tags;

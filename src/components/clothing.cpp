@@ -167,7 +167,10 @@ WornLook Clothing::get_look(const ClothingData& data) {
         const ItemInfo* item = db->get_item_info(item_id);
         if (!item) continue;
         if (!item->outfit.is_empty()) look.outfit = item->outfit;
-        if (!item->hat.is_empty()) look.hat = item->hat;
+        if (item->hat.is_empty()) continue;
+        look.hat = item->hat;
+        look.hat_fit = item->hat_fit;
+        look.hat_hides = item->hat_hides;
     }
     return look;
 }

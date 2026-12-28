@@ -16,9 +16,11 @@
     "eye_colors": ["blue", "green", "amber", "brown"],
     "outfits": {
       "female": [
-        "wool_clothes",
+        { "pick": "wool_clothes", "weight": 0.7 },
+        { "pick": ["wool_clothes", "headscarf"], "weight": 0.3 },
         { "pick": "seamstress_dress", "weight": 2 },
-        { "pick": "milkmaid_dress", "weight": 2 },
+        { "pick": "milkmaid_dress", "weight": 1.3 },
+        { "pick": ["milkmaid_dress", "headscarf"], "weight": 0.7 },
         { "pick": ["florist_dress", "flower"], "weight": 2 },
         ["nun_robe", "nun_habit"],
         "hunter_outfit",
@@ -26,7 +28,8 @@
       ],
       "male": [
         { "pick": "wool_clothes", "weight": 2 },
-        { "pick": "farmer_clothes", "weight": 2 },
+        { "pick": "farmer_clothes", "weight": 1.3 },
+        { "pick": ["farmer_clothes", "farmer_hat"], "weight": 0.7 },
         "blacksmith_apron",
         "hunter_outfit",
         { "pick": ["hunter_outfit", "wool_hood"], "weight": 0.5 }
@@ -37,8 +40,8 @@
     "base": "villager",
     "display_name": "Soldier",
     "outfits": {
-      "female": ["steel_armor", "leather_armor"],
-      "male": ["steel_armor", "leather_armor"]
+      "female": ["steel_armor", ["leather_armor", "leather_helmet"]],
+      "male": ["steel_armor", ["leather_armor", "leather_helmet"]]
     }
   },
   "noble": {
@@ -51,7 +54,10 @@
       "rose", "blue"
     ],
     "eye_colors": ["blue", "green", "amber", "brown", "violet"],
-    "outfits": { "male": ["fine_coat", "fine_doublet"] }
+    "outfits": {
+      "female": ["fine_gown", "velvet_gown"],
+      "male": ["fine_coat", "fine_doublet"]
+    }
   },
   "mage": {
     "display_name": "Mage",
@@ -72,18 +78,24 @@
     ],
     "eye_colors": ["blue", "green", "amber", "brown", "violet", "red"],
     "outfits": {
-      "female": ["hunter_outfit", ["hunter_outfit", "wool_hood"], "steel_armor", "leather_armor"],
-      "male": ["hunter_outfit", ["hunter_outfit", "wool_hood"], "steel_armor", "leather_armor"]
+      "female": ["hunter_outfit", ["hunter_outfit", "wool_hood"], "steel_armor", ["leather_armor", "leather_helmet"]],
+      "male": ["hunter_outfit", ["hunter_outfit", "wool_hood"], "steel_armor", ["leather_armor", "leather_helmet"]]
     }
   },
   "outlaw": {
     "base": "villager",
     "display_name": "Outlaw",
-    "outfits": {}
+    "outfits": {
+      "female": ["bandit_clothes", "hunter_outfit", ["hunter_outfit", "wool_hood"], ["leather_armor", "leather_helmet"]],
+      "male": ["bandit_clothes", "hunter_outfit", ["hunter_outfit", "wool_hood"], ["leather_armor", "leather_helmet"]]
+    }
   },
   "tribesfolk": {
     "base": "villager",
     "display_name": "Tribesfolk",
-    "outfits": {}
+    "outfits": {
+      "female": ["tribal_furs"],
+      "male": ["tribal_furs"]
+    }
   }
 }

@@ -516,6 +516,14 @@
                     },
                     {
                         "entity": "human",
+                        "job": "barbarian_chief",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [11, 3]
+                        ]
+                    },
+                    {
+                        "entity": "human",
                         "job": "barbarian_warrior",
                         "type": "spawn_entity",
                         "positions": [

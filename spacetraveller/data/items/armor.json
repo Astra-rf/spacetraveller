@@ -55,7 +55,7 @@
     "price": 3600,
     "weight": 5.5,
     "tags": [],
-    "outfit": "hunter",
+    "outfit": "leather",
     "clothing": [
       {
         "part": "torso",
@@ -96,14 +96,18 @@
     ]
   },
   {
-    "id": "steel_helmet",
-    "name": "Steel Helmet",
-    "description": "A sturdy steel helmet that leaves the face open.",
+    "id": "closed_helm",
+    "name": "Closed Helm",
+    "description": "A round steel helmet that covers the whole face, with one long slit to see through.",
     "category": "clothing",
     "price": 1800,
     "weight": 2.5,
     "tags": [],
-    "hat": "guard",
+    "hat": "closed_helm",
+    "hat_hides": [
+      "hair",
+      "beard"
+    ],
     "clothing": [
       {
         "part": "head",
@@ -117,13 +121,67 @@
     ]
   },
   {
+    "id": "barred_helm",
+    "name": "Barred Helm",
+    "description": "A round steel helmet with bars over the face.",
+    "category": "clothing",
+    "price": 1700,
+    "weight": 2.3,
+    "tags": [],
+    "hat": "barred_helm",
+    "hat_hides": [
+      "hair",
+      "beard"
+    ],
+    "clothing": [
+      {
+        "part": "head",
+        "layer": "middle",
+        "coverage": 0.95,
+        "bash": 4.8,
+        "cut": 11.2,
+        "pierce": 8.4,
+        "bash_transmission": 0.15
+      }
+    ]
+  },
+  {
+    "id": "great_helm",
+    "name": "Great Helm",
+    "description": "A heavy steel helmet shaped like a bucket, with a gold cross on the front.",
+    "category": "clothing",
+    "price": 2200,
+    "weight": 3.2,
+    "tags": [],
+    "hat": "great_helm",
+    "hat_hides": [
+      "hair",
+      "beard"
+    ],
+    "clothing": [
+      {
+        "part": "head",
+        "layer": "middle",
+        "coverage": 0.98,
+        "bash": 5.4,
+        "cut": 12.0,
+        "pierce": 10.4,
+        "bash_transmission": 0.12
+      }
+    ]
+  },
+  {
     "id": "leather_helmet",
-    "name": "Leather Cap",
-    "description": "A cap of hard leather.",
+    "name": "Leather Helmet",
+    "description": "A cap of hard leather that covers the ears.",
     "category": "clothing",
     "price": 900,
     "weight": 0.8,
     "tags": [],
+    "hat": "leather",
+    "hat_hides": [
+      "hair"
+    ],
     "clothing": [
       {
         "part": "head",

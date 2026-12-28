@@ -9,9 +9,9 @@
 // Where each sprite of the current tileset is on its joined tilesheet.
 // Things are looked up by section ("tiles", "items", "entities", "ui") and by
 // their own id, so data files do not mention sprites. The "objects" and
-// "autotiles" sheets hold tiles too, and are looked up under "tiles". The sheets of
-// the humanoid folder are joined separately. Those of hair and eyes are looked up with
-// their color, such as "hair_brown".
+// "autotiles" sheets hold tiles too, and are looked up under "tiles". The "entities" sheet
+// is joined separately, with those of the humanoid folder. Those of hair and eyes are
+// looked up with their color, such as "hair_brown".
 namespace godot::SpriteList {
 
 // Takes the sprites of each sheet, and the row each sheet starts at on the joined one.

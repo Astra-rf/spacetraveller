@@ -27,7 +27,9 @@
     "entries": [
       { "item_id": "leather_helmet", "weight": 14, "amount_min": 1, "amount_max": 1 },
       { "item_id": "leather_armor", "weight": 10, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "steel_helmet", "weight": 6, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "closed_helm", "weight": 3, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "barred_helm", "weight": 2, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "great_helm", "weight": 1, "amount_min": 1, "amount_max": 1 },
       { "item_id": "steel_armor", "weight": 4, "amount_min": 1, "amount_max": 1 }
     ]
   },
@@ -37,14 +39,12 @@
     "rolls_max": 1,
     "allow_duplicates": true,
     "entries": [
-      { "item_id": "linen_clothes", "weight": 26 },
       { "item_id": "rough_clothes", "weight": 20 },
-      { "item_id": "wool_clothes", "weight": 20 },
-      { "item_id": "linen_dress", "weight": 18 },
-      { "item_id": "farmer_clothes", "weight": 10 },
-      { "item_id": "milkmaid_dress", "weight": 6 },
-      { "item_id": "florist_dress", "weight": 4 },
-      { "item_id": "seamstress_dress", "weight": 4 },
+      { "item_id": "wool_clothes", "weight": 32 },
+      { "item_id": "farmer_clothes", "weight": 20 },
+      { "item_id": "milkmaid_dress", "weight": 14 },
+      { "item_id": "florist_dress", "weight": 11 },
+      { "item_id": "seamstress_dress", "weight": 11 },
       { "item_id": "blacksmith_apron", "weight": 3 },
       { "item_id": "apron", "weight": 8 },
       { "table_id": "clothing_hats", "weight": 10 },
@@ -70,7 +70,8 @@
       { "item_id": "short_sword", "weight": 12 },
       { "item_id": "mace", "weight": 6 },
       { "item_id": "steel_armor", "weight": 3 },
-      { "item_id": "steel_helmet", "weight": 5 }
+      { "item_id": "closed_helm", "weight": 3 },
+      { "item_id": "barred_helm", "weight": 2 }
     ]
   },
   {
@@ -81,7 +82,9 @@
     "entries": [
       { "none": true, "weight": 5 },
       { "item_id": "steel_armor", "weight": 18, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "steel_helmet", "weight": 18, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "closed_helm", "weight": 7, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "barred_helm", "weight": 7, "amount_min": 1, "amount_max": 1 },
+      { "item_id": "great_helm", "weight": 4, "amount_min": 1, "amount_max": 1 },
       { "item_id": "steel_flail", "weight": 12, "amount_min": 1, "amount_max": 1 },
       { "item_id": "steel_battleaxe", "weight": 10, "amount_min": 1, "amount_max": 1 },
       { "item_id": "longsword", "weight": 8, "amount_min": 1, "amount_max": 1 },

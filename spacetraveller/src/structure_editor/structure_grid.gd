@@ -69,8 +69,9 @@ func add_entry_button(id: String, db: Object) -> void:
 	var atlas = db.get_atlas_coords(id)
 	var new_atlas = button.texture_normal.duplicate()
 	
-	new_atlas.atlas = Tilesets.texture
-	new_atlas.region = FastTileMap.get_sprite_region(atlas)
+	var has_creatures := db is RaceDb or db is EntityGroupDb
+	new_atlas.atlas = Tilesets.entity_texture if has_creatures else Tilesets.texture
+	new_atlas.region = FastTileMap.get_entity_region(atlas) if has_creatures else FastTileMap.get_sprite_region(atlas)
 	
 	button.texture_normal = new_atlas
 	button.tooltip_text = id

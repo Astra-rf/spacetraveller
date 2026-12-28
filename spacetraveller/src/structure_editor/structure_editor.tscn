@@ -15,7 +15,7 @@
 [ext_resource type="Script" path="res://src/structure_editor/group_marks.gd" id="13_marks"]
 [ext_resource type="Script" path="res://src/structure_editor/group_info.gd" id="14_info"]
 
-[node name="StructureEditor" type="Node2D" node_paths=PackedStringArray("Editor", "TileIDLabel1", "TileIDLabel2", "TileSearch", "TileGrid", "TileGroupList", "ObjectSearch", "ObjectGrid", "ObjectGroupList", "ItemSearch", "ItemGrid", "ItemGroupList", "NpcSearch", "NpcGrid", "NpcGroupList", "ContentTabs", "ItemAmountInput", "NpcJobContainer", "NpcJobText", "NpcJobPopup", "NpcDialogueContainer", "NpcDialogueText", "NpcDialoguePopup", "TileGroupCheck", "ObjectGroupCheck", "LootGroupCheck", "EntityGroupCheck", "PoiTagsText", "PoiRolesText", "PoiDwellMin", "PoiDwellMax", "PoiWeight", "PoiInitialVisitorSpawn", "PoiWarning", "SelectionVisual", "editMenu", "chunkMenu", "ToolOptions", "LoadWindow", "SetTypeWindow", "CoordsLabel", "GroupMarks", "GroupInfo", "ChunkVisual", "ZLevelLabel")]
+[node name="StructureEditor" type="Node2D" node_paths=PackedStringArray("Editor", "TileIDLabel1", "TileIDLabel2", "TileSearch", "TileGrid", "TileGroupList", "ObjectSearch", "ObjectGrid", "ObjectGroupList", "ItemSearch", "ItemGrid", "ItemGroupList", "NpcSearch", "NpcGrid", "NpcGroupList", "ContentTabs", "ItemAmountInput", "NpcJobContainer", "NpcJobText", "NpcJobPopup", "NpcDialogueContainer", "NpcDialogueText", "NpcDialoguePopup", "TileGroupCheck", "ObjectGroupCheck", "LootGroupCheck", "EntityGroupCheck", "PoiTagsText", "PoiRolesText", "PoiDwellMin", "PoiDwellMax", "PoiWeight", "PoiInitialVisitorSpawn", "PoiWarning", "SelectionVisual", "editMenu", "chunkMenu", "ToolOptions", "LoadWindow", "SetTypeWindow", "CoordsLabel", "Marks", "GroupInfo", "ChunkVisual", "ZLevelLabel")]
 script = ExtResource("1_urqvf")
 Editor = NodePath("Editor")
 TileIDLabel1 = NodePath("Canvas/MarginContainer/AspectRatioContainer/VBoxContainer/TileIDLabel1")
@@ -58,7 +58,7 @@ ToolOptions = NodePath("Canvas/HBoxContainer/ToolOptions")
 LoadWindow = NodePath("LoadWindow")
 SetTypeWindow = NodePath("SetTypeWindow")
 CoordsLabel = NodePath("Canvas/MarginContainer/CoordsLabel")
-GroupMarks = NodePath("GroupMarks")
+Marks = NodePath("GroupMarks")
 GroupInfo = NodePath("Canvas/GroupInfo")
 ChunkVisual = NodePath("ChunkVisual")
 ZLevelLabel = NodePath("Canvas/HBoxContainer/ZLevelLabel")

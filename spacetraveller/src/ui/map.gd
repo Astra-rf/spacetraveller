@@ -74,7 +74,9 @@ func _process(_delta: float) -> void:
 	if is_visible_in_tree():
 		Picture.follow(Camera.get_screen_center_position(), Vector2(MapView.size), Camera.zoom.x)
 		_update_hover()
-		var player = null if _world_view else Vector2i(Player.chunkPos())
+		var player: Variant = null
+		if not _world_view:
+			player = Vector2i(Player.chunkPos())
 		if Markers.show_at(player, _hover_chunk, Camera.zoom.x):
 			MapView.render_target_update_mode = SubViewport.UPDATE_ONCE
 

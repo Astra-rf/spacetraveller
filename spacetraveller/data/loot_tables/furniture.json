@@ -277,7 +277,8 @@
     "rolls_max": 1,
     "entries": [
       { "item_id": "wool_hood", "weight": 50 },
-      { "item_id": "straw_hat", "weight": 40 },
+      { "item_id": "farmer_hat", "weight": 40 },
+      { "item_id": "headscarf", "weight": 30 },
       { "item_id": "merchant_beret", "weight": 10 }
     ]
   },
@@ -435,7 +436,7 @@
     "entries": [
       { "item_id": "wool_hood", "chance": 90, "amount_min": 1, "amount_max": 2 },
       { "table_id": "clothing_common", "chance": 50 },
-      { "item_id": "straw_hat", "chance": 45 },
+      { "item_id": "farmer_hat", "chance": 45 },
       { "item_id": "apron", "chance": 30 },
       { "item_id": "merchant_beret", "chance": 15 }
     ]
@@ -672,7 +673,8 @@
     "entries": [
       { "item_id": "bone", "chance": 100, "amount_min": 2, "amount_max": 4 },
       { "item_id": "human_skull", "chance": 95 },
-      { "item_id": "robe", "chance": 70 },
+      { "item_id": "monk_robe", "chance": 70 },
+      { "item_id": "monk_hood", "chance": 25 },
       { "item_id": "bronze_coin", "chance": 70, "amount_min": 2, "amount_max": 10 },
       { "item_id": "candle", "chance": 50, "amount_min": 1, "amount_max": 3 },
       { "item_id": "faith_necklace", "chance": 35 },

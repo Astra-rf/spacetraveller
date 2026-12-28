@@ -58,7 +58,8 @@ void FastTileMap::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_tilesheet", "texture"), &FastTileMap::set_tilesheet);
     ClassDB::bind_method(D_METHOD("get_tilesheet"), &FastTileMap::get_tilesheet);
     ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "tilesheet", PROPERTY_HINT_RESOURCE_TYPE, "Texture2D"), "set_tilesheet", "get_tilesheet");
-    ClassDB::bind_method(D_METHOD("set_person_sheet", "texture"), &FastTileMap::set_person_sheet);
+    ClassDB::bind_method(D_METHOD("set_entity_sheet", "texture"), &FastTileMap::set_entity_sheet);
+    ClassDB::bind_method(D_METHOD("get_entity_sheet"), &FastTileMap::get_entity_sheet);
 
     ClassDB::bind_method(D_METHOD("init_world_bubble", "playerPos", "is_square"), &FastTileMap::init_world_bubble, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("update_visuals", "render_focus", "view_origin"), &FastTileMap::update_visuals);
@@ -75,10 +76,12 @@ void FastTileMap::_bind_methods() {
     ClassDB::bind_static_method("FastTileMap", D_METHOD("get_tile_size"), &FastTileMap::get_tile_size);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("load_sprites", "sheets", "first_rows"), &FastTileMap::load_sprites);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("set_sprite_size", "size"), &FastTileMap::set_sprite_size);
-    ClassDB::bind_static_method("FastTileMap", D_METHOD("set_person_size", "size"), &FastTileMap::set_person_size);
+    ClassDB::bind_static_method("FastTileMap", D_METHOD("set_entity_size", "size"), &FastTileMap::set_entity_size);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("get_sprite_size"), &FastTileMap::get_sprite_size);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("set_autotile_enabled", "enabled"), &FastTileMap::set_autotile_enabled);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("get_sprite_region", "atlas"), &FastTileMap::get_sprite_region);
+    ClassDB::bind_static_method("FastTileMap", D_METHOD("get_entity_region", "atlas"), &FastTileMap::get_entity_region);
+    ClassDB::bind_static_method("FastTileMap", D_METHOD("get_entity_rect", "corner"), &FastTileMap::get_entity_rect);
     ClassDB::bind_static_method("FastTileMap", D_METHOD("find_sprite", "section", "name"), &FastTileMap::find_sprite);
     ClassDB::bind_method(D_METHOD("set_world_bubble_size", "size"), &FastTileMap::set_world_bubble_size);
     ClassDB::bind_method(D_METHOD("get_world_bubble_size"), &FastTileMap::get_world_bubble_size);
@@ -131,8 +134,8 @@ void FastTileMap::set_sprite_size(int p_size) {
     if (p_size > 0) TilesheetLayout::sprite_size = p_size;
 }
 
-void FastTileMap::set_person_size(int p_size) {
-    if (p_size > 0) TilesheetLayout::person_size = p_size;
+void FastTileMap::set_entity_size(int p_size) {
+    if (p_size > 0) TilesheetLayout::entity_size = p_size;
 }
 
 int FastTileMap::get_sprite_size() {
@@ -141,6 +144,16 @@ int FastTileMap::get_sprite_size() {
 
 Rect2 FastTileMap::get_sprite_region(const Vector2i& p_atlas) {
     return TilesheetLayout::sprite_region(p_atlas);
+}
+
+Rect2 FastTileMap::get_entity_region(const Vector2i& p_atlas) {
+    return TilesheetLayout::entity_region(p_atlas);
+}
+
+Rect2 FastTileMap::get_entity_rect(const Vector2& p_corner) {
+    const float size = static_cast<float>(TILE_SIZE) * TilesheetLayout::entity_size / TilesheetLayout::sprite_size;
+    const float spare = size - TILE_SIZE;
+    return Rect2(p_corner - Vector2(spare / 2, spare), Vector2(size, size));
 }
 
 Vector2i FastTileMap::find_sprite(const String& p_section, const String& p_name) {
@@ -277,8 +290,8 @@ void FastTileMap::draw_cells(const std::vector<uint64_t>& p_offset_keys, const W
                 rs->canvas_item_clear(tile_rid);
             }
 
-            if (l == LAYER_TILE && visual.entity_sprite_id != 0 && show_entities) {
-                draw_entity_at(ox, oy, visual, rs, texture_rid);
+            if (l == LAYER_TILE && visual.entity_sprite_id != 0 && show_entities && entity_sheet.is_valid()) {
+                draw_entity_at(ox, oy, visual, rs);
             }
 
             Color shade(1, 1, 1);
@@ -299,37 +312,28 @@ void FastTileMap::draw_cells(const std::vector<uint64_t>& p_offset_keys, const W
     }
 }
 
-void FastTileMap::draw_entity_at(int ox, int oy, const WorldBubble::CellVisual& visual, RenderingServer* rs, RID texture_rid) {
+void FastTileMap::draw_entity_at(int ox, int oy, const WorldBubble::CellVisual& visual, RenderingServer* rs) {
     const RID entity_rid = entity_rids.at(WorldCoords::pack_coords(ox, oy));
     const Rect2 cell(ox * get_cell_size(), oy * get_cell_size(), TILE_SIZE, TILE_SIZE);
     if (visual.entity_mark.a > 0.0f) rs->canvas_item_add_rect(entity_rid, cell, visual.entity_mark);
 
+    Rect2 rect = get_entity_rect(cell.position);
     // Sprites look to the left. A negative width mirrors them in place.
-    const auto facing = [&](const Vector2& p_position, float p_size) {
-        const bool mirrored = visual.entity_faces_right && !visual.entity_downed;
-        return Rect2(p_position, Vector2(mirrored ? -p_size : p_size, p_size));
-    };
+    if (visual.entity_faces_right && !visual.entity_downed) rect.size.x = -rect.size.x;
 
-    if (!visual.entity_layers || person_sheet.is_null()) {
-        const Vector2i atlas(visual.entity_atlas_x, visual.entity_atlas_y);
-        rs->canvas_item_add_texture_rect_region(entity_rid, facing(cell.position, TILE_SIZE), texture_rid, TilesheetLayout::sprite_region(atlas));
+    const auto draw = [&](const Vector2i& p_atlas, bool p_on_its_side) {
+        rs->canvas_item_add_texture_rect_region(entity_rid, rect, entity_sheet->get_rid(), TilesheetLayout::entity_region(p_atlas), Color(1, 1, 1), p_on_its_side);
+    };
+    if (!visual.entity_layers) {
+        draw(Vector2i(visual.entity_atlas_x, visual.entity_atlas_y), false);
         return;
     }
-
-    // The feet are in the middle of the frame's bottom edge. Downed people are drawn on their side, with the feet to the right.
-    const float size = static_cast<float>(TILE_SIZE) * TilesheetLayout::person_size / TilesheetLayout::sprite_size;
-    const float spare = size - TILE_SIZE;
-    const Vector2 corner = visual.entity_downed ? Vector2(spare, spare / 2) : Vector2(spare / 2, spare);
-    for (const Vector2i& layer : *visual.entity_layers) {
-        rs->canvas_item_add_texture_rect_region(
-            entity_rid,
-            facing(cell.position - corner, size),
-            person_sheet->get_rid(),
-            TilesheetLayout::person_region(layer),
-            Color(1, 1, 1),
-            visual.entity_downed
-        );
+    // Downed people are drawn on their side, with the feet to the right
+    if (visual.entity_downed) {
+        const Vector2 above = cell.position - rect.position;
+        rect.position = cell.position - Vector2(above.y, above.x);
     }
+    for (const Vector2i& layer : *visual.entity_layers) draw(layer, visual.entity_downed);
 }
 
 void FastTileMap::draw_item_at(int ox, int oy, uint16_t item_id, RenderingServer* rs, RID texture_rid, ItemDb* item_db, Layer p_layer) {

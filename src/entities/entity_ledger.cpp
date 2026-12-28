@@ -83,11 +83,7 @@ void EntityLedger::find_sprite(uint32_t id) {
     AppearanceData* appearance = try_get_appearance(id);
     const String* person_gender = try_get_gender(id);
     if (!appearance || !person_gender) return;
-    const WornLook worn = Clothing::get_look(clothing_data[id]);
-    // Jobs without clothes are drawn as a single sprite
-    if (is_player || !worn.outfit.is_empty()) {
-        Appearance::find_sprites(*appearance, race_id + String("_") + *person_gender, worn);
-    }
+    Appearance::find_sprites(*appearance, race_id + String("_") + *person_gender, Clothing::get_look(clothing_data[id]));
 }
 
 void EntityLedger::refresh_sprites() {

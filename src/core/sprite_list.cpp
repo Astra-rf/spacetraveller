@@ -76,7 +76,7 @@ std::vector<Vector2i> find_all(const String& p_section, const String& p_name) {
     if (reported.insert(make_key(p_section, p_name)).second) {
         UtilityFunctions::push_warning("No sprite for '", p_name, "' under '", p_section, "' in the current tileset");
     }
-    const Sprite* missing = lookup("ui", "missing");
+    const Sprite* missing = lookup(p_section == "entities" ? p_section : String("ui"), "missing");
     return missing ? missing->positions : Positions{Vector2i(0, 0)};
 }
 

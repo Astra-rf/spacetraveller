@@ -49,7 +49,7 @@ protected:
     std::unordered_map<uint64_t, RID> entity_rids;
 
     Ref<Texture2D> tilesheet;
-    Ref<Texture2D> person_sheet;
+    Ref<Texture2D> entity_sheet;
     std::vector<Vector2i> wall_shadows; // North, west, both
 
     WorldBubble* bubble_source = nullptr;
@@ -64,7 +64,7 @@ protected:
     bool has_rendered = false;
 
     void free_canvas_items();
-    void draw_entity_at(int ox, int oy, const WorldBubble::CellVisual& visual, RenderingServer* rs, RID texture_rid);
+    void draw_entity_at(int ox, int oy, const WorldBubble::CellVisual& visual, RenderingServer* rs);
     void draw_item_at(int ox, int oy, uint16_t item_id, RenderingServer* rs, RID texture_rid, class ItemDb* item_db, Layer p_layer = LAYER_TILE);
     void update_tile_at(int ox, int oy, const Vector2i& render_focus, const TileCell& tile, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db, Layer p_layer = LAYER_TILE);
     void draw_below_tile_at(int ox, int oy, const Vector2i& render_focus, const TileCell& tile, int depth, const WorldBubble::CellVisuals& cells, RenderingServer* rs, RID texture_rid, TileDb* tile_db);
@@ -83,7 +83,8 @@ public:
 
     void set_tilesheet(const Ref<Texture2D>& texture);
     Ref<Texture2D> get_tilesheet() const;
-    void set_person_sheet(const Ref<Texture2D>& texture) { person_sheet = texture; } // Set it before set_tilesheet
+    void set_entity_sheet(const Ref<Texture2D>& texture) { entity_sheet = texture; } // Set it before set_tilesheet
+    Ref<Texture2D> get_entity_sheet() const { return entity_sheet; }
 
     void set_bubble(WorldBubble* p_bubble) { bubble_source = p_bubble; }
     WorldBubble* get_bubble() const { return bubble_source; }
@@ -105,10 +106,13 @@ public:
     // The sprites and their size apply to every renderer. Set them before set_tilesheet.
     static void load_sprites(const Dictionary& p_sheets, const Dictionary& p_first_rows);
     static void set_sprite_size(int p_size);
-    static void set_person_size(int p_size);
+    static void set_entity_size(int p_size);
     static int get_sprite_size();
     static void set_autotile_enabled(bool p_enabled) { autotile_enabled = p_enabled; }
     static Rect2 get_sprite_region(const Vector2i& p_atlas);
+    static Rect2 get_entity_region(const Vector2i& p_atlas);
+    // Where to draw a frame of the entity sheet, with its feet in the middle of the bottom edge of the square at p_corner.
+    static Rect2 get_entity_rect(const Vector2& p_corner);
     static Vector2i find_sprite(const String& p_section, const String& p_name);
     void set_world_bubble_size(int p_size);
     int get_world_bubble_size() const { return world_bubble_size; }

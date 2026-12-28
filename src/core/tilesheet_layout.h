@@ -10,8 +10,8 @@ namespace godot::TilesheetLayout {
 // at the renderers' TILE_SIZE, so this changes the detail, not the size on screen.
 inline int sprite_size = 12;
 
-// People made of layers have larger frames, with room for hair around the body.
-inline int person_size = 12;
+// Creatures and people can have larger frames, with room around the body.
+inline int entity_size = 12;
 
 // Sprites sit in a grid with a 1 pixel gap around each of them.
 inline Rect2 grid_region(const Vector2i& p_atlas, int p_size) {
@@ -22,8 +22,8 @@ inline Rect2 sprite_region(const Vector2i& p_atlas) {
     return grid_region(p_atlas, sprite_size);
 }
 
-inline Rect2 person_region(const Vector2i& p_atlas) {
-    return grid_region(p_atlas, person_size);
+inline Rect2 entity_region(const Vector2i& p_atlas) {
+    return grid_region(p_atlas, entity_size);
 }
 
 }

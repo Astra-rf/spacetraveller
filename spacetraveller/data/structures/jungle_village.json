@@ -441,6 +441,14 @@
                     },
                     {
                         "entity": "human",
+                        "job": "barbarian_chief",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [12, 3]
+                        ]
+                    },
+                    {
+                        "entity": "human",
                         "job": "barbarian",
                         "type": "spawn_entity",
                         "positions": [

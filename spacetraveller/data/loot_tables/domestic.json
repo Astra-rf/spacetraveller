@@ -89,7 +89,8 @@
       { "none": true, "weight": 50 },
       { "item_id": "faith_book", "weight": 50, "amount_min": 1, "amount_max": 1 },
       { "item_id": "faith_necklace", "weight": 1, "amount_min": 1, "amount_max": 1 },
-      { "item_id": "robe", "weight": 10 },
+      { "item_id": "monk_robe", "weight": 10 },
+      { "item_id": "monk_hood", "weight": 4 },
       { "item_id": "beeswax", "weight": 12, "amount_min": 1, "amount_max": 2 },
       { "item_id": "candle", "weight": 10 }
     ]

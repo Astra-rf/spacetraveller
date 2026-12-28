@@ -46,7 +46,7 @@ signal editor_area_changed(size: Vector2i)
 @export var LoadWindow :Window
 @export var SetTypeWindow :Window
 @export var CoordsLabel :Label
-@export var GroupMarks :Node2D
+@export var Marks :GroupMarks
 @export var GroupInfo :PanelContainer
 @export var ChunkVisual :Line2D
 @export var ZLevelLabel :Label
@@ -209,7 +209,7 @@ func update_editor_visuals():
 		World.update_world_bubble_at_z(playerOffset, active_z, false)
 	elif FastTilemap:
 		FastTilemap.update_visuals(playerOffset, playerOffset)
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 	_refresh_poi_markers()
 
 func start_live_world_editor(offset :Vector2 = Vector2.ZERO) -> void:
@@ -774,7 +774,7 @@ func place_at(pos: Vector2i, id: String, type: String = "tile"):
 	var world_pos := pos + Vector2i(playerOffset)
 	place_entry(world_pos, id, type)
 	FastTilemap.update_area(Rect2i(world_pos, Vector2i.ONE))
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 	_refresh_poi_markers()
 
 func place_entry(world_pos: Vector2i, id: String, type: String = "tile", amount: int = -1):
@@ -1034,7 +1034,7 @@ func _set_loot_table_rule(world_pos: Vector2i, loot_table_id: String) -> void:
 		"loot_table": loot_table_id,
 		"pos": _rule_pos_array(local_pos)
 	}
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 
 func _remove_loot_table_rule(world_pos: Vector2i) -> void:
 	var key := _active_level_key()
@@ -1043,7 +1043,7 @@ func _remove_loot_table_rule(world_pos: Vector2i) -> void:
 	var local_pos := _local_pos_from_world(world_pos)
 	var rules: Dictionary = editor_loot_table_rules_by_level[key]
 	rules.erase(_pos_key(local_pos))
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 
 func _set_entity_group_rule(world_pos: Vector2i, entity_group_id: String) -> void:
 	if entity_group_id.is_empty():
@@ -1055,7 +1055,7 @@ func _set_entity_group_rule(world_pos: Vector2i, entity_group_id: String) -> voi
 		"entity_group": entity_group_id,
 		"pos": _rule_pos_array(local_pos)
 	}
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 
 func _remove_entity_group_rule(world_pos: Vector2i) -> void:
 	var key := _active_level_key()
@@ -1064,7 +1064,7 @@ func _remove_entity_group_rule(world_pos: Vector2i) -> void:
 	var local_pos := _local_pos_from_world(world_pos)
 	var rules: Dictionary = editor_entity_group_rules_by_level[key]
 	rules.erase(_pos_key(local_pos))
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 
 func _is_valid_poi_identifier(value: String) -> bool:
 	if value.is_empty() or value != value.to_lower():
@@ -1152,7 +1152,7 @@ func _set_tile_group_rule(world_pos: Vector2i, tile_group_id: String) -> void:
 		"tile_group": tile_group_id,
 		"pos": _rule_pos_array(local_pos)
 	}
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 
 func _remove_tile_group_rule(world_pos: Vector2i) -> void:
 	var key := _active_level_key()
@@ -1161,7 +1161,7 @@ func _remove_tile_group_rule(world_pos: Vector2i) -> void:
 	var local_pos := _local_pos_from_world(world_pos)
 	var rules: Dictionary = editor_tile_group_rules_by_level[key]
 	rules.erase(_pos_key(local_pos))
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 
 func _world_pos_from_editor_pos(editor_pos: Vector2i) -> Vector2i:
 	return Vector2i(int(editor_pos.x + playerOffset.x), int(editor_pos.y + playerOffset.y))
@@ -1418,7 +1418,7 @@ func capture_editor_contents(rect: Rect2i, clear_map: bool = false) -> Dictionar
 			if clear_map:
 				_clear_editor_contents_at(editor_pos)
 	if clear_map:
-		GroupMarks.queue_redraw()
+		Marks.queue_redraw()
 		_refresh_poi_markers()
 	return contents_by_pos
 
@@ -1496,7 +1496,7 @@ func place_editor_contents(origin: Vector2i, contents_by_pos: Dictionary) -> voi
 			var value: Variant = _content_value_from_contents(contents, str(content_type))
 			if value != null:
 				_place_content_value(str(content_type), world_pos, local_pos, value)
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 	_refresh_poi_markers()
 
 func _has_group_rule_at(world_pos: Vector2i, type: String) -> String:
@@ -1578,7 +1578,7 @@ func _update_group_info() -> void:
 	var groups := {}
 	if is_inside_bubble(mousePos):
 		var pos_key := _pos_key(_local_pos_from_world(_world_pos_from_editor_pos(mousePos)))
-		var shown: Dictionary = GroupMarks.shown
+		var shown: Dictionary = Marks.shown
 		for type in shown:
 			if shown[type].has(pos_key):
 				groups[type] = str(shown[type][pos_key][type])
@@ -1703,7 +1703,7 @@ func set_loot_set(id: String) -> void:
 		current_kept_fields.erase("loot_set")
 	else:
 		current_kept_fields["loot_set"] = id
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 
 func is_feature_structure() -> bool:
 	return is_feature_selected
@@ -2019,9 +2019,9 @@ func _expand_grouped_rules(rules: Array) -> Array:
 		var base_rule := grouped_rule.duplicate(true)
 		base_rule.erase("positions")
 		for position_variant in positions:
-			var position := _rule_pos_from_variant(position_variant)
+			var rule_pos := _rule_pos_from_variant(position_variant)
 			var positioned_rule := base_rule.duplicate(true)
-			positioned_rule["pos"] = _rule_pos_array(position)
+			positioned_rule["pos"] = _rule_pos_array(rule_pos)
 			expanded.append(positioned_rule)
 	return expanded
 
@@ -2035,7 +2035,7 @@ func _group_position_rules(rules: Array) -> Array:
 		if !rule.has("pos"):
 			push_error("Cannot export structure rule without an internal position.")
 			continue
-		var position := _rule_pos_from_variant(rule["pos"])
+		var rule_pos := _rule_pos_from_variant(rule["pos"])
 		var payload := rule.duplicate(true)
 		payload.erase("pos")
 		payload.erase("positions")
@@ -2047,13 +2047,13 @@ func _group_position_rules(rules: Array) -> Array:
 				break
 		if group_index < 0:
 			var grouped_rule := payload.duplicate(true)
-			grouped_rule["positions"] = [_rule_pos_array(position)]
+			grouped_rule["positions"] = [_rule_pos_array(rule_pos)]
 			payloads.append(payload)
 			grouped_rules.append(grouped_rule)
 		else:
 			var grouped_rule: Dictionary = grouped_rules[group_index]
 			var grouped_positions: Array = grouped_rule["positions"]
-			grouped_positions.append(_rule_pos_array(position))
+			grouped_positions.append(_rule_pos_array(rule_pos))
 	return grouped_rules
 
 func _filter_rules_for_size(rules: Array, size: Vector2i) -> Array:
@@ -2287,7 +2287,7 @@ func _apply_editor_rules_for_level(z: int) -> void:
 		var pos := _world_pos_from_local(_rule_pos_from_variant(rule.get("pos", [])))
 		World.drop_item(pos, item_id, amount)
 		editor_live_item_rules[item_key] = rule.duplicate(true)
-	GroupMarks.queue_redraw()
+	Marks.queue_redraw()
 	_refresh_poi_markers()
 
 func _resize_tiles(tiles: Array, source_size: Vector2i, target_size: Vector2i) -> Array:

@@ -191,6 +191,7 @@ void StructureEditor::_create_preview_tile(const Vector2i &pos, const String &p_
     int tile_size = FastTileMap::get_tile_size();
     Vector2i atlas_coords(-1, -1);
     bool tall = false;
+    const bool is_creature = entry_type == "npc" || entry_type == "entity_group";
 
     if (entry_type == "item") {
         ItemDb* item_db = ItemDb::get_singleton();
@@ -230,7 +231,12 @@ void StructureEditor::_create_preview_tile(const Vector2i &pos, const String &p_
     RID preview_rid = rs->canvas_item_create();
     rs->canvas_item_set_parent(preview_rid, parent_rid);
     rs->canvas_item_set_z_index(preview_rid, 1);
-    rs->canvas_item_add_texture_rect_region(preview_rid, Rect2(pos.x * cell_size, pos.y * cell_size, tile_size, tile_size), texture_rid, FastTileMap::get_sprite_region(atlas_coords));
+    if (is_creature) {
+        const Ref<Texture2D> entity_sheet = tilemap->get_entity_sheet();
+        if (entity_sheet.is_valid()) rs->canvas_item_add_texture_rect_region(preview_rid, FastTileMap::get_entity_rect(pos * cell_size), entity_sheet->get_rid(), FastTileMap::get_entity_region(atlas_coords));
+    } else {
+        rs->canvas_item_add_texture_rect_region(preview_rid, Rect2(pos.x * cell_size, pos.y * cell_size, tile_size, tile_size), texture_rid, FastTileMap::get_sprite_region(atlas_coords));
+    }
     if (tall) {
         rs->canvas_item_add_texture_rect_region(preview_rid, Rect2(pos.x * cell_size, (pos.y - 1) * cell_size, tile_size, tile_size), texture_rid, FastTileMap::get_sprite_region(atlas_coords - Vector2i(0, 1)));
     }

@@ -37,7 +37,7 @@ func _ready() -> void:
 
 func _update_tilesheet() -> void:
 	refresh_entity_sprites()
-	get_renderer().set_person_sheet(Tilesets.person_texture)
+	get_renderer().set_entity_sheet(Tilesets.entity_texture)
 	get_renderer().tilesheet = Tilesets.texture
 
 func _process(_delta: float) -> void:

@@ -41,12 +41,13 @@ void Appearance::find_sprites(AppearanceData& data, const String& body, const Wo
         const String frame = SpriteList::has(sheet, fitted) ? fitted : name;
         if (SpriteList::has(sheet, frame)) data.layers.push_back(SpriteList::find(sheet, frame));
     };
+    const bool hair_shows = !worn.hat_hides.has("hair");
     add("hat_back", worn.hat, data.hair);
-    add(String("hair_back_") + data.hair_color, data.hair, worn.hat);
+    if (hair_shows) add(String("hair_back_") + data.hair_color, data.hair, worn.hat_fit);
     add("body", body);
-    add("clothing", worn.outfit, worn.hat);
-    add(String("hair_") + data.hair_color, data.hair, worn.hat);
-    add(String("beard_") + data.hair_color, data.beard, worn.hat);
+    add("clothing", worn.outfit, worn.hat_fit);
+    if (hair_shows) add(String("hair_") + data.hair_color, data.hair, worn.hat_fit);
+    if (!worn.hat_hides.has("beard")) add(String("beard_") + data.hair_color, data.beard, worn.hat_fit);
     add(String("eyes_") + data.eye_color, body);
     add("hat", worn.hat, data.hair);
 }

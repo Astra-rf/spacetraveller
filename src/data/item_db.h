@@ -45,6 +45,8 @@ struct ItemInfo {
     std::vector<ClothingSlotInfo> clothing_slots;
     String outfit; // Drawing of it on a person, in the "clothing" sheet
     String hat;    // The same in the "hat" and "hat_back" sheets
+    String hat_fit; // Hats of the same shape share the hair drawn for them
+    PackedStringArray hat_hides; // "hair" and "beard" if it covers them completely
     WeaponItemInfo weapon;
     String category_id;
     uint8_t capabilities = 0;

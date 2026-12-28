@@ -313,7 +313,8 @@
     "entries": [
       { "none": true, "weight": 52 },
       { "item_id": "cloth_scrap", "weight": 28, "amount_min": 1, "amount_max": 3 },
-      { "item_id": "robe", "weight": 9 },
+      { "item_id": "monk_robe", "weight": 9 },
+      { "item_id": "monk_hood", "weight": 3 },
       { "table_id": "clothing_common", "weight": 6 },
       { "table_id": "crypt_cache_full", "weight": 5, "full": true }
     ]
@@ -356,7 +357,7 @@
     "rolls_max": 1,
     "entries": [
       { "none": true, "weight": 40 },
-      { "item_id": "straw_hat", "weight": 20 },
+      { "item_id": "farmer_hat", "weight": 20 },
       { "item_id": "apron", "weight": 15 },
       { "item_id": "wool_hood", "weight": 7 },
       { "table_id": "coat_rack_full", "weight": 10, "full": true }
@@ -437,7 +438,8 @@
       { "item_id": "silver_necklace", "chance": 35 },
       { "item_id": "gold_necklace", "chance": 20 },
       { "item_id": "ruby", "chance": 12 },
-      { "item_id": "robe", "chance": 40 },
+      { "item_id": "monk_robe", "chance": 40 },
+      { "item_id": "monk_hood", "chance": 15 },
       { "item_id": "rusty_sword", "chance": 40 }
     ]
   },
@@ -448,7 +450,8 @@
       { "item_id": "candle", "chance": 100, "amount_min": 2, "amount_max": 4 },
       { "item_id": "human_skull", "chance": 75 },
       { "item_id": "bone", "chance": 60, "amount_min": 1, "amount_max": 3 },
-      { "item_id": "robe", "chance": 20 },
+      { "item_id": "monk_robe", "chance": 20 },
+      { "item_id": "monk_hood", "chance": 10 },
       { "item_id": "silver_goblet", "chance": 12 }
     ]
   },
@@ -478,7 +481,8 @@
     "id": "church_vestry",
     "collection": true,
     "entries": [
-      { "item_id": "robe", "chance": 55 },
+      { "item_id": "monk_robe", "chance": 55 },
+      { "item_id": "monk_hood", "chance": 25 },
       { "item_id": "beeswax", "chance": 55, "amount_min": 1, "amount_max": 2 },
       { "item_id": "candle", "chance": 60, "amount_min": 1, "amount_max": 3 },
       { "item_id": "faith_book", "chance": 35 }
@@ -599,10 +603,11 @@
     "rolls_min": 1,
     "rolls_max": 2,
     "entries": [
-      { "item_id": "linen_clothes", "weight": 26 },
-      { "item_id": "wool_clothes", "weight": 12 },
+      { "item_id": "seamstress_dress", "weight": 13 },
+      { "item_id": "wool_clothes", "weight": 25 },
       { "item_id": "fine_doublet", "weight": 7 },
-      { "item_id": "fine_gown", "weight": 7 },
+      { "item_id": "fine_gown", "weight": 4 },
+      { "item_id": "velvet_gown", "weight": 3 },
       { "item_id": "fine_coat", "weight": 7 }
     ]
   },
@@ -610,10 +615,11 @@
     "id": "noble_wardrobe_full",
     "collection": true,
     "entries": [
-      { "item_id": "linen_clothes", "chance": 100, "amount_min": 1, "amount_max": 3 },
+      { "item_id": "seamstress_dress", "chance": 60 },
       { "item_id": "fine_doublet", "chance": 75 },
       { "item_id": "fine_gown", "chance": 75 },
-      { "item_id": "wool_clothes", "chance": 60 },
+      { "item_id": "velvet_gown", "chance": 35 },
+      { "item_id": "wool_clothes", "chance": 100 },
       { "table_id": "clothing_hats", "chance": 65 },
       { "item_id": "silver_earrings", "chance": 15 },
       { "item_id": "gold_ring", "chance": 5 },
@@ -625,7 +631,8 @@
     "rolls_min": 1,
     "rolls_max": 2,
     "entries": [
-      { "item_id": "linen_clothes", "weight": 18 },
+      { "item_id": "wool_clothes", "weight": 9 },
+      { "item_id": "seamstress_dress", "weight": 9 },
       { "table_id": "toiletries", "weight": 24 },
       { "item_id": "silver_coin", "weight": 7, "amount_min": 1, "amount_max": 2 },
       { "item_id": "silver_earrings", "weight": 5 },
@@ -655,7 +662,8 @@
     "entries": [
       { "item_id": "silver_coin", "weight": 26, "amount_min": 1, "amount_max": 3 },
       { "item_id": "candle", "weight": 20, "amount_min": 1, "amount_max": 3 },
-      { "item_id": "linen_clothes", "weight": 15 },
+      { "item_id": "wool_clothes", "weight": 8 },
+      { "item_id": "seamstress_dress", "weight": 7 },
       { "table_id": "valuables_common", "weight": 18 },
       { "item_id": "paper", "weight": 8, "amount_min": 1, "amount_max": 3 }
     ]
@@ -667,6 +675,7 @@
       { "item_id": "silver_coin", "chance": 95, "amount_min": 4, "amount_max": 15 },
       { "item_id": "silver_goblet", "chance": 60, "amount_min": 1, "amount_max": 2 },
       { "item_id": "fine_gown", "chance": 50 },
+      { "item_id": "velvet_gown", "chance": 25 },
       { "item_id": "fine_doublet", "chance": 50 },
       { "table_id": "valuables_common", "chance": 70 },
       { "item_id": "candle", "chance": 45, "amount_min": 1, "amount_max": 3 },
@@ -712,6 +721,7 @@
     "rolls_min": 1,
     "rolls_max": 2,
     "entries": [
+      { "item_id": "bandit_clothes", "weight": 12 },
       { "table_id": "personal_effects_common", "weight": 42 },
       { "table_id": "clothing_common", "weight": 36 },
       { "item_id": "bronze_coin", "weight": 18, "amount_min": 1, "amount_max": 5 },

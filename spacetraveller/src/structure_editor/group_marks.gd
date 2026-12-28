@@ -29,8 +29,8 @@ func _draw() -> void:
 			tabs_on[world_pos] = tabs_on.get(world_pos, 0) + 1
 
 func _draw_creature(corner: Vector2, group: String) -> void:
-	var region := FastTileMap.get_sprite_region(EntityGroupDb.get_atlas_coords(group))
-	draw_texture_rect_region(_editor.FastTilemap.get_tilesheet(), Rect2(corner, Vector2.ONE * _editor.TILE_SIZE), region)
+	var region := FastTileMap.get_entity_region(EntityGroupDb.get_atlas_coords(group))
+	draw_texture_rect_region(_editor.FastTilemap.get_entity_sheet(), FastTileMap.get_entity_rect(corner), region)
 
 # Further groups on the same square put their tab to the left of the first.
 func _draw_tab(corner: Vector2, color: Color, index: int, tab_size: float) -> void:

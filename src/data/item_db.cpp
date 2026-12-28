@@ -392,6 +392,8 @@ ItemInfo ItemDb::_parse_row(const Dictionary &p_data) {
         info.clothing_slots = parse_clothing_slots(p_data["clothing"]);
         info.outfit = p_data.get("outfit", "");
         info.hat = p_data.get("hat", "");
+        info.hat_fit = p_data.get("hat_fit", info.hat);
+        info.hat_hides = p_data.get("hat_hides", PackedStringArray());
         info.capabilities |= capability_bit(ItemCapability::CLOTHING);
     }
     if (p_data.has("weapon")) {

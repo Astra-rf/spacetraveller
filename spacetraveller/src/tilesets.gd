@@ -4,15 +4,16 @@ extends Node
 ##
 ## Each one is a folder of sheets ("tiles", "objects", "autotiles", "entities", "items",
 ## "ui") with a sprites.json that says which column and row of its sheet each sprite is in.
-## The sheets are joined into one texture when the tileset is chosen.
+## The sheets are joined into one texture when the tileset is chosen, and "entities" into another.
 ## "size" is the width and height of one sprite; there is a 1 pixel gap around each.
 ## Sprites are drawn at the same size on screen whatever their size on the sheet.
 ##
-## A tileset with a "person_size" also has a "humanoid" folder, which draws people in layers:
-## "hat_back", "hair_back", "body", "clothing", "hair", "beard", "eyes" and "hat". Its frames are
-## larger, to leave room for hair and hats. Hair that has to look different under a hat has a
-## second frame, such as "wolf_cut_mage", which is empty if the hat hides it. Hats can have one
-## for a style of hair: "maid_high_bun".
+## Creatures can have larger frames than the rest, of "entity_size", to leave room around the body.
+##
+## A tileset with "humanoid" has a folder of that name, which draws people in layers:
+## "hat_back", "hair_back", "body", "clothing", "hair", "beard", "eyes" and "hat". Hair that has
+## to look different under a hat has a second frame, such as "wolf_cut_mage", which is empty if
+## the hat hides it. Hats can have one for a style of hair: "maid_high_bun".
 ## colors.json lists the sheets that come in several colors. They are drawn in one set of
 ## colors, which is swapped for each of the others.
 
@@ -24,7 +25,7 @@ const NORMAL_TILE_PIXELS := 24.0
 
 var list: Array = []
 var texture: Texture2D
-var person_texture: Texture2D
+var entity_texture: Texture2D
 # Cameras multiply their zoom by this, so every sprite pixel covers a whole number of screen pixels.
 var zoom_scale := 1.0
 
@@ -46,20 +47,22 @@ func apply(index: int) -> void:
 		push_error("Could not read the sprites of tileset " + str(tileset.name))
 		return
 	var size := int(tileset.size)
-	var person_size := int(tileset.get("person_size", 0))
+	var entity_size := int(tileset.get("entity_size", size))
 	var first_rows := {}
-	texture = _join_sheets(_load_sheets(folder, sprites), size + 1, first_rows)
-	person_texture = null
-	if person_size > 0:
+	var sheets := _load_sheets(folder, sprites)
+	var entity_sheets := { "entities": sheets.entities }
+	sheets.erase("entities")
+	if tileset.get("humanoid", false):
 		folder += "/humanoid"
 		var people: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(folder + "/sprites.json"))
-		var sheets := _load_sheets(folder, people)
-		_add_colors(sheets, people, JSON.parse_string(FileAccess.get_file_as_string(folder + "/colors.json")))
-		person_texture = _join_sheets(sheets, person_size + 1, first_rows)
+		entity_sheets.merge(_load_sheets(folder, people))
+		_add_colors(entity_sheets, people, JSON.parse_string(FileAccess.get_file_as_string(folder + "/colors.json")))
 		sprites.merge(people)
+	texture = _join_sheets(sheets, size + 1, first_rows)
+	entity_texture = _join_sheets(entity_sheets, entity_size + 1, first_rows)
 	zoom_scale = ceilf(NORMAL_TILE_PIXELS / size) * size / NORMAL_TILE_PIXELS
 	FastTileMap.set_sprite_size(size)
-	FastTileMap.set_person_size(person_size)
+	FastTileMap.set_entity_size(entity_size)
 	FastTileMap.set_autotile_enabled(tileset.get("autotile", false))
 	FastTileMap.load_sprites(sprites, first_rows)
 	changed.emit()

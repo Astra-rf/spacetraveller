@@ -2,6 +2,7 @@
 #define SPACETRAVELLER_CLOTHING_H
 
 #include "damage.h"
+#include <godot_cpp/variant/packed_string_array.hpp>
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <map>
@@ -20,6 +21,8 @@ struct ClothingData {
 struct WornLook {
     String outfit;
     String hat;
+    String hat_fit;
+    PackedStringArray hat_hides;
 };
 
 struct ProtectionLayer {

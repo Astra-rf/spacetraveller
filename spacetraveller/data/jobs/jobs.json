@@ -26,6 +26,10 @@
   "scavenger": {
     "display_name": "Scavenger",
     "class": "outlaw",
+    "outfits": {
+      "female": ["hunter_outfit", ["hunter_outfit", "wool_hood"]],
+      "male": ["hunter_outfit", ["hunter_outfit", "wool_hood"]]
+    },
     "dialogues": ["scavenger"],
     "reaction_policy": "defensive",
     "default_ai_state": "wander",
@@ -58,6 +62,19 @@
   "barbarian_warrior": {
     "display_name": "Tribe Warrior",
     "class": "tribesfolk",
+    "dialogues": ["barbarian"],
+    "reaction_policy": "aggressive",
+    "default_ai_state": "idle",
+    "faction": "barbarian",
+    "traits": []
+  },
+  "barbarian_chief": {
+    "display_name": "Tribal Chief",
+    "class": "tribesfolk",
+    "outfits": {
+      "female": [["tribal_furs", "wolf_hat"]],
+      "male": [["tribal_furs", "wolf_hat"]]
+    },
     "dialogues": ["barbarian"],
     "reaction_policy": "aggressive",
     "default_ai_state": "idle",
@@ -115,8 +132,16 @@
     "display_name": "Guard",
     "class": "soldier",
     "outfits": {
-      "female": [["steel_armor", "steel_helmet"]],
-      "male": [["steel_armor", "steel_helmet"]]
+      "female": [
+        { "pick": ["steel_armor", "closed_helm"], "weight": 2 },
+        { "pick": ["steel_armor", "barred_helm"], "weight": 2 },
+        ["steel_armor", "great_helm"]
+      ],
+      "male": [
+        { "pick": ["steel_armor", "closed_helm"], "weight": 2 },
+        { "pick": ["steel_armor", "barred_helm"], "weight": 2 },
+        ["steel_armor", "great_helm"]
+      ]
     },
     "dialogues": ["guard", "guard_church"],
     "reaction_policy": "aggressive",
@@ -127,8 +152,16 @@
     "display_name": "Watchman",
     "class": "soldier",
     "outfits": {
-      "female": [["steel_armor", "steel_helmet"]],
-      "male": [["steel_armor", "steel_helmet"]]
+      "female": [
+        { "pick": ["steel_armor", "closed_helm"], "weight": 2 },
+        { "pick": ["steel_armor", "barred_helm"], "weight": 2 },
+        ["steel_armor", "great_helm"]
+      ],
+      "male": [
+        { "pick": ["steel_armor", "closed_helm"], "weight": 2 },
+        { "pick": ["steel_armor", "barred_helm"], "weight": 2 },
+        ["steel_armor", "great_helm"]
+      ]
     },
     "dialogues": ["guard"],
     "reaction_policy": "aggressive",
@@ -149,7 +182,10 @@
   },
   "priest": {
     "display_name": "Priest",
-    "outfits": {},
+    "outfits": {
+      "female": [["priest_robe", "priest_hood"]],
+      "male": [["priest_robe", "priest_hood"]]
+    },
     "dialogues": ["priest"],
     "reaction_policy": "defensive",
     "faction": "church",
@@ -262,6 +298,10 @@
   },
   "musician": {
     "display_name": "Musician",
+    "outfits": {
+      "female": ["seamstress_dress", ["florist_dress", "flower"]],
+      "male": ["wool_clothes", "hunter_outfit"]
+    },
     "dialogues": ["villager_market", "villager_outside"],
     "reaction_policy": "defensive",
     "faction": "settlement",
@@ -360,7 +400,7 @@
     "display_name": "Tavern Worker",
     "outfits": {
       "female": ["milkmaid_dress", ["maid_dress", "maid_headband"]],
-      "male": ["butler_suit"]
+      "male": ["apron"]
     },
     "dialogues": ["tavern_worker"],
     "reaction_policy": "defensive",

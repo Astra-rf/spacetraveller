@@ -316,6 +316,14 @@
                     },
                     {
                         "entity": "human",
+                        "job": "barbarian_chief",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [2, 6]
+                        ]
+                    },
+                    {
+                        "entity": "human",
                         "job": "barbarian_warrior",
                         "type": "spawn_entity",
                         "positions": [
@@ -405,6 +413,14 @@
                         "type": "spawn_loot_table",
                         "positions": [
                             [1, 4]
+                        ]
+                    },
+                    {
+                        "entity": "human",
+                        "job": "barbarian_chief",
+                        "type": "spawn_entity",
+                        "positions": [
+                            [12, 2]
                         ]
                     },
                     {

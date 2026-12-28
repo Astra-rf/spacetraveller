@@ -27,24 +27,6 @@
     "tags": ["ALWAYS_TOP"]
   },
   {
-    "id": "corpse_imp",
-    "name": "Imp Corpse",
-    "description": "The remains of a fallen imp.",
-    "category": "misc",
-    "price": 0,
-    "weight": 20.0,
-    "tags": ["ALWAYS_TOP"]
-  },
-  {
-    "id": "corpse_djinn",
-    "name": "Djinn Corpse",
-    "description": "The remains of a fallen djinn.",
-    "category": "misc",
-    "price": 0,
-    "weight": 25.0,
-    "tags": ["ALWAYS_TOP"]
-  },
-  {
     "id": "corpse_goblin",
     "name": "Goblin Corpse",
     "description": "The remains of a fallen goblin.",

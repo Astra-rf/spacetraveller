@@ -2,12 +2,12 @@
   {
     "id": "rough_clothes",
     "name": "Rough Clothes",
-    "description": "A shirt and trousers woven from fiber. Itchy, but warm.",
+    "description": "A torn sackcloth shirt and trousers. Itchy.",
     "category": "clothing",
     "price": 200,
     "weight": 0.9,
     "tags": [],
-    "outfit": "villager",
+    "outfit": "prisoner",
     "clothing": [
       {
         "part": "torso",
@@ -43,54 +43,6 @@
         "bash": 0.2,
         "cut": 0.3,
         "pierce": 0.1,
-        "bash_transmission": 0.6
-      }
-    ]
-  },
-  {
-    "id": "linen_clothes",
-    "name": "Linen Clothes",
-    "description": "A light linen shirt and trousers with soft shoes.",
-    "category": "clothing",
-    "price": 340,
-    "weight": 0.9,
-    "tags": [],
-    "outfit": "farmer",
-    "clothing": [
-      {
-        "part": "torso",
-        "layer": "middle",
-        "coverage": 0.9,
-        "bash": 0.1,
-        "cut": 0.1,
-        "pierce": 0.0,
-        "bash_transmission": 0.6
-      },
-      {
-        "part": "arm",
-        "layer": "middle",
-        "coverage": 0.9,
-        "bash": 0.1,
-        "cut": 0.1,
-        "pierce": 0.0,
-        "bash_transmission": 0.6
-      },
-      {
-        "part": "leg",
-        "layer": "middle",
-        "coverage": 0.9,
-        "bash": 0.1,
-        "cut": 0.1,
-        "pierce": 0.0,
-        "bash_transmission": 0.6
-      },
-      {
-        "part": "foot",
-        "layer": "middle",
-        "coverage": 0.9,
-        "bash": 0.1,
-        "cut": 0.1,
-        "pierce": 0.0,
         "bash_transmission": 0.6
       }
     ]
@@ -144,62 +96,14 @@
     ]
   },
   {
-    "id": "linen_dress",
-    "name": "Linen Dress",
-    "description": "A long, plain dress for every day.",
-    "category": "clothing",
-    "price": 260,
-    "weight": 0.8,
-    "tags": [],
-    "outfit": "florist",
-    "clothing": [
-      {
-        "part": "torso",
-        "layer": "middle",
-        "coverage": 0.9,
-        "bash": 0.1,
-        "cut": 0.1,
-        "pierce": 0.0,
-        "bash_transmission": 0.6
-      },
-      {
-        "part": "arm",
-        "layer": "middle",
-        "coverage": 0.9,
-        "bash": 0.1,
-        "cut": 0.1,
-        "pierce": 0.0,
-        "bash_transmission": 0.6
-      },
-      {
-        "part": "leg",
-        "layer": "middle",
-        "coverage": 0.9,
-        "bash": 0.1,
-        "cut": 0.1,
-        "pierce": 0.0,
-        "bash_transmission": 0.6
-      },
-      {
-        "part": "foot",
-        "layer": "middle",
-        "coverage": 0.9,
-        "bash": 0.1,
-        "cut": 0.1,
-        "pierce": 0.0,
-        "bash_transmission": 0.6
-      }
-    ]
-  },
-  {
     "id": "apron",
     "name": "Shirt and Apron",
-    "description": "A work shirt and trousers under a clean apron.",
+    "description": "A cream work shirt and dark trousers under an apron.",
     "category": "clothing",
     "price": 300,
     "weight": 1.0,
     "tags": [],
-    "outfit": "farmer",
+    "outfit": "tavern_keeper",
     "clothing": [
       {
         "part": "torso",
@@ -380,6 +284,102 @@
         "cut": 1.8,
         "pierce": 1.0,
         "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "bandit_clothes",
+    "name": "Bandit Clothes",
+    "description": "A dark vest and trousers with a red scarf to hide the face.",
+    "category": "clothing",
+    "price": 620,
+    "weight": 1.8,
+    "tags": [],
+    "outfit": "bandit",
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.7,
+        "cut": 1.5,
+        "pierce": 0.8,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "arm",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.7,
+        "cut": 1.5,
+        "pierce": 0.8,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "leg",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.7,
+        "cut": 1.5,
+        "pierce": 0.8,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "foot",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.7,
+        "cut": 1.5,
+        "pierce": 0.8,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "tribal_furs",
+    "name": "Tribal Furs",
+    "description": "Hides and thick fur, tied at the waist.",
+    "category": "clothing",
+    "price": 520,
+    "weight": 2.2,
+    "tags": [],
+    "outfit": "tribal_furs",
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "middle",
+        "coverage": 0.8,
+        "bash": 1.0,
+        "cut": 1.6,
+        "pierce": 0.8,
+        "bash_transmission": 0.5
+      },
+      {
+        "part": "arm",
+        "layer": "middle",
+        "coverage": 0.8,
+        "bash": 1.0,
+        "cut": 1.6,
+        "pierce": 0.8,
+        "bash_transmission": 0.5
+      },
+      {
+        "part": "leg",
+        "layer": "middle",
+        "coverage": 0.8,
+        "bash": 1.0,
+        "cut": 1.6,
+        "pierce": 0.8,
+        "bash_transmission": 0.5
+      },
+      {
+        "part": "foot",
+        "layer": "middle",
+        "coverage": 0.8,
+        "bash": 1.0,
+        "cut": 1.6,
+        "pierce": 0.8,
+        "bash_transmission": 0.5
       }
     ]
   },
@@ -576,6 +576,54 @@
     ]
   },
   {
+    "id": "priest_robe",
+    "name": "Priest's Robe",
+    "description": "White robes with a pattern of gold thread down the front.",
+    "category": "clothing",
+    "price": 900,
+    "weight": 1.4,
+    "tags": [],
+    "outfit": "priest",
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "arm",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "leg",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "foot",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
     "id": "maid_dress",
     "name": "Maid Dress",
     "description": "A black dress with a white apron and a red bow.",
@@ -720,14 +768,14 @@
     ]
   },
   {
-    "id": "robe",
-    "name": "Robe",
-    "description": "A long robe with wide sleeves.",
+    "id": "monk_robe",
+    "name": "Monk's Robe",
+    "description": "A plain brown wool robe, tied with a rope.",
     "category": "clothing",
     "price": 300,
     "weight": 1.2,
     "tags": [],
-    "outfit": "mage",
+    "outfit": "monk",
     "clothing": [
       {
         "part": "torso",
@@ -917,13 +965,62 @@
   {
     "id": "fine_gown",
     "name": "Fine Gown",
-    "description": "A flowing gown sewn with gold thread.",
+    "description": "A deep blue gown trimmed with gold.",
     "category": "clothing",
     "price": 2600,
     "weight": 1.4,
     "tags": [],
     "rarity": "rare",
-    "outfit": "mage",
+    "outfit": "noble_lady_1",
+    "clothing": [
+      {
+        "part": "torso",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "arm",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "leg",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      },
+      {
+        "part": "foot",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "velvet_gown",
+    "name": "Velvet Gown",
+    "description": "A crimson velvet gown trimmed with gold.",
+    "category": "clothing",
+    "price": 2600,
+    "weight": 1.5,
+    "tags": [],
+    "rarity": "rare",
+    "outfit": "noble_lady_2",
     "clothing": [
       {
         "part": "torso",
@@ -985,19 +1082,41 @@
     ]
   },
   {
-    "id": "straw_hat",
-    "name": "Straw Hat",
+    "id": "farmer_hat",
+    "name": "Farmer's Hat",
     "description": "A wide straw hat that keeps the sun off.",
     "category": "clothing",
     "price": 70,
     "weight": 0.2,
     "tags": [],
+    "hat": "farmer",
     "clothing": [
       {
         "part": "head",
         "layer": "middle",
         "coverage": 0.6,
         "bash": 0.1,
+        "cut": 0.1,
+        "pierce": 0.0,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "headscarf",
+    "name": "Headscarf",
+    "description": "A cream linen scarf, tied at the back.",
+    "category": "clothing",
+    "price": 80,
+    "weight": 0.1,
+    "tags": [],
+    "hat": "headscarf",
+    "clothing": [
+      {
+        "part": "head",
+        "layer": "middle",
+        "coverage": 0.6,
+        "bash": 0.0,
         "cut": 0.1,
         "pierce": 0.0,
         "bash_transmission": 0.6
@@ -1064,6 +1183,74 @@
         "cut": 0.2,
         "pierce": 0.0,
         "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "priest_hood",
+    "name": "Priest's Hood",
+    "description": "A wide white hood.",
+    "category": "clothing",
+    "price": 200,
+    "weight": 0.3,
+    "tags": [],
+    "hat": "priest_hood",
+    "hat_fit": "hood",
+    "clothing": [
+      {
+        "part": "head",
+        "layer": "middle",
+        "coverage": 0.8,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "monk_hood",
+    "name": "Monk's Hood",
+    "description": "A deep hood of plain brown wool.",
+    "category": "clothing",
+    "price": 140,
+    "weight": 0.3,
+    "tags": [],
+    "hat": "monk_hood",
+    "hat_fit": "hood",
+    "clothing": [
+      {
+        "part": "head",
+        "layer": "middle",
+        "coverage": 0.8,
+        "bash": 0.2,
+        "cut": 0.3,
+        "pierce": 0.1,
+        "bash_transmission": 0.6
+      }
+    ]
+  },
+  {
+    "id": "wolf_hat",
+    "name": "Wolf Hat",
+    "description": "A whole wolf pelt, worn with the head pulled low over the brow. The mark of a tribal chief.",
+    "category": "clothing",
+    "price": 900,
+    "weight": 1.2,
+    "tags": [],
+    "hat": "wolf",
+    "hat_hides": [
+      "hair"
+    ],
+    "clothing": [
+      {
+        "part": "head",
+        "layer": "middle",
+        "coverage": 0.9,
+        "bash": 2.0,
+        "cut": 2.0,
+        "pierce": 1.0,
+        "bash_transmission": 0.5
       }
     ]
   },

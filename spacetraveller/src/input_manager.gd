@@ -109,6 +109,10 @@ func pop_mode():
 	var prev_mode = _mode_stack.pop_back()
 	set_mode(prev_mode)
 
+# Stops held movement until the keys are pressed again.
+func halt_movement() -> void:
+	contexts[InputMode.EXPLORATION].move_processor.halt()
+
 func reset_stack(initial_mode: InputMode = InputMode.EXPLORATION):
 	_mode_stack.clear()
 	set_mode(initial_mode)

@@ -265,6 +265,8 @@ public:
     LightStrength get_natural_light_strength(int x, int y, int z) const;
     LightLevel get_natural_light_level(int x, int y, int z) const;
     bool reveals_dynamics_at(const Vector2i& p_viewer, int x, int y, LightLevel p_level) const;
+    // Whether a creature on this tile is drawn, going by the last update of the view.
+    bool shows_entity_at(const Vector2i& p_viewer, int x, int y);
 
     void update_visibility(
         const Vector2i& player_pos,

@@ -8,6 +8,7 @@
 #include "data/faction_db.h"
 #include "data/style_db.h"
 #include "data/loot_db.h"
+#include "core/debug_flags.h"
 #include "core/world_coords.h"
 #include "core/id_registry.h"
 #include "core/tag_registry.h"
@@ -42,6 +43,7 @@
 #include <godot_cpp/variant/vector3i.hpp>
 #include <chrono>
 #include <algorithm>
+#include <climits>
 #include <cmath>
 #include <vector>
 #include <unordered_map>
@@ -50,6 +52,11 @@ using namespace godot;
 
 namespace {
 constexpr std::chrono::microseconds ACTIVITY_BATCH_TIME_BUDGET{30000};
+constexpr float THREAT_MEMORY_SECONDS = 200.0f;
+constexpr int THREAT_CLOSE_DISTANCE = 5;
+constexpr int THREAT_LEFT_DISTANCE = 10;
+// Steps that take longer than this pass in parts.
+constexpr float SLOW_STEP_SECONDS = 2.0f;
 }
 
 void SimulationDirector::configure(const SimulationDirectorDeps& deps) {
@@ -662,7 +669,7 @@ void SimulationDirector::schedule_next_activity_work(ActivityData& activity) {
 }
 
 Entity* SimulationDirector::prepare_player_activity_start() {
-    if (!d.ledger || !d.scheduler || !d.sink || has_player_activity()) {
+    if (!d.ledger || !d.scheduler || !d.sink || is_player_busy()) {
         return nullptr;
     }
     const PhysiologyData* physiology =
@@ -690,6 +697,8 @@ ActivityData& SimulationDirector::create_player_activity(
     activity.start_position = Vector3i(player.x, player.y, player.z);
     activity.simulation_time = player.next_turn_time;
     activity.last_refresh_time = activity.simulation_time;
+    seen_threats.clear();
+    for (uint32_t threat_id : find_visible_threats()) mark_threat_seen(threat_id, activity.simulation_time);
     return activity;
 }
 
@@ -806,7 +815,127 @@ void SimulationDirector::emit_activity_checkpoint(ActivityData& activity) {
 void SimulationDirector::emit_activity_interrupted(ActivityData& activity) {
     const float elapsed = MAX(0.0f, activity.simulation_time - activity.last_refresh_time);
     activity.last_refresh_time = activity.simulation_time;
-    d.sink->on_player_activity_interrupted(Activity::to_dictionary(activity, elapsed));
+    Dictionary payload = Activity::to_dictionary(activity, elapsed);
+    if (activity.pending_interruption == "hostile_spotted") {
+        payload["threat"] = describe_threat(activity.pending_source_entity);
+    }
+    d.sink->on_player_activity_interrupted(payload);
+}
+
+int SimulationDirector::distance_to_player(uint32_t entity_id) const {
+    const Entity* entity = d.ledger->get_entity_pool().get_entity(entity_id);
+    const Entity* player = d.ledger->get_entity_pool().get_entity(d.player_entity_id);
+    if (!entity || !player) return INT_MAX;
+    return MAX(abs(entity->x - player->x), abs(entity->y - player->y));
+}
+
+bool SimulationDirector::is_visible_threat(uint32_t entity_id) const {
+    if (!NpcTurnProcessor::is_threat_to(entity_id, d.player_entity_id, *d.ledger)) return false;
+    const Entity* entity = d.ledger->get_entity_pool().get_entity(entity_id);
+    const Entity* player = d.ledger->get_entity_pool().get_entity(d.player_entity_id);
+    return entity && player && entity->z == player->z
+        && d.bubble->shows_entity_at(Vector2i(player->x, player->y), entity->x, entity->y);
+}
+
+std::vector<uint32_t> SimulationDirector::find_visible_threats() const {
+    std::vector<uint32_t> threats;
+    const Entity* player = d.ledger ? d.ledger->get_entity_pool().get_entity(d.player_entity_id) : nullptr;
+    if (!player || !d.tracker || !d.bubble) return threats;
+    const Vector2i position(player->x, player->y);
+    const int radius = d.bubble->get_player_vision_radius();
+    const Vector2i reach(radius, radius);
+    d.tracker->query_rect(position - reach, position + reach, threats, player->z);
+    threats.erase(
+        std::remove_if(threats.begin(), threats.end(), [this](uint32_t id) { return !is_visible_threat(id); }),
+        threats.end());
+    return threats;
+}
+
+String SimulationDirector::threat_name(uint32_t entity_id) const {
+    // A stranger is known by their trade, as in "Bandit", not by their own name.
+    const SocialProfileData* profile = d.ledger->try_get_social_profile(entity_id);
+    const JobDb* jobs = JobDb::get_singleton();
+    if (profile && jobs && d.ledger->is_sapient(entity_id) && profile->job != "monster") {
+        const String job_name = jobs->get_display_name(profile->job);
+        if (!job_name.is_empty()) return job_name;
+    }
+    const RaceInfo* race = get_race_info(entity_id);
+    return race && !race->name.is_empty() ? race->name : String("Creature");
+}
+
+Dictionary SimulationDirector::describe_threat(uint32_t entity_id) const {
+    Dictionary threat;
+    const Entity* entity = d.ledger->get_entity_pool().get_entity(entity_id);
+    const Entity* player = d.ledger->get_entity_pool().get_entity(d.player_entity_id);
+    if (!entity || !player) return threat;
+    threat["id"] = static_cast<int64_t>(entity_id);
+    threat["name"] = threat_name(entity_id);
+    threat["offset"] = Vector2i(entity->x - player->x, entity->y - player->y);
+    threat["distance"] = distance_to_player(entity_id);
+    threat["close"] = distance_to_player(entity_id) <= THREAT_CLOSE_DISTANCE;
+    threat["visible_count"] = static_cast<int64_t>(find_visible_threats().size());
+    return threat;
+}
+
+Dictionary SimulationDirector::get_visible_threat() const {
+    const std::vector<uint32_t> threats = find_visible_threats();
+    if (threats.empty()) return Dictionary();
+    return describe_threat(*std::min_element(threats.begin(), threats.end(), [this](uint32_t a, uint32_t b) {
+        return distance_to_player(a) < distance_to_player(b);
+    }));
+}
+
+Dictionary SimulationDirector::notice_new_threats() {
+    // Debug mode sees through walls, which must not count.
+    if (DebugFlags::is_debug_mode_enabled()) return Dictionary();
+
+    const float now = get_player_time();
+    const bool was_clear = !threats_in_view;
+    const std::vector<uint32_t> threats = find_visible_threats();
+    threats_in_view = !threats.empty();
+
+    uint32_t nearest = UINT32_MAX;
+    for (uint32_t threat_id : threats) {
+        const auto [it, inserted] = known_threats.try_emplace(threat_id, now);
+        const bool is_new = inserted || now - it->second > THREAT_MEMORY_SECONDS;
+        it->second = now;
+        if (is_new && (nearest == UINT32_MAX || distance_to_player(threat_id) < distance_to_player(nearest))) {
+            nearest = threat_id;
+        }
+    }
+    if (nearest == UINT32_MAX) return Dictionary();
+
+    Dictionary threat = describe_threat(nearest);
+    threat["close"] = false;
+    threat["first"] = was_clear;
+    return threat;
+}
+
+// Returns whether the player should be told: the threat is new, or has come close.
+bool SimulationDirector::mark_threat_seen(uint32_t entity_id, float time) {
+    const auto [it, inserted] = seen_threats.try_emplace(entity_id);
+    SeenThreat& seen = it->second;
+    const bool is_new = inserted || time - seen.last_seen > THREAT_MEMORY_SECONDS;
+    const int distance = distance_to_player(entity_id);
+    if (is_new || distance > THREAT_LEFT_DISTANCE) seen.close = false;
+    const bool came_close = !seen.close && distance <= THREAT_CLOSE_DISTANCE;
+    seen.close = seen.close || came_close;
+    seen.last_seen = time;
+    return is_new || came_close;
+}
+
+void SimulationDirector::notice_threat(const ActivityData& activity, uint32_t entity_id) {
+    if (activity.type == "sleep" || !is_visible_threat(entity_id)) return;
+    const float time = activity.simulation_time;
+    const auto known = known_threats.find(entity_id);
+    if (known != known_threats.end() && time - known->second <= THREAT_MEMORY_SECONDS) known->second = time;
+    if (!mark_threat_seen(entity_id, time)) return;
+    // One question covers a whole group that comes into view together.
+    const std::vector<uint32_t> threats = find_visible_threats();
+    for (uint32_t threat_id : threats) mark_threat_seen(threat_id, time);
+    if (DebugFlags::is_debug_mode_enabled()) return;
+    if (!request_activity_interruption("hostile_spotted", entity_id)) return;
+    for (uint32_t threat_id : threats) known_threats[threat_id] = time;
 }
 
 bool SimulationDirector::request_activity_interruption(const String& interruption_id, uint32_t source_entity) {
@@ -1010,6 +1139,7 @@ void SimulationDirector::process_player_activity_batch() {
             return;
         }
         activity = d.ledger->try_get_activity(d.player_entity_id);
+        if (entity_id != d.player_entity_id) notice_threat(*activity, entity_id);
         if (Activity::is_interrupted(*activity)) {
             processing_activity_batch = false;
             emit_activity_interrupted(*activity);
@@ -1025,7 +1155,8 @@ bool SimulationDirector::resolve_player_activity_interruption(const String& reso
     ActivityData* activity = d.ledger ? d.ledger->try_get_activity(d.player_entity_id) : nullptr;
     if (!activity || !Activity::is_interrupted(*activity)) return false;
     if (resolution == "stop") {
-        cancel_player_activity(activity->pending_interruption);
+        const String reason = activity->pending_interruption;
+        cancel_player_activity(reason, reason != "hostile_spotted");
         return true;
     }
     if (resolution != "continue" && resolution != "ignore") return false;
@@ -1051,6 +1182,8 @@ void SimulationDirector::restore_player_activity() {
             return;
         }
     }
+    seen_threats.clear();
+    for (uint32_t threat_id : find_visible_threats()) mark_threat_seen(threat_id, activity->simulation_time);
     Dictionary restored = Activity::to_dictionary(*activity);
     restored["restored"] = true;
     if (Activity::is_interrupted(*activity)) {
@@ -1770,6 +1903,13 @@ bool SimulationDirector::finish_player_action(const ActionResult& result, float 
     }
 
     const float next_turn_time = player->next_turn_time;
+    const bool moved = player->x != old_pos.x || player->y != old_pos.y || player->z != old_z;
+    if (moved && result.cost > SLOW_STEP_SECONDS) {
+        player_step = {true, base_time, next_turn_time};
+        d.sink->on_player_step_started();
+        return true;
+    }
+
     process_game_turn(next_turn_time);
     player_health = d.ledger->try_get_health(d.player_entity_id);
     if (player_health && !player_health->alive) return true;
@@ -1780,8 +1920,33 @@ bool SimulationDirector::finish_player_action(const ActionResult& result, float 
     return true;
 }
 
+void SimulationDirector::advance_player_step(float seconds) {
+    if (!player_step.running || seconds <= 0.0f) return;
+    const float from = player_step.time;
+    player_step.time = MIN(from + seconds, player_step.end);
+    process_game_turn(player_step.time);
+    if (!d.ledger->is_alive(d.player_entity_id)) {
+        player_step.running = false;
+        return;
+    }
+
+    const float elapsed = player_step.time - from;
+    if (player_step.time < player_step.end) {
+        d.sink->on_player_step_advanced(elapsed);
+        return;
+    }
+    player_step.running = false;
+    d.sink->on_player_action_resolved(d.player_entity_id, elapsed, player_step.end);
+}
+
+float SimulationDirector::get_player_time() const {
+    if (player_step.running) return player_step.time;
+    const Entity* player = d.ledger ? d.ledger->get_entity_pool().get_entity(d.player_entity_id) : nullptr;
+    return player ? player->next_turn_time : 0.0f;
+}
+
 float SimulationDirector::execute_player_intent(Intent intent) {
-    if (has_player_activity()) return 0.0f;
+    if (is_player_busy()) return 0.0f;
     Entity* entity = d.ledger->get_entity_pool().get_entity(d.player_entity_id);
     if (!entity) return 0.0f;
 
@@ -1855,7 +2020,7 @@ float SimulationDirector::submit_player_change_z(int delta) {
         return 0.0f;
     }
 
-    if (has_player_activity()) return 0.0f;
+    if (is_player_busy()) return 0.0f;
     Entity* entity = d.ledger->get_entity_pool().get_entity(d.player_entity_id);
     if (!entity) return 0.0f;
 
@@ -1886,6 +2051,8 @@ void SimulationDirector::notify_attack(uint32_t attacker_id, uint32_t defender_i
     const Entity* defender = d.ledger->get_entity_pool().get_entity(defender_id);
     if (!attacker || !defender || attacker->z != defender->z) return;
     set_entity_relation(defender_id, attacker_id, "hostile");
+    // Whoever the player picks a fight with is no news to them.
+    if (attacker_id == d.player_entity_id) known_threats[defender_id] = get_player_time();
 
     std::vector<uint32_t> observers;
     const int radius = d.bubble->get_active_radius();
@@ -2042,7 +2209,7 @@ float SimulationDirector::resolve_attack(
 
 bool SimulationDirector::finish_short_player_action() {
     Entity* player = d.ledger ? d.ledger->get_entity_pool().get_entity(d.player_entity_id) : nullptr;
-    if (!player || has_player_activity()) return false;
+    if (!player || is_player_busy()) return false;
     const Vector2i position(player->x, player->y);
     return finish_player_action(
         ActionResult::make_success(
@@ -2055,7 +2222,7 @@ bool SimulationDirector::finish_short_player_action() {
 }
 
 bool SimulationDirector::submit_player_drop(const String& item_id, int amount) {
-    if (!d.ledger || !d.bubble || amount <= 0 || has_player_activity()) return false;
+    if (!d.ledger || !d.bubble || amount <= 0 || is_player_busy()) return false;
     InventoryData* inventory = d.ledger->try_get_inventory(d.player_entity_id);
     Entity* player = d.ledger->get_entity_pool().get_entity(d.player_entity_id);
     IdRegistry* ids = IdRegistry::get_singleton();
@@ -2070,7 +2237,7 @@ bool SimulationDirector::submit_player_drop(const String& item_id, int amount) {
 }
 
 bool SimulationDirector::submit_player_wield(const String& item_id) {
-    if (!d.ledger || has_player_activity() ||
+    if (!d.ledger || is_player_busy() ||
         d.ledger->get_inventory_item_amount(d.player_entity_id, item_id) <= 0) return false;
     const PhysiologyData* physiology =
         d.ledger->try_get_physiology(d.player_entity_id);
@@ -2100,7 +2267,7 @@ bool SimulationDirector::submit_player_wield(const String& item_id) {
 }
 
 bool SimulationDirector::submit_player_unwield(const String& slot_name) {
-    if (!d.ledger || has_player_activity()) return false;
+    if (!d.ledger || is_player_busy()) return false;
     const PhysiologyData* physiology =
         d.ledger->try_get_physiology(d.player_entity_id);
     if (physiology && physiology->downed) {
@@ -2123,7 +2290,7 @@ bool SimulationDirector::submit_player_unwield(const String& slot_name) {
 }
 
 bool SimulationDirector::submit_player_wear(const String& item_id) {
-    if (!d.ledger || has_player_activity() ||
+    if (!d.ledger || is_player_busy() ||
         d.ledger->get_inventory_item_amount(d.player_entity_id, item_id) <= 0) return false;
     const uint32_t player = d.player_entity_id;
     const ClothingData* clothing = d.ledger->try_get_clothing(player);
@@ -2147,7 +2314,7 @@ bool SimulationDirector::submit_player_wear(const String& item_id) {
 }
 
 bool SimulationDirector::submit_player_remove_clothing(const String& item_id) {
-    if (!d.ledger || has_player_activity()) return false;
+    if (!d.ledger || is_player_busy()) return false;
     const ClothingData* clothing = d.ledger->try_get_clothing(d.player_entity_id);
     if (!clothing || !Clothing::is_equipped(*clothing, item_id)) return false;
     if (!d.ledger->add_inventory_item(d.player_entity_id, item_id, 1)) return false;

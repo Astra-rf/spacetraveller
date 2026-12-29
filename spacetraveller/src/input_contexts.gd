@@ -13,11 +13,23 @@ func process(_delta: float) -> void:
 	pass
 
 class DirectionalProcessor:
+	# Presses this soon after a halt were likely made before it was seen.
+	const HALT_MSEC := 250
+
 	var move_timer : float = 0.3
 	var hold_move_timer : float = 0.05
 	var time_since_move : float = 0.0
 	var key_held : bool = false
 	var last_input_direction : Vector2 = Vector2.ZERO
+	var _halted := false
+	var _released := false
+	var _halt_end_msec := 0
+
+	# Ignores the keys that are held now. They have to be pressed again.
+	func halt() -> void:
+		_halted = true
+		_released = false
+		_halt_end_msec = Time.get_ticks_msec() + HALT_MSEC
 
 	func get_step_vector(delta: float, is_shift_pressed: bool) -> Vector2:
 		time_since_move += delta
@@ -37,6 +49,19 @@ class DirectionalProcessor:
 		
 		var new_pressed = just_pressed_dir != Vector2.ZERO or center_just_pressed
 		var has_input = current_raw_dir != Vector2.ZERO or center_held
+
+		if _halted:
+			if new_pressed or not has_input:
+				_released = true
+			if not _released or Time.get_ticks_msec() < _halt_end_msec:
+				return Vector2.INF
+			_halted = false
+			new_pressed = has_input
+			last_input_direction = Vector2.ZERO
+			key_held = false
+			time_since_move = move_timer + delta if is_shift_pressed else 0.0
+			if has_input and current_raw_dir == Vector2.ZERO and not is_shift_pressed:
+				return Vector2.ZERO
 		
 		var effective_dir = current_raw_dir
 		
@@ -212,6 +237,14 @@ class MapContext extends InputContext:
 
 		if event.is_action_pressed("map_names"):
 			manager.map_names_toggled.emit()
+			return true
+
+		if event.is_action_pressed("zoom_in"):
+			manager.view_zoomed.emit(1)
+			return true
+
+		if event.is_action_pressed("zoom_out"):
+			manager.view_zoomed.emit(-1)
 			return true
 
 		if view_processor.handle_input(event):

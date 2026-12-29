@@ -24,11 +24,18 @@
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/variant/vector3i.hpp>
 #include <godot_cpp/classes/json.hpp>
+#include <godot_cpp/classes/os.hpp>
+#include <godot_cpp/classes/time.hpp>
+#include <godot_cpp/classes/rendering_server.hpp>
 #include <algorithm>
 #include <utility>
 #include <vector>
 
 using namespace godot;
+
+namespace {
+constexpr int PLAYER_HIT_PAUSE_MSEC = 30;
+}
 
 void GameWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_biome_noise", "noise"), &GameWorld::set_biome_noise);
@@ -194,6 +201,10 @@ void GameWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("resolve_player_activity_interruption", "resolution"), &GameWorld::resolve_player_activity_interruption);
     ClassDB::bind_method(D_METHOD("get_player_activity"), &GameWorld::get_player_activity);
     ClassDB::bind_method(D_METHOD("has_player_activity"), &GameWorld::has_player_activity);
+    ClassDB::bind_method(D_METHOD("is_player_step_running"), &GameWorld::is_player_step_running);
+    ClassDB::bind_method(D_METHOD("advance_player_step", "seconds"), &GameWorld::advance_player_step);
+    ClassDB::bind_method(D_METHOD("get_visible_threat"), &GameWorld::get_visible_threat);
+    ClassDB::bind_method(D_METHOD("notice_new_threats"), &GameWorld::notice_new_threats);
     ClassDB::bind_method(D_METHOD("restore_player_activity"), &GameWorld::restore_player_activity);
     ClassDB::bind_method(D_METHOD("submit_player_drop", "item_id", "amount"), &GameWorld::submit_player_drop);
     ClassDB::bind_method(D_METHOD("submit_player_wield", "item_id"), &GameWorld::submit_player_wield);
@@ -289,6 +300,11 @@ void GameWorld::_bind_methods() {
         PropertyInfo(Variant::INT, "entity_id"),
         PropertyInfo(Variant::FLOAT, "cost"),
         PropertyInfo(Variant::FLOAT, "next_turn_time")));
+    ADD_SIGNAL(MethodInfo("player_hit_paused",
+        PropertyInfo(Variant::INT, "usec")));
+    ADD_SIGNAL(MethodInfo("player_step_started"));
+    ADD_SIGNAL(MethodInfo("player_step_advanced",
+        PropertyInfo(Variant::FLOAT, "elapsed")));
     ADD_SIGNAL(MethodInfo("player_action_failed",
         PropertyInfo(Variant::STRING, "failure_id")));
     ADD_SIGNAL(MethodInfo("player_movement_mode_changed",
@@ -459,17 +475,22 @@ void GameWorld::update_world_view(const Vector2i& render_focus, const Vector2i& 
     update_world_view_at_z(render_focus, vision_origin, bubble.get_active_z(), process_streaming);
 }
 
+// Returns where the view is seen from.
+Vector2i GameWorld::refresh_visibility(const Vector2i& render_focus, const Vector2i& vision_origin) {
+    const bool occlusion_enabled = renderer->is_occlusion_enabled();
+    const Vector2i visibility_origin = occlusion_enabled ? vision_origin : render_focus;
+    const std::vector<uint64_t> offset_keys = occlusion_enabled
+        ? bubble.get_player_vision_area(vision_origin).offset_keys()
+        : renderer->get_render_offset_keys();
+    bubble.update_lighting(visibility_origin, offset_keys, occlusion_enabled, &entity_ledger);
+    bubble.update_visibility(visibility_origin, offset_keys, occlusion_enabled);
+    return visibility_origin;
+}
+
 void GameWorld::update_world_view_at_z(const Vector2i& render_focus, const Vector2i& vision_origin, int z, bool process_streaming) {
     bubble.set_active_z(z);
     if (renderer) {
-        const bool occlusion_enabled = renderer->is_occlusion_enabled();
-        std::vector<uint64_t> render_offset_keys = renderer->get_render_offset_keys();
-        std::vector<uint64_t> visibility_offset_keys = occlusion_enabled
-            ? bubble.get_player_vision_area(vision_origin).offset_keys()
-            : render_offset_keys;
-        const Vector2i visibility_origin = occlusion_enabled ? vision_origin : render_focus;
-        bubble.update_lighting(visibility_origin, visibility_offset_keys, occlusion_enabled, &entity_ledger);
-        bubble.update_visibility(visibility_origin, visibility_offset_keys, occlusion_enabled);
+        const Vector2i visibility_origin = refresh_visibility(render_focus, vision_origin);
         if (process_streaming) {
             sync_entity_streaming(vision_origin);
         } else {
@@ -883,17 +904,13 @@ uint32_t GameWorld::spawn_player(int x, int y, const String& race_id) {
 }
 
 uint32_t GameWorld::spawn_entity(int x, int y, const String& race_id) {
-    float spawn_time = 0.0f;
-    const Entity* player_e = entity_ledger.get_entity_pool().get_entity(player_entity_id);
-    if (player_e) spawn_time = player_e->next_turn_time;
+    const float spawn_time = sim_director.get_player_time();
     EntityFactory::SpawnOverrides overrides;
     return EntityFactory::create_npc(race_id, Vector2i(x, y), world_seed, entity_ledger, entity_tracker, bubble, turn_scheduler, overrides, spawn_time);
 }
 
 uint32_t GameWorld::spawn_entity_with_job(int x, int y, const String& race_id, const String& job_id) {
-    float spawn_time = 0.0f;
-    const Entity* player_e = entity_ledger.get_entity_pool().get_entity(player_entity_id);
-    if (player_e) spawn_time = player_e->next_turn_time;
+    const float spawn_time = sim_director.get_player_time();
     EntityFactory::SpawnOverrides overrides;
     overrides.job = job_id;
     return EntityFactory::create_npc(race_id, Vector2i(x, y), world_seed, entity_ledger, entity_tracker, bubble, turn_scheduler, overrides, spawn_time);
@@ -1474,6 +1491,22 @@ bool GameWorld::has_player_activity() const {
     return sim_director.has_player_activity();
 }
 
+bool GameWorld::is_player_step_running() const {
+    return sim_director.is_player_step_running();
+}
+
+void GameWorld::advance_player_step(float seconds) {
+    sim_director.advance_player_step(seconds);
+}
+
+Dictionary GameWorld::get_visible_threat() const {
+    return sim_director.get_visible_threat();
+}
+
+Dictionary GameWorld::notice_new_threats() {
+    return sim_director.notice_new_threats();
+}
+
 void GameWorld::restore_player_activity() {
     sim_director.restore_player_activity();
 }
@@ -1650,6 +1683,14 @@ void GameWorld::on_player_action_resolved(uint32_t entity_id, float cost, float 
     emit_signal("player_action_resolved", entity_id, cost, next_turn_time);
 }
 
+void GameWorld::on_player_step_started() {
+    emit_signal("player_step_started");
+}
+
+void GameWorld::on_player_step_advanced(float elapsed) {
+    emit_signal("player_step_advanced", elapsed);
+}
+
 void GameWorld::on_player_action_failed(const String& failure_id) {
     emit_signal("player_action_failed", failure_id);
 }
@@ -1665,6 +1706,18 @@ void GameWorld::on_combat_event(uint32_t attacker_id, uint32_t defender_id, floa
         bubble.add_overlay(pos.x, pos.y, atlas.x, atlas.y, Color(1, 1, 1, 1), 0.1f);
     }
     emit_signal("combat_event", attacker_id, defender_id, damage, result, verb, part);
+    if (damage > 0.0f && defender_id == player_entity_id) pause_on_player_hit();
+}
+
+// Time runs on within one frame, so without this a hit in the middle of an action is never drawn.
+void GameWorld::pause_on_player_hit() {
+    if (!renderer) return;
+    const uint64_t started = Time::get_singleton()->get_ticks_usec();
+    const Vector2i position = get_player_position();
+    renderer->update_visuals(position, refresh_visibility(position, position));
+    RenderingServer::get_singleton()->force_draw();
+    OS::get_singleton()->delay_msec(PLAYER_HIT_PAUSE_MSEC);
+    emit_signal("player_hit_paused", Time::get_singleton()->get_ticks_usec() - started);
 }
 
 void GameWorld::on_player_died(const String& cause) {
@@ -1704,15 +1757,14 @@ void GameWorld::on_interact_event(uint32_t entity_id, uint32_t target_id) {
 }
 
 void GameWorld::set_calendar_turn(int64_t calendar_turn) {
-    const Entity* player = entity_ledger.get_entity_pool().get_entity(player_entity_id);
-    if (player) sim_director.set_calendar_turn(calendar_turn, player->next_turn_time);
+    sim_director.set_calendar_turn(calendar_turn, sim_director.get_player_time());
 }
 
 void GameWorld::update_townsfolk(int64_t calendar_turn, bool is_day) {
     set_calendar_turn(calendar_turn);
     const Entity* player = entity_ledger.get_entity_pool().get_entity(player_entity_id);
     if (!player || player->z != 0) return;
-    travellers.update(calendar_turn, is_day, Vector2i(player->x, player->y));
+    travellers.update(calendar_turn, is_day, Vector2i(player->x, player->y), sim_director.get_player_time());
 }
 
 void GameWorld::set_screen_tiles(const Rect2i& offsets) {
@@ -1931,9 +1983,7 @@ void GameWorld::sync_entity_streaming(const Vector2i& player_pos) {
     }
 
     std::vector<uint64_t> thaw_keys = entity_archive.get_frozen_keys_in_area(active_area);
-    float player_time = 0.0f;
-    const Entity* player_e = entity_ledger.get_entity_pool().get_entity(player_entity_id);
-    if (player_e) player_time = player_e->next_turn_time;
+    const float player_time = sim_director.get_player_time();
 
     std::vector<uint32_t> thawed;
     for (uint64_t key : thaw_keys) {

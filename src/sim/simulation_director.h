@@ -6,6 +6,7 @@
 #include <godot_cpp/variant/string.hpp>
 #include <godot_cpp/variant/vector2i.hpp>
 #include <cstdint>
+#include <unordered_map>
 #include <vector>
 
 #include "sim/simulation_event_sink.h"
@@ -79,6 +80,15 @@ public:
     bool resolve_player_activity_interruption(const String& resolution);
     Dictionary get_player_activity() const;
     bool has_player_activity() const;
+    // A slow step passes in parts, so that the time it takes can be seen.
+    bool is_player_step_running() const { return player_step.running; }
+    void advance_player_step(float seconds);
+    // How far time has passed for the player.
+    float get_player_time() const;
+    // The nearest threat the player can see, or nothing.
+    Dictionary get_visible_threat() const;
+    // The nearest visible threat that is news to the player, or nothing. All of them are known from then on.
+    Dictionary notice_new_threats();
     void restore_player_activity();
 
     bool submit_player_drop(const String& item_id, int amount);
@@ -173,6 +183,13 @@ private:
     void emit_activity_checkpoint(ActivityData& activity);
     void emit_activity_interrupted(ActivityData& activity);
     void cancel_player_activity(const String& reason, bool restore_menu = true);
+    int distance_to_player(uint32_t entity_id) const;
+    bool is_visible_threat(uint32_t entity_id) const;
+    std::vector<uint32_t> find_visible_threats() const;
+    String threat_name(uint32_t entity_id) const;
+    Dictionary describe_threat(uint32_t entity_id) const;
+    bool mark_threat_seen(uint32_t entity_id, float time);
+    void notice_threat(const ActivityData& activity, uint32_t entity_id);
     void complete_player_activity();
     bool is_rested_sleep(const ActivityData& activity) const;
     struct SleepSpot {
@@ -194,7 +211,23 @@ private:
         const Dictionary& context,
         Dictionary& completion);
     bool finish_short_player_action();
+    bool is_player_busy() const { return player_step.running || has_player_activity(); }
+    struct PlayerStep {
+        bool running = false;
+        float time = 0.0f;
+        float end = 0.0f;
+    };
+    PlayerStep player_step;
     bool processing_activity_batch = false;
+    struct SeenThreat {
+        float last_seen = 0.0f;
+        bool close = false;
+    };
+    // The threats the player knows of during the current activity.
+    std::unordered_map<uint32_t, SeenThreat> seen_threats;
+    // When the player last saw each threat they were told of outside of activities.
+    std::unordered_map<uint32_t, float> known_threats;
+    bool threats_in_view = false;
     int64_t calendar_anchor_turn = 0;
     float calendar_anchor_time = 0.0f;
 

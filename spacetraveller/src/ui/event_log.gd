@@ -11,6 +11,7 @@ const CATEGORY_COLORS = {
 	"ground": "aaaaaa",
 	"metadata": "cccccc",
 	"smash": "d8a04a",
+	"threat": "ff8c42",
 	"effect": "c77dff",
 	"interact": "5bc0eb",
 	"quest": "7cff7a",

@@ -88,7 +88,13 @@ func cancel_navigation() -> void:
 	if overlays_changed:
 		World.update_world_bubble(cellPos())
 
+func stop_path() -> void:
+	PathfindingTimer.stop()
+	_clear_path()
+
 func _on_pathfinding_timer_timeout() -> void:
+	if World.is_player_step_running():
+		return
 	if current_path.is_empty():
 		PathfindingTimer.stop()
 		_clear_path()
@@ -97,6 +103,9 @@ func _on_pathfinding_timer_timeout() -> void:
 	var next_pos: Vector2i = current_path[0]
 	var displacement := Vector2(next_pos - Vector2i(cellPos()))
 	if not _submit_move(Vector2i(displacement)):
+		return
+	# An alert may have ended the path.
+	if current_path.is_empty():
 		return
 	current_path.remove_at(0)
 

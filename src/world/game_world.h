@@ -274,6 +274,10 @@ public:
     bool resolve_player_activity_interruption(const String& resolution);
     Dictionary get_player_activity() const;
     bool has_player_activity() const;
+    bool is_player_step_running() const;
+    void advance_player_step(float seconds);
+    Dictionary get_visible_threat() const;
+    Dictionary notice_new_threats();
     void restore_player_activity();
     bool submit_player_drop(const String& item_id, int amount);
     bool submit_player_wield(const String& item_id);
@@ -292,6 +296,8 @@ public:
     void on_entity_died(uint32_t entity_id, const String& cause) override;
     void on_player_turn_ready(uint32_t entity_id) override;
     void on_player_action_resolved(uint32_t entity_id, float cost, float next_turn_time) override;
+    void on_player_step_started() override;
+    void on_player_step_advanced(float elapsed) override;
     void on_player_action_failed(const String& failure_id) override;
     void on_player_movement_mode_changed(const String& mode_id, const String& reason) override;
     void on_combat_event(uint32_t attacker_id, uint32_t defender_id, float damage, const String& result, const String& verb, const String& part) override;
@@ -330,6 +336,8 @@ private:
     void reveal_map(const Vector2i& p_chunk);
     void place_by_schedule(uint32_t entity_id);
     Color debug_npc_mark(uint32_t entity_id);
+    Vector2i refresh_visibility(const Vector2i& render_focus, const Vector2i& vision_origin);
+    void pause_on_player_hit();
 };
 
 }

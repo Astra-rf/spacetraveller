@@ -248,6 +248,17 @@ bool choose_local_alternative(
 
 }
 
+bool NpcTurnProcessor::is_threat_to(uint32_t entity_id, uint32_t target_id, const EntityLedger& ledger) {
+    if (entity_id == target_id || !ledger.is_alive(entity_id) || !ledger.is_alive(target_id)) return false;
+    const AIData* ai = ledger.try_get_ai(entity_id);
+    if (!ai) return false;
+    const PhysiologyData* physiology = ledger.try_get_physiology(entity_id);
+    if (physiology && physiology->downed) return false;
+    if (ai->state == AIState::COMBAT && ai->target_entity_id == target_id) return true;
+    return ai->reaction_policy != ReactionPolicy::TIMID
+        && target_is_eligible(entity_id, target_id, *ai, ledger);
+}
+
 void NpcTurnProcessor::run_turn(
     uint32_t entity_id,
     EntityPool& pool,

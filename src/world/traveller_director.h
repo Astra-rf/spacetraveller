@@ -82,6 +82,7 @@ class TravellerDirector {
     std::vector<Group> groups;
     std::unordered_map<uint32_t, Traveller> travellers;
     uint64_t spawn_serial = 0;
+    float player_time = 0.0f;
     Rect2i screen;
 
     String visitor_group;
@@ -120,7 +121,7 @@ public:
     void clear();
     void set_screen(const Rect2i& p_screen) { screen = p_screen; }
     bool hidden(const Vector3i& p_position) const;
-    void update(int64_t p_calendar_turn, bool p_is_day, const Vector2i& p_player_position);
+    void update(int64_t p_calendar_turn, bool p_is_day, const Vector2i& p_player_position, float p_player_time);
 
     Traveller* get(uint32_t p_entity_id);
     void finish_visit(uint32_t p_entity_id);

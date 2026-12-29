@@ -14,4 +14,5 @@ func _get_display_data() -> Array:
 func _on_item_activated() -> void:
 	if selected_index < 0 or selected_index >= _items_cache.size():
 		return
-	Player.World.start_player_wait(float(_items_cache[selected_index].turns))
+	var seconds := float(_items_cache[selected_index].turns)
+	Player.World.start_unless_threatened("Wait anyway?", Player.World.start_player_wait.bind(seconds))

@@ -2,7 +2,15 @@ extends GameWorld
 
 const ACTIVITY_INFO_OWNER := "activity"
 const ACTIVITY_VIEW_REFRESH_TURNS := 5 * 60
+# Real time that a slow step takes for each game second, drawing included.
+const STEP_SECOND_USEC := 20000
+const STEP_MAX_SECONDS_PER_FRAME := 5
+# Whoever moves is redrawn at once. Light and sight take longer to work out.
+const STEP_VIEW_REFRESH_SECONDS := 10.0
 const ACTIVITY_VERBS := {"wait": "waiting", "try_sleep": "trying to fall asleep", "crafting": "crafting"}
+
+# Clockwise from east, as angles run on screen.
+const DIRECTION_NAMES: Array[String] = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"]
 
 @export var Player :PlayerController
 @export var ActivityConfirmation :ConfirmationPopup
@@ -13,6 +21,11 @@ signal generated(regionChunks)
 var seed_ :int = randi()
 var _activity_view_turn := 0
 var _activity_started_msec := 0
+var _step_shown_usec := 0
+var _step_view_seconds := 0.0
+var _alerted := false
+var _was_hurt := false
+var _has_attacked := false
 
 func _ready() -> void:
 	setup_renderer()
@@ -24,6 +37,12 @@ func _ready() -> void:
 	InputManager.activity_cancel_requested.connect(_on_activity_cancel_requested)
 	InputManager.sleep_requested.connect(_on_sleep_requested)
 	player_action_resolved.connect(_on_player_action_resolved)
+	player_hit_paused.connect(_on_player_hit_paused)
+	player_step_started.connect(_on_player_step_started)
+	player_step_advanced.connect(_on_player_step_advanced)
+	entity_moved.connect(_on_entity_moved)
+	combat_event.connect(_on_combat_event)
+	InputManager.debug_toggled.connect(_on_debug_toggled)
 	player_action_failed.connect(_on_player_action_failed)
 	player_activity_started.connect(_on_player_activity_started)
 	player_activity_checkpoint.connect(_on_player_activity_checkpoint)
@@ -41,14 +60,88 @@ func _update_tilesheet() -> void:
 	get_renderer().tilesheet = Tilesets.texture
 
 func _process(_delta: float) -> void:
+	if is_player_step_running():
+		_run_player_step()
+		return
 	if InputManager.current_mode == InputManager.InputMode.ACTIVITY and has_player_activity():
 		var activity := get_player_activity()
 		if str(activity.get("state", "")) == "running":
 			process_player_activity_batch()
 
+func _on_player_step_started() -> void:
+	_step_shown_usec = Time.get_ticks_usec()
+	_step_view_seconds = 0.0
+	if InputManager.current_mode == InputManager.InputMode.EXPLORATION:
+		InputManager.push_mode(InputManager.InputMode.ACTIVITY)
+	update_world_bubble(get_player_position())
+	_notice_threats()
+
+# Passes the game seconds that are due by now.
+func _run_player_step() -> void:
+	var due := (Time.get_ticks_usec() - _step_shown_usec) / STEP_SECOND_USEC
+	if due > STEP_MAX_SECONDS_PER_FRAME:
+		_step_shown_usec += (due - STEP_MAX_SECONDS_PER_FRAME) * STEP_SECOND_USEC
+		due = STEP_MAX_SECONDS_PER_FRAME
+	for i in due:
+		_step_shown_usec += STEP_SECOND_USEC
+		advance_player_step(1.0)
+		if not is_player_step_running():
+			return
+
+# The pause on a hit comes on top of the time a step takes.
+func _on_player_hit_paused(usec: int) -> void:
+	_step_shown_usec += usec
+
+func _on_player_step_advanced(seconds: float) -> void:
+	TimeManager.advance_time(seconds)
+	_step_view_seconds += seconds
+	if _step_view_seconds >= STEP_VIEW_REFRESH_SECONDS:
+		_step_view_seconds = 0.0
+		update_world_bubble(get_player_position())
+	_notice_threats()
+
+func _on_entity_moved(_entity_id: int, new_pos: Vector2i, _new_chunk: Vector2i) -> void:
+	if is_player_step_running():
+		get_renderer().update_area(Rect2i(new_pos, Vector2i.ONE))
+
 func _on_player_action_resolved(_entity_id: int, cost: float, _next_turn_time: float) -> void:
 	TimeManager.advance_time(cost)
 	update_world_bubble(get_player_position())
+	if InputManager.current_mode == InputManager.InputMode.ACTIVITY and not has_player_activity():
+		InputManager.pop_mode()
+	_notice_threats()
+	# A hit in a fight the player is taking part in is no surprise.
+	if _was_hurt and not _has_attacked and not InputManager.debug_mode_enabled:
+		_alerted = _alerted or not _is_rushing() or get_visible_threat().is_empty()
+	_stop_if_alerted()
+
+func _on_combat_event(attacker_id: int, defender_id: int, damage: float, _result: String, _verb: String, _part: String) -> void:
+	_has_attacked = _has_attacked or attacker_id == 0
+	_was_hurt = _was_hurt or (defender_id == 0 and damage > 0.0)
+
+# Threats in view when debugging ends are no news. The view is updated first.
+func _on_debug_toggled(enabled: bool) -> void:
+	if not enabled:
+		notice_new_threats.call_deferred()
+
+func _notice_threats() -> void:
+	var threat := notice_new_threats()
+	if threat.is_empty():
+		return
+	EventBus.post("threat", _threat_text(threat, true), threat)
+	_alerted = _alerted or bool(threat["first"]) or not _is_rushing()
+
+# Moving with shift stops for the first threat in view, but not for more of them.
+func _is_rushing() -> bool:
+	return InputManager.is_shift_pressed and Player.current_path.is_empty()
+
+func _stop_if_alerted() -> void:
+	if _alerted:
+		InputManager.halt_movement()
+		Player.stop_path()
+	_alerted = false
+	_was_hurt = false
+	_has_attacked = false
 
 func _on_player_action_failed(failure_id: String) -> void:
 	if failure_id == "no_locomotion":
@@ -101,6 +194,8 @@ func _on_player_activity_interrupted(activity: Dictionary) -> void:
 		_show_trouble_sleeping(activity)
 	elif interruption_id == "manual_cancel":
 		_show_cancel_interruption(activity)
+	elif interruption_id == "hostile_spotted":
+		_show_threat_interruption(activity)
 	elif _is_sleep(activity):
 		resolve_player_activity_interruption("stop")
 	elif interruption_id == "attacked":
@@ -194,6 +289,8 @@ func _activity_information_text(activity: Dictionary) -> String:
 func _finish_activity_ui(activity: Dictionary) -> void:
 	if InputManager.current_mode == InputManager.InputMode.ACTIVITY:
 		InputManager.pop_mode()
+	_notice_threats()
+	_stop_if_alerted()
 	var return_menu := str(activity.get("return_menu", ""))
 	if bool(activity.get("restore_menu", true)) and not return_menu.is_empty():
 		var params := {"tab": str(activity.get("return_tab", "crafting"))}
@@ -222,12 +319,34 @@ func _post_lying_down(activity: Dictionary) -> void:
 	EventBus.post("sleep", "You lie down preparing to fall asleep.", activity)
 
 func _on_sleep_requested() -> void:
-	ActivityConfirmation.show_confirm("Are you sure you want to go to sleep?", [
+	if not _ask_if_threatened("Go to sleep anyway?", start_player_sleep):
+		_confirm_start("Are you sure you want to go to sleep?", start_player_sleep)
+
+# Starts something that takes a while, but asks first if a threat is in view.
+func start_unless_threatened(question: String, start: Callable) -> void:
+	if not _ask_if_threatened(question, start):
+		start.call()
+
+func _ask_if_threatened(question: String, start: Callable) -> bool:
+	if InputManager.debug_mode_enabled:
+		return false
+	var threat := get_visible_threat()
+	if threat.is_empty():
+		return false
+	EventBus.post("threat", _threat_text(threat, true), threat)
+	_confirm_start("%s %s" % [_threat_text(threat), question], start)
+	return true
+
+func _confirm_start(question: String, start: Callable) -> void:
+	ActivityConfirmation.show_confirm(question, [
 		{"label": "No"},
-		{"label": "Yes", "callback": start_player_sleep},
+		{"label": "Yes", "callback": start},
 	])
 
 func _on_activity_cancel_requested() -> void:
+	if is_player_step_running():
+		Player.cancel_navigation()
+		return
 	if has_player_activity() and not _is_asleep(get_player_activity()):
 		request_player_activity_cancel()
 
@@ -272,6 +391,33 @@ func _show_attack_interruption(activity: Dictionary) -> void:
 			{"label": "Continue and ignore attacks", "callback": resolve_player_activity_interruption.bind("ignore")},
 		]
 	)
+
+func _show_threat_interruption(activity: Dictionary) -> void:
+	var threat: Dictionary = activity.get("threat", {})
+	var text := _interruption_prompt(activity) if threat.is_empty() else _threat_text(threat)
+	EventBus.post("threat", text if threat.is_empty() else _threat_text(threat, true), activity)
+	ActivityConfirmation.show_confirm(
+		"%s Keep %s?" % [text, ACTIVITY_VERBS.get(str(activity.get("type", "")), "going")],
+		[
+			{"label": "No", "callback": resolve_player_activity_interruption.bind("stop")},
+			{"label": "Yes", "callback": resolve_player_activity_interruption.bind("continue")},
+			{"label": "Yes, and ignore hostiles", "callback": resolve_player_activity_interruption.bind("ignore")},
+		]
+	)
+
+func _threat_text(threat: Dictionary, with_place: bool = false) -> String:
+	var text := "%s %s" % [threat["name"], "is close" if bool(threat["close"]) else "spotted"]
+	if with_place:
+		var distance := int(threat["distance"])
+		text += ", %d %s to the %s" % [distance, "tile" if distance == 1 else "tiles", _direction_name(threat["offset"])]
+	text += "."
+	var visible_count := int(threat["visible_count"])
+	if visible_count > 1:
+		text += " %d threats in view." % visible_count
+	return text
+
+func _direction_name(offset: Vector2i) -> String:
+	return DIRECTION_NAMES[posmod(roundi(Vector2(offset).angle() / (PI / 4.0)), DIRECTION_NAMES.size())]
 
 func _show_generic_interruption(activity: Dictionary) -> void:
 	if not ActivityConfirmation:

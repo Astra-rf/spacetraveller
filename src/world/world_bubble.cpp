@@ -863,6 +863,11 @@ bool WorldBubble::reveals_dynamics_at(const Vector2i& p_viewer, int x, int y, Li
         || player_minimum_light_contains_offset(x - p_viewer.x, y - p_viewer.y, player_minimum_light_radius);
 }
 
+bool WorldBubble::shows_entity_at(const Vector2i& p_viewer, int x, int y) {
+    return is_cell_visible(x, y)
+        && reveals_dynamics_at(p_viewer, x, y, get_apparent_light_level(p_viewer, x, y, active_z));
+}
+
 LightLevel WorldBubble::get_natural_light_level(int x, int y, int z) const {
     return light_level_from_strength(get_natural_light_strength(x, y, z));
 }

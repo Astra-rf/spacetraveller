@@ -258,8 +258,6 @@ uint32_t TravellerDirector::create(
     uint64_t p_salt,
     Rng::Seeded& r_rng
 ) {
-    const Entity* player = ledger->get_entity_pool().get_entity(EntityPool::PLAYER_ID);
-    if (!player) return EntityPool::INVALID_ID;
     EntityFactory::SpawnOverrides overrides;
     overrides.job = p_entry.job;
     overrides.person_class = p_entry.person_class;
@@ -272,7 +270,7 @@ uint32_t TravellerDirector::create(
     overrides.identity_salt = p_salt;
     const uint32_t id = EntityFactory::create_npc(
         p_entry.entity, Vector2i(p_position.x, p_position.y), *world_seed, *ledger, *tracker, *bubble, *scheduler,
-        overrides, player->next_turn_time + 0.1f + r_rng.unit() * 0.8f);
+        overrides, player_time + 0.1f + r_rng.unit() * 0.8f);
     if (id != EntityPool::INVALID_ID) ledger->mark_ambient(id);
     return id;
 }
@@ -451,7 +449,8 @@ void TravellerDirector::walk_in_visitor(
     travellers[id] = visitor;
 }
 
-void TravellerDirector::update(int64_t p_calendar_turn, bool p_is_day, const Vector2i& p_player_position) {
+void TravellerDirector::update(int64_t p_calendar_turn, bool p_is_day, const Vector2i& p_player_position, float p_player_time) {
+    player_time = p_player_time;
     if (!enabled || !ledger || !bubble) return;
     for (auto it = travellers.begin(); it != travellers.end();) {
         if (ledger->is_alive(it->first) && ledger->is_ambient(it->first)) ++it;

@@ -122,7 +122,7 @@ func _on_item_activated() -> void:
 	var status: Dictionary = _GameWorld.get_player_crafting_status(recipe_id, crafting_context)
 	if not bool(status.get("craftable", false)):
 		return
-	_craft_recipe(recipe_id)
+	_GameWorld.start_unless_threatened("Start crafting anyway?", _craft_recipe.bind(recipe_id))
 
 func _craft_recipe(recipe_id: String) -> void:
 	if not _GameWorld.start_player_crafting(recipe_id, crafting_context):

@@ -44,6 +44,12 @@
   "bandit": {
     "display_name": "Bandit",
     "class": "outlaw",
+    "weapons": [
+      { "pick": "wooden_club", "weight": 4 },
+      { "pick": "iron_dagger", "weight": 3 },
+      { "pick": "wooden_spear", "weight": 3 },
+      { "pick": "short_sword", "weight": 1 }
+    ],
     "dialogues": [],
     "reaction_policy": "aggressive",
     "default_ai_state": "idle",

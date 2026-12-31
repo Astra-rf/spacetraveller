@@ -77,10 +77,6 @@ void Effects::stop_bleed(EffectsData& data, int part) {
         data.effects.end());
 }
 
-float Effects::bleeding_pain_floor(const EffectsData& data) {
-    return CombatMath::bleeding_pain_floor(total_bleed(data));
-}
-
 float Effects::bleed_blood_loss(
     const EffectsData& data,
     float elapsed

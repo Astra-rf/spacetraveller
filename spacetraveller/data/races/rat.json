@@ -2,7 +2,7 @@
   "id": "rat",
   "name": "Rat",
   "speed": 1.5,
-  "base_damage": 3,
+  "base_damage": 2.0,
   "base_stamina": 40,
   "anatomy_scale": 0.275,
   "corpse_item": "corpse_rat",

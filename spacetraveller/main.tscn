@@ -113,7 +113,7 @@ current_tab = 0
 clip_tabs = false
 tab_focus_mode = 0
 
-[node name="Inventory" type="MarginContainer" parent="Canvas/Window/InventoryUI/TabContainer" node_paths=PackedStringArray("_GameWorld", "weightLabel", "TendButton", "stripContainer", "titleLabel", "descriptionLabel", "detailsContainer")]
+[node name="Inventory" type="MarginContainer" parent="Canvas/Window/InventoryUI/TabContainer" node_paths=PackedStringArray("_GameWorld", "weightLabel", "stripContainer", "titleLabel", "descriptionLabel", "detailsContainer")]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
@@ -122,7 +122,6 @@ theme_override_constants/margin_bottom = 16
 script = ExtResource("12_invt")
 _GameWorld = NodePath("../../../../../GameWorld")
 weightLabel = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/WeightLabel")
-TendButton = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/TendButton")
 stripContainer = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ItemList/StripContainer")
 titleLabel = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/Title")
 descriptionLabel = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/Description")
@@ -189,31 +188,20 @@ theme_override_constants/separation = 18
 [node name="Title" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 theme_type_variation = &"HeadingLabel"
-text = "9mm Handgun"
 
 [node name="Description" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "A semi-automatic pistol. Dirty but functional."
 autowrap_mode = 2
 
 [node name="ModifiersContainer" type="VBoxContainer" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
-
-[node name="Modifiers" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/ModifiersContainer"]
-layout_mode = 2
-text = "Modifiers:"
 
 [node name="WeightLabel" type="RichTextLabel" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
 layout_mode = 2
 bbcode_enabled = true
 text = "Weight:"
 fit_content = true
-
-[node name="TendButton" type="Button" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
-visible = false
-layout_mode = 2
-text = "Tend Wounds"
 
 [node name="Crafting" type="MarginContainer" parent="Canvas/Window/InventoryUI/TabContainer" node_paths=PackedStringArray("_GameWorld", "CraftButton", "InsufficientLabel", "stripContainer", "titleLabel", "descriptionLabel", "detailsContainer")]
 visible = false
@@ -291,25 +279,19 @@ theme_override_constants/separation = 18
 [node name="Title" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 theme_type_variation = &"HeadingLabel"
-text = "Bandage"
 
 [node name="Description" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "Requires Cloth"
 autowrap_mode = 2
 
 [node name="ModifiersContainer" type="VBoxContainer" parent="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="Modifiers" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/ModifiersContainer"]
-layout_mode = 2
-text = "Recipe:"
-
 [node name="InsufficientLabel" type="Label" parent="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Insufficient Materials"
+text = "Missing crafting requirements"
 
 [node name="CraftButton" type="Button" parent="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
 visible = false
@@ -1105,7 +1087,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="ScreenUI" type="TabContainer" parent="Canvas/ScreenUI/RightPanel" node_paths=PackedStringArray("_GameWorld", "DayLabel", "TimeLabel", "SunLabel", "StaminaValue", "StaminaBar", "TirednessValue", "ConsciousnessValue", "ConsciousnessBar", "PainValue", "PainBar", "BloodValue", "BloodBar", "BodyFigure", "LookController")]
+[node name="ScreenUI" type="TabContainer" parent="Canvas/ScreenUI/RightPanel" node_paths=PackedStringArray("_GameWorld", "DayLabel", "TimeLabel", "SunLabel", "StaminaValue", "StaminaBar", "TirednessValue", "ConsciousnessValue", "ConsciousnessBar", "BloodValue", "BloodBar", "PainValue", "BodyFigure", "LookController")]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.0
@@ -1123,10 +1105,9 @@ StaminaBar = NodePath("Vitals/VBoxContainer/StaminaResource/StaminaBar")
 TirednessValue = NodePath("Vitals/VBoxContainer/TirednessResource/TirednessValue")
 ConsciousnessValue = NodePath("Vitals/VBoxContainer/ConsciousnessResource/ConsciousnessValue")
 ConsciousnessBar = NodePath("Vitals/VBoxContainer/ConsciousnessResource/ConsciousnessBar")
-PainValue = NodePath("Vitals/VBoxContainer/Body/Bars/PainPart/Label")
-PainBar = NodePath("Vitals/VBoxContainer/Body/Bars/PainPart/Bar")
 BloodValue = NodePath("Vitals/VBoxContainer/Body/Bars/BloodPart/Label")
 BloodBar = NodePath("Vitals/VBoxContainer/Body/Bars/BloodPart/Bar")
+PainValue = NodePath("Vitals/VBoxContainer/Body/Bars/PainPart/Value")
 BodyFigure = NodePath("Vitals/VBoxContainer/Body/Figure")
 LookController = NodePath("../../../..")
 
@@ -1275,23 +1256,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="PainPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars"]
-custom_minimum_size = Vector2(88, 0)
-layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars/PainPart"]
-layout_mode = 2
-theme_type_variation = &"SoftLabel"
-theme_override_font_sizes/font_size = 10
-text = "Pain --"
-
-[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars/PainPart"]
-custom_minimum_size = Vector2(88, 10)
-layout_mode = 2
-mouse_filter = 2
-show_percentage = false
-
 [node name="BloodPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
@@ -1309,6 +1273,22 @@ layout_mode = 2
 mouse_filter = 2
 value = 100.0
 show_percentage = false
+
+[node name="PainPart" type="HBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars/PainPart"]
+layout_mode = 2
+theme_type_variation = &"SoftLabel"
+theme_override_font_sizes/font_size = 10
+text = "Pain:"
+
+[node name="Value" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars/PainPart"]
+layout_mode = 2
+theme_type_variation = &"SoftLabel"
+theme_override_font_sizes/font_size = 10
+text = "--"
 
 [node name="Look" type="MarginContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI"]
 visible = false
@@ -1571,5 +1551,4 @@ text = "Play Again?"
 
 [connection signal="generated" from="GameWorld" to="Canvas/Window/MapUI/Map" method="_on_world_generated"]
 [connection signal="timeout" from="Player/PathfindingTimer" to="Player" method="_on_pathfinding_timer_timeout"]
-[connection signal="pressed" from="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/TendButton" to="Canvas/Window/InventoryUI/TabContainer/Inventory" method="_on_tend_button_pressed"]
 [connection signal="pressed" from="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/CraftButton" to="Canvas/Window/InventoryUI/TabContainer/Crafting" method="_on_craft_button_pressed"]

@@ -2,7 +2,7 @@
   "id": "pale_spider",
   "name": "Pale Spider",
   "speed": 1.2,
-  "base_damage": 6,
+  "base_damage": 3.5,
   "base_stamina": 60,
   "anatomy_scale": 0.4,
   "corpse_item": "corpse_pale_spider",

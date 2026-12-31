@@ -14,13 +14,25 @@ const MAIN_PARTS := {"head": "head", "neck": "neck", "torso": "torso", "arm": "a
 const SMALL_PARTS: Array[String] = ["finger", "toe", "eye", "nose", "mouth", "ear"]
 
 const Figure := preload("res://src/ui/character_figure.gd")
-enum State {HEALTHY, HURT, BADLY_HURT, LOST}
-const COLORS: Array[Color] = [Color("e3eae8"), Color("de8c34"), Figure.COLOR_BADLY_HURT, Figure.COLOR_LOST]
+const COLOR_HEALTHY := Color("e3eae8")
+const COLOR_LIGHTLY_HURT := Color("ecd27a")
+const COLOR_HURT := Color("de8c34")
+# However bad a small part is, what it belongs to gets no worse than this.
+const SMALL_PART_LOWEST := 0.5
 
-var _states := {}
+# The worst health shown on each region. Below 0 is lost.
+var _health := {}
+
+# From white over yellow and orange to red.
+static func health_color(health: float) -> Color:
+	if health >= 0.75:
+		return COLOR_LIGHTLY_HURT.lerp(COLOR_HEALTHY, (health - 0.75) / 0.25)
+	if health >= 0.5:
+		return COLOR_HURT.lerp(COLOR_LIGHTLY_HURT, (health - 0.5) / 0.25)
+	return Figure.COLOR_BADLY_HURT.lerp(COLOR_HURT, clampf((health - 0.1) / 0.4, 0.0, 1.0))
 
 func show_parts(parts: Array) -> void:
-	_states.clear()
+	_health.clear()
 	var regions: Array[String] = []
 	var missing: Array[bool] = []
 	var counts := {}
@@ -40,16 +52,10 @@ func show_parts(parts: Array) -> void:
 
 		var integrity := float(part["integrity"])
 		missing.append(integrity <= 0.0 or (parent >= 0 and missing[parent]))
-		var state := State.HEALTHY
-		if missing[-1]:
-			state = State.LOST
-		elif integrity < Figure.BADLY_HURT:
-			state = State.BADLY_HURT
-		elif integrity < 0.999:
-			state = State.HURT
+		var health := -1.0 if missing[-1] else integrity
 		if type in SMALL_PARTS:
-			state = mini(state, State.HURT)
-		_states[region] = maxi(_states.get(region, State.HEALTHY), state)
+			health = maxf(health, SMALL_PART_LOWEST)
+		_health[region] = minf(_health.get(region, 1.0), health)
 	queue_redraw()
 
 func _draw() -> void:
@@ -59,5 +65,7 @@ func _draw() -> void:
 	var place := Rect2(((size - drawn) / 2.0).floor(), drawn)
 	texture_filter = TEXTURE_FILTER_NEAREST
 	for i in REGIONS.size():
-		if _states.has(REGIONS[i]):
-			draw_texture_rect_region(SHEET, place, Rect2(Vector2(cell.x * i, 0.0), cell), COLORS[_states[REGIONS[i]]])
+		if _health.has(REGIONS[i]):
+			var health: float = _health[REGIONS[i]]
+			var color := Figure.COLOR_LOST if health < 0.0 else health_color(health)
+			draw_texture_rect_region(SHEET, place, Rect2(Vector2(cell.x * i, 0.0), cell), color)

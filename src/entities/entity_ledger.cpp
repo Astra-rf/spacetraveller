@@ -34,7 +34,7 @@ uint32_t EntityLedger::spawn_entity(const Vector2i& pos, int z, uint16_t atlas_x
 
     Equipment::init(equipment_data[id]);
     combat_state_data[id] = CombatStateData();
-    Physiology::init(physiology_data[id]);
+    physiology_data[id] = PhysiologyData();
     SocialMemory::init(social_data[id]);
     allegiance_data[id] = AllegianceData();
     return id;
@@ -57,7 +57,7 @@ uint32_t EntityLedger::spawn_player(const Vector2i& pos, uint16_t atlas_x, uint1
     tiredness_data[id] = TirednessData();
     Equipment::init(equipment_data[id]);
     combat_state_data[id] = CombatStateData();
-    Physiology::init(physiology_data[id]);
+    physiology_data[id] = PhysiologyData();
     AllegianceData allegiance;
     allegiance.faction_id = "player";
     allegiance_data[id] = allegiance;
@@ -767,26 +767,14 @@ uint32_t EntityLedger::deserialize_entity(const Dictionary& data) {
     PhysiologyData physiology;
     if (data.has("physiology")) {
         Physiology::deserialize(physiology, data["physiology"]);
-    } else {
-        Physiology::init(physiology);
     }
-    const auto effects_it = effects_data.find(id);
-    const float total_bleed = effects_it != effects_data.end()
-        ? Effects::total_bleed(effects_it->second)
-        : 0.0f;
-    const float pain_floor = anatomy_it != anatomy_data.end()
-        ? Anatomy::get_wound_pain_floor(
-            anatomy_it->second,
-            total_bleed)
-        : CombatMath::bleeding_pain_floor(total_bleed);
-    const PhysiologyUpdate physiology_update = Physiology::reconcile(
-        physiology,
-        Health::get_blood_percent(health_data[id]),
-        pain_floor);
+    if (AnatomyData* anatomy = try_get_anatomy(id)) {
+        Physiology::update(
+            physiology,
+            *anatomy,
+            Health::get_blood_percent(health_data[id]));
+    }
     physiology_data[id] = physiology;
-    if (physiology_update.reached_zero) {
-        Health::kill(health_data[id]);
-    }
 
     if (data.has("locomotion")) {
         Locomotion::deserialize(locomotion_data[id], data["locomotion"]);

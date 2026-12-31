@@ -47,6 +47,7 @@ struct JobInfo {
     std::vector<ScheduleWindow> schedule;
     String person_class; // Empty for the usual one of the race
     Variant outfits; // As in PersonClassInfo, worn instead of those of the class. Null if the job has none
+    Array weapons; // Choices of the weapon in hand. Empty for bare hands
 
     int schedule_window_at(int64_t p_calendar_turn, const Vector2i& p_home) const;
 };

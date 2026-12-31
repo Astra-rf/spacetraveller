@@ -72,12 +72,7 @@ func _build_summary(status: Dictionary) -> void:
 		downed.text = "DOWNED"
 		downed.add_theme_color_override("font_color", COLOR_DANGER)
 		physiology_row.add_child(downed)
-	physiology_row.tooltip_text = "Consciousness ceiling: %d%%\nUntreated pain floor: %d%%\nPain accuracy: %+.0f points\nConsciousness accuracy: %+.0f points" % [
-		roundi(float(status.get("consciousness_ceiling", 1.0)) * 100.0),
-		roundi(float(status.get("pain_floor", 0.0)) * 100.0),
-		float(status.get("pain_accuracy_modifier", 0.0)) * 100.0,
-		float(status.get("consciousness_accuracy_modifier", 0.0)) * 100.0,
-	]
+	physiology_row.tooltip_text = "Consciousness accuracy: %+.0f points" % (float(status.get("consciousness_accuracy_modifier", 0.0)) * 100.0)
 	var stage := str(status.get("tiredness_stage", ""))
 	if not stage.is_empty():
 		_add_summary_gap(physiology_row)
@@ -257,7 +252,7 @@ func _bleeding(part: Dictionary) -> float:
 # The part with its health on the left, and right next to it what is wrong with it.
 func _injury_row(part: Dictionary) -> Control:
 	var integrity := clampf(float(part["integrity"]), 0.0, 1.0)
-	var color := _percentage_color(integrity)
+	var color := BodyFigure.health_color(integrity)
 	var panel := PanelContainer.new()
 	panel.tooltip_text = _part_tooltip(part)
 	var row := HBoxContainer.new()

@@ -6,22 +6,9 @@ extends BaseListTab
 var filter_pos: Vector2i = Vector2i(-1, -1)
 var use_filter: bool = false
 
-func refresh_view() -> void:
-	super.refresh_view()
-
 func _on_refresh() -> void:
 	if itemDetailsLabel:
 		itemDetailsLabel.visible = !_items_cache.is_empty()
-
-func _item_label(item_id: String) -> String:
-	var item_name := String(ItemDb.get_item_name(item_id))
-	return item_name if not item_name.is_empty() else item_id
-
-func _format_item_amount(item_id: String, amount: int) -> String:
-	var label = _item_label(item_id)
-	if amount <= 1:
-		return label
-	return "%s x%d" % [label, amount]
 
 func set_params(params: Dictionary) -> void:
 	if params.has("filter_pos"):

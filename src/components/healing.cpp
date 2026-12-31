@@ -9,12 +9,11 @@ using namespace godot;
 
 namespace {
 
-float untended_severity(const BodyPart& part) {
-    float total = 0.0f;
-    for (const Wound& wound : part.wounds) {
-        if (!wound.is_tended()) total += wound.severity;
-    }
-    return total;
+bool tend_wound(Wound& wound, float quality) {
+    if (wound.is_tended()) return false;
+    wound.tend_quality = quality;
+    wound.pain *= HealingTuning::TENDED_PAIN;
+    return true;
 }
 
 }
@@ -69,34 +68,51 @@ void Healing::recover(
     Anatomy::close_healed_wounds(anatomy, healed_parts);
 }
 
-bool Healing::needs_tending(const AnatomyData& anatomy, const EffectsData* effects, int part) {
-    if (part < 0 || part >= static_cast<int>(anatomy.parts.size())) return false;
-    return untended_severity(anatomy.parts[part]) > 0.0f || (effects && Effects::part_bleed(*effects, part) > 0.0f);
-}
-
-std::vector<int> Healing::find_parts_to_tend(const AnatomyData& anatomy, const EffectsData* effects) {
+std::vector<int> Healing::find_areas_to_tend(const AnatomyData& anatomy, const EffectsData* effects) {
     struct Candidate {
-        int part;
+        int area;
         float bleed;
         float severity;
     };
     std::vector<Candidate> candidates;
     for (int i = 0; i < static_cast<int>(anatomy.parts.size()); ++i) {
-        if (!needs_tending(anatomy, effects, i)) continue;
-        candidates.push_back({ i, effects ? Effects::part_bleed(*effects, i) : 0.0f, untended_severity(anatomy.parts[i]) });
+        const float bleed = effects ? Effects::part_bleed(*effects, i) : 0.0f;
+        float severity = 0.0f;
+        for (const Wound& wound : anatomy.parts[i].wounds) {
+            if (!wound.is_tended()) severity += wound.severity;
+        }
+        if (bleed <= 0.0f && severity <= 0.0f) continue;
+        const int area = Anatomy::get_care_area(anatomy, i);
+        auto known = std::find_if(candidates.begin(), candidates.end(), [area](const Candidate& c) { return c.area == area; });
+        if (known == candidates.end()) known = candidates.insert(known, { area, 0.0f, 0.0f });
+        known->bleed += bleed;
+        known->severity += severity;
     }
     std::stable_sort(candidates.begin(), candidates.end(), [](const Candidate& a, const Candidate& b) {
         return a.bleed != b.bleed ? a.bleed > b.bleed : a.severity > b.severity;
     });
-    std::vector<int> parts;
-    for (const Candidate& candidate : candidates) parts.push_back(candidate.part);
-    return parts;
+    std::vector<int> areas;
+    for (const Candidate& candidate : candidates) areas.push_back(candidate.area);
+    return areas;
 }
 
-void Healing::tend(AnatomyData& anatomy, EffectsData* effects, int part, float quality) {
-    if (part < 0 || part >= static_cast<int>(anatomy.parts.size())) return;
-    for (Wound& wound : anatomy.parts[part].wounds) {
-        if (!wound.is_tended()) wound.tend_quality = std::clamp(quality, 0.0f, 1.0f);
+bool Healing::tend(AnatomyData& anatomy, EffectsData* effects, int area, float quality) {
+    quality = std::clamp(quality, 0.0f, 1.0f);
+    bool treated = false;
+    std::vector<BodyPart*> parts;
+    for (int i = 0; i < static_cast<int>(anatomy.parts.size()); ++i) {
+        if (Anatomy::get_care_area(anatomy, i) != area) continue;
+        parts.push_back(&anatomy.parts[i]);
+        for (Wound& wound : anatomy.parts[i].wounds) {
+            if (tend_wound(wound, quality)) treated = true;
+        }
+        if (effects && Effects::part_bleed(*effects, i) > 0.0f) {
+            Effects::stop_bleed(*effects, i);
+            treated = true;
+        }
     }
-    if (effects) Effects::stop_bleed(*effects, part);
+    if (treated) {
+        for (BodyPart* part : parts) tend_wound(part->stump, quality);
+    }
+    return treated;
 }

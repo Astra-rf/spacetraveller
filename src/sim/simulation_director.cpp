@@ -278,8 +278,6 @@ Array SimulationDirector::get_player_attack_options(uint32_t target_id) {
         d.ledger->try_get_physiology(d.player_entity_id);
     PhysiologyData* defender_physiology =
         d.ledger->try_get_physiology(target_id);
-    const EffectsData* defender_effects =
-        d.ledger->try_get_effects(target_id);
     if (!attacker_anatomy || !defender_anatomy || !defender_health ||
         !attacker_equipment || !attacker_stamina || !defender_health->alive) {
         return result;
@@ -311,8 +309,6 @@ Array SimulationDirector::get_player_attack_options(uint32_t target_id) {
         0.0f,
         attacker_physiology,
         defender_physiology,
-        defender_effects,
-        entity_effective_pain(d.player_entity_id),
         d.ledger->try_get_tiredness(d.player_entity_id)
     };
     return CombatResolver::get_attack_options(ctx);
@@ -424,8 +420,6 @@ CombatOutcome SimulationDirector::resolve_entity_attack(
         d.ledger->try_get_physiology(attacker_id);
     PhysiologyData* defender_physiology =
         d.ledger->try_get_physiology(defender_id);
-    const EffectsData* defender_effects =
-        d.ledger->try_get_effects(defender_id);
     if (!attacker_anatomy || !defender_anatomy || !defender_health ||
         !attacker_equipment || !attacker_stamina || !defender_health->alive) {
         return outcome;
@@ -457,8 +451,6 @@ CombatOutcome SimulationDirector::resolve_entity_attack(
         get_entity_effective_movement_speed(defender_id),
         attacker_physiology,
         defender_physiology,
-        defender_effects,
-        entity_effective_pain(attacker_id),
         d.ledger->try_get_tiredness(attacker_id)
     };
     return CombatResolver::resolve_attack(ctx);
@@ -668,13 +660,13 @@ void SimulationDirector::schedule_next_activity_work(ActivityData& activity) {
     d.scheduler->push(d.player_entity_id, player->next_turn_time);
 }
 
-Entity* SimulationDirector::prepare_player_activity_start() {
+Entity* SimulationDirector::prepare_player_activity_start(bool while_downed) {
     if (!d.ledger || !d.scheduler || !d.sink || is_player_busy()) {
         return nullptr;
     }
     const PhysiologyData* physiology =
         d.ledger->try_get_physiology(d.player_entity_id);
-    if (physiology && physiology->downed) {
+    if (!while_downed && physiology && physiology->downed) {
         d.sink->on_player_action_failed("downed");
         return nullptr;
     }
@@ -712,7 +704,7 @@ void SimulationDirector::launch_player_activity(ActivityData& activity, const Di
 
 bool SimulationDirector::start_player_wait(float seconds) {
     if (seconds <= 0.0f) return false;
-    Entity* player = prepare_player_activity_start();
+    Entity* player = prepare_player_activity_start(true);
     if (!player) return false;
 
     ActivityData& activity = create_player_activity("wait", seconds, *player);
@@ -796,19 +788,18 @@ Dictionary SimulationDirector::get_player_tending_status(const String& item_id) 
     const InventoryData* inventory = d.ledger ? d.ledger->try_get_inventory(d.player_entity_id) : nullptr;
     if (!items || !ids || !anatomy || !inventory || !items->has_capability(item_id, "medicine")) return status;
 
-    const std::vector<int> parts = Healing::find_parts_to_tend(*anatomy, d.ledger->try_get_effects(d.player_entity_id));
-    const int uses = MIN(static_cast<int>(parts.size()), Inventory::get_item_amount(*inventory, ids->get_id(item_id)));
+    const std::vector<int> areas = Healing::find_areas_to_tend(*anatomy, d.ledger->try_get_effects(d.player_entity_id));
     Array names;
-    for (int part : parts) names.push_back(Anatomy::get_display_name(*anatomy, part));
+    for (int area : areas) names.push_back(Anatomy::get_display_name(*anatomy, area));
     status["parts"] = names;
-    status["uses"] = uses;
-    status["seconds"] = uses * HealingTuning::TEND_SECONDS;
+    status["amount"] = Inventory::get_item_amount(*inventory, ids->get_id(item_id));
+    status["seconds"] = HealingTuning::TEND_SECONDS;
     status["quality"] = player_tend_quality(item_id);
     status["can_use_hands"] = Anatomy::get_manipulation_capacity(*anatomy) > 0.0f;
     return status;
 }
 
-// Turns the activity to the part that needs it most, if there is one left and an item for it.
+// Turns the activity to the area that needs it most, if there is one and an item for it.
 bool SimulationDirector::aim_tending(ActivityData& activity) const {
     const AnatomyData* anatomy = d.ledger->try_get_anatomy(d.player_entity_id);
     const InventoryData* inventory = d.ledger->try_get_inventory(d.player_entity_id);
@@ -816,9 +807,9 @@ bool SimulationDirector::aim_tending(ActivityData& activity) const {
         Anatomy::get_manipulation_capacity(*anatomy) <= 0.0f) {
         return false;
     }
-    const std::vector<int> parts = Healing::find_parts_to_tend(*anatomy, d.ledger->try_get_effects(d.player_entity_id));
-    if (parts.empty()) return false;
-    activity.target_part = parts.front();
+    const std::vector<int> areas = Healing::find_areas_to_tend(*anatomy, d.ledger->try_get_effects(d.player_entity_id));
+    if (areas.empty()) return false;
+    activity.target_part = areas.front();
     activity.total_time = HealingTuning::TEND_SECONDS;
     activity.completed_time = 0.0f;
     return true;
@@ -827,7 +818,7 @@ bool SimulationDirector::aim_tending(ActivityData& activity) const {
 bool SimulationDirector::start_player_tending(const String& item_id) {
     const ItemDb* items = ItemDb::get_singleton();
     if (!items || !items->has_capability(item_id, "medicine")) return false;
-    Entity* player = prepare_player_activity_start();
+    Entity* player = prepare_player_activity_start(true);
     if (!player) return false;
     ActivityData plan;
     plan.subject_id = item_id;
@@ -845,11 +836,11 @@ void SimulationDirector::finish_tending(const ActivityData& activity) {
     AnatomyData* anatomy = d.ledger->try_get_anatomy(d.player_entity_id);
     EffectsData* effects = d.ledger->try_get_effects(d.player_entity_id);
     InventoryData* inventory = d.ledger->try_get_inventory(d.player_entity_id);
-    // The wound may have closed in the meantime.
-    if (!anatomy || !inventory || !Healing::needs_tending(*anatomy, effects, activity.target_part)) return;
-    const float quality = player_tend_quality(activity.subject_id);
-    if (!Inventory::remove_item_by_string(*inventory, activity.subject_id, 1)) return;
-    Healing::tend(*anatomy, effects, activity.target_part, quality);
+    if (!anatomy || !inventory || !Inventory::has_item_by_string(*inventory, activity.subject_id)) return;
+    // The wounds may have closed in the meantime.
+    if (!Healing::tend(*anatomy, effects, activity.target_part, player_tend_quality(activity.subject_id))) return;
+    Inventory::remove_item_by_string(*inventory, activity.subject_id, 1);
+    reconcile_entity_physiology(d.player_entity_id);
     d.sink->on_effect_event(d.player_entity_id, "tended", activity.subject_id, Anatomy::get_display_name(*anatomy, activity.target_part));
 }
 
@@ -857,21 +848,14 @@ float SimulationDirector::get_bleed_out_time(uint32_t entity_id) const {
     constexpr float STEP_SECONDS = 5.0f;
     const HealthData* current_health = d.ledger ? d.ledger->try_get_health(entity_id) : nullptr;
     const EffectsData* current_effects = d.ledger ? d.ledger->try_get_effects(entity_id) : nullptr;
-    const PhysiologyData* current_physiology = d.ledger ? d.ledger->try_get_physiology(entity_id) : nullptr;
-    const AnatomyData* anatomy = d.ledger ? d.ledger->try_get_anatomy(entity_id) : nullptr;
-    if (!current_health || !current_effects || !current_physiology || !anatomy) return -1.0f;
+    if (!current_health || !current_effects) return -1.0f;
 
     HealthData health = *current_health;
     EffectsData effects = *current_effects;
-    PhysiologyData physiology = *current_physiology;
     for (float time = 0.0f; Effects::total_bleed(effects) > 0.0f; time += STEP_SECONDS) {
         Health::drain_blood(health, Effects::bleed_blood_loss(effects, STEP_SECONDS));
         Effects::tick(effects, STEP_SECONDS);
-        const float pain_floor = Anatomy::get_wound_pain_floor(*anatomy, Effects::total_bleed(effects));
-        if (!health.alive || Physiology::advance(
-                physiology, Health::get_blood_percent(health), STEP_SECONDS, 1.0f, pain_floor).reached_zero) {
-            return time + STEP_SECONDS;
-        }
+        if (!health.alive) return time + STEP_SECONDS;
     }
     return -1.0f;
 }
@@ -1170,11 +1154,6 @@ void SimulationDirector::complete_player_activity() {
 
     if (activity->type == "tend") {
         finish_tending(*activity);
-        if (aim_tending(*activity)) {
-            schedule_next_activity_work(*activity);
-            d.sink->on_player_activity_started(Activity::to_dictionary(*activity));
-            return;
-        }
     }
 
     if (activity->type == "sleep") completion["rested"] = is_rested_sleep(*activity);
@@ -1372,10 +1351,8 @@ float SimulationDirector::entity_moving_capacity(uint32_t entity_id) const {
     const PhysiologyData* physiology =
         d.ledger->try_get_physiology(entity_id);
     if (physiology) {
-        capacity *= CombatMath::pain_movement_multiplier(
-            entity_effective_pain(entity_id));
         capacity *= CombatMath::consciousness_movement_multiplier(
-            Physiology::get_consciousness_percent(*physiology));
+            physiology->consciousness);
     }
     if (const TirednessData* tiredness = d.ledger->try_get_tiredness(entity_id)) {
         capacity *= Tiredness::speed_multiplier(*tiredness);
@@ -1392,31 +1369,8 @@ float SimulationDirector::entity_physiology_action_speed(
     if (!physiology) return 1.0f;
     return MAX(
         0.01f,
-        CombatMath::pain_speed_multiplier(
-            entity_effective_pain(entity_id)) *
         CombatMath::consciousness_speed_multiplier(
-            Physiology::get_consciousness_percent(*physiology)));
-}
-
-float SimulationDirector::entity_pain_floor(uint32_t entity_id) const {
-    if (!d.ledger) return 0.0f;
-    const AnatomyData* anatomy =
-        d.ledger->try_get_anatomy(entity_id);
-    if (!anatomy) return 0.0f;
-    const EffectsData* effects =
-        d.ledger->try_get_effects(entity_id);
-    return Anatomy::get_wound_pain_floor(
-        *anatomy,
-        effects ? Effects::total_bleed(*effects) : 0.0f);
-}
-
-float SimulationDirector::entity_effective_pain(uint32_t entity_id) const {
-    if (!d.ledger) return 0.0f;
-    const PhysiologyData* physiology =
-        d.ledger->try_get_physiology(entity_id);
-    return physiology
-        ? MAX(physiology->pain, entity_pain_floor(entity_id))
-        : 0.0f;
+            physiology->consciousness));
 }
 
 void SimulationDirector::reconcile_entity_physiology(
@@ -1426,16 +1380,12 @@ void SimulationDirector::reconcile_entity_physiology(
     HealthData* health = d.ledger->try_get_health(entity_id);
     PhysiologyData* physiology =
         d.ledger->try_get_physiology(entity_id);
-    if (!health || !health->alive || !physiology) return;
-    const PhysiologyUpdate update = Physiology::reconcile(
+    AnatomyData* anatomy = d.ledger->try_get_anatomy(entity_id);
+    if (!health || !health->alive || !physiology || !anatomy) return;
+    const PhysiologyUpdate update = Physiology::update(
         *physiology,
-        Health::get_blood_percent(*health),
-        entity_pain_floor(entity_id));
-    if (update.reached_zero) {
-        Health::kill(*health);
-        handle_entity_death(entity_id, "consciousness", 0);
-        return;
-    }
+        *anatomy,
+        Health::get_blood_percent(*health));
     if (update.newly_downed) {
         force_entity_prone(entity_id, "downed");
         d.sink->on_effect_event(entity_id, "downed", "", "");
@@ -1625,8 +1575,7 @@ void SimulationDirector::force_entity_prone(
 
 void SimulationDirector::advance_entity_time(
     uint32_t entity_id,
-    float dt,
-    float physiology_recovery_multiplier
+    float dt
 ) {
     if (dt <= 0.0f) return;
 
@@ -1701,19 +1650,13 @@ void SimulationDirector::advance_entity_time(
 
     PhysiologyData* physiology =
         d.ledger->try_get_physiology(entity_id);
-    if (!health || !health->alive || !physiology) return;
+    if (!health || !health->alive || !physiology || !anatomy) return;
 
-    const PhysiologyUpdate update = Physiology::advance(
+    const PhysiologyUpdate update = Physiology::update(
         *physiology,
+        *anatomy,
         Health::get_blood_percent(*health),
-        dt,
-        physiology_recovery_multiplier,
-        entity_pain_floor(entity_id));
-    if (update.reached_zero) {
-        Health::kill(*health);
-        handle_entity_death(entity_id, "consciousness", 0);
-        return;
-    }
+        dt);
     if (update.newly_downed) {
         force_entity_prone(entity_id, "downed");
         d.sink->on_effect_event(entity_id, "downed", "", "");
@@ -1733,19 +1676,14 @@ bool SimulationDirector::settle_entity_time(
 
     const float elapsed = MAX(0.0f, event_time - entity->condition_time);
     if (elapsed > 0.0f) {
-        const float recovery_multiplier =
-            entity->condition_recovery_multiplier;
         entity->condition_time = event_time;
         if (StaminaData* stamina = d.ledger->try_get_stamina(entity_id)) {
             Stamina::recover_for_time(
                 *stamina,
                 elapsed,
-                recovery_multiplier);
+                entity->condition_recovery_multiplier);
         }
-        advance_entity_time(
-            entity_id,
-            elapsed,
-            recovery_multiplier);
+        advance_entity_time(entity_id, elapsed);
     }
 
     entity = d.ledger->get_entity_pool().get_entity(entity_id);
@@ -2324,8 +2262,7 @@ float SimulationDirector::resolve_attack(
     if (atk.killed) {
         handle_entity_death(
             defender_id,
-            atk.consciousness_death ? String("consciousness")
-                                    : String("combat"),
+            "combat",
             attacker_id);
     } else {
         apply_attack_effects(attacker_id, defender_id, atk);

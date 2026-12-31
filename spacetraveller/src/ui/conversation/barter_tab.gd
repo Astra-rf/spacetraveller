@@ -278,10 +278,6 @@ func _append_pending_rows(data: Array, incoming: Array, pending_key: String) -> 
 		row[pending_key] = amount
 		data.append(row)
 
-func _item_label(item_id: String) -> String:
-	var item_name := String(ItemDb.get_item_name(item_id))
-	return item_name if not item_name.is_empty() else item_id
-
 func _item_right_label(item_id: String, amount: int, side: String) -> String:
 	var price :int = int(_GameWorld.trade_get_item_value(item_id, 1, side == "player"))
 	return _item_right_label_with_price(item_id, amount, price)

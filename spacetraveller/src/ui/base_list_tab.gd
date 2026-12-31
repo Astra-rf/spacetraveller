@@ -81,6 +81,16 @@ func _prepare_grouped_data(items: Array) -> Array:
 	items.sort_custom(_compare_grouped_items)
 	return _build_strip_data_with_separators(items, "separator_key")
 
+func _item_label(item_id: String) -> String:
+	var item_name := String(ItemDb.get_item_name(item_id))
+	return item_name if not item_name.is_empty() else item_id
+
+func _format_item_amount(item_id: String, amount: int) -> String:
+	var label = _item_label(item_id)
+	if amount <= 1:
+		return label
+	return "%s x%d" % [label, amount]
+
 func _update_details_ui(_item_data: Dictionary) -> void:
 	pass
 

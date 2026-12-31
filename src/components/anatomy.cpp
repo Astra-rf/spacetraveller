@@ -6,7 +6,6 @@
 #include "core/string_hasher.h"
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <algorithm>
-#include <optional>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -21,6 +20,7 @@ String canonical_race_id(const String& race_id) {
 constexpr const char* FINGER_NAMES[] = { "thumb", "index finger", "middle finger", "ring finger", "little finger" };
 constexpr const char* TOE_NAMES[] = { "big toe", "second toe", "third toe", "fourth toe", "little toe" };
 constexpr int DIGITS_PER_LIMB = 5;
+constexpr float CORE_MIN_INTEGRITY = 0.01f;
 
 float clamped_integrity(const BodyPart& part) {
     return CLAMP(part.integrity, 0.0f, 1.0f);
@@ -29,6 +29,11 @@ float clamped_integrity(const BodyPart& part) {
 bool part_has_tag(const BodyPart& part, uint16_t tag_id, BodyPartDb* db) {
     const BodyPartInfo* info = db ? db->get_body_part_info(part.type_id) : nullptr;
     return info && tag_id != 0 && TagRegistry::has_tag(tag_id, info->tags);
+}
+
+bool is_core(const AnatomyData& data, int index) {
+    TagRegistry* tags = TagRegistry::get_singleton();
+    return tags && part_has_tag(data.parts[index], tags->get_tag_id("CORE"), BodyPartDb::get_singleton());
 }
 
 float chain_efficiency(const AnatomyData& data, int index, uint16_t core_tag, BodyPartDb* db) {
@@ -81,36 +86,6 @@ float descendant_digit_integrity(
         ++count;
     }
     return count > 0 ? sum / static_cast<float>(count) : 1.0f;
-}
-
-struct PainTags {
-    uint16_t core, vital, limb, grasp, stance, sense, speech, eat;
-};
-
-PainTags resolve_pain_tags(const TagRegistry& tags) {
-    return {
-        tags.get_tag_id("CORE"), tags.get_tag_id("VITAL"),
-        tags.get_tag_id("LIMB"), tags.get_tag_id("GRASP"),
-        tags.get_tag_id("STANCE"), tags.get_tag_id("SENSE"),
-        tags.get_tag_id("SPEECH"), tags.get_tag_id("EAT"),
-    };
-}
-
-float part_pain_significance(
-    const BodyPart& part,
-    BodyPartDb* db,
-    const PainTags& tags
-) {
-    const BodyPartInfo* info = db->get_body_part_info(part.type_id);
-    if (!info) return 0.10f;
-    auto has = [&](uint16_t tag) {
-        return tag != 0 && TagRegistry::has_tag(tag, info->tags);
-    };
-    if (has(tags.core) || has(tags.vital)) return 1.0f;
-    if (has(tags.limb)) return 0.65f;
-    if (has(tags.grasp) || has(tags.stance)) return 0.35f;
-    if (has(tags.sense) || has(tags.speech) || has(tags.eat)) return 0.20f;
-    return 0.10f;
 }
 
 float movement_proximal_integrity(
@@ -311,17 +286,31 @@ PartDamageResult Anatomy::apply_damage(AnatomyData& data, int index, float damag
         return result;
     }
 
+    // The core wears down but never gives out. The rest of the body depends on it.
+    const float lowest = is_core(data, index) ? CORE_MIN_INTEGRITY : 0.0f;
     const float before = clamped_integrity(data.parts[index]);
-    const float current_absolute = before * max_integrity;
-    result.applied_damage = MIN(damage, current_absolute);
+    const float wound = MIN(damage, MAX(0.0f, before - lowest) * max_integrity);
+    result.applied_damage = lowest > 0.0f ? damage : wound;
     result.remaining_integrity =
-        CLAMP(before - result.applied_damage / max_integrity, 0.0f, 1.0f);
+        CLAMP(before - wound / max_integrity, 0.0f, 1.0f);
     result.newly_destroyed = before > 0.0f && result.remaining_integrity <= 0.0f;
+    // The same damage hurts a large body less.
+    const float pain = MIN(
+        result.applied_damage * CombatMath::PAIN_PER_DAMAGE / MAX(0.01f, get_scale(data)),
+        1.0f - get_pain(data));
     std::vector<Wound>& wounds = data.parts[index].wounds;
-    if (result.remaining_integrity <= 0.0f) {
+    if (result.newly_destroyed) {
+        Wound& stump = data.parts[index].stump;
+        stump.pain = pain;
+        for (const Wound& lost : wounds) stump.pain += lost.pain;
         wounds.clear();
-    } else if (result.applied_damage > 0.0f) {
-        wounds.push_back({ wound_kind, result.applied_damage });
+    } else {
+        const float wound_pain = result.applied_damage > 0.0f ? pain * wound / result.applied_damage : 0.0f;
+        if (wound > 0.0f) wounds.push_back({ wound_kind, wound, -1.0f, wound_pain });
+        // A worn down core hurts more than it wounds. The biggest wound takes the rest.
+        const auto biggest = std::max_element(wounds.begin(), wounds.end(),
+            [](const Wound& x, const Wound& y) { return x.severity < y.severity; });
+        if (biggest != wounds.end()) biggest->pain += pain - wound_pain;
     }
     set_integrity(data, index, result.remaining_integrity);
     result.lethal = has_lethal_failure(data);
@@ -348,6 +337,33 @@ void Anatomy::close_healed_wounds(AnatomyData& data, std::vector<int>* healed_pa
     refresh_capabilities(data);
 }
 
+float Anatomy::get_pain(const AnatomyData& data) {
+    float total = 0.0f;
+    for (const BodyPart& part : data.parts) {
+        total += part.stump.pain;
+        for (const Wound& wound : part.wounds) total += wound.pain;
+    }
+    return CLAMP(total, 0.0f, 1.0f);
+}
+
+void Anatomy::fade_pain(AnatomyData& data, float seconds) {
+    const float pain = get_pain(data);
+    if (pain <= 0.0f || seconds <= 0.0f) return;
+    const float left = CombatMath::pain_after(pain, seconds) / pain;
+    for (BodyPart& part : data.parts) {
+        part.stump.pain *= left;
+        for (Wound& wound : part.wounds) wound.pain *= left;
+    }
+}
+
+int Anatomy::get_care_area(const AnatomyData& data, int index) {
+    int area = index;
+    while (get_parent(data, area) >= 0 && get_parent(data, get_parent(data, area)) >= 0) area = get_parent(data, area);
+    if (get_type_id(data, area) != "neck") return area;
+    const int head = find_part(data, "head");
+    return head >= 0 ? head : area;
+}
+
 float Anatomy::get_body_integrity(const AnatomyData& data) {
     BodyPartDb* db = BodyPartDb::get_singleton();
     if (!db || data.parts.empty()) return 0.0f;
@@ -362,45 +378,17 @@ float Anatomy::get_body_integrity(const AnatomyData& data) {
     return total_weight > 0.0f ? CLAMP(weighted / total_weight, 0.0f, 1.0f) : 0.0f;
 }
 
-float Anatomy::get_wound_pain_floor(
-    const AnatomyData& data,
-    float total_bleed
-) {
-    BodyPartDb* db = BodyPartDb::get_singleton();
-    TagRegistry* tags = TagRegistry::get_singleton();
-    if (!db || !tags) {
-        return CombatMath::combined_pain_floor({}, total_bleed);
-    }
-
-    std::optional<PainTags> pain_tags;
-    std::vector<float> sources;
-    for (const BodyPart& part : data.parts) {
-        const float missing = 1.0f - clamped_integrity(part);
-        if (CombatMath::wound_pain_source(missing, 1.0f, 1.0f) <= 0.0f) continue;
-        if (!pain_tags) pain_tags = resolve_pain_tags(*tags);
-        const float multiplier =
-            db->get_body_part_pain_multiplier(part.type_id);
-        sources.push_back(CombatMath::wound_pain_source(
-            missing,
-            multiplier,
-            part_pain_significance(part, db, *pain_tags)));
-    }
-    return CombatMath::combined_pain_floor(sources, total_bleed);
-}
-
 bool Anatomy::has_lethal_failure(const AnatomyData& data) {
     BodyPartDb* db = BodyPartDb::get_singleton();
     TagRegistry* tags = TagRegistry::get_singleton();
     if (!db || !tags) return false;
 
-    const uint16_t core_tag = tags->get_tag_id("CORE");
     const uint16_t vital_tag = tags->get_tag_id("VITAL");
     for (const BodyPart& part : data.parts) {
         if (clamped_integrity(part) > 0.0f) continue;
         const BodyPartInfo* info = db->get_body_part_info(part.type_id);
         if (!info) continue;
-        if ((core_tag != 0 && TagRegistry::has_tag(core_tag, info->tags)) ||
-            (vital_tag != 0 && TagRegistry::has_tag(vital_tag, info->tags))) {
+        if (vital_tag != 0 && TagRegistry::has_tag(vital_tag, info->tags)) {
             return true;
         }
     }
@@ -822,9 +810,14 @@ Dictionary Anatomy::serialize(const AnatomyData& data) {
             w["kind"] = wound.kind;
             w["severity"] = wound.severity;
             w["tend_quality"] = wound.tend_quality;
+            w["pain"] = wound.pain;
             wounds.push_back(w);
         }
         if (!wounds.is_empty()) d["wounds"] = wounds;
+        if (part.stump.pain > 0.0f) {
+            d["stump_pain"] = part.stump.pain;
+            d["stump_tend_quality"] = part.stump.tend_quality;
+        }
         parts.push_back(d);
     }
     result["parts"] = parts;
@@ -846,7 +839,11 @@ void Anatomy::deserialize(AnatomyData& data, const Dictionary& dict) {
         const Array wounds = d.get("wounds", Array());
         for (int j = 0; j < wounds.size(); ++j) {
             const Dictionary w = wounds[j];
-            part.wounds.push_back({ w["kind"], w["severity"], w["tend_quality"] });
+            part.wounds.push_back({ w["kind"], w["severity"], w["tend_quality"], w["pain"] });
+        }
+        if (d.has("stump_pain")) {
+            part.stump.pain = d["stump_pain"];
+            part.stump.tend_quality = d["stump_tend_quality"];
         }
         data.parts.push_back(part);
     }

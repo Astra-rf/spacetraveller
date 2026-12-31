@@ -2,7 +2,7 @@
   "id": "horse",
   "name": "Horse",
   "speed": 2.0,
-  "base_damage": 8,
+  "base_damage": 5.0,
   "base_stamina": 150,
   "anatomy_scale": 1.75,
   "corpse_item": "corpse_horse",
@@ -10,7 +10,7 @@
   "combat_style": "default",
   "faction": "livestock",
   "reaction_policy": "timid",
-  "attack_policy": { "downed_targets": "continue" },
+  "attack_policy": { "downed_targets": "ignore" },
   "reaction_radius": 8,
   "traversal_profile": "walker",
   "parts": [

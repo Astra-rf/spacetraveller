@@ -35,7 +35,6 @@ namespace Effects {
     float total_bleed(const EffectsData& data);
     float part_bleed(const EffectsData& data, int part);
     void stop_bleed(EffectsData& data, int part);
-    float bleeding_pain_floor(const EffectsData& data);
     float bleed_blood_loss(const EffectsData& data, float elapsed);
 
     Effect make_bleed(int target_part, float magnitude);

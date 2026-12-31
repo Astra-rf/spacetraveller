@@ -14,6 +14,7 @@ struct Wound {
     String kind;
     float severity = 0.0f;
     float tend_quality = -1.0f; // Below 0 while untended
+    float pain = 0.0f; // Its share of the pain of the whole body
 
     bool is_tended() const { return tend_quality >= 0.0f; }
 };
@@ -25,6 +26,7 @@ struct BodyPart {
     int local_index = 0;
     String height = "MID";
     std::vector<Wound> wounds;
+    Wound stump; // Keeps the pain of a part that is lost
 };
 
 struct BodyCapabilities {
@@ -70,10 +72,11 @@ namespace Anatomy {
     PartDamageResult apply_damage(AnatomyData& data, int index, float damage, const String& wound_kind);
     // Removes the wounds with nothing left and brings the integrity up to date.
     void close_healed_wounds(AnatomyData& data, std::vector<int>* healed_parts = nullptr);
+    float get_pain(const AnatomyData& data); // Of all wounds together, from 0 to 1
+    void fade_pain(AnatomyData& data, float seconds);
+    // The part whose bandage covers this one: the head, the torso, or the arm or leg it belongs to.
+    int get_care_area(const AnatomyData& data, int index);
     float get_body_integrity(const AnatomyData& data);
-    float get_wound_pain_floor(
-        const AnatomyData& data,
-        float total_bleed = 0.0f);
     bool has_lethal_failure(const AnatomyData& data);
     int get_count(const AnatomyData& data);
     Dictionary get_functional_list(const AnatomyData& data);

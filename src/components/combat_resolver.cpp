@@ -4,7 +4,6 @@
 #include "clothing.h"
 #include "combat_state.h"
 #include "equipment.h"
-#include "effects.h"
 #include "health.h"
 #include "physiology.h"
 #include "stamina.h"
@@ -94,11 +93,8 @@ float candidate_accuracy(
             candidate.natural_limb_ratio);
     }
     if (ctx.attacker_physiology) {
-        accuracy += CombatMath::pain_accuracy_modifier(
-            ctx.attacker_effective_pain);
         accuracy += CombatMath::consciousness_accuracy_modifier(
-            Physiology::get_consciousness_percent(
-                *ctx.attacker_physiology));
+            ctx.attacker_physiology->consciousness);
     }
     return CLAMP(accuracy, 0.05f, 0.95f);
 }
@@ -142,11 +138,8 @@ float candidate_speed(
             candidate.natural_limb_ratio);
     }
     if (ctx.attacker_physiology) {
-        speed *= CombatMath::pain_speed_multiplier(
-            ctx.attacker_effective_pain);
         speed *= CombatMath::consciousness_speed_multiplier(
-            Physiology::get_consciousness_percent(
-                *ctx.attacker_physiology));
+            ctx.attacker_physiology->consciousness);
     }
     return MAX(0.01f, speed);
 }
@@ -400,45 +393,10 @@ void apply_damage(
     outcome.damage = applied.applied_damage;
     if (applied.lethal) Health::kill(ctx.defender_health);
     if (!applied.lethal && damage > 0.0f && ctx.defender_physiology) {
-        const float part_max =
-            Anatomy::get_part_max_integrity(
-                ctx.defender_anatomy,
-                location);
-        const bool destroyed_nonlethal =
-            applied.newly_destroyed && !applied.lethal;
-        const float consciousness_loss =
-            CombatMath::consciousness_loss_from_hit(
-                damage,
-                part_max,
-                body_db->get_body_part_consciousness_multiplier(
-                    outcome.hit_part_type),
-                candidate.damage_type,
-                destroyed_nonlethal);
-        const float pain_gain = CombatMath::pain_gain_from_hit(
-            damage,
-            part_max,
-            body_db->get_body_part_pain_multiplier(
-                outcome.hit_part_type),
-            candidate.damage_type,
-            destroyed_nonlethal);
-        const float pain_floor = Anatomy::get_wound_pain_floor(
-            ctx.defender_anatomy,
-            ctx.defender_effects
-                ? Effects::total_bleed(*ctx.defender_effects)
-                : 0.0f);
-        const PhysiologyUpdate physiology = Physiology::apply_trauma(
+        outcome.newly_downed = Physiology::update(
             *ctx.defender_physiology,
-            consciousness_loss,
-            pain_gain,
-            Health::get_blood_percent(ctx.defender_health),
-            pain_floor);
-        outcome.consciousness_lost = physiology.consciousness_lost;
-        outcome.pain_added = physiology.pain_added;
-        outcome.newly_downed = physiology.newly_downed;
-        if (physiology.reached_zero) {
-            Health::kill(ctx.defender_health);
-            outcome.consciousness_death = true;
-        }
+            ctx.defender_anatomy,
+            Health::get_blood_percent(ctx.defender_health)).newly_downed;
     }
     reconcile_defender_weapons(ctx, outcome);
 

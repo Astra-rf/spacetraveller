@@ -1144,10 +1144,6 @@ Dictionary GameWorld::get_entity_condition_status(uint32_t entity_id) const {
     result["race_id"] = anatomy->race_id;
     const EffectsData* effects =
         entity_ledger.try_get_effects(entity_id);
-    const float pain_floor = Anatomy::get_wound_pain_floor(
-        *anatomy,
-        effects ? Effects::total_bleed(*effects) : 0.0f);
-    result["pain_floor"] = pain_floor;
 
     const HealthData* health = entity_ledger.try_get_health(entity_id);
     if (health) {
@@ -1178,28 +1174,10 @@ Dictionary GameWorld::get_entity_condition_status(uint32_t entity_id) const {
     const PhysiologyData* physiology =
         entity_ledger.try_get_physiology(entity_id);
     if (physiology) {
-        const float effective_pain =
-            MAX(physiology->pain, pain_floor);
-        const float consciousness =
-            Physiology::get_consciousness_percent(*physiology);
-        const float blood_percent =
-            health ? Health::get_blood_percent(*health) : 0.0f;
-        result["current_consciousness"] =
-            physiology->current_consciousness;
-        result["max_consciousness"] = physiology->max_consciousness;
+        const float consciousness = physiology->consciousness;
         result["consciousness"] = consciousness;
-        result["consciousness_ceiling"] =
-            Physiology::get_consciousness_ceiling(
-                *physiology,
-                blood_percent,
-                pain_floor) /
-            physiology->max_consciousness;
-        result["pain"] = effective_pain;
+        result["pain"] = physiology->pain;
         result["downed"] = physiology->downed;
-        result["pain_accuracy_modifier"] =
-            CombatMath::pain_accuracy_modifier(effective_pain);
-        result["pain_speed_multiplier"] =
-            CombatMath::pain_speed_multiplier(effective_pain);
         result["consciousness_accuracy_modifier"] =
             CombatMath::consciousness_accuracy_modifier(consciousness);
         result["consciousness_speed_multiplier"] =
@@ -1222,12 +1200,8 @@ Dictionary GameWorld::get_entity_condition_status(uint32_t entity_id) const {
     const float tiredness_factor = tiredness ? Tiredness::speed_multiplier(*tiredness) : 1.0f;
     float moving_value = anatomical_moving * stamina_factor * tiredness_factor;
     if (physiology) {
-        const float effective_pain =
-            MAX(physiology->pain, pain_floor);
-        moving_value *= CombatMath::pain_movement_multiplier(
-            effective_pain);
         moving_value *= CombatMath::consciousness_movement_multiplier(
-            Physiology::get_consciousness_percent(*physiology));
+            physiology->consciousness);
     }
     add_capacity("moving", "Moving", anatomical_moving, moving_value);
     add_capacity(

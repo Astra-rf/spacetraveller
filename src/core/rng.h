@@ -32,6 +32,7 @@ namespace Rng {
         SLEEP = 19,
         BUILDING_CHARACTER = 20,
         APPEARANCE = 21,
+        WEAPON = 22,
     };
 
     inline uint64_t mix64(uint64_t z) {

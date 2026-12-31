@@ -19,7 +19,8 @@
       { "id": "flint", "amount": 2 },
       { "id": "dried_meat", "amount": 3 },
       { "id": "bread", "amount": 1 },
-      { "id": "leather_scrap", "amount": 2 }
+      { "id": "leather_scrap", "amount": 2 },
+      { "id": "bandage", "amount": 3 }
     ],
     "equipment": [
       { "id": "leather_armor", "mode": "wear" },
@@ -46,10 +47,12 @@
       { "id": "rope", "amount": 1 },
       { "id": "flint", "amount": 1 },
       { "id": "stone_knife", "amount": 1 },
-      { "id": "torch", "amount": 1 }
+      { "id": "torch", "amount": 1 },
+      { "id": "bandage", "amount": 3 }
     ],
     "equipment": [
-      { "id": "wool_clothes", "mode": "wear" }
+      { "id": "wool_clothes", "mode": "wear" },
+      { "id": "wooden_club", "mode": "wield" }
     ]
   }
 ]

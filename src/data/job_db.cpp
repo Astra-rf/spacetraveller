@@ -121,6 +121,7 @@ JobInfo JobDb::_parse_row(const Dictionary &p_data) {
     info.schedule = parse_schedule(p_data.get("schedule", Array()));
     info.person_class = p_data.get("class", "");
     info.outfits = p_data.get("outfits", Variant());
+    info.weapons = p_data.get("weapons", Array());
     return info;
 }
 

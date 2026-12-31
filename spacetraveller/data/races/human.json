@@ -2,7 +2,7 @@
   "id": "human",
   "name": "Human",
   "speed": 0.95,
-  "base_damage": 10,
+  "base_damage": 6.0,
   "base_stamina": 100,
   "anatomy_scale": 1.0,
   "corpse_item": "corpse_human",

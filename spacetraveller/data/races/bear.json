@@ -2,7 +2,7 @@
   "id": "bear",
   "name": "Bear",
   "speed": 0.8,
-  "base_damage": 14,
+  "base_damage": 8.5,
   "base_stamina": 160,
   "anatomy_scale": 2.25,
   "natural_armor": {
@@ -17,7 +17,7 @@
   "combat_style": "maul",
   "faction": "predator",
   "reaction_policy": "predatory",
-  "attack_policy": { "downed_targets": "continue" },
+  "attack_policy": { "downed_targets": "ignore" },
   "reaction_radius": 12,
   "traversal_profile": "walker",
   "parts": [

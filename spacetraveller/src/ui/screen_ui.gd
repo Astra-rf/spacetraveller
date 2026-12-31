@@ -9,10 +9,9 @@ extends TabContainer
 @export var TirednessValue :Label
 @export var ConsciousnessValue :Label
 @export var ConsciousnessBar :ProgressBar
-@export var PainValue :Label
-@export var PainBar :ProgressBar
 @export var BloodValue :Label
 @export var BloodBar :ProgressBar
+@export var PainValue :Label
 @export var BodyFigure :Control
 @export var LookController :Node
 
@@ -292,8 +291,8 @@ func _update_vitals() -> void:
 	_update_stamina(status)
 	_update_tiredness(status)
 	BodyFigure.show_parts(status.get("hud_anatomy", []))
-	_update_pain(status)
 	_update_blood(status)
+	_update_pain(status)
 
 func _update_stamina(status: Dictionary) -> void:
 	var current := int(round(float(status.get("current_stamina", 0.0))))
@@ -319,53 +318,21 @@ func _update_tiredness(status: Dictionary) -> void:
 	TirednessValue.tooltip_text = TirednessStages.tooltip(status)
 
 func _update_consciousness(status: Dictionary) -> void:
-	var current := float(status.get("current_consciousness", 0.0))
-	var maximum := maxf(1.0, float(status.get("max_consciousness", 100.0)))
 	var percent := clampf(float(status.get("consciousness", 0.0)), 0.0, 1.0)
-	var ceiling := clampf(float(status.get("consciousness_ceiling", 1.0)), 0.0, 1.0)
 	var downed := bool(status.get("downed", false))
 	if downed:
 		ConsciousnessValue.text = "DOWNED %d%%" % roundi(percent * 100.0)
 	else:
 		ConsciousnessValue.text = "%d%%" % roundi(percent * 100.0)
-	var color := COLOR_DANGER if percent <= 0.20 else (COLOR_ATTENTION if percent < 0.35 else UiStyle.text)
+	var color := COLOR_DANGER if downed else (COLOR_ATTENTION if percent < 0.25 else UiStyle.text)
 	ConsciousnessValue.add_theme_color_override("font_color", color)
-	_update_resource_bar(ConsciousnessBar, roundi(current), roundi(maximum))
+	_update_resource_bar(ConsciousnessBar, roundi(percent * 100.0), 100)
 	_set_bar_fill(ConsciousnessBar, UiStyle.soft)
-	ConsciousnessBar.tooltip_text = "Consciousness: %.1f of %.1f\nCurrent ceiling: %d%%\nAccuracy: %+.0f points\nAction speed: %d%%" % [
-		current,
-		maximum,
-		roundi(ceiling * 100.0),
+	ConsciousnessBar.tooltip_text = "Consciousness: %d%%\nAccuracy: %+.0f points\nAction speed: %d%%" % [
+		roundi(percent * 100.0),
 		float(status.get("consciousness_accuracy_modifier", 0.0)) * 100.0,
 		roundi(float(status.get("consciousness_speed_multiplier", 1.0)) * 100.0),
 	]
-
-func _update_pain(status: Dictionary) -> void:
-	var pain := clampf(float(status.get("pain", 0.0)), 0.0, 1.0)
-	PainValue.text = "Pain %d%%" % roundi(pain * 100.0)
-	var color := UiStyle.soft
-	if pain > 0.80:
-		color = COLOR_DANGER
-	elif pain > 0.50:
-		color = COLOR_WARNING_ORANGE
-	elif pain > 0.20:
-		color = COLOR_ATTENTION
-	PainValue.add_theme_color_override("font_color", color)
-	PainBar.max_value = 100.0
-	PainBar.value = pain * 100.0
-	_set_bar_fill(PainBar, _pain_bar_color(pain))
-	PainBar.show()
-	var tooltip := "Pain: %d%%\nUntreated floor: %d%%\nAccuracy: %+.0f points\nAction speed: %d%%" % [
-		roundi(pain * 100.0),
-		roundi(float(status.get("pain_floor", 0.0)) * 100.0),
-		float(status.get("pain_accuracy_modifier", 0.0)) * 100.0,
-		roundi(float(status.get("pain_speed_multiplier", 1.0)) * 100.0),
-	]
-	PainValue.tooltip_text = tooltip
-	PainBar.tooltip_text = tooltip
-	var pain_cell := PainValue.get_parent() as Control
-	pain_cell.tooltip_text = tooltip
-	pain_cell.show()
 
 func _update_blood(status: Dictionary) -> void:
 	var blood := clampf(float(status.get("blood", 0.0)), 0.0, 1.0)
@@ -393,13 +360,24 @@ func _update_blood(status: Dictionary) -> void:
 	blood_cell.tooltip_text = tooltip
 	blood_cell.show()
 
-func _pain_bar_color(pain: float) -> Color:
-	if pain <= 0.20:
-		return UiStyle.soft
-	if pain >= 0.80:
-		return COLOR_CONDITION_RED
-	var danger := (pain - 0.20) / 0.60
-	return UiStyle.soft.lerp(COLOR_CONDITION_RED, danger)
+func _update_pain(status: Dictionary) -> void:
+	var pain := float(status.get("pain", 0.0))
+	var level := "Extreme"
+	var color := COLOR_DANGER
+	if pain < 0.01:
+		level = "None"
+		color = UiStyle.soft
+	elif pain < 0.15:
+		level = "Little"
+		color = UiStyle.soft
+	elif pain < 0.40:
+		level = "Medium"
+		color = COLOR_ATTENTION
+	elif pain < 0.80:
+		level = "Severe"
+		color = COLOR_WARNING_ORANGE
+	PainValue.text = level
+	PainValue.add_theme_color_override("font_color", color)
 
 func _blood_bar_color(blood: float) -> Color:
 	if blood >= 0.50:

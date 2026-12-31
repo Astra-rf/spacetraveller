@@ -18,7 +18,6 @@ struct TirednessData;
 struct StyleInfo;
 struct CombatStateData;
 struct PhysiologyData;
-struct EffectsData;
 
 namespace CombatTuning {
     constexpr float DAMAGE_VARIANCE_MIN = CombatMath::DAMAGE_VARIANCE_MIN;
@@ -45,8 +44,6 @@ struct CombatContext {
     float defender_movement_speed = 0.0f;
     PhysiologyData* attacker_physiology = nullptr;
     PhysiologyData* defender_physiology = nullptr;
-    const EffectsData* defender_effects = nullptr;
-    float attacker_effective_pain = 0.0f;
     const TirednessData* attacker_tiredness = nullptr;
 };
 
@@ -61,10 +58,7 @@ struct CombatOutcome {
     bool invalid_selection = false;
     bool incapacitated = false;
     bool newly_downed = false;
-    bool consciousness_death = false;
     float damage = 0.0f;
-    float pain_added = 0.0f;
-    float consciousness_lost = 0.0f;
     float speed = 1.0f;
     float aim_penalty = 0.0f;
     float aim_time_multiplier = 1.0f;

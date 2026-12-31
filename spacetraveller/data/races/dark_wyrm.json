@@ -2,7 +2,7 @@
   "id": "dark_wyrm",
   "name": "Dark Wyrm",
   "speed": 0.9,
-  "base_damage": 28,
+  "base_damage": 17.0,
   "base_stamina": 220,
   "anatomy_scale": 2.5,
   "combat_style": "maul",

@@ -164,8 +164,6 @@ private:
     float movement_action_cost(uint32_t entity_id, float base_cost, const LocomotionData& loco) const;
     float entity_moving_capacity(uint32_t entity_id) const;
     float entity_physiology_action_speed(uint32_t entity_id) const;
-    float entity_pain_floor(uint32_t entity_id) const;
-    float entity_effective_pain(uint32_t entity_id) const;
     void reconcile_entity_physiology(uint32_t entity_id);
     void emit_player_action_failure(ActionFailure failure) const;
     bool can_player_run() const;
@@ -173,8 +171,7 @@ private:
     void apply_attack_effects(uint32_t attacker_id, uint32_t defender_id, const CombatOutcome& atk);
     void advance_entity_time(
         uint32_t entity_id,
-        float dt,
-        float physiology_recovery_multiplier = 1.0f);
+        float dt);
     bool settle_entity_time(uint32_t entity_id, float event_time);
     void force_entity_prone(uint32_t entity_id, const String& reason);
     float entity_base_damage(uint32_t entity_id) const;
@@ -183,7 +180,7 @@ private:
     Rng::Seeded combat_rng_for(uint32_t attacker_id, uint32_t defender_id) const;
     const RaceInfo* get_race_info(uint32_t entity_id) const;
     static uint64_t entity_rng_salt(const Entity* entity, uint32_t entity_id);
-    Entity* prepare_player_activity_start();
+    Entity* prepare_player_activity_start(bool while_downed = false);
     ActivityData& create_player_activity(const String& type, float total_time, const Entity& player);
     void launch_player_activity(ActivityData& activity, const Dictionary& extra = Dictionary());
     void schedule_next_activity_work(ActivityData& activity);

@@ -2,7 +2,7 @@
   "id": "giant_leech",
   "name": "Giant Leech",
   "speed": 0.75,
-  "base_damage": 12,
+  "base_damage": 7.0,
   "base_stamina": 100,
   "anatomy_scale": 1.0,
   "combat_style": "skitter",

@@ -2,7 +2,7 @@
   "id": "pig",
   "name": "Pig",
   "speed": 0.8,
-  "base_damage": 3,
+  "base_damage": 2.0,
   "base_stamina": 80,
   "anatomy_scale": 0.8,
   "corpse_item": "corpse_pig",
@@ -10,7 +10,7 @@
   "combat_style": "default",
   "faction": "livestock",
   "reaction_policy": "timid",
-  "attack_policy": { "downed_targets": "continue" },
+  "attack_policy": { "downed_targets": "ignore" },
   "reaction_radius": 8,
   "traversal_profile": "walker",
   "parts": [

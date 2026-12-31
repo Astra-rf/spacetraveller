@@ -2,7 +2,7 @@
   "id": "deepling",
   "name": "Deepling",
   "speed": 1.0,
-  "base_damage": 8,
+  "base_damage": 5.0,
   "base_stamina": 75,
   "anatomy_scale": 0.8,
   "corpse_item": "corpse_deepling",

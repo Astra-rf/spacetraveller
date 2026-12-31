@@ -9,7 +9,7 @@
     "tags": [],
     "weapon": {
       "attack_profile": "blunt",
-      "damage": 12.0,
+      "damage": 7.0,
       "manipulation_load": 1.0,
       "reach": 1
     }
@@ -24,7 +24,7 @@
     "tags": [],
     "weapon": {
       "attack_profile": "spear",
-      "damage": 12.0,
+      "damage": 7.0,
       "manipulation_load": 2.0,
       "reach": 2
     }
@@ -41,7 +41,7 @@
     "tool": { "qualities": ["cutting"] },
     "weapon": {
       "attack_profile": "short_blade",
-      "damage": 9.0,
+      "damage": 5.5,
       "manipulation_load": 1.0,
       "reach": 1
     }
@@ -58,7 +58,7 @@
     "tool": { "qualities": ["cutting"] },
     "weapon": {
       "attack_profile": "sword",
-      "damage": 18.0,
+      "damage": 11.0,
       "manipulation_load": 1.0,
       "reach": 1
     }
@@ -74,7 +74,7 @@
     "rarity": "rare",
     "weapon": {
       "attack_profile": "spear",
-      "damage": 15.0,
+      "damage": 9.0,
       "manipulation_load": 2.0,
       "reach": 2
     }
@@ -90,7 +90,7 @@
     "tool": { "qualities": ["tilling"] },
     "weapon": {
       "attack_profile": "spear",
-      "damage": 10.0,
+      "damage": 6.0,
       "manipulation_load": 2.0,
       "reach": 2
     }
@@ -106,7 +106,7 @@
     "rarity": "epic",
     "weapon": {
       "attack_profile": "flail",
-      "damage": 16.0,
+      "damage": 9.5,
       "manipulation_load": 1.0,
       "reach": 1
     }
@@ -123,7 +123,7 @@
     "tool": { "qualities": ["cutting", "wood_chopping"] },
     "weapon": {
       "attack_profile": "axe",
-      "damage": 22.0,
+      "damage": 13.0,
       "manipulation_load": 1.0,
       "reach": 1
     }
@@ -140,7 +140,7 @@
     "tool": { "qualities": ["cutting"] },
     "weapon": {
       "attack_profile": "sword",
-      "damage": 13.0,
+      "damage": 8.0,
       "manipulation_load": 1.0,
       "reach": 1
     }
@@ -156,7 +156,7 @@
     "rarity": "rare",
     "weapon": {
       "attack_profile": "blunt",
-      "damage": 15.0,
+      "damage": 9.0,
       "manipulation_load": 1.0,
       "reach": 1
     }
@@ -172,7 +172,7 @@
     "rarity": "epic",
     "weapon": {
       "attack_profile": "blunt",
-      "damage": 21.0,
+      "damage": 12.5,
       "manipulation_load": 2.0,
       "reach": 1
     }
@@ -187,7 +187,7 @@
     "tags": [],
     "weapon": {
       "attack_profile": "blunt",
-      "damage": 10.0,
+      "damage": 6.0,
       "manipulation_load": 2.0,
       "reach": 2
     }

@@ -2,7 +2,7 @@
   "id": "cow",
   "name": "Cow",
   "speed": 0.6,
-  "base_damage": 5,
+  "base_damage": 3.0,
   "base_stamina": 150,
   "anatomy_scale": 2.0,
   "corpse_item": "corpse_cow",
@@ -10,7 +10,7 @@
   "combat_style": "default",
   "faction": "livestock",
   "reaction_policy": "timid",
-  "attack_policy": { "downed_targets": "continue" },
+  "attack_policy": { "downed_targets": "ignore" },
   "reaction_radius": 8,
   "traversal_profile": "walker",
   "parts": [

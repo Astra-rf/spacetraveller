@@ -13,6 +13,7 @@
 #include "core/sprite_list.h"
 #include "components/locomotion.h"
 #include "components/ai_controller.h"
+#include "components/equipment.h"
 
 #include <cstdlib>
 #include <algorithm>
@@ -132,6 +133,13 @@ uint32_t EntityFactory::create_npc(const String& race_id, const Vector2i& pos, i
             String full_name = name_db->generate(race_id, ledger.gender[id], name_rng);
             if (!full_name.is_empty()) ledger.entity_name[id] = full_name;
         }
+    }
+
+    if (job_info && !job_info->weapons.is_empty()) {
+        Rng::Seeded weapon_rng = overrides.identity_salt == 0
+            ? Rng::at(static_cast<uint32_t>(world_seed), pos, Rng::WEAPON)
+            : Rng::at(static_cast<uint32_t>(world_seed), pos, Rng::WEAPON, overrides.identity_salt);
+        Equipment::equip(ledger.equipment_data[id], Equipment::MAIN_HAND_SLOT, Appearance::pick(job_info->weapons, weapon_rng));
     }
 
     if (sapient) {

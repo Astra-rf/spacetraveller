@@ -16,10 +16,12 @@ inline constexpr float STAMINA_REGEN_FRACTION_PER_TIME = 0.025f;
 inline constexpr float DODGE_PER_MOVEMENT_SPEED = 0.15f;
 inline constexpr float DODGE_SUCCESSIVE_PENALTY = 0.05f;
 inline constexpr float DODGE_MAX = 0.30f;
-inline constexpr float CONSCIOUSNESS_DOWN_THRESHOLD = 0.20f;
-inline constexpr float CONSCIOUSNESS_RECOVERY_THRESHOLD = 0.35f;
-inline constexpr float CONSCIOUSNESS_RECOVERY_PER_TIME = 2.0f;
-inline constexpr float PAIN_DECAY_PER_TIME = 1.0f / 3600.0f;
+inline constexpr float PAIN_LIMIT = 0.80f;
+inline constexpr float BLOOD_LOSS_LIMIT = 0.60f;
+inline constexpr float CONSCIOUSNESS_UP_THRESHOLD = 0.30f;
+inline constexpr float PAIN_PER_DAMAGE = 0.0125f;
+inline constexpr float PAIN_FADE_SECONDS = 15000.0f;
+inline constexpr float PAIN_FADE_BASE = 0.10f;
 inline constexpr float PREFERRED_HEIGHT_CHANCE = 0.70f;
 
 enum class HitQuality {
@@ -72,57 +74,6 @@ inline float movement_endpoint_capacity(
         return raw * (0.90f / 0.70f);
     }
     return 0.90f + (raw - 0.70f) * (0.10f / 0.30f);
-}
-
-inline float wound_pain_source(
-    float missing_integrity,
-    float part_pain_multiplier,
-    float significance
-) {
-    const float severity = std::clamp(
-        (std::clamp(missing_integrity, 0.0f, 1.0f) - 0.25f) /
-            0.75f,
-        0.0f,
-        1.0f);
-    return 0.40f *
-        severity *
-        std::max(0.0f, part_pain_multiplier) *
-        std::max(0.0f, significance);
-}
-
-inline float bleeding_pain_floor(float total_bleed) {
-    return std::min(0.25f, 0.25f * std::max(0.0f, total_bleed));
-}
-
-inline float pain_after_elapsed(
-    float pain,
-    float elapsed,
-    float pain_floor
-) {
-    return std::max(
-        std::clamp(pain_floor, 0.0f, 0.75f),
-        std::clamp(pain, 0.0f, 1.0f) -
-            PAIN_DECAY_PER_TIME * std::max(0.0f, elapsed));
-}
-
-inline float combined_pain_floor(
-    const std::vector<float>& wound_sources,
-    float total_bleed
-) {
-    float largest = 0.0f;
-    float total = 0.0f;
-    for (float source : wound_sources) {
-        const float value = std::max(0.0f, source);
-        largest = std::max(largest, value);
-        total += value;
-    }
-    const float anatomy_floor = std::min(
-        0.65f,
-        largest + 0.35f * std::max(0.0f, total - largest));
-    return std::clamp(
-        anatomy_floor + bleeding_pain_floor(total_bleed),
-        0.0f,
-        0.75f);
 }
 
 inline float bleed_decay_rate(float magnitude) {
@@ -183,161 +134,50 @@ inline float interpolate_band(
     return low_value + (high_value - low_value) * t;
 }
 
-inline float pain_accuracy_modifier(float pain) {
-    const float p = std::clamp(pain, 0.0f, 1.0f);
-    if (p <= 0.20f) return 0.0f;
-    if (p <= 0.50f) {
-        return interpolate_band(p, 0.20f, 0.50f, 0.0f, -0.03f);
-    }
-    if (p <= 0.80f) {
-        return interpolate_band(p, 0.50f, 0.80f, -0.03f, -0.07f);
-    }
-    return interpolate_band(p, 0.80f, 1.0f, -0.07f, -0.10f);
+// Pain fades like in Cataclysm DDA: every 5 minutes by 0.2 points and a 50th of what is left.
+inline float pain_after(float pain, float seconds) {
+    return std::max(0.0f, (pain + PAIN_FADE_BASE) *
+        std::exp(-std::max(0.0f, seconds) / PAIN_FADE_SECONDS) - PAIN_FADE_BASE);
 }
 
-inline float pain_speed_multiplier(float pain) {
-    const float p = std::clamp(pain, 0.0f, 1.0f);
-    if (p <= 0.20f) return 1.0f;
-    if (p <= 0.50f) {
-        return interpolate_band(p, 0.20f, 0.50f, 1.0f, 0.90f);
-    }
-    if (p <= 0.80f) {
-        return interpolate_band(p, 0.50f, 0.80f, 0.90f, 0.75f);
-    }
-    return interpolate_band(p, 0.80f, 1.0f, 0.75f, 0.60f);
+// How far the body is from collapsing, by pain or by blood loss, whichever is worse.
+inline float consciousness(float blood_percent, float pain) {
+    const float blood_loss = 1.0f - blood_percent;
+    return std::clamp(
+        1.0f - std::max(pain / PAIN_LIMIT, blood_loss / BLOOD_LOSS_LIMIT),
+        0.0f,
+        1.0f);
 }
 
-inline float pain_movement_multiplier(float pain) {
-    return pain_speed_multiplier(pain);
-}
-
-inline bool should_be_downed(
-    float consciousness_percent,
-    bool currently_downed
-) {
-    const float consciousness =
-        std::clamp(consciousness_percent, 0.0f, 1.0f);
+// Running out only brings a body down. What kills is lost blood or a destroyed vital part.
+inline bool should_be_downed(float consciousness, bool currently_downed) {
     return currently_downed
-        ? consciousness < CONSCIOUSNESS_RECOVERY_THRESHOLD
-        : consciousness <= CONSCIOUSNESS_DOWN_THRESHOLD;
+        ? consciousness < CONSCIOUSNESS_UP_THRESHOLD
+        : consciousness <= 0.0f;
 }
 
 inline float consciousness_accuracy_modifier(
     float consciousness_percent
 ) {
     const float c = std::clamp(consciousness_percent, 0.0f, 1.0f);
-    if (c >= 0.50f) return 0.0f;
-    return interpolate_band(c, 0.20f, 0.50f, -0.05f, 0.0f);
+    if (c >= 0.25f) return 0.0f;
+    return interpolate_band(c, 0.0f, 0.25f, -0.05f, 0.0f);
 }
 
 inline float consciousness_speed_multiplier(
     float consciousness_percent
 ) {
     const float c = std::clamp(consciousness_percent, 0.0f, 1.0f);
-    if (c >= 0.50f) return 1.0f;
-    return interpolate_band(c, 0.20f, 0.50f, 0.75f, 1.0f);
+    if (c >= 0.25f) return 1.0f;
+    return interpolate_band(c, 0.0f, 0.25f, 0.75f, 1.0f);
 }
 
 inline float consciousness_movement_multiplier(
     float consciousness_percent
 ) {
     const float c = std::clamp(consciousness_percent, 0.0f, 1.0f);
-    if (c >= 0.50f) return 1.0f;
-    return interpolate_band(c, 0.20f, 0.50f, 0.60f, 1.0f);
-}
-
-inline float blood_consciousness_ceiling(float blood_percent) {
-    return std::clamp(2.0f * blood_percent, 0.0f, 1.0f);
-}
-
-inline float pain_consciousness_ceiling(float pain) {
-    return std::max(
-        0.15f,
-        1.0f - 1.7f * std::max(0.0f, pain - 0.50f));
-}
-
-inline float consciousness_ceiling_fraction(
-    float blood_percent,
-    float pain
-) {
-    return std::min(
-        blood_consciousness_ceiling(blood_percent),
-        pain_consciousness_ceiling(pain));
-}
-
-inline float consciousness_recovery(
-    float blood_percent,
-    float pain,
-    float elapsed,
-    float action_recovery
-) {
-    if (blood_percent <= 0.10f) return 0.0f;
-    const float blood_factor =
-        std::clamp(2.0f * blood_percent, 0.0f, 1.0f);
-    const float pain_factor =
-        std::max(0.25f, 1.0f - 0.75f * std::clamp(pain, 0.0f, 1.0f));
-    return CONSCIOUSNESS_RECOVERY_PER_TIME *
-        std::max(0.0f, elapsed) *
-        std::clamp(action_recovery, 0.0f, 1.0f) *
-        blood_factor *
-        pain_factor;
-}
-
-inline float trauma_fraction(
-    float post_armor_damage,
-    float part_max_integrity
-) {
-    if (part_max_integrity <= 0.0f) return 0.0f;
-    return std::clamp(
-        post_armor_damage / part_max_integrity,
-        0.0f,
-        1.0f);
-}
-
-inline float consciousness_damage_type_multiplier(DamageType type) {
-    switch (type) {
-        case DamageType::BASH: return 1.25f;
-        case DamageType::PIERCE: return 0.85f;
-        case DamageType::CUT: return 0.70f;
-    }
-    return 1.0f;
-}
-
-inline float pain_damage_type_multiplier(DamageType type) {
-    switch (type) {
-        case DamageType::BASH: return 0.85f;
-        case DamageType::PIERCE: return 1.15f;
-        case DamageType::CUT: return 1.00f;
-    }
-    return 1.0f;
-}
-
-inline float consciousness_loss_from_hit(
-    float post_armor_damage,
-    float part_max_integrity,
-    float part_multiplier,
-    DamageType type,
-    bool newly_destroyed_nonlethal
-) {
-    return 40.0f *
-        trauma_fraction(post_armor_damage, part_max_integrity) *
-        std::max(0.0f, part_multiplier) *
-        consciousness_damage_type_multiplier(type) +
-        (newly_destroyed_nonlethal ? 5.0f : 0.0f);
-}
-
-inline float pain_gain_from_hit(
-    float post_armor_damage,
-    float part_max_integrity,
-    float part_multiplier,
-    DamageType type,
-    bool newly_destroyed_nonlethal
-) {
-    return 0.45f *
-        trauma_fraction(post_armor_damage, part_max_integrity) *
-        std::max(0.0f, part_multiplier) *
-        pain_damage_type_multiplier(type) +
-        (newly_destroyed_nonlethal ? 0.10f : 0.0f);
+    if (c >= 0.25f) return 1.0f;
+    return interpolate_band(c, 0.0f, 0.25f, 0.60f, 1.0f);
 }
 
 inline TargetedContact targeted_contact(

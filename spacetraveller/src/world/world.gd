@@ -224,7 +224,7 @@ func _on_player_activity_completed(activity: Dictionary) -> void:
 func _post_wounds_left(activity: Dictionary) -> void:
 	var item_id := str(activity.get("subject_id", ""))
 	var tending := get_player_tending_status(item_id)
-	if not tending.get("parts", []).is_empty() and int(tending["uses"]) == 0:
+	if not tending.get("parts", []).is_empty() and int(tending["amount"]) == 0:
 		EventBus.post("inventory_warning", "You have no %s left for your other wounds." % ItemDb.get_item_name(item_id), activity)
 
 func _post_crafting_results(activity: Dictionary) -> void:

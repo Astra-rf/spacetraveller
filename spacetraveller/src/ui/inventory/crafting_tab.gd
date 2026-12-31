@@ -1,4 +1,4 @@
-extends BaseListTab
+extends ListDetailTab
 
 @export var _GameWorld: GameWorld
 @export var CraftButton: Button
@@ -37,7 +37,6 @@ func _get_display_data() -> Array:
 			"quantity_text": TimeManager.format_short_duration(RecipeDb.get_recipe_time(recipe_id)) if craftable else "",
 			"craftable": craftable,
 			"disabled": not craftable,
-			"status": status,
 		})
 
 	formatted.sort_custom(
@@ -55,49 +54,43 @@ func _get_display_data() -> Array:
 	return formatted
 
 func _update_details_ui(item_data: Dictionary) -> void:
-	for child in detailsContainer.get_children():
-		child.queue_free()
-
+	_clear_detail_rows()
 	var status: Dictionary = _GameWorld.get_player_crafting_status(
 		str(item_data["id"]), crafting_context)
-	_add_header("Components:")
+	_add_line("Components:")
 	for component in status.get("components", []):
-		var item_id := str(component["item_id"])
-		var label := Label.new()
-		label.text = "  - %s x%d (%d carried)" % [
-			ItemDb.get_item_name(item_id),
+		_add_requirement("%s x%d (%d carried)" % [
+			ItemDb.get_item_name(component["item_id"]),
 			int(component["required"]),
 			int(component["available"]),
-		]
-		label.modulate = Color(0x66ff66ff) if bool(component["satisfied"]) else Color(0xff6666ff)
-		detailsContainer.add_child(label)
+		], component["satisfied"])
 
 	var tools: Array = status.get("tools", [])
 	if not tools.is_empty():
-		_add_header("\nTools:")
+		_add_line("\nTools:")
 		for tool in tools:
-			var required := str(tool["required_rarity"]).capitalize()
 			var best := str(tool["best_rarity"])
-			var availability := best.capitalize() if not best.is_empty() else "None"
-			var label := Label.new()
-			label.text = "  - %s: %s (best: %s)" % [tool["quality_name"], required, availability]
-			label.modulate = Color(0x66ff66ff) if bool(tool["satisfied"]) else Color(0xff6666ff)
-			detailsContainer.add_child(label)
+			_add_requirement("%s: %s (best: %s)" % [
+				tool["quality_name"],
+				str(tool["required_rarity"]).capitalize(),
+				best.capitalize() if not best.is_empty() else "None",
+			], tool["satisfied"])
 
-	_add_header("\nProduces:")
+	_add_line("\nProduces:")
 	for result in RecipeDb.get_recipe_results(str(item_data["id"])):
-		var label := Label.new()
-		label.text = "  - %s x%d" % [ItemDb.get_item_name(result["id"]), result["amount"]]
-		detailsContainer.add_child(label)
+		_add_line("  - %s x%d" % [ItemDb.get_item_name(result["id"]), result["amount"]])
 
 	var craftable := bool(status.get("craftable", false))
 	CraftButton.visible = craftable
 	InsufficientLabel.visible = not craftable
-	InsufficientLabel.text = "Missing crafting requirements"
 
-func _add_header(text: String) -> void:
+func _add_requirement(text: String, satisfied: bool) -> void:
+	_add_line("  - " + text, Color(0x66ff66ff) if satisfied else Color(0xff6666ff))
+
+func _add_line(text: String, color := Color.WHITE) -> void:
 	var label := Label.new()
 	label.text = text
+	label.modulate = color
 	detailsContainer.add_child(label)
 
 func _on_item_activated() -> void:

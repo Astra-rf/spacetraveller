@@ -2,7 +2,7 @@
   "id": "goblin",
   "name": "Goblin",
   "speed": 1.1,
-  "base_damage": 9,
+  "base_damage": 5.5,
   "base_stamina": 85,
   "anatomy_scale": 0.85,
   "corpse_item": "corpse_goblin",

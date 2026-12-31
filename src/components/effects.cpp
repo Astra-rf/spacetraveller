@@ -62,6 +62,21 @@ float Effects::total_bleed(const EffectsData& data) {
     return total;
 }
 
+float Effects::part_bleed(const EffectsData& data, int part) {
+    float total = 0.0f;
+    for (const Effect& e : data.effects) {
+        if (e.type == "bleed" && e.target_part == part) total += e.magnitude;
+    }
+    return total;
+}
+
+void Effects::stop_bleed(EffectsData& data, int part) {
+    data.effects.erase(
+        std::remove_if(data.effects.begin(), data.effects.end(),
+            [part](const Effect& e) { return e.type == "bleed" && e.target_part == part; }),
+        data.effects.end());
+}
+
 float Effects::bleeding_pain_floor(const EffectsData& data) {
     return CombatMath::bleeding_pain_floor(total_bleed(data));
 }

@@ -16,6 +16,7 @@
 #include "components/anatomy.h"
 #include "components/clothing.h"
 #include "components/equipment.h"
+#include "components/healing.h"
 
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/variant/vector3i.hpp>
@@ -211,6 +212,12 @@ uint32_t EntityLifecycle::thaw_entity(
     if (!entity) return EntityPool::INVALID_ID;
 
     if (entity->next_turn_time < minimum_turn_time) {
+        AnatomyData* anatomy = ledger.try_get_anatomy(entity_id);
+        HealthData* health = ledger.try_get_health(entity_id);
+        if (anatomy && health) {
+            Healing::recover(*anatomy, *health, ledger.try_get_effects(entity_id),
+                minimum_turn_time - entity->condition_time, RestKind::NONE);
+        }
         entity->next_turn_time = minimum_turn_time;
         entity->condition_time = minimum_turn_time;
         entity->condition_recovery_multiplier = 1.0f;

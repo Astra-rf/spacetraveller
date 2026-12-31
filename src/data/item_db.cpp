@@ -33,6 +33,7 @@ ItemCapability capability_from_string(const String& p_capability) {
     if (capability == "clothing") return ItemCapability::CLOTHING;
     if (capability == "light") return ItemCapability::LIGHT;
     if (capability == "tool") return ItemCapability::TOOL;
+    if (capability == "medicine") return ItemCapability::MEDICINE;
     return ItemCapability::NONE;
 }
 
@@ -360,6 +361,17 @@ bool ItemDb::_validate_row(
             }
         }
     }
+
+    if (p_data.has("medicine")) {
+        if (p_data["medicine"].get_type() != Variant::DICTIONARY) {
+            r_error = "capability 'medicine' must be an object";
+            return false;
+        }
+        if (!validate_number_range(p_data["medicine"], "quality", 0.0, 1.0, r_error)) {
+            r_error = "capability 'medicine.quality' " + r_error;
+            return false;
+        }
+    }
     return true;
 }
 
@@ -422,6 +434,11 @@ ItemInfo ItemDb::_parse_row(const Dictionary &p_data) {
             if (id != 0) info.tool.qualities.push_back(id);
         }
         info.capabilities |= capability_bit(ItemCapability::TOOL);
+    }
+    if (p_data.has("medicine")) {
+        const Dictionary medicine = p_data["medicine"];
+        info.medicine_quality = medicine["quality"];
+        info.capabilities |= capability_bit(ItemCapability::MEDICINE);
     }
     
     if (IdRegistry::get_singleton()) {
@@ -515,6 +532,9 @@ Array ItemDb::get_capabilities(const String& p_id) const {
     }
     if (item_has_capability(*info, ItemCapability::TOOL)) {
         result.push_back("tool");
+    }
+    if (item_has_capability(*info, ItemCapability::MEDICINE)) {
+        result.push_back("medicine");
     }
     return result;
 }

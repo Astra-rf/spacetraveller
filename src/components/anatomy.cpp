@@ -18,6 +18,10 @@ String canonical_race_id(const String& race_id) {
     return race_id == "mouse" ? String("rat") : race_id;
 }
 
+constexpr const char* FINGER_NAMES[] = { "thumb", "index finger", "middle finger", "ring finger", "little finger" };
+constexpr const char* TOE_NAMES[] = { "big toe", "second toe", "third toe", "fourth toe", "little toe" };
+constexpr int DIGITS_PER_LIMB = 5;
+
 float clamped_integrity(const BodyPart& part) {
     return CLAMP(part.integrity, 0.0f, 1.0f);
 }
@@ -213,6 +217,34 @@ String Anatomy::get_name(const AnatomyData& data, int index) {
     return base_name + " " + String::num_int64(data.parts[index].local_index + 1);
 }
 
+String Anatomy::get_display_name(const AnatomyData& data, int index) {
+    if (index < 0 || index >= static_cast<int>(data.parts.size())) return "";
+    const BodyPart& part = data.parts[index];
+    int occurrence = 0;
+    int total = 0;
+    for (int i = 0; i < static_cast<int>(data.parts.size()); ++i) {
+        if (data.parts[i].type_id != part.type_id) continue;
+        if (i < index) ++occurrence;
+        ++total;
+    }
+
+    BodyPartDb* db = BodyPartDb::get_singleton();
+    const String base_name = db ? db->get_body_part_name(part.type_id) : part.type_id.capitalize();
+    if (total == 1) return base_name;
+    if (total == 2) return (occurrence == 0 ? String("Left ") : String("Right ")) + base_name.to_lower();
+    if (total == 2 * DIGITS_PER_LIMB && (part.type_id == "finger" || part.type_id == "toe")) {
+        const char* const* names = part.type_id == "finger" ? FINGER_NAMES : TOE_NAMES;
+        return (occurrence < DIGITS_PER_LIMB ? String("Left ") : String("Right ")) + String(names[occurrence % DIGITS_PER_LIMB]);
+    }
+    return base_name + String(" ") + String::num_int64(occurrence + 1);
+}
+
+float Anatomy::get_scale(const AnatomyData& data) {
+    RaceDb* db = RaceDb::get_singleton();
+    const RaceInfo* race = db ? db->get_race_info(canonical_race_id(data.race_id)) : nullptr;
+    return race ? MAX(0.01f, race->anatomy_scale) : 1.0f;
+}
+
 int Anatomy::get_parent(const AnatomyData& data, int index) {
     if (index >= 0 && index < data.parts.size()) return data.parts[index].parent_index;
     return -1;
@@ -262,7 +294,7 @@ float Anatomy::get_part_current_integrity(const AnatomyData& data, int index) {
     return get_part_max_integrity(data, index) * clamped_integrity(data.parts[index]);
 }
 
-PartDamageResult Anatomy::apply_damage(AnatomyData& data, int index, float damage) {
+PartDamageResult Anatomy::apply_damage(AnatomyData& data, int index, float damage, const String& wound_kind) {
     PartDamageResult result;
     if (index < 0 || index >= static_cast<int>(data.parts.size()) || damage <= 0.0f) {
         if (index >= 0 && index < static_cast<int>(data.parts.size())) {
@@ -285,9 +317,35 @@ PartDamageResult Anatomy::apply_damage(AnatomyData& data, int index, float damag
     result.remaining_integrity =
         CLAMP(before - result.applied_damage / max_integrity, 0.0f, 1.0f);
     result.newly_destroyed = before > 0.0f && result.remaining_integrity <= 0.0f;
+    std::vector<Wound>& wounds = data.parts[index].wounds;
+    if (result.remaining_integrity <= 0.0f) {
+        wounds.clear();
+    } else if (result.applied_damage > 0.0f) {
+        wounds.push_back({ wound_kind, result.applied_damage });
+    }
     set_integrity(data, index, result.remaining_integrity);
     result.lethal = has_lethal_failure(data);
     return result;
+}
+
+void Anatomy::close_healed_wounds(AnatomyData& data, std::vector<int>* healed_parts) {
+    for (int i = 0; i < static_cast<int>(data.parts.size()); ++i) {
+        BodyPart& part = data.parts[i];
+        if (part.wounds.empty()) continue;
+        float severity = 0.0f;
+        for (auto it = part.wounds.begin(); it != part.wounds.end(); ) {
+            if (it->severity <= 0.0f) {
+                it = part.wounds.erase(it);
+                continue;
+            }
+            severity += it->severity;
+            ++it;
+        }
+        const float max_integrity = get_part_max_integrity(data, i);
+        part.integrity = max_integrity > 0.0f ? CLAMP(1.0f - severity / max_integrity, 0.0f, 1.0f) : 1.0f;
+        if (part.wounds.empty() && healed_parts) healed_parts->push_back(i);
+    }
+    refresh_capabilities(data);
 }
 
 float Anatomy::get_body_integrity(const AnatomyData& data) {
@@ -758,6 +816,15 @@ Dictionary Anatomy::serialize(const AnatomyData& data) {
         d["integrity"] = part.integrity;
         d["local_index"] = part.local_index;
         d["height"] = part.height;
+        Array wounds;
+        for (const Wound& wound : part.wounds) {
+            Dictionary w;
+            w["kind"] = wound.kind;
+            w["severity"] = wound.severity;
+            w["tend_quality"] = wound.tend_quality;
+            wounds.push_back(w);
+        }
+        if (!wounds.is_empty()) d["wounds"] = wounds;
         parts.push_back(d);
     }
     result["parts"] = parts;
@@ -776,6 +843,11 @@ void Anatomy::deserialize(AnatomyData& data, const Dictionary& dict) {
         part.integrity = d.get("integrity", 1.0f);
         part.local_index = d.get("local_index", 0);
         part.height = d.get("height", "MID");
+        const Array wounds = d.get("wounds", Array());
+        for (int j = 0; j < wounds.size(); ++j) {
+            const Dictionary w = wounds[j];
+            part.wounds.push_back({ w["kind"], w["severity"], w["tend_quality"] });
+        }
         data.parts.push_back(part);
     }
     refresh_capabilities(data);

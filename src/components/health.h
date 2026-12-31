@@ -15,6 +15,7 @@ struct HealthData {
 namespace Health {
     void init(HealthData& data, float max_blood);
     void drain_blood(HealthData& data, float amount);
+    void restore_blood(HealthData& data, float amount);
     void kill(HealthData& data);
     bool is_alive(const HealthData& data);
     float get_blood_percent(const HealthData& data);

@@ -34,7 +34,7 @@ func _get_display_data() -> Array:
 			"id": recipe_id,
 			"display_name": RecipeDb.get_recipe_name(recipe_id),
 			"description": RecipeDb.get_recipe_description(recipe_id),
-			"quantity_text": _format_crafting_time(RecipeDb.get_recipe_time(recipe_id)) if craftable else "",
+			"quantity_text": TimeManager.format_short_duration(RecipeDb.get_recipe_time(recipe_id)) if craftable else "",
 			"craftable": craftable,
 			"disabled": not craftable,
 			"status": status,
@@ -53,20 +53,6 @@ func _get_display_data() -> Array:
 			return a_name < b_name
 	)
 	return formatted
-
-func _format_crafting_time(seconds: float) -> String:
-	var total_seconds := maxi(0, ceili(seconds))
-	var hours := total_seconds / 3600
-	var minutes := (total_seconds % 3600) / 60
-	var remaining_seconds := total_seconds % 60
-	var parts: Array[String] = []
-	if hours > 0:
-		parts.append("%dh" % hours)
-	if minutes > 0:
-		parts.append("%dm" % minutes)
-	if remaining_seconds > 0 or parts.is_empty():
-		parts.append("%ds" % remaining_seconds)
-	return " ".join(parts)
 
 func _update_details_ui(item_data: Dictionary) -> void:
 	for child in detailsContainer.get_children():

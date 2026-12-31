@@ -13,7 +13,7 @@ extends TabContainer
 @export var PainBar :ProgressBar
 @export var BloodValue :Label
 @export var BloodBar :ProgressBar
-@export var BodyGrid :GridContainer
+@export var BodyFigure :Control
 @export var LookController :Node
 
 var _inspection_pos := Vector2i.ZERO
@@ -25,9 +25,6 @@ const COLOR_POSITIVE := Color(0.47, 0.78, 0.49, 1.0)
 const COLOR_ATTENTION := Color(0.85, 0.72, 0.36, 1.0)
 const COLOR_DANGER := Color(0.89, 0.43, 0.43, 1.0)
 const COLOR_STAMINA := Color(0.298, 0.812, 0.416, 1.0)
-const COLOR_BODY_HEALTHY := Color(0.48, 0.60, 0.50, 1.0)
-const COLOR_BODY_WOUNDED := Color(0.77, 0.60, 0.35, 1.0)
-const COLOR_BODY_CRITICAL := Color(0.78, 0.36, 0.36, 1.0)
 const COLOR_WARNING_ORANGE := Color(0.90, 0.55, 0.28, 1.0)
 const COLOR_CONDITION_RED := Color(0.78, 0.24, 0.24, 1.0)
 const TirednessStages := preload("res://src/ui/tiredness_stages.gd")
@@ -53,14 +50,6 @@ const TirednessStages := preload("res://src/ui/tiredness_stages.gd")
 @onready var ItemsList: VBoxContainer = $Look/VBoxContainer/ItemsSection/ItemsList
 @onready var TextSection: VBoxContainer = $Look/VBoxContainer/TextSection
 @onready var WorldText: Label = $Look/VBoxContainer/TextSection/Text
-@onready var _body_cells := {
-	"head": BodyGrid.get_node("HeadPart") as Control,
-	"torso": BodyGrid.get_node("TorsoPart") as Control,
-	"left_arm": BodyGrid.get_node("LeftArmPart") as Control,
-	"right_arm": BodyGrid.get_node("RightArmPart") as Control,
-	"left_leg": BodyGrid.get_node("LeftLegPart") as Control,
-	"right_leg": BodyGrid.get_node("RightLegPart") as Control,
-}
 
 func _ready() -> void:
 	UiStyle.changed.connect(_update_display)
@@ -245,6 +234,10 @@ func _on_effect_event(entity_id: int, effect_type: String, note: String, part: S
 		msg = "%s collapse%s." % [actor, "" if entity_id == 0 else "s"]
 	elif effect_type == "tiredness" and entity_id == 0:
 		msg = TirednessStages.message(note)
+	elif effect_type == "tended":
+		msg = "You tend your %s with %s." % [part.to_lower(), ItemDb.get_item_name(note)]
+	elif effect_type == "healed":
+		msg = "Your %s has healed." % part.to_lower()
 	elif effect_type == "recovered":
 		msg = "%s regain%s enough consciousness to act." % [
 			actor,
@@ -298,7 +291,7 @@ func _update_vitals() -> void:
 	_update_consciousness(status)
 	_update_stamina(status)
 	_update_tiredness(status)
-	_update_body(status)
+	BodyFigure.show_parts(status.get("hud_anatomy", []))
 	_update_pain(status)
 	_update_blood(status)
 
@@ -374,31 +367,6 @@ func _update_pain(status: Dictionary) -> void:
 	pain_cell.tooltip_text = tooltip
 	pain_cell.show()
 
-func _update_body(status: Dictionary) -> void:
-	for cell in _body_cells.values():
-		cell.hide()
-	for part_value in status.get("hud_anatomy", []):
-		var part: Dictionary = part_value
-		var cell: Control = _body_cells[str(part.get("id", ""))]
-		var bar := cell.get_node("Bar") as ProgressBar
-		var integrity := clampf(float(part.get("integrity", 0.0)), 0.0, 1.0)
-		bar.max_value = 100.0
-		bar.value = integrity * 100.0
-		_set_bar_fill(bar, _body_bar_color(integrity))
-		var label := cell.get_node("Label") as Label
-		label.add_theme_color_override(
-			"font_color",
-			_body_label_color(integrity))
-		var current := float(part.get("current_integrity", 0.0))
-		var maximum := float(part.get("max_integrity", 0.0))
-		cell.tooltip_text = "%s: %d%%\nIntegrity: %.1f of %.1f" % [
-			str(part.get("label", "Body part")),
-			roundi(integrity * 100.0),
-			current,
-			maximum,
-		]
-		cell.show()
-
 func _update_blood(status: Dictionary) -> void:
 	var blood := clampf(float(status.get("blood", 0.0)), 0.0, 1.0)
 	BloodValue.text = "Blood %d%%" % roundi(blood * 100.0)
@@ -424,20 +392,6 @@ func _update_blood(status: Dictionary) -> void:
 	var blood_cell := BloodValue.get_parent() as Control
 	blood_cell.tooltip_text = tooltip
 	blood_cell.show()
-
-func _body_bar_color(integrity: float) -> Color:
-	if integrity > 0.70:
-		return COLOR_BODY_HEALTHY
-	if integrity >= 0.40:
-		return COLOR_BODY_WOUNDED
-	return COLOR_BODY_CRITICAL
-
-func _body_label_color(integrity: float) -> Color:
-	if integrity > 0.70:
-		return UiStyle.soft
-	if integrity >= 0.40:
-		return COLOR_ATTENTION
-	return COLOR_DANGER
 
 func _pain_bar_color(pain: float) -> Color:
 	if pain <= 0.20:

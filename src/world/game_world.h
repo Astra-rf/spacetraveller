@@ -268,6 +268,9 @@ public:
         const Dictionary& context = Dictionary());
     bool start_player_wait(float seconds);
     bool start_player_sleep();
+    bool start_player_tending(const String& item_id);
+    Dictionary get_player_tending_status(const String& item_id) const;
+    float get_bleed_out_time(uint32_t entity_id) const;
     void process_player_activity_batch();
     bool request_player_activity_cancel();
     bool request_activity_interruption(const String& interruption_id, int source_entity = -1);

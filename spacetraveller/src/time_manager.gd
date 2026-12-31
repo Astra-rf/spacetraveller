@@ -175,6 +175,18 @@ func format_duration(turns: int) -> String:
 	var minutes := turns / TURNS_PER_MINUTE
 	return "%dh %dm" % [minutes / MINUTES_PER_HOUR, minutes % MINUTES_PER_HOUR]
 
+# Such as "2h 5m" or "1m 30s".
+func format_short_duration(seconds: float) -> String:
+	var total := maxi(0, ceili(seconds))
+	var parts: PackedStringArray = []
+	if total >= TURNS_PER_HOUR:
+		parts.append("%dh" % (total / TURNS_PER_HOUR))
+	if total % TURNS_PER_HOUR >= TURNS_PER_MINUTE:
+		parts.append("%dm" % (total % TURNS_PER_HOUR / TURNS_PER_MINUTE))
+	if total % TURNS_PER_MINUTE > 0 or parts.is_empty():
+		parts.append("%ds" % (total % TURNS_PER_MINUTE))
+	return " ".join(parts)
+
 func format_date(turns: int) -> String:
 	var total_days = turns / TURNS_PER_DAY
 	var season_idx = (total_days / DAYS_PER_SEASON) % 4

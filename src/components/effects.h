@@ -33,6 +33,8 @@ namespace Effects {
     void add(EffectsData& data, const Effect& e);
     void tick(EffectsData& data, float dt, std::vector<int>* expired_bleed_parts = nullptr);
     float total_bleed(const EffectsData& data);
+    float part_bleed(const EffectsData& data, int part);
+    void stop_bleed(EffectsData& data, int part);
     float bleeding_pain_floor(const EffectsData& data);
     float bleed_blood_loss(const EffectsData& data, float elapsed);
 

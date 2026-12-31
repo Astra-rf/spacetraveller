@@ -63,6 +63,7 @@ Dictionary Activity::to_dictionary(const ActivityData& data, float elapsed) {
     out["active"] = is_active(data);
     out["type"] = data.type;
     out["subject_id"] = data.subject_id;
+    out["target_part"] = data.target_part;
     out["total_time"] = data.total_time;
     out["completed_time"] = data.completed_time;
     out["remaining_time"] = MAX(0.0f, data.total_time - data.completed_time);
@@ -116,6 +117,7 @@ void Activity::deserialize(ActivityData& data, const Dictionary& value) {
     data = ActivityData();
     data.type = value.get("type", String());
     data.subject_id = value.get("subject_id", String());
+    data.target_part = value.get("target_part", -1);
     data.total_time = static_cast<float>(static_cast<double>(value.get("total_time", 0.0)));
     data.completed_time = static_cast<float>(static_cast<double>(value.get("completed_time", 0.0)));
     const String saved_state = value.get("state", String("running"));

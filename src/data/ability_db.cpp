@@ -29,6 +29,8 @@ AbilityInfo AbilityDb::_parse_row(const Dictionary &p_data) {
     else if (damage_type == "pierce") info.damage_type = DamageType::PIERCE;
     else info.damage_type = DamageType::BASH;
 
+    info.wound_kind = p_data.get("wound", "");
+
     Array limbs = p_data.get("required_limbs", Array());
     for (int i = 0; i < limbs.size(); i++) {
         info.required_limbs.push_back(limbs[i]);

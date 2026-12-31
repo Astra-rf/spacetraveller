@@ -12,6 +12,7 @@ namespace godot {
 struct ActivityData {
     String type;
     String subject_id;
+    int target_part = -1;
     float total_time = 0.0f;
     float completed_time = 0.0f;
     String state = "running";

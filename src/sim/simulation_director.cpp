@@ -776,6 +776,114 @@ void SimulationDirector::fall_asleep(ActivityData& activity) {
     d.sink->on_player_activity_started(Activity::to_dictionary(activity));
 }
 
+float SimulationDirector::player_tend_quality(const String& item_id) const {
+    const ItemDb* items = ItemDb::get_singleton();
+    const ItemInfo* item = items ? items->get_item_info(item_id) : nullptr;
+    const AnatomyData* anatomy = d.ledger->try_get_anatomy(d.player_entity_id);
+    const Entity* player = d.ledger->get_entity_pool().get_entity(d.player_entity_id);
+    if (!item || !anatomy || !player) return 0.0f;
+    float quality = item->medicine_quality;
+    quality *= Math::lerp(HealingTuning::WORST_HANDS_QUALITY, 1.0f, CLAMP(Anatomy::get_manipulation_capacity(*anatomy), 0.0f, 1.0f));
+    if (d.bubble && d.bubble->get_light_level_at(player->x, player->y) < LightLevel::Lit) quality *= HealingTuning::DARK_QUALITY;
+    return quality;
+}
+
+Dictionary SimulationDirector::get_player_tending_status(const String& item_id) const {
+    Dictionary status;
+    const ItemDb* items = ItemDb::get_singleton();
+    const IdRegistry* ids = IdRegistry::get_singleton();
+    const AnatomyData* anatomy = d.ledger ? d.ledger->try_get_anatomy(d.player_entity_id) : nullptr;
+    const InventoryData* inventory = d.ledger ? d.ledger->try_get_inventory(d.player_entity_id) : nullptr;
+    if (!items || !ids || !anatomy || !inventory || !items->has_capability(item_id, "medicine")) return status;
+
+    const std::vector<int> parts = Healing::find_parts_to_tend(*anatomy, d.ledger->try_get_effects(d.player_entity_id));
+    const int uses = MIN(static_cast<int>(parts.size()), Inventory::get_item_amount(*inventory, ids->get_id(item_id)));
+    Array names;
+    for (int part : parts) names.push_back(Anatomy::get_display_name(*anatomy, part));
+    status["parts"] = names;
+    status["uses"] = uses;
+    status["seconds"] = uses * HealingTuning::TEND_SECONDS;
+    status["quality"] = player_tend_quality(item_id);
+    status["can_use_hands"] = Anatomy::get_manipulation_capacity(*anatomy) > 0.0f;
+    return status;
+}
+
+// Turns the activity to the part that needs it most, if there is one left and an item for it.
+bool SimulationDirector::aim_tending(ActivityData& activity) const {
+    const AnatomyData* anatomy = d.ledger->try_get_anatomy(d.player_entity_id);
+    const InventoryData* inventory = d.ledger->try_get_inventory(d.player_entity_id);
+    if (!anatomy || !inventory || !Inventory::has_item_by_string(*inventory, activity.subject_id) ||
+        Anatomy::get_manipulation_capacity(*anatomy) <= 0.0f) {
+        return false;
+    }
+    const std::vector<int> parts = Healing::find_parts_to_tend(*anatomy, d.ledger->try_get_effects(d.player_entity_id));
+    if (parts.empty()) return false;
+    activity.target_part = parts.front();
+    activity.total_time = HealingTuning::TEND_SECONDS;
+    activity.completed_time = 0.0f;
+    return true;
+}
+
+bool SimulationDirector::start_player_tending(const String& item_id) {
+    const ItemDb* items = ItemDb::get_singleton();
+    if (!items || !items->has_capability(item_id, "medicine")) return false;
+    Entity* player = prepare_player_activity_start();
+    if (!player) return false;
+    ActivityData plan;
+    plan.subject_id = item_id;
+    if (!aim_tending(plan)) return false;
+
+    ActivityData& activity = create_player_activity("tend", plan.total_time, *player);
+    activity.subject_id = item_id;
+    activity.target_part = plan.target_part;
+    activity.return_tab = "inventory";
+    launch_player_activity(activity);
+    return true;
+}
+
+void SimulationDirector::finish_tending(const ActivityData& activity) {
+    AnatomyData* anatomy = d.ledger->try_get_anatomy(d.player_entity_id);
+    EffectsData* effects = d.ledger->try_get_effects(d.player_entity_id);
+    InventoryData* inventory = d.ledger->try_get_inventory(d.player_entity_id);
+    // The wound may have closed in the meantime.
+    if (!anatomy || !inventory || !Healing::needs_tending(*anatomy, effects, activity.target_part)) return;
+    const float quality = player_tend_quality(activity.subject_id);
+    if (!Inventory::remove_item_by_string(*inventory, activity.subject_id, 1)) return;
+    Healing::tend(*anatomy, effects, activity.target_part, quality);
+    d.sink->on_effect_event(d.player_entity_id, "tended", activity.subject_id, Anatomy::get_display_name(*anatomy, activity.target_part));
+}
+
+float SimulationDirector::get_bleed_out_time(uint32_t entity_id) const {
+    constexpr float STEP_SECONDS = 5.0f;
+    const HealthData* current_health = d.ledger ? d.ledger->try_get_health(entity_id) : nullptr;
+    const EffectsData* current_effects = d.ledger ? d.ledger->try_get_effects(entity_id) : nullptr;
+    const PhysiologyData* current_physiology = d.ledger ? d.ledger->try_get_physiology(entity_id) : nullptr;
+    const AnatomyData* anatomy = d.ledger ? d.ledger->try_get_anatomy(entity_id) : nullptr;
+    if (!current_health || !current_effects || !current_physiology || !anatomy) return -1.0f;
+
+    HealthData health = *current_health;
+    EffectsData effects = *current_effects;
+    PhysiologyData physiology = *current_physiology;
+    for (float time = 0.0f; Effects::total_bleed(effects) > 0.0f; time += STEP_SECONDS) {
+        Health::drain_blood(health, Effects::bleed_blood_loss(effects, STEP_SECONDS));
+        Effects::tick(effects, STEP_SECONDS);
+        const float pain_floor = Anatomy::get_wound_pain_floor(*anatomy, Effects::total_bleed(effects));
+        if (!health.alive || Physiology::advance(
+                physiology, Health::get_blood_percent(health), STEP_SECONDS, 1.0f, pain_floor).reached_zero) {
+            return time + STEP_SECONDS;
+        }
+    }
+    return -1.0f;
+}
+
+RestKind SimulationDirector::rest_kind(uint32_t entity_id) const {
+    const ActivityData* activity = d.ledger->try_get_activity(entity_id);
+    if (!activity || activity->type != "sleep") return RestKind::NONE;
+    const TileDb* tiles = TileDb::get_singleton();
+    const TileInfo* tile = tiles && !activity->subject_id.is_empty() ? tiles->get_tile_info(activity->subject_id) : nullptr;
+    return tile && tile->sleep_recovery > 1.0f ? RestKind::BED : RestKind::GROUND;
+}
+
 bool SimulationDirector::start_player_crafting(
     const String& recipe_id,
     const Dictionary& context
@@ -1056,6 +1164,15 @@ void SimulationDirector::complete_player_activity() {
         const Dictionary context = crafting_context_from_activity(*activity);
         if (!complete_crafting(activity->subject_id, context, completion)) {
             cancel_player_activity("requirements_missing");
+            return;
+        }
+    }
+
+    if (activity->type == "tend") {
+        finish_tending(*activity);
+        if (aim_tending(*activity)) {
+            schedule_next_activity_work(*activity);
+            d.sink->on_player_activity_started(Activity::to_dictionary(*activity));
             return;
         }
     }
@@ -1571,6 +1688,17 @@ void SimulationDirector::advance_entity_time(
     }
 
     HealthData* health = d.ledger->try_get_health(entity_id);
+    AnatomyData* anatomy = d.ledger->try_get_anatomy(entity_id);
+    if (health && anatomy) {
+        std::vector<int> healed_parts;
+        Healing::recover(*anatomy, *health, fx, dt, rest_kind(entity_id), &healed_parts);
+        if (entity_id == d.player_entity_id) {
+            for (int part : healed_parts) {
+                d.sink->on_effect_event(entity_id, "healed", "", Anatomy::get_display_name(*anatomy, part));
+            }
+        }
+    }
+
     PhysiologyData* physiology =
         d.ledger->try_get_physiology(entity_id);
     if (!health || !health->alive || !physiology) return;

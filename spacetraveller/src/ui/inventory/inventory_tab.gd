@@ -4,6 +4,7 @@ extends BaseListTab
 
 @export var _GameWorld :GameWorld
 @export var weightLabel: RichTextLabel
+@export var TendButton: Button
 
 const MODIFIER_NAMES = {
 	"weight": "Weight"
@@ -87,6 +88,7 @@ func _get_display_data() -> Array:
 	return formatted
 
 func _update_details_ui(item_data: Dictionary) -> void:
+	TendButton.visible = false
 	if not detailsContainer: return
 	
 	for child in detailsContainer.get_children():
@@ -102,6 +104,8 @@ func _update_details_ui(item_data: Dictionary) -> void:
 		_add_spacer_label("Accuracy", "%+.0f points" % (float(item_data.get("accuracy_modifier", 0.0)) * 100.0))
 		_add_spacer_label("Speed", "×%.2f" % float(item_data.get("speed_multiplier", 1.0)))
 		_add_spacer_label("Damage handling", "×%.2f" % float(item_data.get("damage_multiplier", 1.0)))
+
+	_add_medicine_details(item_data)
 
 	_add_spacer_label("Rarity", str(ItemDb.get_item_rarity(item_id)).capitalize())
 	var tool_data: Dictionary = ItemDb.get_tool_data(item_id)
@@ -138,6 +142,20 @@ func _update_details_ui(item_data: Dictionary) -> void:
 		_add_spacer_label("Profile", str(weapon_data.get("attack_profile", "")).replace("_", " ").capitalize())
 		_add_spacer_label("Manipulation", "%.1f" % float(weapon_data.get("manipulation_load", weapon_data.get("grasp_required", 1.0))))
 		_add_spacer_label("Reach", str(int(weapon_data.get("reach", 1))))
+
+func _add_medicine_details(item_data: Dictionary) -> void:
+	var tending: Dictionary = _GameWorld.get_player_tending_status(str(item_data["id"]))
+	if tending.is_empty() or item_data.get("is_wielded", false):
+		return
+	_add_spacer_label("Tend quality", "%d%%" % roundi(float(tending["quality"]) * 100.0))
+	var parts: Array = tending["parts"]
+	if parts.is_empty():
+		_add_spacer_label("Wounds", "None to tend")
+		return
+	var uses := int(tending["uses"])
+	_add_spacer_label("Tends", ", ".join(parts.slice(0, uses)))
+	_add_spacer_label("Uses", "%d, takes %s" % [uses, TimeManager.format_short_duration(float(tending["seconds"]))])
+	TendButton.visible = true
 
 func _format_slot_name(slot_name: String) -> String:
 	return slot_name.replace("_", " ").capitalize()
@@ -184,6 +202,26 @@ func _update_totals() -> void:
 	if weightLabel:
 		var total_weight = _GameWorld.get_entity_inventory_weight(0)
 		weightLabel.text = "Weight: [color=#66ff66]%.1f[/color]" % total_weight
+
+func _on_item_activated() -> void:
+	if _items_cache.is_empty() or selected_index < 0:
+		return
+	var item_data: Dictionary = _items_cache[selected_index]
+	if item_data.get("is_wielded", false):
+		return
+	var item_id := str(item_data["id"])
+	var tending: Dictionary = _GameWorld.get_player_tending_status(item_id)
+	if tending.is_empty():
+		return
+	if tending["parts"].is_empty():
+		_post_inventory_warning("You have no wounds to tend.")
+	elif not bool(tending["can_use_hands"]):
+		_post_inventory_warning("You cannot use your hands to tend your wounds.")
+	else:
+		_GameWorld.start_unless_threatened("Tend your wounds anyway?", _GameWorld.start_player_tending.bind(item_id))
+
+func _on_tend_button_pressed() -> void:
+	_on_item_activated()
 
 func handle_action(action_name: String, params: Dictionary = {}):
 	if action_name == "drop":

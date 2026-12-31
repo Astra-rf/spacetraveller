@@ -18,6 +18,11 @@ void Health::drain_blood(HealthData& data, float amount) {
     }
 }
 
+void Health::restore_blood(HealthData& data, float amount) {
+    if (!data.alive) return;
+    data.current_blood = std::min(data.max_blood, data.current_blood + std::max(0.0f, amount));
+}
+
 void Health::kill(HealthData& data) {
     data.alive = false;
 }

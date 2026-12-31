@@ -35,6 +35,7 @@ struct AttackCandidate {
     float weight = 1.0f;
     bool allow_exhausted = false;
     DamageType damage_type = DamageType::BASH;
+    String wound_kind;
     String effect_type;
     String effect_mode;
     float effect_magnitude = 0.0f;
@@ -58,6 +59,15 @@ struct AttackPool {
     bool limb_capable = false;
     bool limb_blocked = false;
 };
+
+String wound_kind_of(const AttackCandidate& candidate) {
+    if (!candidate.wound_kind.is_empty()) return candidate.wound_kind;
+    switch (candidate.damage_type) {
+        case DamageType::CUT: return "cut";
+        case DamageType::PIERCE: return "stab";
+        default: return "bruise";
+    }
+}
 
 float candidate_accuracy(
     const CombatContext& ctx,
@@ -183,6 +193,7 @@ void add_natural_candidates(
         candidate.weight = entry.weight;
         candidate.allow_exhausted = ability->allow_exhausted;
         candidate.damage_type = ability->damage_type;
+        candidate.wound_kind = ability->wound_kind;
         candidate.effect_type = ability->effect_type;
         candidate.effect_mode = ability->effect_mode;
         candidate.effect_magnitude = ability->effect_magnitude;
@@ -384,7 +395,8 @@ void apply_damage(
     const PartDamageResult applied = Anatomy::apply_damage(
         ctx.defender_anatomy,
         location,
-        damage);
+        damage,
+        wound_kind_of(candidate));
     outcome.damage = applied.applied_damage;
     if (applied.lethal) Health::kill(ctx.defender_health);
     if (!applied.lethal && damage > 0.0f && ctx.defender_physiology) {

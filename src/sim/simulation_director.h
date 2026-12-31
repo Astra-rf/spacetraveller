@@ -18,6 +18,7 @@
 #include "path/a_star_grid.h"
 #include "core/rng.h"
 #include "components/ai_controller.h"
+#include "components/healing.h"
 
 namespace godot {
 
@@ -75,6 +76,12 @@ public:
         const Dictionary& context = Dictionary());
     bool start_player_wait(float seconds);
     bool start_player_sleep();
+    // Tends one body part after the other for as long as there is something to tend and to tend it with.
+    bool start_player_tending(const String& item_id);
+    // What tending with this item would do now.
+    Dictionary get_player_tending_status(const String& item_id) const;
+    // Seconds until the entity dies of its bleeding, or below 0 if the bleeding stops in time.
+    float get_bleed_out_time(uint32_t entity_id) const;
     void process_player_activity_batch();
     bool request_activity_interruption(const String& interruption_id, uint32_t source_entity = UINT32_MAX);
     bool resolve_player_activity_interruption(const String& resolution);
@@ -210,6 +217,10 @@ private:
         const String& recipe_id,
         const Dictionary& context,
         Dictionary& completion);
+    float player_tend_quality(const String& item_id) const;
+    bool aim_tending(ActivityData& activity) const;
+    void finish_tending(const ActivityData& activity);
+    RestKind rest_kind(uint32_t entity_id) const;
     bool finish_short_player_action();
     bool is_player_busy() const { return player_step.running || has_player_activity(); }
     struct PlayerStep {

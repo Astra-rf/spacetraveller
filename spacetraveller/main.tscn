@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://da4617sbpgvwl"]
+[gd_scene load_steps=38 format=3 uid="uid://da4617sbpgvwl"]
 
 [ext_resource type="Script" uid="uid://d1fujuoah81jp" path="res://src/world/world.gd" id="1_0bwn5"]
 [ext_resource type="Script" path="res://src/ui/map_keys.gd" id="18_mapkeys"]
@@ -34,6 +34,8 @@
 [ext_resource type="Script" uid="uid://cfypq421mkjo3" path="res://src/ui/movement_mode_tab.gd" id="31_move"]
 [ext_resource type="Script" path="res://src/debug/debug_menu_tab.gd" id="32_debug"]
 [ext_resource type="Script" path="res://src/ui/wait_tab.gd" id="33_wait"]
+[ext_resource type="Script" path="res://src/ui/character_figure.gd" id="35_figure"]
+[ext_resource type="Theme" path="res://src/ui/theme/inventory_theme.tres" id="34_invtheme"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_kjl2a"]
 viewport_path = NodePath("MapView")
@@ -96,6 +98,7 @@ initial_position = 1
 size = Vector2i(930, 560)
 visible = false
 unfocusable = true
+theme = ExtResource("34_invtheme")
 script = ExtResource("16_menu")
 menu_id = "inventory"
 tabs = NodePath("TabContainer")
@@ -110,7 +113,7 @@ current_tab = 0
 clip_tabs = false
 tab_focus_mode = 0
 
-[node name="Inventory" type="MarginContainer" parent="Canvas/Window/InventoryUI/TabContainer" node_paths=PackedStringArray("_GameWorld", "weightLabel", "stripContainer", "titleLabel", "descriptionLabel", "detailsContainer")]
+[node name="Inventory" type="MarginContainer" parent="Canvas/Window/InventoryUI/TabContainer" node_paths=PackedStringArray("_GameWorld", "weightLabel", "TendButton", "stripContainer", "titleLabel", "descriptionLabel", "detailsContainer")]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
@@ -119,6 +122,7 @@ theme_override_constants/margin_bottom = 16
 script = ExtResource("12_invt")
 _GameWorld = NodePath("../../../../../GameWorld")
 weightLabel = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/WeightLabel")
+TendButton = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/TendButton")
 stripContainer = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ItemList/StripContainer")
 titleLabel = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/Title")
 descriptionLabel = NodePath("VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/Description")
@@ -205,6 +209,11 @@ layout_mode = 2
 bbcode_enabled = true
 text = "Weight:"
 fit_content = true
+
+[node name="TendButton" type="Button" parent="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Tend Wounds"
 
 [node name="Crafting" type="MarginContainer" parent="Canvas/Window/InventoryUI/TabContainer" node_paths=PackedStringArray("_GameWorld", "CraftButton", "InsufficientLabel", "stripContainer", "titleLabel", "descriptionLabel", "detailsContainer")]
 visible = false
@@ -1096,7 +1105,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="ScreenUI" type="TabContainer" parent="Canvas/ScreenUI/RightPanel" node_paths=PackedStringArray("_GameWorld", "DayLabel", "TimeLabel", "SunLabel", "StaminaValue", "StaminaBar", "TirednessValue", "ConsciousnessValue", "ConsciousnessBar", "PainValue", "PainBar", "BloodValue", "BloodBar", "BodyGrid", "LookController")]
+[node name="ScreenUI" type="TabContainer" parent="Canvas/ScreenUI/RightPanel" node_paths=PackedStringArray("_GameWorld", "DayLabel", "TimeLabel", "SunLabel", "StaminaValue", "StaminaBar", "TirednessValue", "ConsciousnessValue", "ConsciousnessBar", "PainValue", "PainBar", "BloodValue", "BloodBar", "BodyFigure", "LookController")]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.0
@@ -1114,11 +1123,11 @@ StaminaBar = NodePath("Vitals/VBoxContainer/StaminaResource/StaminaBar")
 TirednessValue = NodePath("Vitals/VBoxContainer/TirednessResource/TirednessValue")
 ConsciousnessValue = NodePath("Vitals/VBoxContainer/ConsciousnessResource/ConsciousnessValue")
 ConsciousnessBar = NodePath("Vitals/VBoxContainer/ConsciousnessResource/ConsciousnessBar")
-PainValue = NodePath("Vitals/VBoxContainer/BodyGrid/PainPart/Label")
-PainBar = NodePath("Vitals/VBoxContainer/BodyGrid/PainPart/Bar")
-BloodValue = NodePath("Vitals/VBoxContainer/BodyGrid/BloodPart/Label")
-BloodBar = NodePath("Vitals/VBoxContainer/BodyGrid/BloodPart/Bar")
-BodyGrid = NodePath("Vitals/VBoxContainer/BodyGrid")
+PainValue = NodePath("Vitals/VBoxContainer/Body/Bars/PainPart/Label")
+PainBar = NodePath("Vitals/VBoxContainer/Body/Bars/PainPart/Bar")
+BloodValue = NodePath("Vitals/VBoxContainer/Body/Bars/BloodPart/Label")
+BloodBar = NodePath("Vitals/VBoxContainer/Body/Bars/BloodPart/Bar")
+BodyFigure = NodePath("Vitals/VBoxContainer/Body/Figure")
 LookController = NodePath("../../../..")
 
 [node name="Vitals" type="MarginContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI"]
@@ -1251,149 +1260,50 @@ theme_type_variation = &"HeadingLabel"
 theme_override_font_sizes/font_size = 10
 text = "BODY"
 
-[node name="BodyGrid" type="GridContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer"]
+[node name="Body" type="HBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 6
-columns = 2
+theme_override_constants/separation = 8
 
-[node name="HeadPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid"]
-custom_minimum_size = Vector2(88, 0)
-layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/HeadPart"]
-layout_mode = 2
-theme_type_variation = &"SoftLabel"
-theme_override_font_sizes/font_size = 10
-text = "Head"
-
-[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/HeadPart"]
-custom_minimum_size = Vector2(88, 10)
+[node name="Figure" type="Control" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body"]
+custom_minimum_size = Vector2(76, 0)
 layout_mode = 2
 mouse_filter = 2
-value = 100.0
-show_percentage = false
+script = ExtResource("35_figure")
 
-[node name="TorsoPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid"]
+[node name="Bars" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="PainPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/TorsoPart"]
-layout_mode = 2
-theme_type_variation = &"SoftLabel"
-theme_override_font_sizes/font_size = 10
-text = "Torso"
-
-[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/TorsoPart"]
-custom_minimum_size = Vector2(88, 10)
-layout_mode = 2
-mouse_filter = 2
-value = 100.0
-show_percentage = false
-
-[node name="LeftArmPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid"]
-custom_minimum_size = Vector2(88, 0)
-layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/LeftArmPart"]
-layout_mode = 2
-theme_type_variation = &"SoftLabel"
-theme_override_font_sizes/font_size = 10
-text = "L Arm"
-
-[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/LeftArmPart"]
-custom_minimum_size = Vector2(88, 10)
-layout_mode = 2
-mouse_filter = 2
-value = 100.0
-show_percentage = false
-
-[node name="RightArmPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid"]
-custom_minimum_size = Vector2(88, 0)
-layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/RightArmPart"]
-layout_mode = 2
-theme_type_variation = &"SoftLabel"
-theme_override_font_sizes/font_size = 10
-text = "R Arm"
-
-[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/RightArmPart"]
-custom_minimum_size = Vector2(88, 10)
-layout_mode = 2
-mouse_filter = 2
-value = 100.0
-show_percentage = false
-
-[node name="LeftLegPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid"]
-custom_minimum_size = Vector2(88, 0)
-layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/LeftLegPart"]
-layout_mode = 2
-theme_type_variation = &"SoftLabel"
-theme_override_font_sizes/font_size = 10
-text = "L Leg"
-
-[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/LeftLegPart"]
-custom_minimum_size = Vector2(88, 10)
-layout_mode = 2
-mouse_filter = 2
-value = 100.0
-show_percentage = false
-
-[node name="RightLegPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid"]
-custom_minimum_size = Vector2(88, 0)
-layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/RightLegPart"]
-layout_mode = 2
-theme_type_variation = &"SoftLabel"
-theme_override_font_sizes/font_size = 10
-text = "R Leg"
-
-[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/RightLegPart"]
-custom_minimum_size = Vector2(88, 10)
-layout_mode = 2
-mouse_filter = 2
-value = 100.0
-show_percentage = false
-
-[node name="PainPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid"]
-custom_minimum_size = Vector2(88, 0)
-layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/PainPart"]
+[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars/PainPart"]
 layout_mode = 2
 theme_type_variation = &"SoftLabel"
 theme_override_font_sizes/font_size = 10
 text = "Pain --"
 
-[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/PainPart"]
+[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars/PainPart"]
 custom_minimum_size = Vector2(88, 10)
 layout_mode = 2
 mouse_filter = 2
 show_percentage = false
 
-[node name="BloodPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid"]
+[node name="BloodPart" type="VBoxContainer" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars"]
 custom_minimum_size = Vector2(88, 0)
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/BloodPart"]
+[node name="Label" type="Label" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars/BloodPart"]
 layout_mode = 2
 theme_type_variation = &"SoftLabel"
 theme_override_font_sizes/font_size = 10
 text = "Blood --"
 
-[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/BodyGrid/BloodPart"]
+[node name="Bar" type="ProgressBar" parent="Canvas/ScreenUI/RightPanel/ScreenUI/Vitals/VBoxContainer/Body/Bars/BloodPart"]
 custom_minimum_size = Vector2(88, 10)
 layout_mode = 2
 mouse_filter = 2
@@ -1661,4 +1571,5 @@ text = "Play Again?"
 
 [connection signal="generated" from="GameWorld" to="Canvas/Window/MapUI/Map" method="_on_world_generated"]
 [connection signal="timeout" from="Player/PathfindingTimer" to="Player" method="_on_pathfinding_timer_timeout"]
+[connection signal="pressed" from="Canvas/Window/InventoryUI/TabContainer/Inventory/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/TendButton" to="Canvas/Window/InventoryUI/TabContainer/Inventory" method="_on_tend_button_pressed"]
 [connection signal="pressed" from="Canvas/Window/InventoryUI/TabContainer/Crafting/VBoxContainer/MarginContainer/HBoxContainer/ItemDetails/VBoxContainer/CraftButton" to="Canvas/Window/InventoryUI/TabContainer/Crafting" method="_on_craft_button_pressed"]

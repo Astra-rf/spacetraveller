@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://blliankcrfq06"
+path="res://.godot/imported/jersey12.fnt-36420882973f4079c98cfcebc9214a35.fontdata"
+
+[deps]
+
+source_file="res://src/ui/theme/fonts/jersey12.fnt"
+dest_files=["res://.godot/imported/jersey12.fnt-36420882973f4079c98cfcebc9214a35.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=1

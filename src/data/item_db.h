@@ -16,6 +16,7 @@ enum class ItemCapability : uint8_t {
     CLOTHING = 1 << 1,
     LIGHT = 1 << 2,
     TOOL = 1 << 3,
+    MEDICINE = 1 << 4,
 };
 
 struct WeaponItemInfo {
@@ -52,6 +53,7 @@ struct ItemInfo {
     uint8_t capabilities = 0;
     LightEmissionInfo light;
     ToolProviderInfo tool;
+    float medicine_quality = 0.0f; // How well it tends a wound, up to 1
     RarityTier rarity = RarityTier::COMMON;
 };
 

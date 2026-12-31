@@ -7,7 +7,7 @@ const STEP_SECOND_USEC := 20000
 const STEP_MAX_SECONDS_PER_FRAME := 5
 # Whoever moves is redrawn at once. Light and sight take longer to work out.
 const STEP_VIEW_REFRESH_SECONDS := 10.0
-const ACTIVITY_VERBS := {"wait": "waiting", "try_sleep": "trying to fall asleep", "crafting": "crafting"}
+const ACTIVITY_VERBS := {"wait": "waiting", "try_sleep": "trying to fall asleep", "crafting": "crafting", "tend": "tending your wounds"}
 
 # Clockwise from east, as angles run on screen.
 const DIRECTION_NAMES: Array[String] = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"]
@@ -210,6 +210,8 @@ func _on_player_activity_completed(activity: Dictionary) -> void:
 		EventBus.post("wait", "You finish waiting.", activity)
 	elif _is_asleep(activity):
 		EventBus.post("sleep", "You wake up rested." if bool(activity.get("rested", false)) else "You wake up.", activity)
+	elif _is_tending(activity):
+		_post_wounds_left(activity)
 	else:
 		_post_crafting_results(activity)
 	if InputManager.debug_mode_enabled:
@@ -218,6 +220,12 @@ func _on_player_activity_completed(activity: Dictionary) -> void:
 			(Time.get_ticks_msec() - _activity_started_msec) / 1000.0,
 		])
 	_finish_activity_ui(activity)
+
+func _post_wounds_left(activity: Dictionary) -> void:
+	var item_id := str(activity.get("subject_id", ""))
+	var tending := get_player_tending_status(item_id)
+	if not tending.get("parts", []).is_empty() and int(tending["uses"]) == 0:
+		EventBus.post("inventory_warning", "You have no %s left for your other wounds." % ItemDb.get_item_name(item_id), activity)
 
 func _post_crafting_results(activity: Dictionary) -> void:
 	var recipe_id := str(activity.get("subject_id", ""))
@@ -246,6 +254,9 @@ func _on_player_activity_cancelled(activity: Dictionary) -> void:
 			EventBus.post("sleep", "You are woken by an attack!", activity)
 		else:
 			EventBus.post("sleep", "You wake up.", activity)
+	elif _is_tending(activity):
+		if reason != "death":
+			EventBus.post("inventory", "You stop tending your wounds.", activity)
 	elif reason == "requirements_missing":
 		EventBus.post("inventory_warning", "Crafting stopped because required components or tools are no longer available.", activity)
 	elif reason == "environment_changed":
@@ -276,6 +287,9 @@ func _activity_information_text(activity: Dictionary) -> String:
 		return "Sleeping…"
 	if activity_type == "try_sleep":
 		return "Trying to sleep…"
+	if activity_type == "tend":
+		var part: Dictionary = get_entity_condition_status(0)["parts"][int(activity["target_part"])]
+		return "Tending your %s…" % str(part["display_name"]).to_lower()
 	if activity_type == "crafting":
 		var recipe_name := String(RecipeDb.get_recipe_name(str(activity.get("subject_id", ""))))
 		if not recipe_name.is_empty():
@@ -302,6 +316,9 @@ func _finish_activity_ui(activity: Dictionary) -> void:
 
 func _is_wait(activity: Dictionary) -> bool:
 	return str(activity.get("type", "")) == "wait"
+
+func _is_tending(activity: Dictionary) -> bool:
+	return str(activity.get("type", "")) == "tend"
 
 func _is_sleep(activity: Dictionary) -> bool:
 	return str(activity.get("type", "")) in ["try_sleep", "sleep"]
@@ -386,7 +403,7 @@ func _show_attack_interruption(activity: Dictionary) -> void:
 	ActivityConfirmation.show_confirm(
 		_interruption_prompt(activity),
 		[
-			{"label": "Stop waiting" if _is_wait(activity) else "Stop crafting", "callback": resolve_player_activity_interruption.bind("stop")},
+			{"label": "Stop %s" % ACTIVITY_VERBS[str(activity["type"])], "callback": resolve_player_activity_interruption.bind("stop")},
 			{"label": "Continue", "callback": resolve_player_activity_interruption.bind("continue")},
 			{"label": "Continue and ignore attacks", "callback": resolve_player_activity_interruption.bind("ignore")},
 		]

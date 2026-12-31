@@ -195,6 +195,9 @@ void GameWorld::_bind_methods() {
         DEFVAL(Dictionary()));
     ClassDB::bind_method(D_METHOD("start_player_wait", "seconds"), &GameWorld::start_player_wait);
     ClassDB::bind_method(D_METHOD("start_player_sleep"), &GameWorld::start_player_sleep);
+    ClassDB::bind_method(D_METHOD("start_player_tending", "item_id"), &GameWorld::start_player_tending);
+    ClassDB::bind_method(D_METHOD("get_player_tending_status", "item_id"), &GameWorld::get_player_tending_status);
+    ClassDB::bind_method(D_METHOD("get_bleed_out_time", "entity_id"), &GameWorld::get_bleed_out_time);
     ClassDB::bind_method(D_METHOD("process_player_activity_batch"), &GameWorld::process_player_activity_batch);
     ClassDB::bind_method(D_METHOD("request_player_activity_cancel"), &GameWorld::request_player_activity_cancel);
     ClassDB::bind_method(D_METHOD("request_activity_interruption", "interruption_id", "source_entity"), &GameWorld::request_activity_interruption, DEFVAL(-1));
@@ -1244,35 +1247,27 @@ Dictionary GameWorld::get_entity_condition_status(uint32_t entity_id) const {
         Anatomy::get_speech_capacity(*anatomy));
     result["capacities"] = capacities;
 
-    BodyPartDb* body_db = BodyPartDb::get_singleton();
     Array parts;
     for (int i = 0; i < static_cast<int>(anatomy->parts.size()); ++i) {
         const BodyPart& part = anatomy->parts[i];
-        const BodyPartInfo* part_info = body_db ? body_db->get_body_part_info(part.type_id) : nullptr;
-        const String base_name = part_info ? part_info->name : part.type_id.capitalize();
-
-        int occurrence = 0;
-        int total = 0;
-        for (int j = 0; j < static_cast<int>(anatomy->parts.size()); ++j) {
-            if (anatomy->parts[j].type_id != part.type_id) continue;
-            if (j < i) ++occurrence;
-            ++total;
-        }
-
-        String display_name = base_name;
-        if (total == 2) {
-            display_name = (occurrence == 0 ? String("Left ") : String("Right ")) + base_name.to_lower();
-        } else if (total > 2) {
-            display_name += " " + String::num_int64(occurrence + 1);
-        }
-
         Dictionary part_status;
         part_status["index"] = i;
         part_status["parent_index"] = part.parent_index;
         part_status["type_id"] = part.type_id;
-        part_status["display_name"] = display_name;
+        part_status["display_name"] = Anatomy::get_display_name(*anatomy, i);
         part_status["integrity"] = CLAMP(part.integrity, 0.0f, 1.0f);
         part_status["max_integrity"] = Anatomy::get_part_max_integrity(*anatomy, i);
+
+        Array wounds;
+        for (const Wound& wound : part.wounds) {
+            Dictionary wound_status;
+            wound_status["kind"] = wound.kind;
+            wound_status["severity"] = wound.severity;
+            wound_status["tended"] = wound.is_tended();
+            wound_status["tend_quality"] = wound.tend_quality;
+            wounds.push_back(wound_status);
+        }
+        part_status["wounds"] = wounds;
 
         Array part_effects;
         if (effects) {
@@ -1462,6 +1457,18 @@ bool GameWorld::start_player_wait(float seconds) {
 
 bool GameWorld::start_player_sleep() {
     return sim_director.start_player_sleep();
+}
+
+bool GameWorld::start_player_tending(const String& item_id) {
+    return sim_director.start_player_tending(item_id);
+}
+
+Dictionary GameWorld::get_player_tending_status(const String& item_id) const {
+    return sim_director.get_player_tending_status(item_id);
+}
+
+float GameWorld::get_bleed_out_time(uint32_t entity_id) const {
+    return sim_director.get_bleed_out_time(entity_id);
 }
 
 void GameWorld::process_player_activity_batch() {
